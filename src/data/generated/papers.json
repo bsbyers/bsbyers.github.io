@@ -1,0 +1,2239 @@
+{
+ "totals": {
+  "records": 35,
+  "works": 31,
+  "datasets": 4,
+  "first_author": 15,
+  "journal_articles": 16,
+  "conference_papers": 9,
+  "open_access": 21,
+  "years": [
+   2026,
+   2025,
+   2024,
+   2023,
+   2022
+  ]
+ },
+ "topic_labels": {
+  "passports": "product passports & tracking",
+  "decentral": "decentralized data & identity",
+  "reuse": "reuse & circular design",
+  "materials": "materials & minerals",
+  "education": "education & immersive tools",
+  "policy": "science policy",
+  "wellbeing": "buildings & wellbeing",
+  "ai": "AI & inspection"
+ },
+ "papers": [
+  {
+   "id": "granito-2026-construction-memory-dna-passports",
+   "title": "Construction memory: Data in building materials via DNA-encoded digital product passports",
+   "title_en": null,
+   "year": 2026,
+   "date": "2026-12-06",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Structural Concrete",
+   "authors": [
+    {
+     "name": "Francesca Granito",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Kirk Newton",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Wendelin Jan Stark",
+     "me": false,
+     "orcid": "0000-0003-3078-0354"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Robert N. Grass",
+     "me": false,
+     "orcid": "0000-0001-6968-0823"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1002/suco.70895",
+   "url": "https://doi.org/10.1002/suco.70895",
+   "oa_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/suco.70895",
+   "abstract": "Concrete component reuse in a structural capacity can greatly reduce global warming potential compared to new and recycled concrete, yet widespread adoption is hindered by the high cost and complexity of structural assessments. The feasibility of reuse depends on access to reliable material information, yet properties specified at design that are relevant for reuse are rarely retained throughout a component's service life and remain difficult to recover retrospectively. This study explores the application of DNA of Things (DoT) technology within construction materials as a material‐integrated data carrier to enable the long‐term archival of component specific properties directly within concrete. As a proof of concept, approximately 2 kB of digital product passport (DPP) metadata information was encapsulated within silica nanoparticles and was shown to be recoverable from concrete. The data could be decoded error free after both standard curing conditions and after 30 days of accelerated aging at 60°C, equivalent to hundreds of years of storage at mean annual Central European ambient temperature. These findings demonstrate the potential for embedding durable DPPs stored in DNA into concrete itself, supporting future opportunities in reuse assessments towards a circular economy (CE) for construction.",
+   "keywords": [
+    "digital product passport",
+    "silica nanoparticles",
+    "long-term data storage",
+    "accelerated aging",
+    "circular economy",
+    "structural assessment"
+   ],
+   "openalex_topics": [
+    "Recycled Aggregate Concrete Performance",
+    "QR Code Applications and Technologies",
+    "Concrete Corrosion and Durability"
+   ],
+   "topics": [
+    "passports",
+    "materials"
+   ],
+   "cited_by_count": 0,
+   "bibtex_key": "granito2026construction",
+   "bibtex": "@article{granito2026construction,\n  title = {Construction memory: Data in building materials via DNA-encoded digital product passports},\n  author = {Granito, Francesca and Newton, Kirk and Byers, Brandon S. and Stark, Wendelin Jan and De Wolf, Catherine and Grass, Robert N.},\n  journal = {Structural Concrete},\n  year = {2026},\n  doi = {10.1002/suco.70895},\n  url = {https://doi.org/10.1002/suco.70895}\n}"
+  },
+  {
+   "id": "melo-2026-desert-sands-cement",
+   "title": "Effects of Desert Sands on the Fresh and Hardened Properties of Cement-Based Materials",
+   "title_en": null,
+   "year": 2026,
+   "date": "2026-12-01",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Journal of Materials in Civil Engineering",
+   "authors": [
+    {
+     "name": "Paula Melo",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    },
+    {
+     "name": "Álvaro Paúl",
+     "me": false,
+     "orcid": "0000-0002-3644-9112"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1061/jmcee7.mteng-22054",
+   "url": "https://doi.org/10.1061/jmcee7.mteng-22054",
+   "oa_pdf_url": null,
+   "abstract": "The use of desert sands as an alternative to river sand in concrete may be limited by the presence of internally sourced sulfate and chloride ions, which may affect hydration and long-term performance. This study investigates the influence of naturally contaminated desert sands on the fresh and hardened properties of cement-based materials. Mortar mixtures produced with sands from three sites of the Atacama Desert were compared with mixtures containing artificially contaminated sands designed to reproduce equivalent ionic release during mixing. Hydration kinetics by isothermal calorimetry, strength development, and susceptibility to internal sulfate attack (ISA) were evaluated using isothermal calorimetry, compressive strength testing, and length change measurements. Results show that chloride contents up to 1.0% by mass of dry sand accelerated early hydration and increased 7-day compressive strength by up to 15% relative to the reference mixture. Conversely, sulfate contents of 0.24% reduced 28-day compressive strength by up to 18% and promoted long-term expansion associated with ISA. Mixtures containing combined moderate sulfate and high chloride levels exhibited enhanced early hydration without significant strength loss at later ages. The novelty of this study lies in linking ion release from natural desert sands to equivalent artificial contamination, enabling a systematic evaluation of internal sulfate–chloride interactions in cement-based materials.",
+   "keywords": [
+    "desert sand",
+    "river sand replacement",
+    "sulfate attack",
+    "chloride attack",
+    "cement hydration kinetics",
+    "compressive strength",
+    "long-term expansion",
+    "mortar"
+   ],
+   "openalex_topics": [
+    "Concrete and Cement Materials Research",
+    "Concrete Properties and Behavior",
+    "Recycled Aggregate Concrete Performance"
+   ],
+   "topics": [
+    "materials"
+   ],
+   "cited_by_count": 1,
+   "bibtex_key": "melo2026effects",
+   "bibtex": "@article{melo2026effects,\n  title = {Effects of Desert Sands on the Fresh and Hardened Properties of Cement-Based Materials},\n  author = {Melo, Paula and Byers, Brandon S. and Jin, Qingxu and Paúl, Álvaro},\n  journal = {Journal of Materials in Civil Engineering},\n  year = {2026},\n  doi = {10.1061/jmcee7.mteng-22054},\n  url = {https://doi.org/10.1061/jmcee7.mteng-22054}\n}"
+  },
+  {
+   "id": "leon-miquel-2026-regolith-cementitious-reactivity",
+   "title": "Assessing the cementitious reactivity of lunar and Martian regolith simulants for extraterrestrial construction",
+   "title_en": null,
+   "year": 2026,
+   "date": "2026-07-03",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "npj Space Exploration",
+   "authors": [
+    {
+     "name": "Matias Leon-Miquel",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1038/s44453-026-00047-8",
+   "url": "https://doi.org/10.1038/s44453-026-00047-8",
+   "oa_pdf_url": "https://www.nature.com/articles/s44453-026-00047-8.pdf",
+   "abstract": "For later-stage construction on the Moon and Mars utilizing in-situ resources, a key unresolved question is whether the cohesionless and edgy surface soil (regolith) can act as a reactive cementitious material or as an inert filler. This study presents a multimodal reactivity assessment of lunar and Martian regolith simulants to evaluate their potential as active binders or fillers in cement-based systems. Six simulants were investigated in untreated, burned, and milled conditions, and a total of 18 blended mixtures were prepared with OPC. All untreated simulants exhibited negligible heat release in both water and potassium hydroxide solutions, indicating non-reactive behavior. Thermal and mechanical processing did not produce meaningful increases in reactivity, with cumulative heating remaining below known thresholds associated with hydraulic or pozzolanic materials. Conductivity measurements confirmed non-pozzolanic behavior for lunar simulants, while Martian simulants showed apparent ionic depletion, suggesting non-pozzolanic mechanisms in calcium hydroxide environments. Blend mixtures displayed similar hydration kinetics and cumulative heat (100–150 J g⁻¹), with no enhancement in portlandite consumption. Compressive strengths of blended systems ranged from 11.2 to 29.8 MPa, confirming that regolith primarily functions as an inert filler. These findings establish a practical baseline for extraterrestrial construction strategies based on in-situ resource utilization.",
+   "keywords": [
+    "lunar regolith simulant",
+    "Martian regolith simulant",
+    "in-situ resource utilization",
+    "extraterrestrial construction",
+    "pozzolanic activity",
+    "hydraulic activity",
+    "portlandite consumption",
+    "hydration kinetics"
+   ],
+   "openalex_topics": [
+    "Concrete and Cement Materials Research",
+    "Planetary Science and Exploration",
+    "Innovations in Concrete and Construction Materials"
+   ],
+   "topics": [
+    "materials"
+   ],
+   "cited_by_count": 3,
+   "bibtex_key": "leonmiquel2026assessing",
+   "bibtex": "@article{leonmiquel2026assessing,\n  title = {Assessing the cementitious reactivity of lunar and Martian regolith simulants for extraterrestrial construction},\n  author = {Leon-Miquel, Matias and Byers, Brandon S. and Jin, Qingxu},\n  journal = {npj Space Exploration},\n  year = {2026},\n  doi = {10.1038/s44453-026-00047-8},\n  url = {https://doi.org/10.1038/s44453-026-00047-8}\n}"
+  },
+  {
+   "id": "byers-2026-rare-earths-secondary-feedstocks",
+   "title": "Resource accessibility of rare earths across secondary feedstocks",
+   "title_en": null,
+   "year": 2026,
+   "date": "2026-06-23",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Chem Circularity",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Yinjian Li",
+     "me": false,
+     "orcid": "0000-0002-0715-3574"
+    },
+    {
+     "name": "Diego Aparicio",
+     "me": false,
+     "orcid": "0009-0005-8374-325X"
+    },
+    {
+     "name": "Alison G. Fritz",
+     "me": false,
+     "orcid": "0000-0001-7470-6602"
+    },
+    {
+     "name": "Julian Kirchherr",
+     "me": false,
+     "orcid": "0000-0001-6272-8900"
+    },
+    {
+     "name": "Yuanzhi Tang",
+     "me": false,
+     "orcid": "0000-0002-7741-8646"
+    },
+    {
+     "name": "Fan Shi",
+     "me": false,
+     "orcid": "0000-0002-8149-4908"
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.1016/j.checir.2026.100068",
+   "url": "https://doi.org/10.1016/j.checir.2026.100068",
+   "oa_pdf_url": "https://doi.org/10.1016/j.checir.2026.100068",
+   "abstract": "Global deposits for rare earth elements (REEs) remain concentrated in a limited number of geographic sources, exposing advanced energy and defense technologies to supply risk. Reclaiming REEs from secondary feedstocks offers a path to supply chain resilience, but no prior study has systematically characterized their technical and economic accessibility across feedstock types. Through a quantitative systematic review of 305 studies, this work applies an accessibility framework based on REE concentration, extraction efficiency, and breakeven processing cost to evaluate 19 secondary feedstock categories. Results reveal a large gap between high-grade anthropogenic sources (e.g., permanent magnets and lighting phosphors), with breakeven processing costs exceeding $10,000 per metric ton, and dilute geogenic residues (e.g., fly ash and acid mine drainage), which face allowable cost ceilings below $100 per metric ton. By establishing a baseline for feedstock prioritization, this framework informs near-term reclamation investment and resource resilience strategies.",
+   "keywords": [
+    "rare earth elements",
+    "resource recovery",
+    "supply chain resilience",
+    "extraction efficiency",
+    "permanent magnets",
+    "fly ash",
+    "acid mine drainage",
+    "anthropogenic sources"
+   ],
+   "openalex_topics": [
+    "Extraction and Separation Processes",
+    "Recycling and Waste Management Techniques",
+    "Geochemistry and Elemental Analysis"
+   ],
+   "topics": [
+    "materials"
+   ],
+   "cited_by_count": 1,
+   "bibtex_key": "byers2026resource",
+   "bibtex": "@article{byers2026resource,\n  title = {Resource accessibility of rare earths across secondary feedstocks},\n  author = {Byers, Brandon S. and Li, Yinjian and Aparicio, Diego and Fritz, Alison G. and Kirchherr, Julian and Tang, Yuanzhi and Shi, Fan and Jin, Qingxu},\n  journal = {Chem Circularity},\n  year = {2026},\n  doi = {10.1016/j.checir.2026.100068},\n  url = {https://doi.org/10.1016/j.checir.2026.100068}\n}"
+  },
+  {
+   "id": "li-2026-ai-aided-carbonated-well-cement",
+   "title": "AI-Aided Design of Carbonated Ductile Well Cement for Enhanced Recovery",
+   "title_en": null,
+   "year": 2026,
+   "date": "2026-06-12",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "ACS Omega",
+   "authors": [
+    {
+     "name": "Yinjian Li",
+     "me": false,
+     "orcid": "0000-0002-0715-3574"
+    },
+    {
+     "name": "Diego Aparicio",
+     "me": false,
+     "orcid": "0009-0005-8374-325X"
+    },
+    {
+     "name": "Tianyu Wang",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Fan Shi",
+     "me": false,
+     "orcid": "0000-0002-2738-9920"
+    },
+    {
+     "name": "Dustin Crandall",
+     "me": false,
+     "orcid": "0000-0001-7328-9464"
+    },
+    {
+     "name": "Guoxiang Liu",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1021/acsomega.6c02054",
+   "url": "https://doi.org/10.1021/acsomega.6c02054",
+   "oa_pdf_url": "https://doi.org/10.1021/acsomega.6c02054",
+   "abstract": "The long-term integrity of wellbores in enhanced oil recovery and enhanced gas recovery is critically dependent on the mechanical resilience of the cement sheath against tensile subsurface loads. This study developed a series of mix designs for ductile well cements using American Petroleum Institute Class H cement, silica flour, and fly ash and reinforced with polyethylene fibers to address the inherent brittleness of traditional oil well cements. The mechanical behavior and microstructural evolution of the composites were evaluated under normal/ambient and carbonation (10% CO2) curing conditions using uniaxial tensile testing, thermogravimetric analysis, and X-ray diffraction. Results indicated that PE fiber reinforcement transformed the failure mechanism from brittle fracture to ductile strain hardening, achieving a peak tensile ductility of 6.3% in the ternary blend after 7 days of normal curing. Carbonation curing accelerated hydration kinetics and matrix densification through extensive calcite precipitation, resulting in a CO2 uptake of 17.4 wt % by 28 days. While matrix densification limited the strain capacity to approximately 4%, carbonation curing stabilized the strain-hardening behavior across all test ages, effectively preventing the late-age embrittlement observed in air-cured specimens. An interpretable supervised machine learning framework was further employed to establish quantitative links between hydration and carbonation-driven microstructural evolution and the resulting strength and ductility. These findings demonstrate that fiber-reinforced Class H composites offer huge potential to improve zonal isolation and circular economy viability in CO2-rich subsurface environments.",
+   "keywords": [
+    "carbonation",
+    "polyethylene fiber reinforcement",
+    "Class H cement",
+    "silica flour",
+    "fly ash",
+    "tensile ductility",
+    "strain hardening",
+    "calcite precipitation"
+   ],
+   "openalex_topics": [
+    "Drilling and Well Engineering",
+    "Concrete and Cement Materials Research",
+    "Innovative concrete reinforcement materials"
+   ],
+   "topics": [
+    "materials",
+    "ai"
+   ],
+   "cited_by_count": 1,
+   "bibtex_key": "li2026aided",
+   "bibtex": "@article{li2026aided,\n  title = {AI-Aided Design of Carbonated Ductile Well Cement for Enhanced Recovery},\n  author = {Li, Yinjian and Aparicio, Diego and Wang, Tianyu and Byers, Brandon S. and Shi, Fan and Crandall, Dustin and Liu, Guoxiang and Jin, Qingxu},\n  journal = {ACS Omega},\n  year = {2026},\n  doi = {10.1021/acsomega.6c02054},\n  url = {https://doi.org/10.1021/acsomega.6c02054}\n}"
+  },
+  {
+   "id": "byers-2026-rare-earths-dataset",
+   "title": "Resource Accessibility of Rare Earths across Secondary Feedstocks. Byers et al.",
+   "title_en": null,
+   "year": 2026,
+   "date": "2026",
+   "type": "dataset",
+   "type_label": "dataset",
+   "venue": "Mendeley Data",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Yinjian Li",
+     "me": false,
+     "orcid": "0000-0002-0715-3574"
+    },
+    {
+     "name": "Diego Aparicio",
+     "me": false,
+     "orcid": "0009-0005-8374-325X"
+    },
+    {
+     "name": "Alison G. Fritz",
+     "me": false,
+     "orcid": "0000-0001-7470-6602"
+    },
+    {
+     "name": "Julian Kirchherr",
+     "me": false,
+     "orcid": "0000-0001-6272-8900"
+    },
+    {
+     "name": "Yuanzhi Tang",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Fan Shi",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.17632/y9dbgc6th7",
+   "url": "https://doi.org/10.17632/y9dbgc6th7",
+   "oa_pdf_url": null,
+   "abstract": "Research Hypothesis and Context: Global supply chains for rare earth elements (REEs) remain concentrated in a small number of geographic sources, creating persistent supply risk. Reclaiming REEs from secondary feedstocks offers a path to supply chain resilience, but no prior study has systematically compared their technical and economic accessibility within a unified framework. This dataset was compiled to evaluate how REE accessibility, defined by elemental concentration, extraction efficiency, and breakeven processing cost, varies across secondary feedstock types. Data Description: This dataset contains 826 entries extracted from 305 peer-reviewed studies published between 2020 and 2025, compiled through a quantitative systematic literature review using Scopus and screened with Covidence. Each entry reports REE concentration (ppm) and extraction yield (%) for individual elements across 19 secondary feedstock categories, including e-waste (permanent magnets, batteries, lighting phosphors, catalytic converters, consumer electronics), industrial residues (LYSO crystals, metallurgical slag, phosphogypsum, bauxite residue, mine tailings, polishing powder, process tailings), combustion products (fly ash, bottom ash, incinerator ash), and wastewater sources (acid mine drainage, industrial process wastewater, environmental water). Additional fields include geographic source, extraction method (hydrometallurgy, pyrometallurgy, biometallurgy, electrometallurgy, physical), circular economy strategy classification, lifecycle stage of intervention, co-product and byproduct profiles, and economic notes where reported. Concentration data are normalized to elemental parts-per-million on a mass basis. Light REE (LREE), heavy REE (HREE), scandium, and total REE (TREE) sums are calculated per entry. Notable Findings: The data reveal an order-of-magnitude viability gap between high-grade anthropogenic feedstocks (e.g., permanent magnets, LYSO crystal waste, lighting phosphors) and dilute geogenic sources (e.g., fly ash, acid mine drainage). E-waste feedstocks consistently show the highest REE concentrations, highest extraction efficiencies, and widest economic margins. Users can filter by feedstock category, geographic origin, extraction method, or individual REE to conduct comparative analyses, identify reclamation targets, or benchmark new feedstock characterization data against the compiled literature.",
+   "keywords": [
+    "rare earth elements",
+    "rare earth recovery",
+    "electronic waste",
+    "industrial residues",
+    "fly ash",
+    "acid mine drainage",
+    "extraction efficiency",
+    "supply chain resilience"
+   ],
+   "openalex_topics": [
+    "Extraction and Separation Processes",
+    "Recycling and Waste Management Techniques",
+    "Geochemistry and Elemental Analysis"
+   ],
+   "topics": [
+    "materials"
+   ],
+   "cited_by_count": 0,
+   "bibtex_key": "byers2026resource",
+   "bibtex": "@misc{byers2026resource,\n  title = {Resource Accessibility of Rare Earths across Secondary Feedstocks. Byers et al.},\n  author = {Byers, Brandon S. and Li, Yinjian and Aparicio, Diego and Fritz, Alison G. and Kirchherr, Julian and Tang, Yuanzhi and Shi, Fan and Jin, Qingxu},\n  howpublished = {Mendeley Data},\n  year = {2026},\n  doi = {10.17632/y9dbgc6th7},\n  url = {https://doi.org/10.17632/y9dbgc6th7}\n}"
+  },
+  {
+   "id": "li-2026-bridgelvm",
+   "title": "BridgeLVM: A Generalized Framework to Adapt Vision Foundation Models for Interpretable Infrastructure Inspection",
+   "title_en": null,
+   "year": 2026,
+   "date": "2026",
+   "type": "preprint",
+   "type_label": "preprint",
+   "venue": "SSRN (preprint)",
+   "authors": [
+    {
+     "name": "Zhiying Li",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Tianxing Li",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.2139/ssrn.6141566",
+   "url": "https://doi.org/10.2139/ssrn.6141566",
+   "oa_pdf_url": null,
+   "abstract": null,
+   "keywords": [
+    "vision foundation models",
+    "infrastructure inspection",
+    "parameter-efficient fine-tuning",
+    "transfer learning",
+    "concrete defects",
+    "steel defects",
+    "pavement defects",
+    "defect classification"
+   ],
+   "openalex_topics": [
+    "Infrastructure Maintenance and Monitoring",
+    "Industrial Vision Systems and Defect Detection",
+    "Advanced Neural Network Applications"
+   ],
+   "topics": [
+    "ai"
+   ],
+   "cited_by_count": 0,
+   "bibtex_key": "li2026bridgelvm",
+   "bibtex": "@misc{li2026bridgelvm,\n  title = {BridgeLVM: A Generalized Framework to Adapt Vision Foundation Models for Interpretable Infrastructure Inspection},\n  author = {Li, Zhiying and Byers, Brandon S. and Li, Tianxing and Jin, Qingxu},\n  howpublished = {SSRN (preprint)},\n  year = {2026},\n  doi = {10.2139/ssrn.6141566},\n  url = {https://doi.org/10.2139/ssrn.6141566}\n}"
+  },
+  {
+   "id": "byers-2025-ssiot-self-sovereign-identity-of-things",
+   "title": "Self-Sovereign Identity of Things (SSIoT): Digital Identities for Circular Construction Supply Chains",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-12-11",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Computing in Civil Engineering 2024 (ASCE i3CE 2024, Pittsburgh)",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Veikko Eeva",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Daniel M. Hall",
+     "me": false,
+     "orcid": "0000-0002-0957-484X"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.1061/9780784486139.040",
+   "url": "https://doi.org/10.1061/9780784486139.040",
+   "oa_pdf_url": null,
+   "abstract": "This paper explores the integration of decentralized and distributed digital identity technologies within the Architecture, Engineering, and Construction (AEC) industry, emphasizing their role in enhancing sustainability through circular construction supply chains (CCSC). The challenges with information management and certification along a material’s lifecycle impact sustainability accounting and material reuse. Therefore, this work introduces the concept of Self-Sovereign Identity of Things (SSIoT), which combines Self-Sovereign Identity (SSI) with IoT devices in building products for certifying product information and managing construction materials more efficiently. SSIoT fosters a transparent cyber-physical-social system in CCSCs by facilitating distributed information storage at the component level. The paper underscores the criticality of transitioning to a circular economy in AEC by advocating for the use of digital identity technologies with product passports for information management. It outlines future research directions, highlighting the transformative impact of these technologies on cyber-physical-social systems and circular construction supply chains.",
+   "keywords": [
+    "self-sovereign identity",
+    "Internet of Things",
+    "circular economy",
+    "digital product passport",
+    "building materials",
+    "material life cycle",
+    "sustainability accounting",
+    "material reuse"
+   ],
+   "openalex_topics": [
+    "Blockchain Technology Applications and Security",
+    "Sustainable Supply Chain Management",
+    "BIM and Construction Integration"
+   ],
+   "topics": [
+    "decentral",
+    "passports"
+   ],
+   "cited_by_count": 0,
+   "bibtex_key": "byers2025self",
+   "bibtex": "@inproceedings{byers2025self,\n  title = {Self-Sovereign Identity of Things (SSIoT): Digital Identities for Circular Construction Supply Chains},\n  author = {Byers, Brandon S. and Eeva, Veikko and Hall, Daniel M. and De Wolf, Catherine},\n  booktitle = {Computing in Civil Engineering 2024 (ASCE i3CE 2024, Pittsburgh)},\n  year = {2025},\n  doi = {10.1061/9780784486139.040},\n  url = {https://doi.org/10.1061/9780784486139.040}\n}"
+  },
+  {
+   "id": "earle-2025-gamified-vr-material-reuse",
+   "title": "Gamified Virtual Reality for Building Material Reuse Planning",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-12-11",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Computing in Civil Engineering 2024 (ASCE i3CE 2024, Pittsburgh)",
+   "authors": [
+    {
+     "name": "Gabriel Earle",
+     "me": false,
+     "orcid": "0009-0006-2686-7691"
+    },
+    {
+     "name": "Emmanouil Katsimpalis",
+     "me": false,
+     "orcid": "0009-0001-5611-4678"
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Carl T. Haas",
+     "me": false,
+     "orcid": "0000-0001-8867-9676"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Bryan Tyrone Adey",
+     "me": false,
+     "orcid": "0000-0002-4932-5901"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1061/9780784486139.048",
+   "url": "https://doi.org/10.1061/9780784486139.048",
+   "oa_pdf_url": null,
+   "abstract": "Material reuse offers the construction industry a chance to massively reduce the natural resources it consumes and the amount of waste it sends to landfills. However, adopting a “circular economy” of building materials requires many new workflows. In this paper, we present and test a virtual reality approach for building material reuse planning based on reality capture and gamified virtual reality (VR). Using 3D data captured from real assets, we develop a simulation where users deconstruct and rebuild structures in an engaging, realistic, and risk-free environment. Users simultaneously conduct deconstruction planning and reuse-based architectural design. We conduct a workshop to test the simulation with an audience of multi-disciplinary professors, students, and non-academics. We use qualitative observation and surveys to observe the way that users of different demographics engage and react to the simulation. In particular, users either struggle or excel with the lack of structured objectives in the simulation. Additionally, users disagree on whether the simulation should be more technical and precise or more intuitive and creative. We propose that future simulations can increase material reuse by empowering project planners to experiment and imagine effective configurations.",
+   "keywords": [
+    "reuse of building materials",
+    "circular economy",
+    "Reality Capture",
+    "three-dimensional simulation",
+    "construction waste reduction",
+    "user engagement",
+    "stakeholder workshops"
+   ],
+   "openalex_topics": [
+    "Virtual Reality Applications and Impacts",
+    "Educational Games and Gamification",
+    "BIM and Construction Integration"
+   ],
+   "topics": [
+    "education",
+    "reuse"
+   ],
+   "cited_by_count": 0,
+   "bibtex_key": "earle2025gamified",
+   "bibtex": "@inproceedings{earle2025gamified,\n  title = {Gamified Virtual Reality for Building Material Reuse Planning},\n  author = {Earle, Gabriel and Katsimpalis, Emmanouil and Byers, Brandon S. and Haas, Carl T. and De Wolf, Catherine and Adey, Bryan Tyrone},\n  booktitle = {Computing in Civil Engineering 2024 (ASCE i3CE 2024, Pittsburgh)},\n  year = {2025},\n  doi = {10.1061/9780784486139.048},\n  url = {https://doi.org/10.1061/9780784486139.048}\n}"
+  },
+  {
+   "id": "byers-2025-decentralized-phygital-identifiers",
+   "title": "Decentralized phygital identifier systems for digital passports in circular construction: a design science evaluation",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-12-09",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Construction Innovation",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Pascal Emmenegger",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Jens J. Hunhevicz",
+     "me": false,
+     "orcid": "0000-0002-1296-2384"
+    },
+    {
+     "name": "Daria Schumm",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Felix Heisel",
+     "me": false,
+     "orcid": "0000-0002-2436-2773"
+    },
+    {
+     "name": "Daniel M. Hall",
+     "me": false,
+     "orcid": "0000-0002-0957-484X"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.1108/ci-02-2025-0074",
+   "url": "https://doi.org/10.1108/ci-02-2025-0074",
+   "oa_pdf_url": "https://repository.tudelft.nl/file/File_5dd7fdeb-23be-4f8e-83c1-3f9c9dff5603",
+   "abstract": "Circular construction promotes the reuse of building components, yet a key challenge is to reliably link long-term information with physical products. This study aims to investigate how to implement a decentralized identifier system linking physical products to their digital data, and the design requirements necessary to evaluate these systems within circular construction.\n \n \n \n A pragmatist sequential multi-methods approach is applied, integrating technical prototyping, performance evaluation, and stakeholder validation. This study explores different identifiers (decentralized identifiers (DIDs) and tokens) and data carriers (QR codes and NFC chips). A mobile application prototype is developed and tested for operational efficiency, cost-effectiveness, and usability.\n \n \n \n QR codes outperform NFC chips in ease of use and efficiency, while DIDs offer higher interoperability compared to token-based identifiers. Blockchain technologies ensure long-term data integrity but introduce cost and complexity trade-offs. Stakeholder feedback highlights the importance of accessibility, user interface clarity, and legacy system interoperability for successful adoption.\n \n \n \n This study is exploratory, with validation conducted in controlled environments rather than active deconstruction sites. Future work should test long-term performance in real-world reuse scenarios. Nonetheless, the findings have broad implications for research, practice, and society by guiding the development of robust traceability systems that enhance building component reuse and tracking for construction practices.\n \n \n \n This research contributes to circular construction by systematically evaluating decentralized and physically backed identifiers for tracking building components. It provides empirical insights into various technological configurations and establishes a foundational design framework for digital product passports in circular supply chains.",
+   "keywords": [
+    "circular construction",
+    "digital product passport",
+    "decentralized identifiers",
+    "QR codes",
+    "blockchain",
+    "reuse of architectural elements",
+    "product traceability",
+    "mobile application prototype"
+   ],
+   "openalex_topics": [
+    "BIM and Construction Integration",
+    "Sustainable Supply Chain Management",
+    "Blockchain Technology Applications and Security"
+   ],
+   "topics": [
+    "decentral",
+    "passports"
+   ],
+   "cited_by_count": 13,
+   "bibtex_key": "byers2025decentralized",
+   "bibtex": "@article{byers2025decentralized,\n  title = {Decentralized phygital identifier systems for digital passports in circular construction: a design science evaluation},\n  author = {Byers, Brandon S. and Emmenegger, Pascal and Hunhevicz, Jens J. and Schumm, Daria and Heisel, Felix and Hall, Daniel M. and De Wolf, Catherine},\n  journal = {Construction Innovation},\n  year = {2025},\n  doi = {10.1108/ci-02-2025-0074},\n  url = {https://doi.org/10.1108/ci-02-2025-0074}\n}"
+  },
+  {
+   "id": "byers-2025-xr-devices-disassembly-classroom",
+   "title": "Assessing the User Experience of Extended Reality Devices for (Dis)Assembly: A Classroom Study",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-11-11",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "2025 IEEE 1st International Conference on Application of Information Technologies in Engineering, Management and Science (ICAI-TEMS)",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Eleftherios Triantafyllidis",
+     "me": false,
+     "orcid": "0000-0001-7578-4290"
+    },
+    {
+     "name": "Thibaut Menny",
+     "me": false,
+     "orcid": "0000-0001-6113-6209"
+    },
+    {
+     "name": "Martin Schulte",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.1109/icai-tems64510.2025.11467703",
+   "url": "https://doi.org/10.1109/icai-tems64510.2025.11467703",
+   "oa_pdf_url": "https://arxiv.org/pdf/2505.07154",
+   "abstract": "Despite the current rise and promising capabilities of Extended Reality (XR) technologies, the architecture, engineering, and construction industry lacks informed guidance when choosing between these technologies, especially for complex processes like assembly and disassembly tasks. This research compares the user experience across different XR devices for (dis)assembly utilizing the NASA Task Load Index and System Usability Scale metrics. Through a workshop and surveys with graduate civil engineering and architecture students, the study found that Augmented Reality scored highest in usability, followed closely by Mixed Reality. However, Mixed Reality showed the best task load index score, indicating low cognitive demand. The findings presented in this research may aid academics and practitioners in making informed decisions when selecting XR systems in practical, real-world assembly scenarios. Moreover, this study suggests opportunities and guidelines for more detailed XR system comparisons and exploration of XR's further role in circular construction practices.",
+   "keywords": [
+    "extended reality",
+    "augmented reality",
+    "mixed reality",
+    "virtual reality",
+    "user experience",
+    "usability",
+    "workload",
+    "assembly and disassembly"
+   ],
+   "openalex_topics": [
+    "Augmented Reality Applications",
+    "Virtual Reality Applications and Impacts",
+    "Interactive and Immersive Displays"
+   ],
+   "topics": [
+    "education",
+    "reuse"
+   ],
+   "cited_by_count": 3,
+   "bibtex_key": "byers2025assessing",
+   "bibtex": "@inproceedings{byers2025assessing,\n  title = {Assessing the User Experience of Extended Reality Devices for (Dis)Assembly: A Classroom Study},\n  author = {Byers, Brandon S. and Triantafyllidis, Eleftherios and Menny, Thibaut and Schulte, Martin and De Wolf, Catherine},\n  booktitle = {2025 IEEE 1st International Conference on Application of Information Technologies in Engineering, Management and Science (ICAI-TEMS)},\n  year = {2025},\n  doi = {10.1109/icai-tems64510.2025.11467703},\n  url = {https://doi.org/10.1109/icai-tems64510.2025.11467703}\n}"
+  },
+  {
+   "id": "byers-2025-crc-circular-economy-decarbonizing-construction",
+   "title": "Circular Economy Perspectives and Innovations for Decarbonizing the Construction Industry",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-10-27",
+   "type": "book-chapter",
+   "type_label": "book chapter",
+   "venue": "Industrial Decarbonization (CRC Press)",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    },
+    {
+     "name": "Zain Karsan",
+     "me": false,
+     "orcid": "0000-0001-9154-5505"
+    },
+    {
+     "name": "Luke Lombardi",
+     "me": false,
+     "orcid": null
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.1201/9781003655442-18",
+   "url": "https://doi.org/10.1201/9781003655442-18",
+   "oa_pdf_url": null,
+   "abstract": "The construction industry contributes 37% of global CO₂-equivalent emissions, demanding innovative solutions beyond conventional decarbonization. Although lowering emissions is vital, focusing solely on CO₂ overlooks other greenhouse gases and broader resource constraints. In addition, most of the conversation around decarbonizing the built environment is limited to operational energy and neglects embodied impacts. A circular economy approach may be important to address the twin challenges of mitigating embodied carbon impacts and managing resource constraints. Acknowledging the construction industry’s considerable share of environmental impact, the chapter begins with introducing circular economy principles. Then, example cases are provided for the different circular strategies. Following, the chapter reviews innovative processes, technologies, and materials that contribute to a more efficient and, therefore, a decarbonizing built environment. To enable future development, the chapter briefly reviews existing policies enabling circular decarbonization practices. Lastly, on account of the rising intensity and frequency of natural disasters damaging the built environment, the emerging synergy of circular economy practices and post-hazard restoration is highlighted. In summation, on account of its total impact, adopting circular economy perspectives in the construction industry and built environment is critical for resource management and for achieving the broader aims of decarbonization.",
+   "keywords": [
+    "circular economy",
+    "construction industry decarbonization",
+    "embodied carbon",
+    "greenhouse gas emissions",
+    "resource constraints",
+    "circular building materials",
+    "circular economy policy",
+    "natural disasters"
+   ],
+   "openalex_topics": [
+    "Sustainable Building Design and Assessment",
+    "Sustainable Supply Chain Management",
+    "Sustainable Design and Development"
+   ],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": 2,
+   "bibtex_key": "byers2025circular",
+   "bibtex": "@incollection{byers2025circular,\n  title = {Circular Economy Perspectives and Innovations for Decarbonizing the Construction Industry},\n  author = {Byers, Brandon S. and Jin, Qingxu and Karsan, Zain and Lombardi, Luke},\n  booktitle = {Industrial Decarbonization (CRC Press)},\n  year = {2025},\n  doi = {10.1201/9781003655442-18},\n  url = {https://doi.org/10.1201/9781003655442-18}\n}"
+  },
+  {
+   "id": "blum-2025-data-carrier-performance-realistic-experiments",
+   "title": "Towards Tracking Circular Construction Supply Chains: Data Carrier Performance in Realistic Experiments",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-07-14",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Proceedings of the 2025 European Conference on Computing in Construction (EC3 2025)",
+   "authors": [
+    {
+     "name": "Clara Blum",
+     "me": false,
+     "orcid": "0009-0008-4368-6459"
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Jens J. Hunhevicz",
+     "me": false,
+     "orcid": "0000-0002-1296-2384"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.35490/ec3.2025.324",
+   "url": "https://doi.org/10.35490/ec3.2025.324",
+   "oa_pdf_url": "https://ec-3.org/publications/conferences/EC32025/papers/EC32025_324.pdf",
+   "abstract": "Due to the need for effective track and trace systems to enable circular construction supply chains (CCSC), this study evaluated the performance of radio-frequency identification (RFID), near-field communication (NFC) chips, quick response (QR) codes and Direct Product Marking (DPM) in identifying and reading material information. Key metrics - detection speed, error rates, and user experience - were assessed and gave consideration to the differential impacts of controlled and uncontrolled experimental conditions. Findings indicate that, relative to DPM, RFID and NFC offered improved usability and reduced reading times, with minimal differences in error rates; results were strongly influenced by usability and experimental context.",
+   "keywords": [
+    "track and trace systems",
+    "radio frequency identification",
+    "near field communication",
+    "QR codes",
+    "material identification",
+    "detection speed",
+    "error rate",
+    "user experience"
+   ],
+   "openalex_topics": [
+    "RFID technology advancements",
+    "QR Code Applications and Technologies",
+    "Food Supply Chain Traceability"
+   ],
+   "topics": [
+    "passports"
+   ],
+   "cited_by_count": 2,
+   "bibtex_key": "blum2025towards",
+   "bibtex": "@inproceedings{blum2025towards,\n  title = {Towards Tracking Circular Construction Supply Chains: Data Carrier Performance in Realistic Experiments},\n  author = {Blum, Clara and Byers, Brandon S. and Hunhevicz, Jens J. and De Wolf, Catherine},\n  booktitle = {Proceedings of the 2025 European Conference on Computing in Construction (EC3 2025)},\n  year = {2025},\n  doi = {10.35490/ec3.2025.324},\n  url = {https://doi.org/10.35490/ec3.2025.324}\n}"
+  },
+  {
+   "id": "bucher-2025-decentralized-data-networks",
+   "title": "Decentralized Data Networks for Lifecycle Management in the Built Environment",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-05-27",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Journal of Information Technology in Construction",
+   "authors": [
+    {
+     "name": "David F. Bucher",
+     "me": false,
+     "orcid": "0000-0002-1210-1066"
+    },
+    {
+     "name": "Jens J. Hunhevicz",
+     "me": false,
+     "orcid": "0000-0002-1296-2384"
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Meliha Honic-Eser",
+     "me": false,
+     "orcid": "0000-0002-8466-7122"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Daniel M. Hall",
+     "me": false,
+     "orcid": "0000-0002-0957-484X"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.36680/j.itcon.2025.034",
+   "url": "https://doi.org/10.36680/j.itcon.2025.034",
+   "oa_pdf_url": "https://www.itcon.org/papers/2025_34-ITcon-Bucher.pdf",
+   "abstract": "The management of lifecycle data poses significant challenges for the built environment, hindering effective transformation toward important concepts such as a circular economy. Many recent scholars propose blockchain technologies as a solution; however, there is almost no investigation into decentralized data networks, which also offer significant potential for lifecycle data management. This might be due to a lack of clarity in understanding the fundamental characteristics and potential use cases for decentralized data networks. Therefore, this paper combines a comprehensive review with inductive reasoning to classify three functional typologies—immutable, comprehensive, and privacy-centric – of decentralized data networks. Through testing with material passport data, we evaluate the practical implications of these typologies for lifecycle data management in the built environment. The findings highlight that decentralized data networks can improve data sovereignty and interoperability, but their effectiveness depends on use-case-specific trade-offs, such as mutability, access control, and storage location control. To navigate these trade-offs, the paper derives a decision framework that guides practitioners and researchers in selecting the most suitable decentralized data network. These insights contribute to a better understanding of decentralized technologies beyond blockchain and provide actionable recommendations for the future of data management in the built environment.",
+   "keywords": [
+    "built environment",
+    "material passports",
+    "blockchain",
+    "data sovereignty",
+    "interoperability",
+    "mutability",
+    "access control",
+    "decision-making framework"
+   ],
+   "openalex_topics": [
+    "Blockchain Technology Applications and Security",
+    "BIM and Construction Integration",
+    "Blockchain Technology in Education and Learning"
+   ],
+   "topics": [
+    "decentral"
+   ],
+   "cited_by_count": 20,
+   "bibtex_key": "bucher2025decentralized",
+   "bibtex": "@article{bucher2025decentralized,\n  title = {Decentralized Data Networks for Lifecycle Management in the Built Environment},\n  author = {Bucher, David F. and Hunhevicz, Jens J. and Byers, Brandon S. and Honic-Eser, Meliha and De Wolf, Catherine and Hall, Daniel M.},\n  journal = {Journal of Information Technology in Construction},\n  year = {2025},\n  doi = {10.36680/j.itcon.2025.034},\n  url = {https://doi.org/10.36680/j.itcon.2025.034}\n}"
+  },
+  {
+   "id": "byers-2025-post-hazard-infrastructure-restoration",
+   "title": "Circular Economy for Post-Hazard Infrastructure Restoration: Strategies for Resilience and Resource Efficiency",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-04-09",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Journal of Sustainability",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Dan V. Bompa",
+     "me": false,
+     "orcid": "0000-0001-7738-6130"
+    },
+    {
+     "name": "Qingxu Jin",
+     "me": false,
+     "orcid": "0000-0003-4825-4803"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Ana Bendiek-Laranjo",
+     "me": false,
+     "orcid": "0009-0006-1720-6031"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.55845/jos-2025-117",
+   "url": "https://doi.org/10.55845/jos-2025-117",
+   "oa_pdf_url": "https://journalofsustainability.net/ojs/JoS/article/download/7/1",
+   "abstract": "Climate change, resource depletion, and increasing natural disasters pose significant challenges to society, which combined highlight the need for resource-efficient infrastructure restoration. Whilst circular economy research in the built environment has largely focused on buildings, limited studies address infrastructure assets. Specifically, integrating circular economy principles into post-hazard infrastructure repairs remains unaddressed in existing literature. This research aims to provide relevant definitions and applications of circular R-strategies for infrastructure restoration. A survey distributed to practitioners in Europe and North America reports on the current state of integrating circular practices and perceptions of different R-strategies. Latent Dirichlet allocation and multi-criteria assessment help determine promising strategies, guiding tailored post-hazard recovery interventions. Results demonstrate that Disposal is the most common approach, with Repair and Refurbish strategies currently adopted, and that there is promising interest in Recycle and Reduce strategies for future implementation. This work serves as a reference for academics and practitioners, acknowledging the varying needs of infrastructure resilience planning and promoting both immediate functionality and long-term circularity.",
+   "keywords": [
+    "circular economy",
+    "infrastructure resilience",
+    "resource efficiency",
+    "natural disasters",
+    "climate change",
+    "practitioner perceptions",
+    "latent Dirichlet allocation",
+    "multi-criteria decision making"
+   ],
+   "openalex_topics": [
+    "Sustainable Supply Chain Management",
+    "Sustainable Building Design and Assessment",
+    "Sustainable Design and Development"
+   ],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": 13,
+   "bibtex_key": "byers2025circular",
+   "bibtex": "@article{byers2025circular,\n  title = {Circular Economy for Post-Hazard Infrastructure Restoration: Strategies for Resilience and Resource Efficiency},\n  author = {Byers, Brandon S. and Bompa, Dan V. and Jin, Qingxu and De Wolf, Catherine and Bendiek-Laranjo, Ana},\n  journal = {Journal of Sustainability},\n  year = {2025},\n  doi = {10.55845/jos-2025-117},\n  url = {https://doi.org/10.55845/jos-2025-117}\n}"
+  },
+  {
+   "id": "byers-2025-post-hazard-survey-dataset",
+   "title": "Survey on Circular Economy for Post-Hazard Infrastructure Restoration",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-03-10",
+   "type": "dataset",
+   "type_label": "dataset",
+   "venue": "ETH Research Collection",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.3929/ethz-b-000726176",
+   "url": "https://doi.org/10.3929/ethz-b-000726176",
+   "oa_pdf_url": null,
+   "abstract": null,
+   "keywords": [
+    "circular economy",
+    "disaster recovery",
+    "infrastructure rehabilitation",
+    "sustainable construction",
+    "resource reuse"
+   ],
+   "openalex_topics": [
+    "Sustainable Supply Chain Management",
+    "Recycled Aggregate Concrete Performance",
+    "Construction Management and Sustainability"
+   ],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": 0,
+   "bibtex_key": "byers2025survey",
+   "bibtex": "@misc{byers2025survey,\n  title = {Survey on Circular Economy for Post-Hazard Infrastructure Restoration},\n  author = {Byers, Brandon S.},\n  howpublished = {ETH Research Collection},\n  year = {2025},\n  doi = {10.3929/ethz-b-000726176},\n  url = {https://doi.org/10.3929/ethz-b-000726176}\n}"
+  },
+  {
+   "id": "schonfelder-2025-steel-element-reuse-ontology",
+   "title": "A steel element reuse ontology for building audits in circular construction",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-03-01",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Developments in the Built Environment",
+   "authors": [
+    {
+     "name": "Leonhard Schönfelder",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Meliha Honic-Eser",
+     "me": false,
+     "orcid": "0000-0002-8466-7122"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": true,
+   "doi": "10.1016/j.dibe.2025.100638",
+   "url": "https://doi.org/10.1016/j.dibe.2025.100638",
+   "oa_pdf_url": "https://www.sciencedirect.com/science/article/pii/S2666165925000389/pdf",
+   "abstract": "The construction sector’s transition to a circular economy necessitates the closure of material loops through reuse. However, there is little consensus regarding the information to assess the reusability of building elements. This paper determines the necessary information for evaluating steel member reusability and explores the structure of an ontology for conducting building audits. The methodology involves surveys and interviews with European experts in reuse to create the Steel Element Reuse Ontology (SERO). The results show 1) that economic, technical, and condition factors are important to define reusability, and 2) an ontology to assess the reusability should account for the condition and documentation of steel members. SERO establishes definitions and a human- and machine-readable framework for assessing the reuse potential of steel H- and I-profiles in a European context. This framework could be employed in developing digital tools aimed at streamlining inventory procedures in construction, fostering the practical implementation of CE principles.",
+   "keywords": [
+    "ontology (information science)",
+    "circular construction",
+    "circular economy",
+    "steel I-sections",
+    "material loops",
+    "construction inventory",
+    "condition assessment",
+    "documentation"
+   ],
+   "openalex_topics": [
+    "BIM and Construction Integration",
+    "Sustainable Supply Chain Management",
+    "Sustainable Building Design and Assessment"
+   ],
+   "topics": [
+    "reuse",
+    "passports"
+   ],
+   "cited_by_count": 13,
+   "bibtex_key": "schonfelder2025steel",
+   "bibtex": "@article{schonfelder2025steel,\n  title = {A steel element reuse ontology for building audits in circular construction},\n  author = {Schönfelder, Leonhard and Byers, Brandon S. and Honic-Eser, Meliha and De Wolf, Catherine},\n  journal = {Developments in the Built Environment},\n  year = {2025},\n  doi = {10.1016/j.dibe.2025.100638},\n  url = {https://doi.org/10.1016/j.dibe.2025.100638}\n}"
+  },
+  {
+   "id": "byers-2025-data-carriers-circular-construction",
+   "title": "Data carriers for circular construction supply chains: An exploratory quantitative analysis",
+   "title_en": null,
+   "year": 2025,
+   "date": "2025-02-01",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Journal of Cleaner Production",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Kaspar Stengele",
+     "me": false,
+     "orcid": "0009-0008-0985-8755"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.1016/j.jclepro.2025.145053",
+   "url": "https://doi.org/10.1016/j.jclepro.2025.145053",
+   "oa_pdf_url": "https://doi.org/10.1016/j.jclepro.2025.145053",
+   "abstract": "This article is an exploratory study on data carriers for circular construction supply chains (CCSC) essential for the reuse of building components and the transition to a circular economy in construction. Different track and trace technologies (Quick Response (QR) codes, Near Field Communication (NFC) chips, and Direct Product Marking (DPM)) were investigated on how they perform as data carriers in CCSC. Using a quantitative and experimental design , the study evaluates these technologies based on speed, user experience, and error rates in a controlled setting. The use of QR codes and NFC chips significantly improves efficiency and user satisfaction compared to DPM, which could help facilitate material reuse in the construction industry. The research offers evidence-based recommendations for selecting efficient and user-friendly data carriers that contribute to supply chain and circular economy practices within the construction sector.",
+   "keywords": [
+    "data carriers",
+    "QR codes",
+    "near field communication",
+    "reuse of architectural elements",
+    "circular construction",
+    "user experience",
+    "error rate",
+    "material reuse"
+   ],
+   "openalex_topics": [
+    "Sustainable Supply Chain Management",
+    "QR Code Applications and Technologies",
+    "BIM and Construction Integration"
+   ],
+   "topics": [
+    "passports"
+   ],
+   "cited_by_count": 19,
+   "bibtex_key": "byers2025data",
+   "bibtex": "@article{byers2025data,\n  title = {Data carriers for circular construction supply chains: An exploratory quantitative analysis},\n  author = {Byers, Brandon S. and Stengele, Kaspar and De Wolf, Catherine},\n  journal = {Journal of Cleaner Production},\n  year = {2025},\n  doi = {10.1016/j.jclepro.2025.145053},\n  url = {https://doi.org/10.1016/j.jclepro.2025.145053}\n}"
+  },
+  {
+   "id": "de-wolf-2024-d5-digital-circular-workflow",
+   "title": "D5 digital circular workflow: five digital steps towards matchmaking for material reuse in construction",
+   "title_en": null,
+   "year": 2024,
+   "date": "2024-11-01",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "npj Materials Sustainability",
+   "authors": [
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Deepika Raghu",
+     "me": false,
+     "orcid": "0000-0003-0725-6415"
+    },
+    {
+     "name": "Matthew Gordon",
+     "me": false,
+     "orcid": "0000-0001-8241-3754"
+    },
+    {
+     "name": "Vanessa Schwarzkopf",
+     "me": false,
+     "orcid": "0009-0002-5196-1226"
+    },
+    {
+     "name": "Eleftherios Triantafyllidis",
+     "me": false,
+     "orcid": "0000-0001-7578-4290"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1038/s44296-024-00034-8",
+   "url": "https://doi.org/10.1038/s44296-024-00034-8",
+   "oa_pdf_url": "https://doi.org/10.1038/s44296-024-00034-8",
+   "abstract": "The intersection of digital transformation and circular construction practices presents significant potential to mitigate environmental impacts through optimised material reuse. We propose a five-step (D5) digital circular workflow that integrates these digital innovations towards reuse, validated through real-world case studies. We assessed a variety of digital tools for enhancing the reuse of construction materials, including digital product passports, material classification assisted by artificial intelligence (AI), reality capture, computational design, design inspired by generative AI, digital fabrication techniques, extended reality, and blockchain technology. Using action research through a multiple case study approach, we disassembled several buildings that were set for demolition and subsequently designed and executed construction projects using the salvaged materials. Our findings indicate that digital transformation for detection, disassembly, distribution, design, and finally deployment significantly support the application of circular economy principles. We demonstrate the potential of the proposed workflow for industry implementation and scalability.",
+   "keywords": [
+    "circular construction",
+    "digital product passport",
+    "Reality Capture",
+    "digital fabrication",
+    "extended reality",
+    "blockchain",
+    "circular economy"
+   ],
+   "openalex_topics": [
+    "BIM and Construction Integration",
+    "Sustainable Building Design and Assessment",
+    "Sustainable Design and Development"
+   ],
+   "topics": [
+    "reuse",
+    "passports"
+   ],
+   "cited_by_count": 64,
+   "bibtex_key": "wolf2024digital",
+   "bibtex": "@article{wolf2024digital,\n  title = {D5 digital circular workflow: five digital steps towards matchmaking for material reuse in construction},\n  author = {De Wolf, Catherine and Byers, Brandon S. and Raghu, Deepika and Gordon, Matthew and Schwarzkopf, Vanessa and Triantafyllidis, Eleftherios},\n  journal = {npj Materials Sustainability},\n  year = {2024},\n  doi = {10.1038/s44296-024-00034-8},\n  url = {https://doi.org/10.1038/s44296-024-00034-8}\n}"
+  },
+  {
+   "id": "byers-2024-tokenized-product-passports-ec3",
+   "title": "Exploring Tokenized Product Passports for Circular Construction Supply Chains",
+   "title_en": null,
+   "year": 2024,
+   "date": "2024-07-14",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Proceedings of the 2024 European Conference on Computing in Construction (EC3 2024, Chania)",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Jens J. Hunhevicz",
+     "me": false,
+     "orcid": "0000-0002-1296-2384"
+    },
+    {
+     "name": "Meliha Honic-Eser",
+     "me": false,
+     "orcid": "0000-0002-8466-7122"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.35490/ec3.2024.265",
+   "url": "https://doi.org/10.35490/ec3.2024.265",
+   "oa_pdf_url": "https://ec-3.org/publications/conferences/EC32024/papers/EC32024_265.pdf",
+   "abstract": "A token is a cryptoeconomic entity on a blockchain that can be used to digitally secure, represent, and trade assets. Existing research does not sufficiently explore the use of tokenization as digital representations of physical construction assets within the context of circular supply chains. Thus, this research explores why tokenization for circular construction may be helpful by employing a mixed methods approach via quantitative and qualitative analysis of expert surveys and a technical review of tokens. The contribution proposes scenarios of tokenization's potential for blockchain-based product tracking and product passports for AEC.",
+   "keywords": [
+    "tokenization",
+    "blockchain",
+    "circular economy",
+    "construction supply chain",
+    "digital twin",
+    "product tracking",
+    "acoustic echo cancellation",
+    "cryptoeconomics"
+   ],
+   "openalex_topics": [
+    "Blockchain Technology Applications and Security",
+    "Sustainable Supply Chain Management",
+    "BIM and Construction Integration"
+   ],
+   "topics": [
+    "decentral",
+    "passports"
+   ],
+   "cited_by_count": 17,
+   "bibtex_key": "byers2024exploring",
+   "bibtex": "@inproceedings{byers2024exploring,\n  title = {Exploring Tokenized Product Passports for Circular Construction Supply Chains},\n  author = {Byers, Brandon S. and Hunhevicz, Jens J. and Honic-Eser, Meliha and De Wolf, Catherine},\n  booktitle = {Proceedings of the 2024 European Conference on Computing in Construction (EC3 2024, Chania)},\n  year = {2024},\n  doi = {10.35490/ec3.2024.265},\n  url = {https://doi.org/10.35490/ec3.2024.265}\n}"
+  },
+  {
+   "id": "rodionova-2024-ril-277-timber-lifecycle-design",
+   "title": "RIL 277-2024 Puukerrostalon elinkaarisuunnittelu, tiedonhallinta ja kestävä kehitys",
+   "title_en": "Life-cycle design, information management and sustainable development of multi-storey timber buildings (RIL 277-2024)",
+   "year": 2024,
+   "date": "2024-06",
+   "type": "other",
+   "type_label": "guideline",
+   "venue": "RIL ry (Finnish Association of Civil Engineers), RIL guideline series; 175 pp.; ISBN 978-951-758-705-1",
+   "authors": [
+    {
+     "name": "Katja Rodionova",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Mikko Ahonen",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": null
+    },
+    {
+     "name": "Veikko Eeva",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Juha Erholm",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Elli Kinnunen",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Tommi Koskinen",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Sonja Laasonen",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Jesse Lietzen",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Ulla Nykter",
+     "me": false,
+     "orcid": null
+    }
+   ],
+   "authors_truncated": true,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": null,
+   "url": "https://www.prisma.fi/tuotteet/110956233/ril-277-2024-puukerrostalon-elinkaarisuunnittelu-tiedonhallinta-ja-kestava-kehitys-110956233",
+   "oa_pdf_url": null,
+   "abstract": null,
+   "keywords": [
+    "timber buildings",
+    "life-cycle design",
+    "information management",
+    "sustainability",
+    "repairability"
+   ],
+   "openalex_topics": [],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": null,
+   "bibtex_key": "rodionova2024puukerrostalon",
+   "bibtex": "@book{rodionova2024puukerrostalon,\n  title = {RIL 277-2024 Puukerrostalon elinkaarisuunnittelu, tiedonhallinta ja kestävä kehitys},\n  author = {Rodionova, Katja and Ahonen, Mikko and Byers, Brandon S. and Eeva, Veikko and Erholm, Juha and Kinnunen, Elli and Koskinen, Tommi and Laasonen, Sonja and Lietzen, Jesse and Nykter, Ulla and others},\n  publisher = {RIL ry (Finnish Association of Civil Engineers), RIL guideline series; 175 pp.; ISBN 978-951-758-705-1},\n  year = {2024},\n  url = {https://www.prisma.fi/tuotteet/110956233/ril-277-2024-puukerrostalon-elinkaarisuunnittelu-tiedonhallinta-ja-kestava-kehitys-110956233}\n}"
+  },
+  {
+   "id": "byers-2024-data-carrier-analysis-dataset",
+   "title": "Results from Data Carrier Analysis for Circular Construction Supply Chains",
+   "title_en": null,
+   "year": 2024,
+   "date": "2024-04-12",
+   "type": "dataset",
+   "type_label": "dataset",
+   "venue": "Mendeley Data",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.17632/5djpm5r4r8",
+   "url": "https://doi.org/10.17632/5djpm5r4r8",
+   "oa_pdf_url": null,
+   "abstract": "This anonymized data is a result from an experiment testing three data carriers (QR Codes, NFC Chips, and Direct Product Marking) for Circular Construction Supply Chains. Using a quantitative experimental design, the study evaluates these technologies based on speed, SUS user experience, and error rates. The task was to use the data carriers on 12 components and count how many components were older than 25 years old. The participants were timed, any errors in the final result was counted, and they subsequently filled out a System User Scale for the data carrier used. There were three stated hypotheses explored: 1) Higher levels of data carrier device digitization are expected to lead to a decrease in reading time. 2) Higher levels of device digitization are anticipated to result in a decrease in the number of errors. 3) Higher levels of device digitization are anticipated to result in higher SUS scores. The findings reveal that the use of QR codes and NFC chips significantly improves efficiency and user satisfaction compared to DPM. The Location had no statistically significant impact on results, and there was no shown difference for the Errors.",
+   "keywords": [
+    "circular construction",
+    "construction supply chain",
+    "data carriers",
+    "QR codes",
+    "System Usability Scale",
+    "usability",
+    "error rate",
+    "reading time"
+   ],
+   "openalex_topics": [
+    "QR Code Applications and Technologies",
+    "Sustainable Supply Chain Management",
+    "RFID technology advancements"
+   ],
+   "topics": [
+    "passports"
+   ],
+   "cited_by_count": 0,
+   "bibtex_key": "byers2024results",
+   "bibtex": "@misc{byers2024results,\n  title = {Results from Data Carrier Analysis for Circular Construction Supply Chains},\n  author = {Byers, Brandon S.},\n  howpublished = {Mendeley Data},\n  year = {2024},\n  doi = {10.17632/5djpm5r4r8},\n  url = {https://doi.org/10.17632/5djpm5r4r8}\n}"
+  },
+  {
+   "id": "byers-2024-the-academic-construction-material-reuse",
+   "title": "Leveraging tech in maximising construction material reuse",
+   "title_en": null,
+   "year": 2024,
+   "date": "2024-03-26",
+   "type": "magazine",
+   "type_label": "magazine",
+   "venue": "The Academic",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": null,
+   "url": "https://theacademic.com/tech-construction-material-reuse/",
+   "oa_pdf_url": null,
+   "abstract": "Harnessing digital tools for material reuse is crucial. What technologies can help acquire information needed for reusing building components?",
+   "keywords": [
+    "material reuse",
+    "circular economy",
+    "construction 4.0",
+    "information acquisition",
+    "digital transformation"
+   ],
+   "openalex_topics": [],
+   "topics": [
+    "reuse",
+    "passports"
+   ],
+   "cited_by_count": null,
+   "bibtex_key": "byers2024leveraging",
+   "bibtex": "@article{byers2024leveraging,\n  title = {Leveraging tech in maximising construction material reuse},\n  author = {Byers, Brandon S.},\n  journal = {The Academic},\n  year = {2024},\n  url = {https://theacademic.com/tech-construction-material-reuse/}\n}"
+  },
+  {
+   "id": "byers-2024-tokenized-passports-survey-dataset",
+   "title": "Survey Responses on Tokenized Product Passports: Advancing Circular Construction and Supply Chains",
+   "title_en": null,
+   "year": 2024,
+   "date": "2024-01-31",
+   "type": "dataset",
+   "type_label": "dataset",
+   "venue": "ETH Research Collection",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Jens J. Hunhevicz",
+     "me": false,
+     "orcid": "0000-0002-1296-2384"
+    },
+    {
+     "name": "Meliha Honic-Eser",
+     "me": false,
+     "orcid": "0000-0002-8466-7122"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.3929/ethz-b-000656624",
+   "url": "https://doi.org/10.3929/ethz-b-000656624",
+   "oa_pdf_url": null,
+   "abstract": null,
+   "keywords": [
+    "circular construction",
+    "circular supply chains",
+    "blockchain",
+    "product lifecycle information"
+   ],
+   "openalex_topics": [
+    "Sustainable Supply Chain Management",
+    "Blockchain Technology Applications and Security",
+    "BIM and Construction Integration"
+   ],
+   "topics": [
+    "decentral",
+    "passports"
+   ],
+   "cited_by_count": 2,
+   "bibtex_key": "byers2024survey",
+   "bibtex": "@misc{byers2024survey,\n  title = {Survey Responses on Tokenized Product Passports: Advancing Circular Construction and Supply Chains},\n  author = {Byers, Brandon S. and Hunhevicz, Jens J. and Honic-Eser, Meliha and De Wolf, Catherine},\n  howpublished = {ETH Research Collection},\n  year = {2024},\n  doi = {10.3929/ethz-b-000656624},\n  url = {https://doi.org/10.3929/ethz-b-000656624}\n}"
+  },
+  {
+   "id": "byers-2024-phd-thesis-circular-construction-supply-chains",
+   "title": "Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials",
+   "title_en": null,
+   "year": 2024,
+   "date": "2024",
+   "type": "thesis",
+   "type_label": "thesis",
+   "venue": "ETH Zurich (Doctoral thesis, Diss. ETH No. 30732)",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.3929/ethz-b-000715671",
+   "url": "http://hdl.handle.net/20.500.11850/715671",
+   "oa_pdf_url": "https://www.research-collection.ethz.ch/bitstreams/8428698a-3017-4b93-a254-e0777f7109f1/download",
+   "abstract": "The construction industry is infamous for its inefficient consumption of resources and production of waste, along with negative financial and environmental externalities. Calls for shifts towards a circular and digitalized built environment continue to grow, but the technologies to facilitate this remain nascent. This dissertation addresses a significant challenge in reusing building components, the persistent lack of detailed information regarding their original production and prior uses, exacerbated by the involvement of numerous fragmented stakeholders. The challenge of information persistence for reusing building components in circular construction is addressed through the specific question of how to implement product passports with the aid of decentralized technologies. This work is broken into several parts to address the aim of the work. After the introduction, the first part examines managing and acquiring componentlevel knowledge to aid reuse. The next part dives into data carriers as the bridge between the physical and digital. The subsequent part focuses on integrating decentralized technologies for product passports in a track and trace system. To explore both the physical and digital aspects of the solutions, a multi-method pragmatist research approach was employed. These methods included expert surveys and interviews to gather insights on current practices and ideal implementations, qualitative case study prototypes, and quantitative experiments comparing various data carriers. The findings demonstrate effective strategies for enhancing information transparency and accessibility in construction supply chains. This research is significant for stakeholders in the construction industry, particularly in aligning with emerging European Union regulations on digital product passports and calls within industry to develop material passports for better material transparency and accounting. The work through this thesis sets a foundation for future research on integrating digital tools in circular economy practices, particularly through developing track and trace systems and alignment with decentralized data storage. Researchers can use the findings and limitations as starting points for more advanced track and trace development and field testing, and practitioners can use the results to guide the development of their tailored solutions. The facilitation of material reuse will help reduce the vast amount of waste produced by the construction industry and bring down the embodied emissions resulting from the production of new materials, driving the built environment toward a circular economy.",
+   "keywords": [
+    "circular construction",
+    "product passports",
+    "tracking and tracing",
+    "decentralized technologies",
+    "building component reuse",
+    "data carriers"
+   ],
+   "openalex_topics": [
+    "Sustainable Supply Chain Management",
+    "BIM and Construction Integration",
+    "Sustainable Building Design and Assessment"
+   ],
+   "topics": [
+    "passports",
+    "decentral"
+   ],
+   "cited_by_count": 7,
+   "bibtex_key": "byers2024circular",
+   "bibtex": "@phdthesis{byers2024circular,\n  title = {Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials},\n  author = {Byers, Brandon S.},\n  school = {ETH Zurich},\n  year = {2024},\n  doi = {10.3929/ethz-b-000715671},\n  url = {http://hdl.handle.net/20.500.11850/715671}\n}"
+  },
+  {
+   "id": "byers-2024-spc-review-information-gap-material-reuse",
+   "title": "From research to practice: A review on technologies for addressing the information gap for building material reuse in circular construction",
+   "title_en": null,
+   "year": 2023,
+   "date": "2023-12-28",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Sustainable Production and Consumption",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Deepika Raghu",
+     "me": false,
+     "orcid": "0000-0003-0725-6415"
+    },
+    {
+     "name": "Adama Olumo",
+     "me": false,
+     "orcid": "0009-0004-3349-1691"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Carl T. Haas",
+     "me": false,
+     "orcid": "0000-0001-8867-9676"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": true,
+   "doi": "10.1016/j.spc.2023.12.017",
+   "url": "https://doi.org/10.1016/j.spc.2023.12.017",
+   "oa_pdf_url": "https://doi.org/10.1016/j.spc.2023.12.017",
+   "abstract": "Reusing high-value construction materials from existing buildings that otherwise would be discarded as waste is a key strategy for achieving a circular economy. However, this potential for reuse is often hindered by a critical information gap between material life cycles. Reliable, accurate, and sufficient information in digital form for the characterization and assessment of recovered materials for reuse is typically not available, nor are there well-established processes for generating such information. This review aims to understand how to address this broad knowledge gap to help scale up material reuse in the built environment. A flexible pattern-matching methodology is used to illuminate the research-industry gap by synthesizing insights from state-of-the-art literature on material reuse strategies as well as empirical data from various real-world case studies. Results show that the organization of construction material information for reuse can be categorized into three main categories: information property attributes, information source, and reuse actions. This research contributes to the existing body of literature on building material reuse by a) synthesizing the current state-of-the-art in building material reuse research, b) identifying gaps and recurring themes across research and industrial practices, and c) contrasting theoretical approaches with real-world applications, highlighting areas of convergence and divergence. This study provides a taxonomy that can be useful for industry practitioners and academics, offering actionable insights to accelerate the transition to a more circular construction paradigm.",
+   "keywords": [
+    "reuse of building materials",
+    "circular construction",
+    "circular economy",
+    "information gap",
+    "construction waste",
+    "industry-academia gap",
+    "built environment"
+   ],
+   "openalex_topics": [
+    "Recycled Aggregate Concrete Performance",
+    "Sustainable Building Design and Assessment",
+    "Sustainable Supply Chain Management"
+   ],
+   "topics": [
+    "reuse",
+    "passports"
+   ],
+   "cited_by_count": 133,
+   "bibtex_key": "byers2023from",
+   "bibtex": "@article{byers2023from,\n  title = {From research to practice: A review on technologies for addressing the information gap for building material reuse in circular construction},\n  author = {Byers, Brandon S. and Raghu, Deepika and Olumo, Adama and De Wolf, Catherine and Haas, Carl T.},\n  journal = {Sustainable Production and Consumption},\n  year = {2023},\n  doi = {10.1016/j.spc.2023.12.017},\n  url = {https://doi.org/10.1016/j.spc.2023.12.017}\n}"
+  },
+  {
+   "id": "mollaei-2023-global-building-material-recovery",
+   "title": "A global perspective on building material recovery incorporating the impact of regional factors",
+   "title_en": null,
+   "year": 2023,
+   "date": "2023-11-05",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Journal of Cleaner Production",
+   "authors": [
+    {
+     "name": "Aida Mollaei",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Carolina Christovan",
+     "me": false,
+     "orcid": "0009-0008-3788-9209"
+    },
+    {
+     "name": "Adama Olumo",
+     "me": false,
+     "orcid": "0009-0004-3349-1691"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Chris Bachmann",
+     "me": false,
+     "orcid": "0000-0003-4715-531X"
+    },
+    {
+     "name": "Carl T. Haas",
+     "me": false,
+     "orcid": "0000-0001-8867-9676"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1016/j.jclepro.2023.139525",
+   "url": "https://doi.org/10.1016/j.jclepro.2023.139525",
+   "oa_pdf_url": null,
+   "abstract": null,
+   "keywords": [
+    "end-of-life buildings",
+    "regional factors",
+    "construction and demolition waste",
+    "labor costs",
+    "cultural norms",
+    "waste reduction",
+    "construction policy"
+   ],
+   "openalex_topics": [
+    "Recycled Aggregate Concrete Performance",
+    "Sustainable Building Design and Assessment",
+    "Sustainable Supply Chain Management"
+   ],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": 53,
+   "bibtex_key": "mollaei2023global",
+   "bibtex": "@article{mollaei2023global,\n  title = {A global perspective on building material recovery incorporating the impact of regional factors},\n  author = {Mollaei, Aida and Byers, Brandon S. and Christovan, Carolina and Olumo, Adama and De Wolf, Catherine and Bachmann, Chris and Haas, Carl T.},\n  journal = {Journal of Cleaner Production},\n  year = {2023},\n  doi = {10.1016/j.jclepro.2023.139525},\n  url = {https://doi.org/10.1016/j.jclepro.2023.139525}\n}"
+  },
+  {
+   "id": "byers-2023-peer-review-in-a-pickle",
+   "title": "Peer review in a pickle: Policy approaches for academic peer review",
+   "title_en": null,
+   "year": 2023,
+   "date": "2023-08-31",
+   "type": "policy",
+   "type_label": "policy review",
+   "venue": "MIT Science Policy Review",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Thomas R. Dougherty",
+     "me": false,
+     "orcid": "0000-0003-1240-1752"
+    },
+    {
+     "name": "Uzuki Horo",
+     "me": false,
+     "orcid": "0009-0001-1751-5487"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": true,
+   "doi": "10.38105/spr.dx30fr4j7c",
+   "url": "https://doi.org/10.38105/spr.dx30fr4j7c",
+   "oa_pdf_url": "https://sciencepolicyreview.org/wp-content/uploads/securepdfs/2023/08/MITSPR-v4-191618004004.pdf",
+   "abstract": "While the universal proliferation of peer review has improved the quality control of academic work, increased pressures on peer review from modern science have exposed cracks in its current implementation. This paper aims to provide an introduction to the world of academic peer review for academic audiences and policymakers, focusing on changes in its incentives since inception and possible paths forward. Looking through a historical lens on the issues of today permits this paper to contextualize modern problems in peer review and explore possible trajectories between governmental decision-making and the peer review process. The goal of this review paper is to introduce policy strategies based on incentive systems that can address modern issues in peer review to improve the quality and significance of peer-reviewed research.",
+   "keywords": [
+    "academic peer review",
+    "peer review policy",
+    "incentive mechanisms",
+    "research quality",
+    "history of peer review",
+    "scholarly publishing",
+    "research evaluation"
+   ],
+   "openalex_topics": [
+    "Publishing and Scholarly Communication",
+    "Academic Publishing and Open Access",
+    "Research, Science, and Academia"
+   ],
+   "topics": [
+    "policy"
+   ],
+   "cited_by_count": 2,
+   "bibtex_key": "byers2023peer",
+   "bibtex": "@article{byers2023peer,\n  title = {Peer review in a pickle: Policy approaches for academic peer review},\n  author = {Byers, Brandon S. and Dougherty, Thomas R. and Horo, Uzuki},\n  journal = {MIT Science Policy Review},\n  year = {2023},\n  doi = {10.38105/spr.dx30fr4j7c},\n  url = {https://doi.org/10.38105/spr.dx30fr4j7c}\n}"
+  },
+  {
+   "id": "dounas-2023-blockchain-oracles-aec",
+   "title": "Design dimensions for blockchain oracles in the AEC industry",
+   "title_en": null,
+   "year": 2023,
+   "date": "2023-07-10",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Proceedings of the 2023 European Conference on Computing in Construction and 40th CIB W78 Conference (EC3 2023)",
+   "authors": [
+    {
+     "name": "Theodoros Dounas",
+     "me": false,
+     "orcid": "0000-0002-2731-0493"
+    },
+    {
+     "name": "Jens J. Hunhevicz",
+     "me": false,
+     "orcid": "0000-0002-1296-2384"
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.35490/ec3.2023.297",
+   "url": "https://doi.org/10.35490/ec3.2023.297",
+   "oa_pdf_url": "https://ec-3.org/publications/conferences/EC32023/papers/EC32023_297.pdf",
+   "abstract": "The literature on blockchain for AEC often has limited discussion on the design of the blockchain Oracle, the entity that ensures trusted information input from the real world. This work aims to illuminate an often-unaddressed topic of how to best design Oracles in application to the AEC industry. To answer this, the paper reviews the state-of-the-art of existing Oracle taxonomies, literature on blockchain for AEC that implement Oracles, and proposes Oracle design dimensions to frame future blockchain work. The work can help researchers and practitioners to think about relevant dimensions when designing and discussing Oracles for AEC use cases.",
+   "keywords": [
+    "blockchain oracles",
+    "AEC industry"
+   ],
+   "openalex_topics": [
+    "Blockchain Technology Applications and Security",
+    "BIM and Construction Integration",
+    "Blockchain Technology in Education and Learning"
+   ],
+   "topics": [
+    "decentral"
+   ],
+   "cited_by_count": 6,
+   "bibtex_key": "dounas2023design",
+   "bibtex": "@inproceedings{dounas2023design,\n  title = {Design dimensions for blockchain oracles in the AEC industry},\n  author = {Dounas, Theodoros and Hunhevicz, Jens J. and Byers, Brandon S.},\n  booktitle = {Proceedings of the 2023 European Conference on Computing in Construction and 40th CIB W78 Conference (EC3 2023)},\n  year = {2023},\n  doi = {10.35490/ec3.2023.297},\n  url = {https://doi.org/10.35490/ec3.2023.297}\n}"
+  },
+  {
+   "id": "byers-2023-qr-code-material-passports",
+   "title": "QR Code-Based Material Passports for Component Reuse Across Life Cycle Stages in Small-Scale Construction",
+   "title_en": null,
+   "year": 2023,
+   "date": "2023-06-29",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Journal of Circular Economy",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.55845/iweb6031",
+   "url": "https://doi.org/10.55845/iweb6031",
+   "oa_pdf_url": "https://circulareconomyjournal.org/ojs/JoCE/article/download/113/9",
+   "abstract": "The rise of attention to the circular economy in the built environment faces a pervasive problem that buildings are designed to last longer than the careers of those who built them. Predicting how to best preserve and convey information on building construction and materials from the beginning to the end of life is difficult. This paper explores the impact of track and trace technology, specifically quick-response (QR) codes, on reusing elements at the end of a building’s life. In two case studies, we tested the effectiveness of using a material passport (MP) in small-scale construction, providing insights into the digital and physical processes. Ultimately, QR codes are shown to be good stores of static information but are not optimized for dynamic process information during construction life cycles. Despite the challenges of ensuring sustainable, circular construction, the results of this study should motivate those in the construction industry to implement and improve these processes in anticipation of future policy, environmental, and economic demands.",
+   "keywords": [
+    "material passports",
+    "QR codes",
+    "component reuse",
+    "small-scale construction",
+    "building life cycle",
+    "end-of-life buildings",
+    "construction information management",
+    "sustainable construction"
+   ],
+   "openalex_topics": [
+    "BIM and Construction Integration",
+    "Sustainable Building Design and Assessment",
+    "QR Code Applications and Technologies"
+   ],
+   "topics": [
+    "passports"
+   ],
+   "cited_by_count": 56,
+   "bibtex_key": "byers2023code",
+   "bibtex": "@article{byers2023code,\n  title = {QR Code-Based Material Passports for Component Reuse Across Life Cycle Stages in Small-Scale Construction},\n  author = {Byers, Brandon S. and De Wolf, Catherine},\n  journal = {Journal of Circular Economy},\n  year = {2023},\n  doi = {10.55845/iweb6031},\n  url = {https://doi.org/10.55845/iweb6031}\n}"
+  },
+  {
+   "id": "byers-2023-embodied-carbon-laser-scanning-ialcce",
+   "title": "Calculating embodied carbon for reused structural components with laser scanning",
+   "title_en": null,
+   "year": 2023,
+   "date": "2023-06-28",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Life-Cycle of Structures and Infrastructure Systems: Proceedings of IALCCE 2023 (CRC Press)",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Matthew Gordon",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Ornella Iuorio",
+     "me": false,
+     "orcid": "0000-0003-0464-296X"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.1201/9781003323020-15",
+   "url": "https://doi.org/10.1201/9781003323020-15",
+   "oa_pdf_url": null,
+   "abstract": "The global warming potential (GWP) of reused building elements can be evaluated based on two variables: structural material quantity (SMQ) and embodied carbon coefficient (ECC). The volume of the SMQ can often be unknown, however, and it is not clear how to best estimate the ECC of a reused element. This paper illustrates a method for extracting the volume of reused metal structural elements to calculate their GWP in buildings that lack documentation. The authors use laser scanning and voxelization to extract the volume and a method based on the Swiss Society of Engineers and Architects (SIA) 2032 norms for calculating the GWP of reused materials. The reality capture method is accurate enough to approximate structural material volume, although it requires exposed structures. The results are important for building managers to understand the relative environmental impact savings from reused versus new building elements.",
+   "keywords": [
+    "embodied carbon",
+    "structural steel",
+    "global warming potential",
+    "laser scanning",
+    "voxelization",
+    "building reuse",
+    "environmental impact of buildings",
+    "Reality Capture"
+   ],
+   "openalex_topics": [
+    "BIM and Construction Integration",
+    "3D Surveying and Cultural Heritage",
+    "Sustainable Building Design and Assessment"
+   ],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": 9,
+   "bibtex_key": "byers2023calculating",
+   "bibtex": "@inproceedings{byers2023calculating,\n  title = {Calculating embodied carbon for reused structural components with laser scanning},\n  author = {Byers, Brandon S. and Gordon, Matthew and De Wolf, Catherine and Iuorio, Ornella},\n  booktitle = {Life-Cycle of Structures and Infrastructure Systems: Proceedings of IALCCE 2023 (CRC Press)},\n  year = {2023},\n  doi = {10.1201/9781003323020-15},\n  url = {https://doi.org/10.1201/9781003323020-15}\n}"
+  },
+  {
+   "id": "de-wolf-2023-whole-life-cycle-eu-levels",
+   "title": "Whole life cycle environmental impact assessment of buildings: Developing software tool and database support for the EU framework Level(s)",
+   "title_en": null,
+   "year": 2022,
+   "date": "2022-10-12",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Resources, Conservation and Recycling",
+   "authors": [
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    },
+    {
+     "name": "Mauro Cordella",
+     "me": false,
+     "orcid": "0000-0001-9121-1134"
+    },
+    {
+     "name": "Nicholas Dodd",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Shane Donatello",
+     "me": false,
+     "orcid": "0000-0002-1230-6483"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.1016/j.resconrec.2022.106642",
+   "url": "https://doi.org/10.1016/j.resconrec.2022.106642",
+   "oa_pdf_url": "https://www.sciencedirect.com/science/article/pii/S092134492200475X/pdf",
+   "abstract": "The European Commission has published a framework on the environmental sustainability of buildings, called Level(s), a set of indicators addressing the resource efficiency and environmental impact of buildings. This framework is now a key element of European initiatives to develop a circular economy and aims to address whole life cycle greenhouse gas (GHG) emissions and to drive a renovation wave for existing buildings. Analysis of the whole life cycle environmental impact of buildings, with an emphasis on GHG emissions, is also the focus of initiatives in several EU Member States. To support users, Level(s) was accompanied by a list of Life Cycle Assessment (LCA) software tools and databases for calculating such indicators. A need was identified for practical, user-orientated information about the scope, consistency, cost, and accessibility of LCA software tools and databases. Therefore, a list of LCA tools and databases used in Europe for the assessment of the whole life cycle environmental impacts of buildings was compiled in 2017–2020 and their characteristics analysed based on a set of criteria. This paper describes the policy context of Level(s) and discusses criteria that can be used for the characterisation of LCA software tools and databases from the list compiled for Level(s). The methods included a literature review, surveys/interviews, and the co-creation of criteria for the categorization of tools and databases. The results are criteria including construction-specificity, system boundaries & scope, indicators, modelling granularity, methodological adherence to Level(s) and EN standards, data quality, transparency and verification, accessibility, data exchange and interoperability, cost, training and support, as well as additional information. By providing greater visibility regarding the features of tools and databases, this paper contributes to the mainstream use of Level(s) and also to the implementation of key EU policy initiatives aimed at enhancing the environmental sustainability of the built environment, such as the EU Renovation Wave, the New European Bauhaus, and the EU taxonomy for sustainable activities.",
+   "keywords": [
+    "LCA databases",
+    "greenhouse gas emissions",
+    "building renovation",
+    "circular economy",
+    "New European Bauhaus",
+    "EU Taxonomy for Sustainable Activities",
+    "interoperability",
+    "data quality"
+   ],
+   "openalex_topics": [
+    "Environmental Impact and Sustainability",
+    "Sustainable Building Design and Assessment",
+    "Life Cycle Costing Analysis"
+   ],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": 134,
+   "bibtex_key": "wolf2022whole",
+   "bibtex": "@article{wolf2022whole,\n  title = {Whole life cycle environmental impact assessment of buildings: Developing software tool and database support for the EU framework Level(s)},\n  author = {De Wolf, Catherine and Cordella, Mauro and Dodd, Nicholas and Byers, Brandon S. and Donatello, Shane},\n  journal = {Resources, Conservation and Recycling},\n  year = {2022},\n  doi = {10.1016/j.resconrec.2022.106642},\n  url = {https://doi.org/10.1016/j.resconrec.2022.106642}\n}"
+  },
+  {
+   "id": "xiong-2022-reality-capture-site-scanning-iass",
+   "title": "Reality capture and site-scanning techniques for material reuse planning",
+   "title_en": null,
+   "year": 2022,
+   "date": "2022-09",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Proceedings of the IASS Annual Symposium 2022 (IASS/APCS 2022, Beijing)",
+   "authors": [
+    {
+     "name": "Zhijia Xiong",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Matthew Gordon",
+     "me": false,
+     "orcid": "0000-0001-8241-3754"
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.3929/ethz-b-000580345",
+   "url": "https://www.ingentaconnect.com/content/iass/piass/2022/00002022/00000010/art00007",
+   "oa_pdf_url": null,
+   "abstract": null,
+   "keywords": [
+    "Circular Economy",
+    "Material Reuse",
+    "Digitization",
+    "Pre-demolition",
+    "Lidar",
+    "Photogrammetry",
+    "Point Cloud"
+   ],
+   "openalex_topics": [
+    "3D Surveying and Cultural Heritage",
+    "BIM and Construction Integration",
+    "3D Modeling in Geospatial Applications"
+   ],
+   "topics": [
+    "reuse"
+   ],
+   "cited_by_count": 10,
+   "bibtex_key": "xiong2022reality",
+   "bibtex": "@inproceedings{xiong2022reality,\n  title = {Reality capture and site-scanning techniques for material reuse planning},\n  author = {Xiong, Zhijia and Gordon, Matthew and Byers, Brandon S. and De Wolf, Catherine},\n  booktitle = {Proceedings of the IASS Annual Symposium 2022 (IASS/APCS 2022, Beijing)},\n  year = {2022},\n  doi = {10.3929/ethz-b-000580345},\n  url = {https://www.ingentaconnect.com/content/iass/piass/2022/00002022/00000010/art00007}\n}"
+  },
+  {
+   "id": "byers-2022-engraved-qr-codes-ec3",
+   "title": "Using engraved QR codes to connect building components to materials passports for circular construction",
+   "title_en": null,
+   "year": 2022,
+   "date": "2022-07-24",
+   "type": "conference-paper",
+   "type_label": "conference paper",
+   "venue": "Proceedings of the 2022 European Conference on Computing in Construction (EC3 2022, Rhodes)",
+   "authors": [
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Shiji Cheriyamulla",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Jephta Ewason",
+     "me": false,
+     "orcid": null
+    },
+    {
+     "name": "Daniel M. Hall",
+     "me": false,
+     "orcid": "0000-0002-0957-484X"
+    },
+    {
+     "name": "Catherine De Wolf",
+     "me": false,
+     "orcid": "0000-0003-2130-0590"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": true,
+   "co_first_author": false,
+   "doi": "10.35490/ec3.2022.226",
+   "url": "https://doi.org/10.35490/ec3.2022.226",
+   "oa_pdf_url": "http://hdl.handle.net/20.500.11850/583067",
+   "abstract": "There is an increased need for tracking building component information through its lifecycle(s) in order to reduce risk and uncertainty for reuse. Existing literature for material tracking focuses primarily on RFID for location tracking on equipment. However, Quick Response (QR) codes were used in this case study because of the low cost, speed of implementation, and accessibility. QR codes were applied to the structural wooden members through laser engraving. This proof of concept analyzes the challenges and advantages associated with using QR codes as the chosen tracking technology as well as engraving them as a permanent fixture.",
+   "keywords": [
+    "QR codes",
+    "circular construction",
+    "laser engraving",
+    "structural timber",
+    "material reuse",
+    "building life cycle"
+   ],
+   "openalex_topics": [
+    "QR Code Applications and Technologies",
+    "BIM and Construction Integration",
+    "Sustainable Supply Chain Management"
+   ],
+   "topics": [
+    "passports"
+   ],
+   "cited_by_count": 28,
+   "bibtex_key": "byers2022using",
+   "bibtex": "@inproceedings{byers2022using,\n  title = {Using engraved QR codes to connect building components to materials passports for circular construction},\n  author = {Byers, Brandon S. and Cheriyamulla, Shiji and Ewason, Jephta and Hall, Daniel M. and De Wolf, Catherine},\n  booktitle = {Proceedings of the 2022 European Conference on Computing in Construction (EC3 2022, Rhodes)},\n  year = {2022},\n  doi = {10.35490/ec3.2022.226},\n  url = {https://doi.org/10.35490/ec3.2022.226}\n}"
+  },
+  {
+   "id": "altaf-2022-crowdsourced-surveys-wellbeing",
+   "title": "Use of Crowdsourced Online Surveys to Study the Impact of Architectural and Design Choices on Wellbeing",
+   "title_en": null,
+   "year": 2022,
+   "date": "2022-02-15",
+   "type": "journal-article",
+   "type_label": "journal article",
+   "venue": "Frontiers in Sustainable Cities",
+   "authors": [
+    {
+     "name": "Basma Altaf",
+     "me": false,
+     "orcid": "0000-0003-1434-2071"
+    },
+    {
+     "name": "Eva Bianchi",
+     "me": false,
+     "orcid": "0000-0002-7688-6413"
+    },
+    {
+     "name": "Isabella P. Douglas",
+     "me": false,
+     "orcid": "0000-0002-5104-8480"
+    },
+    {
+     "name": "Kyle S. Douglas",
+     "me": false,
+     "orcid": "0000-0002-5165-8959"
+    },
+    {
+     "name": "Brandon S. Byers",
+     "me": true,
+     "orcid": "0000-0002-8622-8529"
+    },
+    {
+     "name": "Pablo Enrique Paredes",
+     "me": false,
+     "orcid": "0000-0003-2431-9190"
+    },
+    {
+     "name": "Nicole M. Ardoin",
+     "me": false,
+     "orcid": "0000-0002-3290-8211"
+    },
+    {
+     "name": "Hazel Rose Markus",
+     "me": false,
+     "orcid": "0000-0002-1390-4389"
+    },
+    {
+     "name": "Elizabeth L. Murnane",
+     "me": false,
+     "orcid": "0000-0003-2089-207X"
+    },
+    {
+     "name": "Lucy Zhang Bencharit",
+     "me": false,
+     "orcid": "0000-0001-9524-8807"
+    },
+    {
+     "name": "James A. Landay",
+     "me": false,
+     "orcid": "0000-0003-1520-8894"
+    },
+    {
+     "name": "Sarah L. Billington",
+     "me": false,
+     "orcid": "0000-0003-3796-587X"
+    }
+   ],
+   "authors_truncated": false,
+   "first_author": false,
+   "co_first_author": false,
+   "doi": "10.3389/frsc.2022.780376",
+   "url": "https://doi.org/10.3389/frsc.2022.780376",
+   "oa_pdf_url": "https://www.frontiersin.org/articles/10.3389/frsc.2022.780376/pdf",
+   "abstract": "There has been growing interest among scholars regarding the role of the built environment on occupant wellbeing. Across five studies conducted online from January 2018 to July 2021, we investigate the impact of design interventions (materials, light, and decor representing diverse identities) on several constructs indicative of wellbeing (sense of belonging, self-efficacy, and environmental efficacy), using self-reported metrics. We hypothesize that natural materials, natural light and diverse representations lead to higher self-reported scores compared to artificial materials, no natural light and non-diverse representations. We find that, while our results vary across individual experiments, the synthesized effects of materials and light on all three dependent measures hold consistent across studies, supporting our hypothesized outcomes. We also examine the influence of seasonality, survey platform and design, and independent variables' dosage on survey results. We conclude with a discussion on the challenges associated with researching the psychological as well as behavioral impacts of design interventions in indoor spaces.",
+   "keywords": [
+    "built environment",
+    "occupant well-being",
+    "interior design",
+    "natural materials",
+    "daylighting",
+    "sense of belonging",
+    "self-efficacy",
+    "seasonal effects"
+   ],
+   "openalex_topics": [
+    "Facilities and Workplace Management",
+    "Building Energy and Comfort Optimization",
+    "Place Attachment and Urban Studies"
+   ],
+   "topics": [
+    "wellbeing"
+   ],
+   "cited_by_count": 16,
+   "bibtex_key": "altaf2022crowdsourced",
+   "bibtex": "@article{altaf2022crowdsourced,\n  title = {Use of Crowdsourced Online Surveys to Study the Impact of Architectural and Design Choices on Wellbeing},\n  author = {Altaf, Basma and Bianchi, Eva and Douglas, Isabella P. and Douglas, Kyle S. and Byers, Brandon S. and Paredes, Pablo Enrique and Ardoin, Nicole M. and Markus, Hazel Rose and Murnane, Elizabeth L. and Bencharit, Lucy Zhang and Landay, James A. and Billington, Sarah L.},\n  journal = {Frontiers in Sustainable Cities},\n  year = {2022},\n  doi = {10.3389/frsc.2022.780376},\n  url = {https://doi.org/10.3389/frsc.2022.780376}\n}"
+  }
+ ]
+}

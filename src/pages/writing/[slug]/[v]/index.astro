@@ -1,0 +1,18 @@
+---
+// /writing/<slug>/v<n>/: one page per published version, kept online for citation.
+import { getCollection } from 'astro:content';
+import EssayPage from '../../../../components/EssayPage.astro';
+import writing from '../../../../data/generated/writing.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writing');
+  return (writing.series as any[]).flatMap((series) =>
+    series.versions.map((version: any) => {
+      const entry = entries.find((e) => e.id === version.stem || e.filePath?.endsWith(`${version.stem}.md`));
+      return { params: { slug: series.slug, v: `v${version.v}` }, props: { entry, series, version } };
+    }),
+  );
+}
+const { entry, series, version } = Astro.props;
+---
+<EssayPage entry={entry} series={series} version={version} isLatestRoute={false} />

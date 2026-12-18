@@ -1,0 +1,33 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "The rise of the “Slopitect”: AI slop meets architecture and design",
+ "author": {
+  "@type": "Person",
+  "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
+  "sameAs": "https://orcid.org/0000-0002-8622-8529"
+ },
+ "datePublished": "2025-12-08",
+ "version": "1",
+ "url": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/",
+ "abstract": "An essay arguing that generative AI tools in architecture will compress the middle of design quality, producing a new archetype called the slopitect alongside the competent generalist and the starchitect.",
+ "keywords": [
+  "design",
+  "ai-slop",
+  "ai",
+  "generative-ai-tools",
+  "architecture"
+ ],
+ "license": "© Brandon S. Byers. All rights reserved.",
+ "inLanguage": "en",
+ "sameAs": [
+  "https://medium.com/@bsquared215/the-rise-of-the-slopitect-ai-slop-meets-architecture-and-design-5af538aa849a"
+ ],
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "text/markdown",
+  "contentUrl": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/essay.md",
+  "sha256": "a0039e349350d573355ed1483d6cb2c926dfbc3272386885d2878ebc6b3725a3"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "Circular Economy is about Mitigating Entropy",
+ "author": {
+  "@type": "Person",
+  "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
+  "sameAs": "https://orcid.org/0000-0002-8622-8529"
+ },
+ "datePublished": "2024-05-07",
+ "version": "1",
+ "url": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/",
+ "abstract": "An essay framing the circular economy in construction as the mitigation of three kinds of entropy in materials: physical order, embodied energy, and information.",
+ "keywords": [
+  "sustainability",
+  "entropy",
+  "construction",
+  "circulareconomy"
+ ],
+ "license": "© Brandon S. Byers. All rights reserved.",
+ "inLanguage": "en",
+ "sameAs": [
+  "https://medium.com/@bsquared215/circular-economy-is-about-mitigating-entropy-d2437185f1ec"
+ ],
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "text/markdown",
+  "contentUrl": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/essay.md",
+  "sha256": "8883a59dd6b1ea83a8b458fa4af2332220962ace1a4991cc43f6869813e660ee"
+ }
+}

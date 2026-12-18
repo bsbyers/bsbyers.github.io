@@ -1,0 +1,548 @@
+[
+ {
+  "id": "bauteile",
+  "title": "Bauteile wiederverwenden",
+  "author": "Eva Stricker and others (eds.)",
+  "year": 2021,
+  "rect": [
+   535,
+   292,
+   360,
+   50
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "ching",
+  "title": "Architecture: Form, Space, and Order",
+  "author": "Francis D. K. Ching",
+  "year": 1979,
+  "rect": [
+   545,
+   342,
+   360,
+   76
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "catcher",
+  "title": "The Catcher in the Rye",
+  "author": "J. D. Salinger",
+  "year": 1951,
+  "rect": [
+   955,
+   195,
+   30,
+   225
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "white-noise",
+  "title": "White Noise",
+  "author": "Don DeLillo",
+  "year": 1985,
+  "rect": [
+   1075,
+   205,
+   25,
+   215
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "two-cities",
+  "title": "A Tale of Two Cities",
+  "author": "Charles Dickens",
+  "year": 1859,
+  "rect": [
+   1100,
+   230,
+   40,
+   190
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "acceptance",
+  "title": "Acceptance",
+  "author": "Jeff VanderMeer",
+  "year": 2014,
+  "rect": [
+   420,
+   560,
+   28,
+   215
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "authority",
+  "title": "Authority",
+  "author": "Jeff VanderMeer",
+  "year": 2014,
+  "rect": [
+   448,
+   565,
+   28,
+   210
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "dark-matter",
+  "title": "Dark Matter",
+  "author": "Blake Crouch",
+  "year": 2016,
+  "rect": [
+   476,
+   550,
+   26,
+   225
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "recursion",
+  "title": "Recursion",
+  "author": "Blake Crouch",
+  "year": 2019,
+  "rect": [
+   502,
+   550,
+   34,
+   225
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "kahneman",
+  "title": "Thinking, Fast and Slow",
+  "author": "Daniel Kahneman",
+  "year": 2011,
+  "rect": [
+   552,
+   545,
+   43,
+   230
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "fitzgerald",
+  "title": "F. Scott Fitzgerald: Classic Works",
+  "author": "F. Scott Fitzgerald",
+  "year": null,
+  "rect": [
+   772,
+   510,
+   75,
+   260
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "little-life",
+  "title": "A Little Life",
+  "author": "Hanya Yanagihara",
+  "year": 2015,
+  "rect": [
+   847,
+   555,
+   50,
+   215
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "power-law",
+  "title": "The Power Law",
+  "author": "Sebastian Mallaby",
+  "year": 2022,
+  "rect": [
+   927,
+   492,
+   63,
+   278
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "rational-optimist",
+  "title": "The Rational Optimist",
+  "author": "Matt Ridley",
+  "year": 2010,
+  "rect": [
+   989,
+   545,
+   31,
+   225
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "republic",
+  "title": "Republic",
+  "author": "Plato",
+  "year": null,
+  "rect": [
+   1020,
+   542,
+   40,
+   228
+  ],
+  "gutenberg": 1497,
+  "why": ""
+ },
+ {
+  "id": "abundance",
+  "title": "Abundance",
+  "author": "Ezra Klein and Derek Thompson",
+  "year": 2025,
+  "rect": [
+   1057,
+   505,
+   33,
+   265
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "daily-laws",
+  "title": "The Daily Laws",
+  "author": "Robert Greene",
+  "year": 2021,
+  "rect": [
+   1087,
+   500,
+   48,
+   270
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "gita",
+  "title": "Bhagavad Gita",
+  "author": "",
+  "year": null,
+  "rect": [
+   415,
+   915,
+   55,
+   210
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "dispossessed",
+  "title": "The Dispossessed",
+  "author": "Ursula K. Le Guin",
+  "year": 1974,
+  "rect": [
+   487,
+   890,
+   38,
+   230
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "foundation",
+  "title": "Foundation",
+  "author": "Isaac Asimov",
+  "year": 1951,
+  "rect": [
+   515,
+   885,
+   16,
+   235
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "fight-club",
+  "title": "Fight Club",
+  "author": "Chuck Palahniuk",
+  "year": 1996,
+  "rect": [
+   531,
+   882,
+   19,
+   238
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "farewell",
+  "title": "A Farewell to Arms",
+  "author": "Ernest Hemingway",
+  "year": 1929,
+  "rect": [
+   551,
+   890,
+   31,
+   230
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "walden",
+  "title": "Walden and Civil Disobedience",
+  "author": "Henry David Thoreau",
+  "year": 1854,
+  "rect": [
+   582,
+   892,
+   35,
+   228
+  ],
+  "gutenberg": 205,
+  "why": ""
+ },
+ {
+  "id": "course-of-love",
+  "title": "The Course of Love",
+  "author": "Alain de Botton",
+  "year": 2016,
+  "rect": [
+   640,
+   880,
+   40,
+   240
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "enneagram",
+  "title": "The Enneagram: A Christian Perspective",
+  "author": "Richard Rohr and Andreas Ebert",
+  "year": null,
+  "rect": [
+   662,
+   862,
+   45,
+   258
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "dark-night",
+  "title": "Dark Night of the Soul",
+  "author": "Saint John of the Cross",
+  "year": null,
+  "rect": [
+   700,
+   885,
+   22,
+   235
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "merton",
+  "title": "The Seven Storey Mountain",
+  "author": "Thomas Merton",
+  "year": 1948,
+  "rect": [
+   722,
+   892,
+   38,
+   228
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "confessions",
+  "title": "Confessions",
+  "author": "Saint Augustine",
+  "year": null,
+  "rect": [
+   755,
+   892,
+   42,
+   218
+  ],
+  "gutenberg": 3296,
+  "why": ""
+ },
+ {
+  "id": "frankl",
+  "title": "Man's Search for Meaning",
+  "author": "Viktor E. Frankl",
+  "year": 1946,
+  "rect": [
+   802,
+   925,
+   18,
+   190
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "rovelli",
+  "title": "Seven Brief Lessons on Physics",
+  "author": "Carlo Rovelli",
+  "year": 2014,
+  "rect": [
+   820,
+   900,
+   26,
+   215
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "locke",
+  "title": "Second Treatise of Government",
+  "author": "John Locke",
+  "year": 1689,
+  "rect": [
+   847,
+   910,
+   15,
+   200
+  ],
+  "gutenberg": 7370,
+  "why": ""
+ },
+ {
+  "id": "prince",
+  "title": "The Prince",
+  "author": "Niccolò Machiavelli",
+  "year": 1532,
+  "rect": [
+   876,
+   887,
+   16,
+   223
+  ],
+  "gutenberg": 1232,
+  "why": ""
+ },
+ {
+  "id": "zarathustra",
+  "title": "Thus Spoke Zarathustra",
+  "author": "Friedrich Nietzsche",
+  "year": 1883,
+  "rect": [
+   892,
+   892,
+   24,
+   218
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "compassionate-life",
+  "title": "The Compassionate Life",
+  "author": "The Dalai Lama",
+  "year": null,
+  "rect": [
+   940,
+   890,
+   25,
+   220
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "good-heart",
+  "title": "The Good Heart",
+  "author": "The Dalai Lama",
+  "year": null,
+  "rect": [
+   962,
+   860,
+   22,
+   250
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "zen-motorcycle",
+  "title": "Zen and the Art of Motorcycle Maintenance",
+  "author": "Robert M. Pirsig",
+  "year": 1974,
+  "rect": [
+   979,
+   925,
+   27,
+   185
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "gilgamesh",
+  "title": "Gilgamesh: A New English Version",
+  "author": "Stephen Mitchell (translator)",
+  "year": 2004,
+  "rect": [
+   1017,
+   880,
+   28,
+   230
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "mythology",
+  "title": "Mythology",
+  "author": "Edith Hamilton",
+  "year": 1942,
+  "rect": [
+   1046,
+   920,
+   31,
+   190
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "streetcar",
+  "title": "A Streetcar Named Desire",
+  "author": "Tennessee Williams",
+  "year": 1947,
+  "rect": [
+   1107,
+   890,
+   16,
+   220
+  ],
+  "gutenberg": null,
+  "why": ""
+ }
+]

@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Constellation from '../../components/Constellation.astro';
+import graph from '../../data/generated/constellation.json';
+import conc from '../../data/generated/concordance.json';
+import { SITE } from '../../config';
+
+const N = graph.nodes as any[];
+const concepts = N.filter((n) => n.kind === 'concept').sort((a, b) => b.n - a.n);
+const coauthors = N.filter((n) => n.kind === 'coauthor');
+const kindred = N.filter((n) => n.kind === 'kindred');
+const canon = N.filter((n) => n.kind === 'canon');
+const c = graph.counts;
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Constellation: concepts, co-authors and canon', url: `${SITE}/constellation/`,
+  about: concepts.map((x) => ({ '@type': 'Thing', name: x.label })) }];
+---
+<Base title="Constellation · Brandon S. Byers" description="A map of Brandon S. Byers's recurring concepts, his co-authors, kindred researchers, and the public-domain texts that share vocabulary with his essays." jsonld={jsonld} agentLine="the lists below the figure carry the same data as the graph.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Constellation</h1>
+      <p class="lede">Three rings around one name. Inside: {c.concepts} concepts that recur across the essays and papers. Middle: the {c.coauthors} most frequent of {c.coauthors_total} co-authors, sized by joint work, and {c.kindred} kindred researchers, dashed, who work nearby but have never written with me. Outside: {c.canon} public-domain books that share vocabulary with the essays.</p>
+    </header>
+    <div class="indent">
+      <Constellation id="full">
+        <p><b>How to read it.</b> Every line is either a shared work (a co-author and the concept of the paper you wrote together), an overlap of field (kindred researchers), or shared words (the canon).</p>
+        <p>Hover, focus, or tap a node.</p>
+      </Constellation>
+    </div>
+
+    <h2 class="sec" id="lists"><span class="n">i.</span><span class="t">The same, as lists <small>for reading and for machines</small></span></h2>
+    <div class="indent lists">
+      <section>
+        <h3>Concepts</h3>
+        <table class="twin"><thead><tr><th scope="col">concept</th><th scope="col">works</th></tr></thead>
+          <tbody>{concepts.map((x) => <tr><td>{x.label}</td><td>{x.n}</td></tr>)}</tbody></table>
+      </section>
+      <section>
+        <h3>Co-authors</h3>
+        <table class="twin"><thead><tr><th scope="col">name</th><th scope="col">joint works</th><th scope="col">affiliation</th></tr></thead>
+          <tbody>{coauthors.map((x) => <tr><td>{x.label}</td><td>{x.joint}</td><td>{x.affiliation}</td></tr>)}</tbody></table>
+        <p class="fine">The remaining {c.coauthors_total - c.coauthors} co-authors each share one work; all appear on <a href="/papers/">the papers page</a>.</p>
+      </section>
+      <section>
+        <h3>Kindred researchers <small>not co-authors</small></h3>
+        <table class="twin"><thead><tr><th scope="col">name</th><th scope="col">overlap</th><th scope="col">affiliation</th></tr></thead>
+          <tbody>{kindred.map((x) => <tr><td>{x.label}</td><td>{x.overlap}</td><td>{x.affiliation}</td></tr>)}</tbody></table>
+      </section>
+      <section id="canon">
+        <h3>Canon</h3>
+        {canon.map((x) => (
+          <div class="canon" id={`g-${x.id.split(':')[1]}`}>
+            <h4>{x.author}, <em>{x.title}</em> <a class="src" href={x.gutenberg}>Gutenberg</a></h4>
+            <ul>{x.essays.map((e: any) => <li><a href={e.url} data-original>{e.title}</a>: <i>{e.terms.join(' · ')}</i></li>)}</ul>
+            {x.essays[0]?.sentence && <blockquote data-original>“{x.essays[0].sentence}”</blockquote>}
+          </div>
+        ))}
+        <p class="fine">Method: {(conc as any).method}</p>
+      </section>
+    </div>
+  </div>
+</Base>
+<style>
+  .lists{display:grid;gap:40px}
+  .lists h3{font:400 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+  .canon{border-top:1px solid var(--rule);padding:12px 0;scroll-margin-top:20px}
+  .canon h4{font:400 20px var(--text);margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .canon ul{margin:0;padding-left:1.1em;font-size:16px}
+  .canon blockquote{margin:8px 0 0;font:italic 400 17px var(--display);color:var(--ink-2)}
+  .canon:target{background:var(--paper-2)}
+  .fine{font-size:14px;color:var(--ink-2);white-space:pre-line}
+</style>

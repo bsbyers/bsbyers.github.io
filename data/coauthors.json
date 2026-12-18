@@ -1,0 +1,1895 @@
+{
+  "generated": "2026-12-17",
+  "subject": {
+    "name": "Brandon S. Byers",
+    "orcid": "0000-0002-8622-8529",
+    "openalex_id": "A5077410153"
+  },
+  "method": "Coauthors: every non-Brandon author on every item in publications.json, enriched from OpenAlex author records (latest institution, ORCID, top 5 topics). Kindred: OpenAlex works 2018-2026 searched by title/abstract for eight themes of his work (material passports, digital product passports, building component reuse, circular construction, blockchain/decentralized data in construction, tracking and data carriers, rare-earth recovery from secondary feedstocks, deconstruction), grouped by author, scored by normalized frequency with a bonus for spanning several themes; coauthors excluded; noise profiles removed; list hand-curated for relevance, with a few well-known field anchors (Brütting, Densley Tingley, Allwood, Soman) added after verification by OpenAlex lookup.",
+  "coauthor_count": 78,
+  "coauthors": [
+    {
+      "name": "Catherine De Wolf",
+      "openalex_id": "A5052546899",
+      "orcid": "0000-0003-2130-0590",
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 139,
+      "joint_works": 20,
+      "joint_work_ids": [
+        "granito-2026-construction-memory-dna-passports",
+        "byers-2025-ssiot-self-sovereign-identity-of-things",
+        "earle-2025-gamified-vr-material-reuse",
+        "byers-2025-decentralized-phygital-identifiers",
+        "byers-2025-xr-devices-disassembly-classroom",
+        "blum-2025-data-carrier-performance-realistic-experiments",
+        "bucher-2025-decentralized-data-networks",
+        "byers-2025-post-hazard-infrastructure-restoration",
+        "schonfelder-2025-steel-element-reuse-ontology",
+        "byers-2025-data-carriers-circular-construction",
+        "de-wolf-2024-d5-digital-circular-workflow",
+        "byers-2024-tokenized-product-passports-ec3",
+        "byers-2024-tokenized-passports-survey-dataset",
+        "byers-2024-spc-review-information-gap-material-reuse",
+        "mollaei-2023-global-building-material-recovery",
+        "byers-2023-qr-code-material-passports",
+        "byers-2023-embodied-carbon-laser-scanning-ialcce",
+        "de-wolf-2023-whole-life-cycle-eu-levels",
+        "xiong-2022-reality-capture-site-scanning-iass",
+        "byers-2022-engraved-qr-codes-ec3"
+      ],
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "BIM and Construction Integration",
+        "Environmental Impact and Sustainability",
+        "Sustainable Supply Chain Management",
+        "Sustainable Design and Development"
+      ]
+    },
+    {
+      "name": "Qingxu Jin",
+      "openalex_id": "A5064246379",
+      "orcid": "0000-0003-4825-4803",
+      "affiliation_latest": "Michigan State University",
+      "works_count_total": 44,
+      "joint_works": 8,
+      "joint_work_ids": [
+        "melo-2026-desert-sands-cement",
+        "leon-miquel-2026-regolith-cementitious-reactivity",
+        "byers-2026-rare-earths-secondary-feedstocks",
+        "li-2026-ai-aided-carbonated-well-cement",
+        "li-2026-bridgelvm",
+        "byers-2026-rare-earths-dataset",
+        "byers-2025-crc-circular-economy-decarbonizing-construction",
+        "byers-2025-post-hazard-infrastructure-restoration"
+      ],
+      "top_topics": [
+        "Innovative concrete reinforcement materials",
+        "Concrete and Cement Materials Research",
+        "Structural Behavior of Reinforced Concrete",
+        "TiO2 Photocatalysis and Solar Cells",
+        "Concrete Properties and Behavior"
+      ]
+    },
+    {
+      "name": "Jens J. Hunhevicz",
+      "openalex_id": "A5082463616",
+      "orcid": "0000-0002-1296-2384",
+      "affiliation_latest": "ETH Zurich, Empa",
+      "works_count_total": 48,
+      "joint_works": 6,
+      "joint_work_ids": [
+        "byers-2025-decentralized-phygital-identifiers",
+        "blum-2025-data-carrier-performance-realistic-experiments",
+        "bucher-2025-decentralized-data-networks",
+        "byers-2024-tokenized-product-passports-ec3",
+        "byers-2024-tokenized-passports-survey-dataset",
+        "dounas-2023-blockchain-oracles-aec"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Blockchain Technology Applications and Security",
+        "Blockchain Technology in Education and Learning",
+        "Construction Project Management and Performance",
+        "Sustainable Supply Chain Management"
+      ]
+    },
+    {
+      "name": "Daniel M. Hall",
+      "openalex_id": "A5040130975",
+      "orcid": "0000-0002-0957-484X",
+      "affiliation_latest": "Delft University of Technology",
+      "works_count_total": 165,
+      "joint_works": 4,
+      "joint_work_ids": [
+        "byers-2025-ssiot-self-sovereign-identity-of-things",
+        "byers-2025-decentralized-phygital-identifiers",
+        "bucher-2025-decentralized-data-networks",
+        "byers-2022-engraved-qr-codes-ec3"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Construction Project Management and Performance",
+        "Architecture and Computational Design",
+        "Blockchain Technology Applications and Security",
+        "Innovations in Concrete and Construction Materials"
+      ]
+    },
+    {
+      "name": "Meliha Honic-Eser",
+      "openalex_id": "A5047546870",
+      "orcid": "0000-0002-8466-7122",
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 41,
+      "joint_works": 4,
+      "joint_work_ids": [
+        "bucher-2025-decentralized-data-networks",
+        "schonfelder-2025-steel-element-reuse-ontology",
+        "byers-2024-tokenized-product-passports-ec3",
+        "byers-2024-tokenized-passports-survey-dataset"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Sustainable Building Design and Assessment",
+        "3D Modeling in Geospatial Applications",
+        "Sustainable Supply Chain Management",
+        "Construction Management and Sustainability"
+      ]
+    },
+    {
+      "name": "Carl T. Haas",
+      "openalex_id": "A5013645278",
+      "orcid": "0000-0001-8867-9676",
+      "affiliation_latest": "University of Waterloo",
+      "works_count_total": 517,
+      "joint_works": 3,
+      "joint_work_ids": [
+        "earle-2025-gamified-vr-material-reuse",
+        "byers-2024-spc-review-information-gap-material-reuse",
+        "mollaei-2023-global-building-material-recovery"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Construction Project Management and Performance",
+        "3D Surveying and Cultural Heritage",
+        "Infrastructure Maintenance and Monitoring",
+        "Road Transport and Highway Systems"
+      ]
+    },
+    {
+      "name": "Diego Aparicio",
+      "openalex_id": "A5138497945",
+      "orcid": "0009-0005-8374-325X",
+      "affiliation_latest": "Michigan State University",
+      "works_count_total": 11,
+      "joint_works": 3,
+      "joint_work_ids": [
+        "byers-2026-rare-earths-secondary-feedstocks",
+        "li-2026-ai-aided-carbonated-well-cement",
+        "byers-2026-rare-earths-dataset"
+      ],
+      "top_topics": [
+        "Innovative concrete reinforcement materials",
+        "Concrete and Cement Materials Research",
+        "Seismic Performance and Analysis",
+        "Structural Behavior of Reinforced Concrete",
+        "Extraction and Separation Processes"
+      ]
+    },
+    {
+      "name": "Fan Shi",
+      "openalex_id": "A5034196397",
+      "openalex_alt_ids": [
+        "A5123460406",
+        "A5134178756"
+      ],
+      "orcid": "0000-0002-2738-9920",
+      "affiliation_latest": "United States Department of Energy, National Energy Technology Laboratory",
+      "works_count_total": 45,
+      "joint_works": 3,
+      "joint_work_ids": [
+        "byers-2026-rare-earths-secondary-feedstocks",
+        "li-2026-ai-aided-carbonated-well-cement",
+        "byers-2026-rare-earths-dataset"
+      ],
+      "top_topics": [
+        "Carbon Dioxide Capture Technologies",
+        "CO2 Sequestration and Geologic Interactions",
+        "Extraction and Separation Processes",
+        "Thermochemical Biomass Conversion Processes",
+        "Catalysts for Methane Reforming"
+      ],
+      "notes": "OpenAlex splits this author across several profiles; primary chosen by works count. Verify which Fan Shi (NETL/MSU collaborations) before linking."
+    },
+    {
+      "name": "Matthew Gordon",
+      "openalex_id": "A5063753102",
+      "orcid": "0000-0001-8241-3754",
+      "affiliation_latest": "ETH Zurich, Paris School of Economics",
+      "works_count_total": 19,
+      "joint_works": 3,
+      "joint_work_ids": [
+        "de-wolf-2024-d5-digital-circular-workflow",
+        "byers-2023-embodied-carbon-laser-scanning-ialcce",
+        "xiong-2022-reality-capture-site-scanning-iass"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Nuclear Materials and Properties",
+        "Nuclear and radioactivity studies",
+        "Nuclear reactor physics and engineering",
+        "Air Quality and Health Impacts"
+      ],
+      "notes": "OpenAlex profile is partly conflated (Paris School of Economics, nuclear materials); the coauthor is Matthew Gordon of ETH Zurich (CEA chair, reality capture / scan-to-BIM)."
+    },
+    {
+      "name": "Yinjian Li",
+      "openalex_id": "A5049753339",
+      "orcid": "0000-0002-0715-3574",
+      "affiliation_latest": "Michigan State University",
+      "works_count_total": 10,
+      "joint_works": 3,
+      "joint_work_ids": [
+        "byers-2026-rare-earths-secondary-feedstocks",
+        "li-2026-ai-aided-carbonated-well-cement",
+        "byers-2026-rare-earths-dataset"
+      ],
+      "top_topics": [
+        "Ionosphere and magnetosphere dynamics",
+        "Earthquake Detection and Analysis",
+        "GNSS positioning and interference",
+        "Advanced Neural Network Applications",
+        "Video Surveillance and Tracking Methods"
+      ],
+      "notes": "OpenAlex profile topics look conflated with another Yinjian Li (geophysics); the person here is at Michigan State University (Jin group)."
+    },
+    {
+      "name": "Adama Olumo",
+      "openalex_id": "A5093199534",
+      "orcid": "0009-0004-3349-1691",
+      "affiliation_latest": "University of Waterloo",
+      "works_count_total": 12,
+      "joint_works": 2,
+      "joint_work_ids": [
+        "byers-2024-spc-review-information-gap-material-reuse",
+        "mollaei-2023-global-building-material-recovery"
+      ],
+      "top_topics": [
+        "Sustainable Supply Chain Management",
+        "Sustainable Building Design and Assessment",
+        "BIM and Construction Integration",
+        "Recycled Aggregate Concrete Performance",
+        "Career Development and Diversity"
+      ]
+    },
+    {
+      "name": "Alison G. Fritz",
+      "openalex_id": "A5022614256",
+      "orcid": "0000-0001-7470-6602",
+      "affiliation_latest": "National Energy Technology Laboratory",
+      "works_count_total": 39,
+      "joint_works": 2,
+      "joint_work_ids": [
+        "byers-2026-rare-earths-secondary-feedstocks",
+        "byers-2026-rare-earths-dataset"
+      ],
+      "top_topics": [
+        "Extraction and Separation Processes",
+        "Coal and Its By-products",
+        "Geochemistry and Elemental Analysis",
+        "Waste Management and Environmental Impact",
+        "Water Quality and Resources Studies"
+      ]
+    },
+    {
+      "name": "Deepika Raghu",
+      "openalex_id": "A5056328864",
+      "orcid": "0000-0003-0725-6415",
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 14,
+      "joint_works": 2,
+      "joint_work_ids": [
+        "de-wolf-2024-d5-digital-circular-workflow",
+        "byers-2024-spc-review-information-gap-material-reuse"
+      ],
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "BIM and Construction Integration",
+        "Recycled Aggregate Concrete Performance",
+        "Sustainable Supply Chain Management",
+        "Sustainable Design and Development"
+      ]
+    },
+    {
+      "name": "Eleftherios Triantafyllidis",
+      "openalex_id": "A5068734838",
+      "orcid": "0000-0001-7578-4290",
+      "affiliation_latest": "ETH Zurich",
+      "works_count_total": 18,
+      "joint_works": 2,
+      "joint_work_ids": [
+        "byers-2025-xr-devices-disassembly-classroom",
+        "de-wolf-2024-d5-digital-circular-workflow"
+      ],
+      "top_topics": [
+        "Reinforcement Learning in Robotics",
+        "Virtual Reality Applications and Impacts",
+        "Robot Manipulation and Learning",
+        "Interactive and Immersive Displays",
+        "BIM and Construction Integration"
+      ]
+    },
+    {
+      "name": "Julian Kirchherr",
+      "openalex_id": "A5050513197",
+      "orcid": "0000-0001-6272-8900",
+      "affiliation_latest": "Roskilde University, Utrecht University",
+      "works_count_total": 152,
+      "joint_works": 2,
+      "joint_work_ids": [
+        "byers-2026-rare-earths-secondary-feedstocks",
+        "byers-2026-rare-earths-dataset"
+      ],
+      "top_topics": [
+        "Sustainable Supply Chain Management",
+        "Sustainable Industrial Ecology",
+        "Environmental Sustainability in Business",
+        "European Union Policy and Governance",
+        "Hydropower, Displacement, Environmental Impact"
+      ]
+    },
+    {
+      "name": "Veikko Eeva",
+      "openalex_id": "A5119230626",
+      "openalex_alt_ids": [
+        "A5120768409"
+      ],
+      "orcid": null,
+      "affiliation_latest": "ETH Zurich, Delft University of Technology",
+      "works_count_total": 2,
+      "joint_works": 2,
+      "joint_work_ids": [
+        "byers-2025-ssiot-self-sovereign-identity-of-things",
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Sustainable Building Design and Assessment",
+        "Construction Management and Sustainability",
+        "Blockchain Technology Applications and Security",
+        "Sustainable Supply Chain Management"
+      ],
+      "notes": "Two OpenAlex profiles (one has ETH Zurich / TU Delft affiliation)."
+    },
+    {
+      "name": "Yuanzhi Tang",
+      "openalex_id": "A5027876811",
+      "openalex_alt_ids": [
+        "A5134119542"
+      ],
+      "orcid": "0000-0002-7741-8646",
+      "affiliation_latest": "Georgia Institute of Technology",
+      "works_count_total": 148,
+      "joint_works": 2,
+      "joint_work_ids": [
+        "byers-2026-rare-earths-secondary-feedstocks",
+        "byers-2026-rare-earths-dataset"
+      ],
+      "top_topics": [
+        "Geochemistry and Elemental Analysis",
+        "Phosphorus and nutrient management",
+        "Coal and Its By-products",
+        "Extraction and Separation Processes",
+        "Recycling and utilization of industrial and municipal waste in materials production"
+      ],
+      "notes": "Two OpenAlex profiles merged here (Georgia Tech geochemist)."
+    },
+    {
+      "name": "Aida Mollaei",
+      "openalex_id": "A5067009864",
+      "orcid": null,
+      "affiliation_latest": "University of Waterloo",
+      "works_count_total": 13,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "mollaei-2023-global-building-material-recovery"
+      ],
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "Sustainable Supply Chain Management",
+        "Recycled Aggregate Concrete Performance",
+        "Environmental Impact and Sustainability",
+        "BIM and Construction Integration"
+      ]
+    },
+    {
+      "name": "Ana Bendiek-Laranjo",
+      "openalex_id": "A5118747455",
+      "orcid": "0009-0006-1720-6031",
+      "affiliation_latest": "ETH Zurich, Empa",
+      "works_count_total": 7,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-post-hazard-infrastructure-restoration"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Sustainable Building Design and Assessment",
+        "Building Energy and Comfort Optimization",
+        "Sustainable Supply Chain Management",
+        "Advanced Neural Network Applications"
+      ]
+    },
+    {
+      "name": "Basma Altaf",
+      "openalex_id": "A5073581225",
+      "orcid": "0000-0003-1434-2071",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 20,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Facilities and Workplace Management",
+        "Urban Green Space and Health",
+        "Building Energy and Comfort Optimization",
+        "Virtual Reality Applications and Impacts",
+        "Innovative Human-Technology Interaction"
+      ]
+    },
+    {
+      "name": "Bryan Tyrone Adey",
+      "openalex_id": "A5054400851",
+      "orcid": "0000-0002-4932-5901",
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 390,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "earle-2025-gamified-vr-material-reuse"
+      ],
+      "top_topics": [
+        "Infrastructure Maintenance and Monitoring",
+        "Infrastructure Resilience and Vulnerability Analysis",
+        "Reliability and Maintenance Optimization",
+        "Civil and Structural Engineering Research",
+        "Disaster Management and Resilience"
+      ]
+    },
+    {
+      "name": "Carolina Christovan",
+      "openalex_id": "A5093199533",
+      "orcid": "0009-0008-3788-9209",
+      "affiliation_latest": "University of Waterloo",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "mollaei-2023-global-building-material-recovery"
+      ],
+      "top_topics": [
+        "Sustainable Supply Chain Management",
+        "Recycled Aggregate Concrete Performance",
+        "Sustainable Building Design and Assessment"
+      ]
+    },
+    {
+      "name": "Chris Bachmann",
+      "openalex_id": "A5051538870",
+      "orcid": "0000-0003-4715-531X",
+      "affiliation_latest": "University of Waterloo",
+      "works_count_total": 61,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "mollaei-2023-global-building-material-recovery"
+      ],
+      "top_topics": [
+        "Transportation Planning and Optimization",
+        "Railways and European Transport Policy",
+        "Traffic control and management",
+        "Transportation and Mobility Innovations",
+        "Global trade and economics"
+      ]
+    },
+    {
+      "name": "Clara Blum",
+      "openalex_id": "A5134819912",
+      "orcid": "0009-0008-4368-6459",
+      "affiliation_latest": null,
+      "works_count_total": 5,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "blum-2025-data-carrier-performance-realistic-experiments"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Sustainable Supply Chain Management",
+        "Sustainable Building Design and Assessment",
+        "Construction Management and Sustainability",
+        "Wood Treatment and Properties"
+      ]
+    },
+    {
+      "name": "Dan V. Bompa",
+      "openalex_id": "A5058207367",
+      "orcid": "0000-0001-7738-6130",
+      "affiliation_latest": "University of British Columbia, University of Surrey",
+      "works_count_total": 161,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-post-hazard-infrastructure-restoration"
+      ],
+      "top_topics": [
+        "Seismic Performance and Analysis",
+        "Structural Load-Bearing Analysis",
+        "Structural Behavior of Reinforced Concrete",
+        "Innovative concrete reinforcement materials",
+        "Masonry and Concrete Structural Analysis"
+      ]
+    },
+    {
+      "name": "Daria Schumm",
+      "openalex_id": "A5092451053",
+      "orcid": "0009-0004-1154-4799",
+      "affiliation_latest": "University of Zurich",
+      "works_count_total": 22,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-decentralized-phygital-identifiers"
+      ],
+      "top_topics": [
+        "Blockchain Technology Applications and Security",
+        "Privacy, Security, and Data Protection",
+        "Internet Traffic Analysis and Secure E-voting",
+        "Cryptography and Data Security",
+        "Access Control and Trust"
+      ]
+    },
+    {
+      "name": "David F. Bucher",
+      "openalex_id": "A5040852534",
+      "orcid": "0000-0002-1210-1066",
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 13,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "bucher-2025-decentralized-data-networks"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Blockchain Technology Applications and Security",
+        "3D Modeling in Geospatial Applications",
+        "Product Development and Customization",
+        "Blockchain Technology in Education and Learning"
+      ]
+    },
+    {
+      "name": "Dustin Crandall",
+      "openalex_id": "A5132567559",
+      "orcid": "0000-0001-7328-9464",
+      "affiliation_latest": "National Energy Technology Laboratory",
+      "works_count_total": 19,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "li-2026-ai-aided-carbonated-well-cement"
+      ],
+      "top_topics": [
+        "Hydrocarbon exploration and reservoir analysis",
+        "CO2 Sequestration and Geologic Interactions",
+        "Seismic Imaging and Inversion Techniques",
+        "Drilling and Well Engineering",
+        "Concrete and Cement Materials Research"
+      ]
+    },
+    {
+      "name": "Elizabeth L. Murnane",
+      "openalex_id": "A5028165233",
+      "orcid": "0000-0003-2089-207X",
+      "affiliation_latest": "Dartmouth College",
+      "works_count_total": 104,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Mobile Health and mHealth Applications",
+        "Innovative Human-Technology Interaction",
+        "Digital Mental Health Interventions",
+        "Context-Aware Activity Recognition Systems",
+        "Facilities and Workplace Management"
+      ]
+    },
+    {
+      "name": "Elli Kinnunen",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ]
+    },
+    {
+      "name": "Emmanouil Katsimpalis",
+      "openalex_id": "A5030534010",
+      "orcid": "0009-0001-5611-4678",
+      "affiliation_latest": "University of Waterloo",
+      "works_count_total": 14,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "earle-2025-gamified-vr-material-reuse"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "3D Surveying and Cultural Heritage",
+        "Advanced Neural Network Applications",
+        "3D Shape Modeling and Analysis",
+        "Simulation and Modeling Applications"
+      ]
+    },
+    {
+      "name": "Eva Bianchi",
+      "openalex_id": "A5085922851",
+      "orcid": "0000-0002-7688-6413",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 23,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Facilities and Workplace Management",
+        "Urban Green Space and Health",
+        "Building Energy and Comfort Optimization",
+        "Tree-ring climate responses",
+        "Ecology and Vegetation Dynamics Studies"
+      ]
+    },
+    {
+      "name": "Felix Heisel",
+      "openalex_id": "A5043079314",
+      "orcid": "0000-0002-2436-2773",
+      "affiliation_latest": "Cornell University",
+      "works_count_total": 170,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-decentralized-phygital-identifiers"
+      ],
+      "top_topics": [
+        "Sustainable Design and Development",
+        "Sustainable Building Design and Assessment",
+        "Architecture, Modernity, and Design",
+        "Bamboo properties and applications",
+        "Architecture and Computational Design"
+      ]
+    },
+    {
+      "name": "Francesca Granito",
+      "openalex_id": "A5131005255",
+      "orcid": null,
+      "affiliation_latest": "ETH Zurich",
+      "works_count_total": 4,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "granito-2026-construction-memory-dna-passports"
+      ],
+      "top_topics": [
+        "DNA and Biological Computing",
+        "QR Code Applications and Technologies",
+        "Genomics and Phylogenetic Studies",
+        "Advanced biosensing and bioanalysis techniques",
+        "Cryptography and Data Security"
+      ]
+    },
+    {
+      "name": "Gabriel Earle",
+      "openalex_id": "A5070737345",
+      "orcid": "0009-0006-2686-7691",
+      "affiliation_latest": "University of Waterloo, ETH Zurich",
+      "works_count_total": 9,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "earle-2025-gamified-vr-material-reuse"
+      ],
+      "top_topics": [
+        "BIM and Construction Integration",
+        "3D Surveying and Cultural Heritage",
+        "Robotics and Sensor-Based Localization",
+        "Underwater Vehicles and Communication Systems",
+        "Construction Management and Sustainability"
+      ]
+    },
+    {
+      "name": "Guoxiang Liu",
+      "openalex_id": "A5138517049",
+      "orcid": null,
+      "affiliation_latest": "National Energy Technology Laboratory",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "li-2026-ai-aided-carbonated-well-cement"
+      ],
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Innovative concrete reinforcement materials",
+        "Drilling and Well Engineering"
+      ]
+    },
+    {
+      "name": "Hazel Rose Markus",
+      "openalex_id": "A5020076556",
+      "orcid": "0000-0002-1390-4389",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 335,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Cultural Differences and Values",
+        "Social and Intergroup Psychology",
+        "Racial and Ethnic Identity Research",
+        "Psychological Well-being and Life Satisfaction",
+        "Social Representations and Identity"
+      ]
+    },
+    {
+      "name": "Isabella P. Douglas",
+      "openalex_id": "A5050983082",
+      "orcid": "0000-0002-5104-8480",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 16,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Facilities and Workplace Management",
+        "Place Attachment and Urban Studies",
+        "Housing Market and Economics",
+        "Building Energy and Comfort Optimization",
+        "Urban, Neighborhood, and Segregation Studies"
+      ]
+    },
+    {
+      "name": "James A. Landay",
+      "openalex_id": "A5072285921",
+      "orcid": "0000-0003-1520-8894",
+      "affiliation_latest": "Google (United States), Stanford University",
+      "works_count_total": 447,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Usability and User Interface Design",
+        "Interactive and Immersive Displays",
+        "Innovative Human-Technology Interaction",
+        "Context-Aware Activity Recognition Systems",
+        "Data Visualization and Analytics"
+      ]
+    },
+    {
+      "name": "Jephta Ewason",
+      "openalex_id": "A5098576714",
+      "orcid": null,
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2022-engraved-qr-codes-ec3"
+      ],
+      "top_topics": [
+        "Sustainable Supply Chain Management",
+        "BIM and Construction Integration",
+        "QR Code Applications and Technologies"
+      ]
+    },
+    {
+      "name": "Jesse Lietzen",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ]
+    },
+    {
+      "name": "Juha Erholm",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ]
+    },
+    {
+      "name": "Kaspar Stengele",
+      "openalex_id": "A5106828882",
+      "orcid": "0009-0008-0985-8755",
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 2,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-data-carriers-circular-construction"
+      ],
+      "top_topics": [
+        "Building Energy and Comfort Optimization",
+        "Sustainable Supply Chain Management",
+        "Urban Heat Island Mitigation",
+        "BIM and Construction Integration",
+        "Wind and Air Flow Studies"
+      ]
+    },
+    {
+      "name": "Katja Rodionova",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ],
+      "notes": "Lead author of RIL 277-2024 (Finland); possible OpenAlex A5164250707 (ORCID 0000-0003-0360-7687) not confirmed."
+    },
+    {
+      "name": "Kirk Newton",
+      "openalex_id": "A5121089946",
+      "orcid": null,
+      "affiliation_latest": "ETH Zurich",
+      "works_count_total": 2,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "granito-2026-construction-memory-dna-passports"
+      ],
+      "top_topics": [
+        "Building Energy and Comfort Optimization",
+        "Recycled Aggregate Concrete Performance",
+        "Concrete Corrosion and Durability",
+        "Building energy efficiency and sustainability",
+        "QR Code Applications and Technologies"
+      ]
+    },
+    {
+      "name": "Kyle S. Douglas",
+      "openalex_id": "A5035015022",
+      "orcid": "0000-0002-5165-8959",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 13,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Facilities and Workplace Management",
+        "Concrete and Cement Materials Research",
+        "Building Energy and Comfort Optimization",
+        "Structural Behavior of Reinforced Concrete",
+        "Innovative concrete reinforcement materials"
+      ]
+    },
+    {
+      "name": "Leonhard Schönfelder",
+      "openalex_id": "A5106769679",
+      "orcid": null,
+      "affiliation_latest": "ETH Zurich",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "schonfelder-2025-steel-element-reuse-ontology"
+      ],
+      "top_topics": [
+        "Sustainable Supply Chain Management",
+        "BIM and Construction Integration",
+        "Sustainable Building Design and Assessment"
+      ]
+    },
+    {
+      "name": "Lucy Zhang Bencharit",
+      "openalex_id": "A5072703547",
+      "orcid": "0000-0001-9524-8807",
+      "affiliation_latest": "California Polytechnic State University",
+      "works_count_total": 34,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Facilities and Workplace Management",
+        "Cultural Differences and Values",
+        "Urban Green Space and Health",
+        "Social and Intergroup Psychology",
+        "Global and Cross-Cultural Management"
+      ]
+    },
+    {
+      "name": "Luke Lombardi",
+      "openalex_id": "A5017032266",
+      "orcid": null,
+      "affiliation_latest": "Thornton Tomasetti (United States)",
+      "works_count_total": 3,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-crc-circular-economy-decarbonizing-construction"
+      ],
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Environmental Impact and Sustainability",
+        "Sustainable Building Design and Assessment",
+        "Sustainable Supply Chain Management",
+        "Carbon Dioxide Capture Technologies"
+      ]
+    },
+    {
+      "name": "Martin Schulte",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-xr-devices-disassembly-classroom"
+      ],
+      "notes": "No reliable OpenAlex profile (name ambiguous); ETH Zurich (XR classroom study)."
+    },
+    {
+      "name": "Matias Leon-Miquel",
+      "openalex_id": "A5092412238",
+      "orcid": null,
+      "affiliation_latest": "Michigan State University",
+      "works_count_total": 6,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "leon-miquel-2026-regolith-cementitious-reactivity"
+      ],
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Innovative concrete reinforcement materials",
+        "Innovations in Concrete and Construction Materials",
+        "Seismic Performance and Analysis",
+        "Planetary Science and Exploration"
+      ]
+    },
+    {
+      "name": "Mauro Cordella",
+      "openalex_id": "A5003775623",
+      "orcid": "0000-0001-9121-1134",
+      "affiliation_latest": "Tecnalia",
+      "works_count_total": 61,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "de-wolf-2023-whole-life-cycle-eu-levels"
+      ],
+      "top_topics": [
+        "Environmental Impact and Sustainability",
+        "Sustainable Supply Chain Management",
+        "Sustainable Design and Development",
+        "Chemistry and Chemical Engineering",
+        "Risk and Safety Analysis"
+      ]
+    },
+    {
+      "name": "Mikko Ahonen",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ],
+      "notes": "RIL 277-2024 coauthor (Finland); not resolved."
+    },
+    {
+      "name": "Nicholas Dodd",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "de-wolf-2023-whole-life-cycle-eu-levels"
+      ],
+      "notes": "European Commission Joint Research Centre (JRC Seville) per the RCR paper; OpenAlex author not linked."
+    },
+    {
+      "name": "Nicole M. Ardoin",
+      "openalex_id": "A5002521661",
+      "orcid": "0000-0002-3290-8211",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 160,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Pro-Environmental Behavior and Attitudes",
+        "Environmental and sustainability education",
+        "Environmental Education in Latin America",
+        "Place Attachment and Urban Studies",
+        "Climate Change Communication and Perception"
+      ]
+    },
+    {
+      "name": "Ornella Iuorio",
+      "openalex_id": "A5030817187",
+      "orcid": "0000-0003-0464-296X",
+      "affiliation_latest": "Politecnico di Milano",
+      "works_count_total": 125,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2023-embodied-carbon-laser-scanning-ialcce"
+      ],
+      "top_topics": [
+        "Seismic Performance and Analysis",
+        "Structural Load-Bearing Analysis",
+        "Architecture and Computational Design",
+        "BIM and Construction Integration",
+        "Masonry and Concrete Structural Analysis"
+      ]
+    },
+    {
+      "name": "Pablo Enrique Paredes",
+      "openalex_id": "A5044431846",
+      "orcid": "0000-0003-2431-9190",
+      "affiliation_latest": "Toyota Research Institute, University of Maryland, College Park",
+      "works_count_total": 54,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Innovative Human-Technology Interaction",
+        "Digital Mental Health Interventions",
+        "Emotion and Mood Recognition",
+        "Human-Automation Interaction and Safety",
+        "Social Robot Interaction and HRI"
+      ]
+    },
+    {
+      "name": "Pascal Emmenegger",
+      "openalex_id": "A5106985040",
+      "orcid": "0009-0008-1983-401X",
+      "affiliation_latest": "University of Zurich",
+      "works_count_total": 3,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-decentralized-phygital-identifiers"
+      ],
+      "top_topics": [
+        "Blockchain Technology Applications and Security",
+        "Environmental Impact and Sustainability",
+        "Sustainable Supply Chain Management",
+        "BIM and Construction Integration",
+        "Green IT and Sustainability"
+      ]
+    },
+    {
+      "name": "Paula Melo",
+      "openalex_id": "A5002462654",
+      "orcid": null,
+      "affiliation_latest": "CBB (Chile)",
+      "works_count_total": 2,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "melo-2026-desert-sands-cement"
+      ],
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Plant nutrient uptake and metabolism",
+        "Legume Nitrogen Fixing Symbiosis",
+        "Recycled Aggregate Concrete Performance",
+        "Concrete Properties and Behavior"
+      ]
+    },
+    {
+      "name": "Robert N. Grass",
+      "openalex_id": "A5052877317",
+      "orcid": "0000-0001-6968-0823",
+      "affiliation_latest": "ETH Zurich, NCCR Catalysis",
+      "works_count_total": 241,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "granito-2026-construction-memory-dna-passports"
+      ],
+      "top_topics": [
+        "DNA and Biological Computing",
+        "Advanced biosensing and bioanalysis techniques",
+        "Chemical and Physical Properties of Materials",
+        "Catalysts for Methane Reforming",
+        "Catalytic Cross-Coupling Reactions"
+      ]
+    },
+    {
+      "name": "Sarah L. Billington",
+      "openalex_id": "A5077663125",
+      "orcid": "0000-0003-3796-587X",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 193,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "altaf-2022-crowdsourced-surveys-wellbeing"
+      ],
+      "top_topics": [
+        "Structural Behavior of Reinforced Concrete",
+        "Seismic Performance and Analysis",
+        "Innovative concrete reinforcement materials",
+        "Masonry and Concrete Structural Analysis",
+        "Natural Fiber Reinforced Composites"
+      ]
+    },
+    {
+      "name": "Shane Donatello",
+      "openalex_id": "A5049698180",
+      "orcid": "0000-0002-1230-6483",
+      "affiliation_latest": "European Commission, Joint Research Centre",
+      "works_count_total": 64,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "de-wolf-2023-whole-life-cycle-eu-levels"
+      ],
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Recycling and utilization of industrial and municipal waste in materials production",
+        "Sustainable Supply Chain Management",
+        "Sustainable Building Design and Assessment",
+        "Public Procurement and Policy"
+      ]
+    },
+    {
+      "name": "Shiji Cheriyamulla",
+      "openalex_id": "A5098576713",
+      "orcid": null,
+      "affiliation_latest": "ETH Zurich, Institute of Construction and Infrastructure Management",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2022-engraved-qr-codes-ec3"
+      ],
+      "top_topics": [
+        "Sustainable Supply Chain Management",
+        "BIM and Construction Integration",
+        "QR Code Applications and Technologies"
+      ]
+    },
+    {
+      "name": "Sonja Laasonen",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ]
+    },
+    {
+      "name": "Theodoros Dounas",
+      "openalex_id": "A5047817648",
+      "orcid": "0000-0002-2731-0493",
+      "affiliation_latest": "Heriot-Watt University",
+      "works_count_total": 86,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "dounas-2023-blockchain-oracles-aec"
+      ],
+      "top_topics": [
+        "Architecture and Computational Design",
+        "Blockchain Technology Applications and Security",
+        "BIM and Construction Integration",
+        "Urban Design and Spatial Analysis",
+        "Blockchain Technology in Education and Learning"
+      ]
+    },
+    {
+      "name": "Thibaut Menny",
+      "openalex_id": "A5042552597",
+      "orcid": "0000-0001-6113-6209",
+      "affiliation_latest": "ETH Zurich",
+      "works_count_total": 10,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-xr-devices-disassembly-classroom"
+      ],
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "BIM and Construction Integration",
+        "Sustainable Supply Chain Management",
+        "Environmental Impact and Sustainability",
+        "Information Systems Theories and Implementation"
+      ]
+    },
+    {
+      "name": "Thomas R. Dougherty",
+      "openalex_id": "A5020304384",
+      "orcid": "0000-0003-1240-1752",
+      "affiliation_latest": "Stanford University",
+      "works_count_total": 16,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2023-peer-review-in-a-pickle"
+      ],
+      "top_topics": [
+        "Building Energy and Comfort Optimization",
+        "Urban Heat Island Mitigation",
+        "Wind and Air Flow Studies",
+        "Building energy efficiency and sustainability",
+        "Smart Grid Energy Management"
+      ]
+    },
+    {
+      "name": "Tianxing Li",
+      "openalex_id": "A5123965378",
+      "orcid": null,
+      "affiliation_latest": "Michigan State University",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "li-2026-bridgelvm"
+      ],
+      "top_topics": [
+        "Advanced Neural Network Applications",
+        "Infrastructure Maintenance and Monitoring",
+        "Industrial Vision Systems and Defect Detection"
+      ]
+    },
+    {
+      "name": "Tianyu Wang",
+      "openalex_id": "A5138499636",
+      "orcid": null,
+      "affiliation_latest": "Arizona State University",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "li-2026-ai-aided-carbonated-well-cement"
+      ],
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Innovative concrete reinforcement materials",
+        "Drilling and Well Engineering"
+      ]
+    },
+    {
+      "name": "Tommi Koskinen",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ]
+    },
+    {
+      "name": "Ulla Nykter",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "rodionova-2024-ril-277-timber-lifecycle-design"
+      ]
+    },
+    {
+      "name": "Uzuki Horo",
+      "openalex_id": "A5063984087",
+      "orcid": "0009-0001-1751-5487",
+      "affiliation_latest": "Centre National de la Recherche Scientifique, Institut Pasteur",
+      "works_count_total": 6,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2023-peer-review-in-a-pickle"
+      ],
+      "top_topics": [
+        "Protist diversity and phylogeny",
+        "Genomics and Phylogenetic Studies",
+        "Developmental Biology and Gene Regulation",
+        "Chromosomal and Genetic Variations",
+        "Cellular Mechanics and Interactions"
+      ]
+    },
+    {
+      "name": "Vanessa Schwarzkopf",
+      "openalex_id": "A5096743035",
+      "orcid": "0009-0002-5196-1226",
+      "affiliation_latest": "ETH Zurich",
+      "works_count_total": 7,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "de-wolf-2024-d5-digital-circular-workflow"
+      ],
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "Sustainable Design and Development",
+        "Architecture and Computational Design",
+        "BIM and Construction Integration",
+        "Software Engineering Research"
+      ]
+    },
+    {
+      "name": "Wendelin Jan Stark",
+      "openalex_id": "A5032145937",
+      "orcid": "0000-0003-3078-0354",
+      "affiliation_latest": "ETH Zurich, NCCR Catalysis",
+      "works_count_total": 410,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "granito-2026-construction-memory-dna-passports"
+      ],
+      "top_topics": [
+        "Bone Tissue Engineering Materials",
+        "Nanoparticles: synthesis and applications",
+        "Catalytic Processes in Materials Science",
+        "Chemical and Physical Properties of Materials",
+        "Nanoparticle-Based Drug Delivery"
+      ]
+    },
+    {
+      "name": "Zain Karsan",
+      "openalex_id": "A5088508243",
+      "orcid": "0000-0001-9154-5505",
+      "affiliation_latest": "Massachusetts Institute of Technology",
+      "works_count_total": 16,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "byers-2025-crc-circular-economy-decarbonizing-construction"
+      ],
+      "top_topics": [
+        "Architecture and Computational Design",
+        "Additive Manufacturing and 3D Printing Technologies",
+        "BIM and Construction Integration",
+        "Innovations in Concrete and Construction Materials",
+        "Sustainable Supply Chain Management"
+      ]
+    },
+    {
+      "name": "Zhijia Xiong",
+      "openalex_id": null,
+      "orcid": null,
+      "affiliation_latest": null,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "xiong-2022-reality-capture-site-scanning-iass"
+      ],
+      "notes": "ETH Zurich (Chair of Circular Engineering for Architecture, IASS 2022 paper); no OpenAlex profile linked."
+    },
+    {
+      "name": "Zhiying Li",
+      "openalex_id": "A5123967456",
+      "orcid": null,
+      "affiliation_latest": "Michigan State University",
+      "works_count_total": 1,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "li-2026-bridgelvm"
+      ],
+      "top_topics": [
+        "Advanced Neural Network Applications",
+        "Infrastructure Maintenance and Monitoring",
+        "Industrial Vision Systems and Defect Detection"
+      ]
+    },
+    {
+      "name": "Álvaro Paúl",
+      "openalex_id": "A5040313009",
+      "orcid": "0000-0002-3644-9112",
+      "affiliation_latest": "Universidad de Los Andes, Universidad de los Andes",
+      "works_count_total": 30,
+      "joint_works": 1,
+      "joint_work_ids": [
+        "melo-2026-desert-sands-cement"
+      ],
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Concrete Properties and Behavior",
+        "Innovative concrete reinforcement materials",
+        "Concrete Corrosion and Durability",
+        "Structural Engineering and Materials Analysis"
+      ]
+    }
+  ],
+  "kindred_count": 23,
+  "kindred": [
+    {
+      "name": "Corentin Fivet",
+      "openalex_id": "A5090276386",
+      "orcid": "0000-0003-4558-9835",
+      "affiliation": "École Polytechnique Fédérale de Lausanne",
+      "overlap_area": "structural component reuse",
+      "reason": "Leads EPFL structural reuse research (reused structural elements, stock-constrained design); the engineering counterpart to his steel-reuse ontology and laser-scanning carbon work.",
+      "top_topics": [
+        "Structural Analysis and Optimization",
+        "Architecture and Computational Design",
+        "Sustainable Building Design and Assessment",
+        "Recycled Aggregate Concrete Performance",
+        "Topology Optimization in Engineering"
+      ],
+      "representative_work": {
+        "title": "Comparison of environmental assessment methods when reusing building components: A case study",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.scs.2020.102322",
+        "venue": "Sustainable Cities and Society",
+        "cited_by_count": 249
+      }
+    },
+    {
+      "name": "Jan Brütting",
+      "openalex_id": "A5051095623",
+      "orcid": "0000-0002-8947-0126",
+      "affiliation": "Schlaich Bergermann und Partner (Germany)",
+      "overlap_area": "structural component reuse",
+      "reason": "Stock-constrained structural design and the environmental case for reusing structural elements; directly adjacent to his reuse-matchmaking (D5) and embodied-carbon work.",
+      "top_topics": [
+        "Structural Analysis and Optimization",
+        "Topology Optimization in Engineering",
+        "Sustainable Design and Development",
+        "Sustainable Building Design and Assessment",
+        "Architecture and Computational Design"
+      ],
+      "representative_work": {
+        "title": "Design of Truss Structures Through Reuse",
+        "year": 2018,
+        "doi": "https://doi.org/10.1016/j.istruc.2018.11.006",
+        "venue": "Structures",
+        "cited_by_count": 209
+      }
+    },
+    {
+      "name": "Danielle Densley Tingley",
+      "openalex_id": "A5008002011",
+      "orcid": "0000-0002-2477-7629",
+      "affiliation": "University of Sheffield",
+      "overlap_area": "building component reuse",
+      "reason": "Reuse of steel and building components, circular economy barriers and design for deconstruction in the UK; overlaps his information-gap framing of reuse.",
+      "top_topics": [
+        "Environmental Impact and Sustainability",
+        "Sustainable Building Design and Assessment",
+        "Sustainability and Ecological Systems Analysis",
+        "Sustainable Design and Development",
+        "Building energy efficiency and sustainability"
+      ],
+      "representative_work": {
+        "title": "Understanding and overcoming the barriers to structural steel reuse, a UK perspective",
+        "year": 2017,
+        "doi": "https://doi.org/10.1016/j.jclepro.2017.02.006",
+        "venue": "Journal of Cleaner Production",
+        "cited_by_count": 352
+      }
+    },
+    {
+      "name": "Iva Kovačić",
+      "openalex_id": "A5060873447",
+      "orcid": "0000-0002-0303-3284",
+      "affiliation": "TU Wien",
+      "overlap_area": "material passports",
+      "reason": "Material passports and BIM-based material inventories (TU Wien); the passport lineage his QR-code and phygital-identifier work builds on.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Architecture and Computational Design",
+        "Sustainable Building Design and Assessment",
+        "3D Modeling in Geospatial Applications",
+        "Construction Management and Sustainability"
+      ],
+      "representative_work": {
+        "title": "Improving the recycling potential of buildings through Material Passports (MP): An Austrian case study",
+        "year": 2019,
+        "doi": "https://doi.org/10.1016/j.jclepro.2019.01.212",
+        "venue": "Journal of Cleaner Production",
+        "cited_by_count": 311
+      }
+    },
+    {
+      "name": "Sultan Çetin",
+      "openalex_id": "A5069324912",
+      "orcid": "0000-0001-9376-9043",
+      "affiliation": "Delft University of Technology",
+      "overlap_area": "digital product passports",
+      "reason": "Circular built environment and digital product passports (TU Delft); close to his DPP and data-carrier studies.",
+      "top_topics": [
+        "Sustainable Supply Chain Management",
+        "Sustainable Building Design and Assessment",
+        "BIM and Construction Integration",
+        "Construction Management and Sustainability",
+        "Building energy efficiency and sustainability"
+      ],
+      "representative_work": {
+        "title": "Circular Digital Built Environment: An Emerging Framework",
+        "year": 2021,
+        "doi": "https://doi.org/10.3390/su13116348",
+        "venue": "Sustainability",
+        "cited_by_count": 538
+      }
+    },
+    {
+      "name": "P. Mêda",
+      "openalex_id": "A5010470859",
+      "orcid": "0000-0003-4380-5530",
+      "affiliation": "Universidade do Porto",
+      "overlap_area": "digital product passports",
+      "reason": "Digital product passports and digital building logbooks for construction products (Porto); same EU DPP policy space as his phygital-identifier and tokenized-passport papers.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "3D Modeling in Geospatial Applications",
+        "Construction Management and Sustainability",
+        "Construction Project Management and Performance",
+        "Digital Transformation in Industry"
+      ],
+      "representative_work": {
+        "title": "From Data Templates to Material Passports and Digital Product Passports",
+        "year": 2024,
+        "doi": "https://doi.org/10.1007/978-3-031-39675-5_5",
+        "venue": "Circular economy and sustainability",
+        "cited_by_count": 63
+      }
+    },
+    {
+      "name": "Viorel Ungureanu",
+      "openalex_id": "A5054033765",
+      "orcid": "0000-0002-5826-9518",
+      "affiliation": "Politehnica University of Timisoara",
+      "overlap_area": "circular construction / steel reuse",
+      "reason": "Circular steel construction and reuse of steel members, plus material passport work; overlaps his steel-element reuse ontology.",
+      "top_topics": [
+        "Structural Load-Bearing Analysis",
+        "Structural Integrity and Reliability Analysis",
+        "Sustainable Building Design and Assessment",
+        "Structural Engineering and Materials Analysis",
+        "Seismic Performance and Analysis"
+      ],
+      "representative_work": {
+        "title": "Utilisation of Reused Steel and Slag: Analysing the Circular Economy Benefits through Three Case Studies",
+        "year": 2024,
+        "doi": "https://doi.org/10.3390/buildings14040979",
+        "venue": "Buildings",
+        "cited_by_count": 43
+      }
+    },
+    {
+      "name": "Alenka Mauko Pranjić",
+      "openalex_id": "A5020790060",
+      "orcid": "0000-0002-9822-7806",
+      "affiliation": "Slovenian National Building and Civil Engineering Institute",
+      "overlap_area": "material passports",
+      "reason": "Digital product and material passports for construction and road-infrastructure material flows (ZAG Slovenia); overlaps his passport work and his infrastructure-restoration paper.",
+      "top_topics": [
+        "Concrete and Cement Materials Research",
+        "Recycling and utilization of industrial and municipal waste in materials production",
+        "Building materials and conservation",
+        "Sustainable Supply Chain Management",
+        "Recycled Aggregate Concrete Performance"
+      ],
+      "representative_work": {
+        "title": "DIGITAL PRODUCT AND MATERIAL PASSPORTS FOR BETTER MANAGEMENT OF MATERIAL FLOWS IN ROAD CONSTRUCTION AND MAINTENANCE",
+        "year": 2026,
+        "doi": "https://doi.org/10.31075/6skp.38",
+        "venue": "Put i saobraćaj",
+        "cited_by_count": 0
+      }
+    },
+    {
+      "name": "Derek Sinnott",
+      "openalex_id": "A5051135986",
+      "orcid": "0000-0003-3969-8699",
+      "affiliation": "South East Technological University",
+      "overlap_area": "material passports",
+      "reason": "Material passports and digital tools for circular construction (Ireland); overlaps his passport and tracking research.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Construction Project Management and Performance",
+        "Sustainable Building Design and Assessment",
+        "Building Energy and Comfort Optimization",
+        "Building energy efficiency and sustainability"
+      ],
+      "representative_work": {
+        "title": "Current methodologies of creating material passports: A systematic literature review",
+        "year": 2025,
+        "doi": "https://doi.org/10.1016/j.cscm.2025.e04267",
+        "venue": "Case Studies in Construction Materials",
+        "cited_by_count": 102
+      }
+    },
+    {
+      "name": "Arlind Dervishaj",
+      "openalex_id": "A5002538138",
+      "orcid": "0000-0002-9436-6753",
+      "affiliation": "KTH Royal Institute of Technology",
+      "overlap_area": "BIM for reuse",
+      "reason": "BIM and digital workflows for reuse of building components (KTH); close to his D5 workflow and reuse-planning papers.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Recycled Aggregate Concrete Performance",
+        "Sustainable Building Design and Assessment",
+        "Building Energy and Comfort Optimization",
+        "Architecture and Computational Design"
+      ],
+      "representative_work": {
+        "title": "From LCA to circular design: A comparative study of digital tools for the built environment",
+        "year": 2023,
+        "doi": "https://doi.org/10.1016/j.resconrec.2023.107291",
+        "venue": "Resources Conservation and Recycling",
+        "cited_by_count": 174
+      }
+    },
+    {
+      "name": "Salman Shooshtarian",
+      "openalex_id": "A5067561030",
+      "orcid": "0000-0002-6991-8931",
+      "affiliation": "RMIT University",
+      "overlap_area": "circular construction",
+      "reason": "Circular economy, material passports and construction waste policy (RMIT); overlaps his reuse-policy and passport work.",
+      "top_topics": [
+        "Recycled Aggregate Concrete Performance",
+        "Sustainable Supply Chain Management",
+        "Sustainable Building Design and Assessment",
+        "Municipal Solid Waste Management",
+        "Urban Heat Island Mitigation"
+      ],
+      "representative_work": {
+        "title": "Transformation towards a circular economy in the Australian construction and demolition waste management system",
+        "year": 2021,
+        "doi": "https://doi.org/10.1016/j.spc.2021.11.032",
+        "venue": "Sustainable Production and Consumption",
+        "cited_by_count": 228
+      }
+    },
+    {
+      "name": "L. Bragança",
+      "openalex_id": "A5086424440",
+      "orcid": "0000-0003-4246-8157",
+      "affiliation": "University of Minho",
+      "overlap_area": "circular construction",
+      "reason": "Circular building assessment and design for disassembly (Minho); overlaps his circular-construction framing.",
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "Building energy efficiency and sustainability",
+        "Building Energy and Comfort Optimization",
+        "Construction Management and Sustainability",
+        "Sustainable Design and Development"
+      ],
+      "representative_work": {
+        "title": "Towards circular and more sustainable buildings: A systematic literature review on the circular economy in the built environment",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.jclepro.2020.121134",
+        "venue": "Journal of Cleaner Production",
+        "cited_by_count": 638
+      }
+    },
+    {
+      "name": "Weisheng Lu",
+      "openalex_id": "A5110630509",
+      "orcid": "0000-0003-4674-0357",
+      "affiliation": "University of Hong Kong",
+      "overlap_area": "blockchain construction",
+      "reason": "Blockchain and smart construction (HKU); a leading voice on the decentralized-data side of his work.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Construction Project Management and Performance",
+        "Recycled Aggregate Concrete Performance",
+        "3D Modeling in Geospatial Applications",
+        "Sustainable Building Design and Assessment"
+      ],
+      "representative_work": {
+        "title": "Blockchain-Enabled IoT-BIM Platform for Supply Chain Management in Modular Construction",
+        "year": 2021,
+        "doi": "https://doi.org/10.1061/(asce)co.1943-7862.0002229",
+        "venue": "Journal of Construction Engineering and Management",
+        "cited_by_count": 289
+      }
+    },
+    {
+      "name": "Srinath Perera",
+      "openalex_id": "A5080267759",
+      "orcid": "0000-0001-9218-9282",
+      "affiliation": "Western Sydney University",
+      "overlap_area": "blockchain construction",
+      "reason": "Blockchain applications in construction supply chains and payments (Western Sydney); overlaps his tokenized-passport and oracle papers.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Construction Project Management and Performance",
+        "Sustainable Building Design and Assessment",
+        "Construction Management and Sustainability",
+        "Sustainable Supply Chain Management"
+      ],
+      "representative_work": {
+        "title": "Blockchain technology: Is it hype or real in the construction industry?",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.jii.2020.100125",
+        "venue": "Journal of Industrial Information Integration",
+        "cited_by_count": 702
+      }
+    },
+    {
+      "name": "Jack C.P. Cheng",
+      "openalex_id": "A5088561209",
+      "orcid": "0000-0002-1722-2617",
+      "affiliation": "City University of Hong Kong",
+      "overlap_area": "blockchain construction",
+      "reason": "Blockchain, BIM and information management in construction (Hong Kong); overlaps his decentralized data-network work.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "3D Modeling in Geospatial Applications",
+        "3D Surveying and Cultural Heritage",
+        "Building Energy and Comfort Optimization",
+        "Sustainable Building Design and Assessment"
+      ],
+      "representative_work": {
+        "title": "A blockchain-based integrated document management framework for construction applications",
+        "year": 2021,
+        "doi": "https://doi.org/10.1016/j.autcon.2021.104001",
+        "venue": "Automation in Construction",
+        "cited_by_count": 222
+      }
+    },
+    {
+      "name": "Matteo Giovanardi",
+      "openalex_id": "A5076521844",
+      "orcid": "0000-0001-8037-3381",
+      "affiliation": "Politecnico di Torino",
+      "overlap_area": "digital product passports",
+      "reason": "Traceability and digital product passports for building products (Torino); overlaps his data-carrier and DPP studies.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Sustainable Design and Development",
+        "Building Energy and Comfort Optimization",
+        "Sustainable Supply Chain Management",
+        "Building energy efficiency and sustainability"
+      ],
+      "representative_work": {
+        "title": "Internet of Things for building façade traceability: A theoretical framework to enable circular economy through life-cycle information flows",
+        "year": 2022,
+        "doi": "https://doi.org/10.1016/j.jclepro.2022.135261",
+        "venue": "Journal of Cleaner Production",
+        "cited_by_count": 111
+      }
+    },
+    {
+      "name": "Daniel Oteng",
+      "openalex_id": "A5010018238",
+      "orcid": "0000-0002-1594-6099",
+      "affiliation": "Adelaide University",
+      "overlap_area": "digital product passports",
+      "reason": "Digital product passports and circular construction (Adelaide); overlaps his DPP design work.",
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "Sustainable Supply Chain Management",
+        "BIM and Construction Integration",
+        "Recycling and Waste Management Techniques",
+        "Construction Project Management and Performance"
+      ],
+      "representative_work": {
+        "title": "Achieving the UN Sustainability Goals: The Role of Digital Product Passports in the Architecture, Engineering and Construction Industry",
+        "year": 2025,
+        "doi": "https://doi.org/10.7771/3067-4883.1916",
+        "venue": "CIB Conferences",
+        "cited_by_count": 4
+      }
+    },
+    {
+      "name": "Ranjith K. Soman",
+      "openalex_id": "A5090500547",
+      "orcid": "0000-0003-3967-9121",
+      "affiliation": "Delft University of Technology",
+      "overlap_area": "digital twin blockchain construction",
+      "reason": "Blockchain, linked data and digital twins for construction (TU Delft). Not a coauthor, but a co-examiner on his PhD thesis.",
+      "top_topics": [
+        "BIM and Construction Integration",
+        "Construction Project Management and Performance",
+        "Digital Transformation in Industry",
+        "Semantic Web and Ontologies",
+        "Architecture and Computational Design"
+      ],
+      "representative_work": {
+        "title": "From BIM to Web3: A critical interpretive synthesis of present and emerging data management approaches in construction informatics",
+        "year": 2024,
+        "doi": "https://doi.org/10.1016/j.aei.2024.102884",
+        "venue": "Advanced Engineering Informatics",
+        "cited_by_count": 31
+      }
+    },
+    {
+      "name": "Usha Iyer‐Raniga",
+      "openalex_id": "A5080368657",
+      "orcid": "0000-0002-3088-8739",
+      "affiliation": "United Nations Environment Programme",
+      "overlap_area": "circular built environment",
+      "reason": "Circular economy for the building and construction sector at policy scale (UNEP, previously RMIT); overlaps his post-hazard restoration and decarbonization chapter.",
+      "top_topics": [
+        "Sustainable Building Design and Assessment",
+        "Sustainable Supply Chain Management",
+        "Sustainable Design and Development",
+        "Sustainability in Higher Education",
+        "Building Energy and Comfort Optimization"
+      ],
+      "representative_work": {
+        "title": "Using the ReSOLVE framework for circularity in the building and construction industry in emerging markets",
+        "year": 2019,
+        "doi": "https://doi.org/10.1088/1755-1315/294/1/012002",
+        "venue": "IOP Conference Series: Earth and Environmental Science",
+        "cited_by_count": 73
+      }
+    },
+    {
+      "name": "Koen Binnemans",
+      "openalex_id": "A5052943366",
+      "orcid": "0000-0003-4768-3606",
+      "affiliation": "KU Leuven",
+      "overlap_area": "rare earth recycling",
+      "reason": "Rare-earth recycling and recovery from secondary resources (KU Leuven); the field anchor for his 2026 rare-earths accessibility paper.",
+      "top_topics": [
+        "Extraction and Separation Processes",
+        "Ionic liquids properties and applications",
+        "Crystal structures of chemical compounds",
+        "Lanthanide and Transition Metal Complexes",
+        "Radioactive element chemistry and processing"
+      ],
+      "representative_work": {
+        "title": "Recycling of rare earths: a critical review",
+        "year": 2013,
+        "doi": "https://doi.org/10.1016/j.jclepro.2012.12.037",
+        "venue": "Journal of Cleaner Production",
+        "cited_by_count": 2850
+      }
+    },
+    {
+      "name": "Gisele Azimi",
+      "openalex_id": "A5060356665",
+      "orcid": "0000-0002-0665-7199",
+      "affiliation": "University of Toronto",
+      "overlap_area": "rare earth recovery",
+      "reason": "Recovery of rare earths and critical materials from secondary feedstocks (Toronto); overlaps his rare-earth accessibility work.",
+      "top_topics": [
+        "Extraction and Separation Processes",
+        "Radioactive element chemistry and processing",
+        "Recycling and Waste Management Techniques",
+        "Lithium- and Sodium-Ion Battery Electrodes",
+        "Phase Equilibria and Thermodynamics"
+      ],
+      "representative_work": {
+        "title": "Technological advancements in rare earth elements recovery from ionic clays: A comprehensive review",
+        "year": 2024,
+        "doi": "https://doi.org/10.1016/j.hydromet.2024.106414",
+        "venue": "Hydrometallurgy",
+        "cited_by_count": 50
+      }
+    },
+    {
+      "name": "Benjamin Hedin",
+      "openalex_id": "A5000563570",
+      "orcid": "0000-0002-4695-9634",
+      "affiliation": "University of Pittsburgh",
+      "overlap_area": "rare earth coal byproducts",
+      "reason": "Rare earth elements from coal byproducts and acid mine drainage (Pittsburgh); overlaps his secondary-feedstock rare-earth analysis.",
+      "top_topics": [
+        "Mine drainage and remediation techniques",
+        "Coal and Its By-products",
+        "Geochemistry and Elemental Analysis",
+        "Extraction and Separation Processes",
+        "Metal Extraction and Bioleaching"
+      ],
+      "representative_work": {
+        "title": "Rare earth element resources in coal mine drainage and treatment precipitates in the Appalachian Basin, USA",
+        "year": 2016,
+        "doi": "https://doi.org/10.1016/j.coal.2016.11.002",
+        "venue": "International Journal of Coal Geology",
+        "cited_by_count": 153
+      }
+    },
+    {
+      "name": "Julian M. Allwood",
+      "openalex_id": "A5089742916",
+      "orcid": "0000-0003-0931-3831",
+      "affiliation": "University of Cambridge",
+      "overlap_area": "material efficiency steel reuse",
+      "reason": "Material efficiency and steel reuse (Cambridge); the high-level material-efficiency frame behind component reuse.",
+      "top_topics": [
+        "Metal Forming Simulation Techniques",
+        "Environmental Impact and Sustainability",
+        "Climate Change Policy and Economics",
+        "Laser and Thermal Forming Techniques",
+        "Metallurgy and Material Forming"
+      ],
+      "representative_work": {
+        "title": "Reusing Steel and Aluminum Components at End of Product Life",
+        "year": 2012,
+        "doi": "https://doi.org/10.1021/es301093a",
+        "venue": "Environmental Science & Technology",
+        "cited_by_count": 150
+      }
+    }
+  ]
+}

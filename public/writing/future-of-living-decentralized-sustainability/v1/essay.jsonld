@@ -1,0 +1,32 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
+ "author": {
+  "@type": "Person",
+  "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
+  "sameAs": "https://orcid.org/0000-0002-8622-8529"
+ },
+ "datePublished": "2024-02-17",
+ "version": "1",
+ "url": "https://bsbyers.github.io/writing/future-of-living-decentralized-sustainability/v1/",
+ "abstract": "An essay on how carbon accounting, self-sovereign identity, and peer-to-peer and business-to-business exchange could lead to a decentralized, circular way of living and building.",
+ "keywords": [
+  "circulareconomy",
+  "sustainability",
+  "decentralization",
+  "self-sovereign-identity"
+ ],
+ "license": "© Brandon S. Byers. All rights reserved.",
+ "inLanguage": "en",
+ "sameAs": [
+  "https://medium.com/@bsquared215/future-of-living-decentralized-sustainability-p2p-and-b2b-circularity-53ebf477315e"
+ ],
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "text/markdown",
+  "contentUrl": "https://bsbyers.github.io/writing/future-of-living-decentralized-sustainability/v1/essay.md",
+  "sha256": "7ef75fe993fe98dff97a3170db0cbc80da17096c7368eda85b8d30692da7eab8"
+ }
+}

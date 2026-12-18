@@ -1,0 +1,47 @@
+{
+ "/writing/buckminster-fuller-and-the-circular-economy/v1/essay.md": {
+  "sha256": "56e091420020b9a34dd68983f5b9f75192aaaefafd5529bc2948c92cfb2bc62c",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/circular-economy-is-about-mitigating-entropy/v1/essay.md": {
+  "sha256": "8883a59dd6b1ea83a8b458fa4af2332220962ace1a4991cc43f6869813e660ee",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/future-of-living-decentralized-sustainability/v1/essay.md": {
+  "sha256": "7ef75fe993fe98dff97a3170db0cbc80da17096c7368eda85b8d30692da7eab8",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/green-triangle-greenwashing-and-goodharts-law/v1/essay.md": {
+  "sha256": "54bd344cb31729415f8d5a7132d148c8d7c187d655b6048fb61292302e10235f",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/on-the-aesthetics-of-reuse/v1/essay.md": {
+  "sha256": "3b7977ed78c47737d36119cd7660c83e61a3750baa7985e7b6aea29bc9b8744a",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/the-rise-of-the-slopitect/v1/essay.md": {
+  "sha256": "a0039e349350d573355ed1483d6cb2c926dfbc3272386885d2878ebc6b3725a3",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/essay.md": {
+  "sha256": "2b4ae0024f725fc5eca6c6abc96ec2ffd9cc0c6e07b2ef431fb868692062bd47",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/when-scarcity-inverts/v4/essay.md": {
+  "sha256": "a76393d65d78f489f0a63db02cdefd2ee00632b7b21432022b79ad507a6d2d44",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
+ "/writing/when-scarcity-inverts/v5/essay.md": {
+  "sha256": "dc25f3143945f973e5e7f600c309b898c920b742f62e1c6956daa40f8b4b3819",
+  "timestamp": "complete",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "When Scarcity Inverts",
+ "alternativeHeadline": "Property, Agency, and the Post-Scarcity Economy",
+ "author": {
+  "@type": "Person",
+  "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
+  "sameAs": "https://orcid.org/0000-0002-8622-8529"
+ },
+ "datePublished": "2026-08-14",
+ "version": "4",
+ "url": "https://bsbyers.github.io/writing/when-scarcity-inverts/v4/",
+ "abstract": "An essay arguing that intellectual property was built for a world of scarce ideas, and that as AI and robotics make production abundant the scarce resource becomes human choice, which calls for a new form of agentic property.",
+ "keywords": [
+  "zurich-institute",
+  "theory",
+  "intellectual-property",
+  "agency",
+  "ai",
+  "post-scarcity"
+ ],
+ "license": "© Brandon S. Byers. All rights reserved.",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Zurich Institute"
+ },
+ "sameAs": [
+  "https://zurichinstitute.org/writing/when-scarcity-inverts/v4/"
+ ],
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "text/markdown",
+  "contentUrl": "https://bsbyers.github.io/writing/when-scarcity-inverts/v4/essay.md",
+  "sha256": "a76393d65d78f489f0a63db02cdefd2ee00632b7b21432022b79ad507a6d2d44"
+ }
+}

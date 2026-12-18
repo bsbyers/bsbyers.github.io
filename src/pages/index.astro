@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import Harmonograph from '../components/Harmonograph.astro';
+import Constellation from '../components/Constellation.astro';
+import papersData from '../data/generated/papers.json';
+import { FACTS } from '../data/facts';
+import { latestVersions, latestFirstAuthorPapers, paper, dotDate } from '../lib';
+import { SITE } from '../config';
+
+const essays = latestVersions().slice(0, 4);
+const recentPapers = latestFirstAuthorPapers(4);
+const P = (id: string) => paper(id);
+const count = (t: string) => (papersData.papers as any[]).filter((p) => p.type !== 'dataset' && p.topics.includes(t)).length;
+const threads = [
+  { n: 'i', title: 'Circular construction & product passports', yrs: '2021 →', topic: 'passports',
+    text: 'Reuse is not a materials problem; it is an information gap. Engraved QR codes, data carriers, and the D5 workflow for matchmaking reused components.',
+    items: [P('byers-2025-data-carriers-circular-construction'), P('de-wolf-2024-d5-digital-circular-workflow')] },
+  { n: 'ii', title: 'Decentralized identity for things', yrs: '2023 →', topic: 'decentral',
+    text: 'Self-sovereign identity, extended to building components: SSIoT and phygital identifiers that outlive the firms that issued them.',
+    items: [P('byers-2025-decentralized-phygital-identifiers'), P('byers-2025-ssiot-self-sovereign-identity-of-things')] },
+  { n: 'iii', title: 'Critical & extraterrestrial materials', yrs: '2025 →', topic: 'materials',
+    text: 'Rare earths from secondary feedstocks, desert sands in cement, and the reactivity of lunar and Martian regolith.',
+    items: [P('byers-2026-rare-earths-secondary-feedstocks'), P('leon-miquel-2026-regolith-cementitious-reactivity')] },
+  { n: 'iv', title: 'Agency, property & institutions', yrs: '2023 →', topic: 'policy',
+    text: 'When production goes to parity, the scarce thing is the choosing. Agentic property, peer review, and the history of how rules get made.',
+    items: [{ title: 'When Scarcity Inverts, v5', year: 2026, href: '/writing/when-scarcity-inverts/v5/' }, P('byers-2023-peer-review-in-a-pickle')] },
+];
+const short = (t: string) => t.split(/:\s/)[0];
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Brandon S. Byers, D.Sc.', url: `${SITE}/`,
+  author: { '@id': `${SITE}/#person` }, inLanguage: 'en',
+}];
+---
+<Base title="Brandon S. Byers, D.Sc." jsonld={jsonld} agentLine="Start with /llms.txt for a map, or /cv.json for the whole record.">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1 data-x="schema:Person · name">Brandon<br>S. Byers</h1>
+        <p class="deg" data-x="honorificSuffix: D.Sc. (≈ PhD)">D.Sc. ETH Zürich · M.S. Stanford · B.S. Georgia Tech</p>
+        <p class="stagger" data-x="mission · since 2021">
+          <span>To mitigate the entropy</span>
+          <span>of materials and information</span>
+          <span>in the built environment,</span>
+          <span>and lately, <em>of human agency.</em></span>
+        </p>
+        <p class="now">currently: technology &amp; ventures at FedTech; co-founder, the Zurich Institute. <span class="x">PhD</span> D.Sc., the Swiss spelling of a PhD.</p>
+      </div>
+      <Harmonograph />
+    </section>
+
+    <h2 class="sec" id="work"><span class="n">i.</span><span class="t">Work with me <small>paid engagements</small></span></h2>
+    <div class="engage indent" data-x="schema:Service × 4">
+      <div><h3>Co-author</h3><p>Papers, reviews, and long-form essays on circular construction, product passports, and decentralized data.</p><a class="cta" href="/work-with-me/#co-author">propose a paper →</a></div>
+      <div><h3>Speaker</h3><p>Keynotes, panels, and guest lectures. Past rooms: EC3 (2022 and 2024), the Holcim Foundation Sounding Board, icRS 2024, and a Michigan State University CCED webinar.</p><a class="cta" href="/work-with-me/#speaker">invite →</a></div>
+      <div><h3>Advisor</h3><p>Technology and venture diligence where materials, data, and policy meet. Short sprints or standing counsel.</p><a class="cta" href="/work-with-me/#advisor">start a conversation →</a></div>
+      <div><h3>Collaborator</h3><p>Workshops, grant consortia, standards bodies, and the occasional strange project. Ask anyway.</p><a class="cta" href="/work-with-me/#collaborator">write a letter →</a></div>
+    </div>
+    <p class="engage-note indent">I answer every real letter, eventually.</p>
+
+    <h2 class="sec" id="threads"><span class="n">ii.</span><span class="t">Threads <small>four lines of work</small></span></h2>
+    <div class="threads">
+      {threads.map((t) => (
+        <div class="thread" data-x={`${count(t.topic)} works`}>
+          <span class="rn" aria-hidden="true">{t.n}</span>
+          <div>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <ul>
+              {t.items.map((it: any) => <li><a href={it.href ?? `/papers/${it.id}/`}>{it.href ? it.title : short(it.title)}</a> ({it.year})</li>)}
+            </ul>
+          </div>
+          <div class="yrs">{t.yrs}</div>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="sec" id="ledger"><span class="n">iii.</span><span class="t">Lately <small>writing &amp; papers</small></span></h2>
+    <div class="ledger indent">
+      <div data-x="each row → /writing/*.md">
+        <h3 class="h4">Writing</h3>
+        {essays.map((e: any) => (
+          <div class="row">
+            <span class="y">{dotDate(e.date)}</span>
+            <span class="tt"><a href={`/writing/${e.slug}/`} data-original>{e.title}</a><em>{e.subtitle ? <span data-original>{e.subtitle}</span> : e.venue}{e.versions.length > 1 ? ` · v${e.v}` : ''}</em></span>
+            <a class="src md" href={`${e.url}essay.md`} aria-label={`.md: Markdown source of ${e.title}`}>.md</a>
+          </div>
+        ))}
+        <p class="more"><a href="/writing/">all writing →</a></p>
+      </div>
+      <div data-x="each row → doi · bibtex · abstract.md">
+        <h3 class="h4">Papers</h3>
+        {recentPapers.map((p: any) => (
+          <div class="row">
+            <span class="y">{p.year}</span>
+            <span class="tt"><a href={`/papers/${p.id}/`}>{short(p.title)}</a><em>{p.venue}</em></span>
+            {p.doi ? <a class="src" href={`https://doi.org/${p.doi}`} aria-label={`doi: ${short(p.title)}`}>doi</a> : <span class="src">{p.type_label}</span>}
+          </div>
+        ))}
+        <p class="more"><a href="/papers/">all {papersData.totals.records} records →</a></p>
+      </div>
+    </div>
+
+    <h2 class="sec" id="constellation"><span class="n">iv.</span><span class="t">Constellation <small>ideas, and who else had them</small></span></h2>
+    <div class="indent">
+      <Constellation teaser id="home">
+        <p><b>Shared vocabulary.</b> At build time each essay is compared with fifteen public-domain texts from Project Gutenberg. Where a distinctive word appears at least three times in both, it becomes an edge.</p>
+        <p>Hover or focus a node. <a href="/constellation/">The full map</a> adds co-authors and kindred researchers.</p>
+      </Constellation>
+    </div>
+
+    <h2 class="sec" id="margins"><span class="n">v.</span><span class="t">Margins <small>the rest of the person</small></span></h2>
+    <div class="margins indent">
+      {FACTS.slice(0, 6).map((f) => <div class="card" style={`--r:${f.r}`}>{f.text}<small>{f.tag}</small></div>)}
+    </div>
+    <p class="indent more"><a href="/margins/">more margins →</a></p>
+  </div>
+</Base>
+
+<style>
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:620px;padding:30px 0 10px}
+  .hero h1{font:400 92px/.95 var(--display);margin:0 0 4px;letter-spacing:-.01em}
+  .hero .deg{font:400 15px var(--text);font-variant-caps:all-small-caps;letter-spacing:.16em;color:var(--ink-2);margin:0 0 34px}
+  .stagger{font:400 22px/1.55 var(--text);font-variant-caps:all-small-caps;letter-spacing:.11em;margin:0}
+  .stagger span{display:block;opacity:0;transform:translateY(6px);animation:in .9s var(--d) forwards cubic-bezier(.2,.7,.2,1)}
+  /* swung stagger: 0, 140, 230, 390 ms after a short lead */
+  .stagger span:nth-child(1){--d:.2s}.stagger span:nth-child(2){--d:.34s;padding-left:5.5em}.stagger span:nth-child(3){--d:.43s;padding-left:9em}.stagger span:nth-child(4){--d:.59s;padding-left:3em}
+  .stagger em{font-family:var(--display);font-style:italic;font-variant-caps:normal;letter-spacing:0;color:var(--pen)}
+  @keyframes in{to{opacity:1;transform:none}}
+  .now{margin-top:42px;font:400 23px/1.15 var(--hand);color:var(--pen);transform:rotate(-1.8deg);transform-origin:left;max-width:26rem}
+  .now .x{position:relative;color:var(--ink-2)}
+  .now .x::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--red);transform:rotate(-5deg)}
+
+  .engage{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+  .engage div{padding:18px 18px 24px 0;border-right:1px solid var(--rule);margin-right:18px}
+  .engage div:last-child{border-right:none}
+  .engage h3{font:italic 400 26px/1.1 var(--display);margin:0 0 8px}
+  .engage p{margin:0;font-size:17px;color:var(--ink-2)}
+  .engage .cta{display:inline-block;margin-top:12px;font:400 15px var(--text);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--ink)}
+  .engage-note{margin-top:16px;font:400 22px var(--hand);color:var(--pen)}
+
+  .threads{position:relative;margin-left:70px;padding-left:34px;border-left:1px solid var(--ink)}
+  .thread{position:relative;padding:0 0 34px;display:grid;grid-template-columns:1fr 280px;gap:30px}
+  .thread::before{content:"";position:absolute;left:-40px;top:14px;width:11px;height:11px;border:1px solid var(--ink);border-radius:50%;background:var(--paper)}
+  .thread .rn{position:absolute;left:-104px;top:3px;width:50px;text-align:right;font:400 17px var(--display-sc);color:var(--ink-2)}
+  .thread h3{font:400 28px/1.15 var(--text);margin:0 0 6px}
+  .thread p{margin:0;font-size:18px}
+  .thread ul{list-style:none;margin:6px 0 0;padding:0;font-style:italic;font-size:17px}
+  .thread ul li::before{content:"↳ ";font-style:normal;color:var(--ink-2)}
+  .thread ul a{text-decoration-color:var(--rule)}
+  .thread .yrs{font:400 12px var(--mono);color:var(--ink-2);text-align:right;padding-top:10px}
+
+  .ledger{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--ink)}
+  .h4{font:400 14px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px}
+  .more{font:400 15px var(--text);font-variant-caps:all-small-caps;letter-spacing:.1em;margin:12px 0 0}
+
+  .margins{display:flex;flex-wrap:wrap;gap:22px;padding-top:6px}
+
+  :global(body.underlayer) .hero h1{font-size:128px;line-height:.85;color:var(--pen);text-shadow:0 0 10px rgba(242,184,75,.45)}
+  :global(body.underlayer) .now{font-size:26px;transform:none;color:var(--cyan)}
+  :global(body.underlayer) .now::before{content:"// ";color:var(--ink-2)}
+  :global(body.underlayer) .stagger{font-size:15px;text-transform:uppercase;font-variant-caps:normal;letter-spacing:.12em}
+  :global(body.underlayer) .stagger em{font-family:"VT323",monospace;font-size:1.5em;font-style:normal}
+  :global(body.underlayer) .engage h3{font-style:normal;color:var(--pen);text-shadow:0 0 18px rgba(242,184,75,.18)}
+  :global(body.underlayer) .engage-note{font-size:24px;color:var(--cyan)}
+  :global(body.underlayer) .thread h3{font-size:20px}
+  :global(body.underlayer) .thread ul{font-style:normal}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;min-height:0}.hero h1{font-size:62px}
+    :global(body.underlayer) .hero h1{font-size:84px}
+    .stagger{font-size:19px}
+    .stagger span:nth-child(2){padding-left:2em}.stagger span:nth-child(3){padding-left:3.5em}.stagger span:nth-child(4){padding-left:1em}
+    .engage{grid-template-columns:1fr 1fr}
+    .engage div{border-right:none;border-bottom:1px solid var(--rule)}
+    .ledger,.thread{grid-template-columns:1fr}
+    .threads{margin-left:40px;padding-left:24px}
+    .thread::before{left:-30px}
+    .thread .rn{left:-74px;width:30px}
+    .thread .yrs{text-align:left;padding-top:0}
+  }
+  @media (max-width:520px){.engage{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.stagger span{animation:none;opacity:1;transform:none}}
+</style>

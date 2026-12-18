@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import books from '../../data/shelf.json';
+import graph from '../../data/generated/constellation.json';
+import { SITE } from '../../config';
+
+// hotspots are marked on the full photo (1512 x 2016); the page shows the book shelves only
+const OX = 330, OY = 150, W = 820, H = 990;
+const canonIds = new Set((graph.nodes as any[]).filter((n) => n.kind === 'canon').map((n) => n.id.split(':')[1]));
+const B = (books as any[]).map((b) => ({ ...b, conc: b.gutenberg && canonIds.has(String(b.gutenberg)) ? `/constellation/#g-${b.gutenberg}` : null }));
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "Books on Brandon S. Byers's shelf", url: `${SITE}/shelf/`,
+  itemListElement: B.map((b, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Book', name: b.title, ...(b.author ? { author: b.author } : {}) } })) }];
+---
+<Base title="Shelf · Brandon S. Byers" description="The bookshelf, photographed: reclaimed-timber shelves and the books on them that can be read from the photo." jsonld={jsonld} agentLine="only spines legible in the photograph are listed.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Shelf</h1>
+      <p class="lede">The shelves are reclaimed timber. The books are whatever I have kept. <a href="/assets/shelf.jpg">The whole alcove</a> holds postcards and pens too. Choose a spine; only the ones legible in the photograph are marked.</p>
+    </header>
+    <div class="shelf indent">
+      <div class="photo" data-x={`${B.length} hotspots · marked by hand`}>
+        <img src="/assets/shelf-books.webp" width="820" height="990" alt="Three reclaimed-timber shelves of books, photographed straight on. The marked spines are listed beside the photograph." decoding="async">
+        {B.map((b) => (
+          <span class="hot" data-id={b.id} aria-hidden="true" title={b.title}
+            style={`left:${((b.rect[0] - OX) / W * 100).toFixed(2)}%;top:${((b.rect[1] - OY) / H * 100).toFixed(2)}%;width:${(b.rect[2] / W * 100).toFixed(2)}%;height:${(b.rect[3] / H * 100).toFixed(2)}%`}></span>
+        ))}
+      </div>
+      <div class="side">
+        <div class="panel" id="panel" aria-live="polite"><p class="hint">Hover or tap a spine in the photograph, or choose a title from the list.</p></div>
+        <h2 class="h">On the shelf</h2>
+        <ol class="books">
+          {B.map((b) => (
+            <li id={`book-${b.id}`} data-id={b.id}>
+              <button type="button" class="bt" data-id={b.id}>{b.title}</button>{b.author && <span class="ba">, {b.author}</span>}{b.year && <span class="by"> ({b.year})</span>}
+              {b.conc && <a class="src" href={b.conc}>concordance</a>}
+              {b.why && <p class="why">{b.why}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <script type="application/json" id="books" set:html={JSON.stringify(B)} />
+  </div>
+</Base>
+<style>
+  .shelf{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start;border-top:1px solid var(--ink);padding-top:20px}
+  .photo{position:relative;max-width:640px}
+  .photo img{display:block;width:100%;height:auto;filter:sepia(.12)}
+  :global(body.underlayer) .photo img{filter:grayscale(.6) brightness(.8)}
+  .hot{position:absolute;background:transparent;border:1px solid transparent;padding:0;cursor:pointer;border-radius:2px}
+  .hot:hover,.hot:focus-visible,.hot.on{border-color:var(--red);background:rgba(178,58,42,.18);outline:none}
+  :global(body.underlayer) .hot{border-color:rgba(90,209,230,.35)}
+  :global(body.underlayer) .hot:hover,:global(body.underlayer) .hot.on,:global(body.underlayer) .hot:focus-visible{border-color:var(--cyan);background:rgba(90,209,230,.2)}
+  .side{position:sticky;top:20px}
+  .panel{min-height:120px;border-left:2px solid var(--pen);padding:4px 0 8px 14px;margin-bottom:20px}
+  .panel :global(h3){font:italic 400 26px/1.15 var(--display);margin:0 0 4px}
+  .panel :global(p){margin:0 0 6px}
+  .hint{color:var(--ink-2);font-style:italic}
+  .h{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+  .books{list-style:none;padding:0;margin:0;font-size:15px;max-height:60vh;overflow:auto}
+  .books li{padding:3px 0;border-bottom:1px solid var(--rule)}
+  .books li.on{background:var(--paper-2)}
+  .bt{font:italic 400 15px var(--text);color:var(--ink);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;min-height:24px}
+  .bt:hover{text-decoration:underline;text-decoration-color:var(--pen)}
+  .ba,.by{color:var(--ink-2)}
+  .books .src{margin-left:6px}
+  @media (max-width:900px){.shelf{grid-template-columns:1fr}.side{position:static}.books{max-height:none}}
+</style>
+<script>
+  const data: any[] = JSON.parse(document.getElementById('books')!.textContent!);
+  const by = new Map(data.map((b) => [b.id, b]));
+  const panel = document.getElementById('panel')!;
+  const esc = (s: string) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const show = (id: string) => {
+    const b = by.get(id);
+    document.querySelectorAll('.hot, .books li').forEach((el) => el.classList.toggle('on', (el as HTMLElement).dataset.id === id));
+    panel.innerHTML = `<h3>${esc(b.title)}</h3>${b.author ? `<p>${esc(b.author)}${b.year ? `, ${b.year}` : ''}</p>` : b.year ? `<p>${b.year}</p>` : ''}${b.conc ? `<p><a href="${b.conc}">Shares vocabulary with the essays: see the concordance</a></p>` : ''}${b.why ? `<p>${esc(b.why)}</p>` : ''}`;
+  };
+  // the photo hotspots are for pointers; the list of buttons beside it is the keyboard and screen-reader route
+  document.querySelectorAll<HTMLElement>('.hot').forEach((h) => {
+    ['mouseenter', 'click'].forEach((ev) => h.addEventListener(ev, () => show(h.dataset.id!)));
+  });
+  document.querySelectorAll<HTMLElement>('button.bt').forEach((b) => {
+    ['mouseenter', 'focus', 'click'].forEach((ev) => b.addEventListener(ev, () => show(b.dataset.id!)));
+  });
+</script>

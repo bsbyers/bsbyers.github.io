@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const [,, url, out, mode='paper', w='1360', h='900'] = process.argv;
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: +w, height: +h } });
+const errs=[]; p.on('console', m => { if (m.type()==='error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(e.message));
+if (mode === 'underlayer') await p.addInitScript(() => localStorage.setItem('bsb-mode','underlayer'));
+await p.goto(url, { waitUntil: 'networkidle' });
+await p.waitForTimeout(1500);
+await p.screenshot({ path: out, fullPage: true });
+console.log('errors:', errs);
+await b.close();

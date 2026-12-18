@@ -1,0 +1,36 @@
+{
+  "name": "bsbyers-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "python3 scripts/run_prebuild.py",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/build_md_twins.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check_links.mjs dist && node scripts/check_jsonld.mjs dist && node scripts/check_copy.mjs dist && html-validate \"dist/**/*.html\"",
+    "test": "playwright test --trace off",
+    "test:importers": "python3 tests/importers/test_importers.py"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/cedarville-cursive": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "@fontsource/im-fell-english-sc": "^5.3.1",
+    "@fontsource/mrs-saint-delafield": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "d3-force": "^3.0.1",
+    "html-validate": "^11.29.0",
+    "topojson-client": "^3.1.0",
+    "turndown": "^7.2.5",
+    "world-atlas": "^2.0.2"
+  }
+}

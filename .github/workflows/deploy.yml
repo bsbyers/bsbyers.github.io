@@ -1,0 +1,51 @@
+# Build and deploy to GitHub Pages on every push to main.
+# One-time setup in the repository: Settings > Pages > Source = "GitHub Actions".
+# This file lives in site/.github while the site sits inside claude-playground; after
+# `git subtree split --prefix site` it lands at the root of bsbyers.github.io, where it runs.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml pillow opentimestamps-client
+      - run: npm ci
+      # Prebuild refreshes derived data; if any network source is down it falls back to the committed JSON.
+      - run: npm run prebuild
+      - run: npm run build
+      - run: node scripts/check_links.mjs dist && node scripts/check_jsonld.mjs dist && node scripts/check_copy.mjs dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

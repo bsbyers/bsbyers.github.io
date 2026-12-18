@@ -1,0 +1,280 @@
+---
+// The essay template (ported from website/sandbox/essay.template.html).
+import Base from '../layouts/Base.astro';
+import writing from '../data/generated/writing.json';
+import stamps from '../data/generated/stamps.json';
+import concordance from '../data/generated/concordance.json';
+import { longDate, dotDate } from '../lib';
+import { SITE, PERSON } from '../config';
+
+interface Props { entry: any; series: any; version: any; isLatestRoute: boolean }
+const { entry, series, version: v, isLatestRoute } = Astro.props;
+const slug = series.slug;
+const total = series.latest;
+const isCurrent = v.v === series.latest;
+const base = `/writing/${slug}/v${v.v}/`;
+const permalink = `${SITE}${base}`;
+const stamp = (stamps as any)[`${base}essay.md`] || { timestamp: 'pending' };
+const conc = ((concordance as any).essays[v.stem]?.matches || []).slice(0, 3);
+const canonMeta = (concordance as any).canon;
+
+// rendered body: drop the dek line and Summary section when they are shown above; localize images
+let html: string = entry.rendered?.html ?? '';
+if (v.dek) html = html.replace(/^\s*<p><em>[\s\S]*?<\/em><\/p>/, '');
+if (v.dialectic?.length) html = html.replace(/<h2 id="summary">Summary<\/h2>[\s\S]*?(?=<h2)/, '');
+// keep the outline valid: an essay that starts its sections at ### is promoted one level
+if (!/<h2[\s>]/.test(html) && /<h3[\s>]/.test(html)) html = html.replace(/<(\/?)h3([\s>])/g, '<$1h2$2').replace(/<(\/?)h4([\s>])/g, '<$1h3$2');
+const images: Record<string, string> = series.images || {};
+const unesc = (s: string) => s.replace(/&amp;/g, '&');
+html = html.replace(/<img([^>]*?)src="([^"]+)"([^>]*?)>/g, (_m: string, a: string, src: string, b: string) => {
+  const local = images[unesc(src)];
+  let attrs = `${a}${b}`.replace(/\s*\/$/, '');
+  if (/alt=""/.test(attrs) || !/alt=/.test(attrs)) attrs = attrs.replace(/alt="[^"]*"/, '') + ' alt="Illustration from the original article"';
+  return local ? `<img${attrs} src="${local}" loading="lazy" decoding="async">` : `<a href="${src}">Image in the original article</a>`;
+});
+html = html.replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" rel="noopener"');
+// margin notes (none by default): [{ after: paragraph index, html, hand?: boolean, r?: '-2deg' }]
+if (v.margin_notes?.length) {
+  let i = -1;
+  html = html.replace(/<\/p>/g, (m: string) => {
+    i++;
+    const notes = v.margin_notes.filter((n: any) => n.after === i);
+    return m + notes.map((n: any) => `<aside class="note${n.hand === false ? ' side' : ''}" style="--r:${n.r || '-2deg'}">${n.html}</aside>`).join('');
+  });
+}
+const allH = (entry.rendered?.metadata?.headings || []) as any[];
+const topDepth = allH.some((h) => h.depth === 2) ? 2 : 3;
+const headings = allH.filter((h: any) => h.depth === topDepth && h.slug !== 'summary');
+const numbered = (v.dialectic?.length ?? 0) > 0;
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const tocLabel = (h: any, i: number) => (numbered && !/^(so what|about this essay|references)/i.test(h.text) ? `${roman[i]}. ${h.text}` : h.text);
+
+const latest = (writing.series as any[]).map((s) => ({ ...s.versions[s.versions.length - 1], slug: s.slug }));
+const idx = latest.findIndex((x) => x.slug === slug);
+const newer = idx > 0 ? latest[idx - 1] : null;
+const older = idx < latest.length - 1 ? latest[idx + 1] : null;
+const titleFull = v.title + (v.subtitle ? `: ${v.subtitle}` : '');
+const copies = [{ venue: v.venue, url: v.original_url, first: true }, ...(v.cross_posts || []).map((c: any) => ({ venue: c.source === 'medium' ? 'Medium' : c.source === 'linkedin' ? 'LinkedIn' : c.source, url: c.url }))];
+const kicker = v.source === 'zurich-institute' ? 'An essay · Zurich Institute' : `An essay · first published on ${v.venue}`;
+const year = v.date.slice(0, 4);
+const citation = `Byers, B. S. (${year}). ${titleFull} (Version ${v.v}). ${v.source === 'zurich-institute' ? 'Zurich Institute. ' : ''}${permalink}`;
+const proofExists = stamp.timestamp === 'submitted' || stamp.timestamp === 'complete';
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: v.title,
+  ...(v.subtitle ? { alternativeHeadline: v.subtitle } : {}),
+  author: { '@type': 'Person', '@id': `${SITE}/#person`, name: PERSON.name, honorificSuffix: 'D.Sc.', sameAs: `https://orcid.org/${PERSON.orcid}` },
+  datePublished: v.date, version: String(v.v), url: permalink, abstract: v.summary, keywords: v.tags, inLanguage: 'en',
+  ...(v.source === 'zurich-institute' ? { publisher: { '@type': 'Organization', name: 'Zurich Institute', url: 'https://www.zurichinstitute.org/' } } : {}),
+  sameAs: copies.map((c) => c.url), wordCount: v.words, license: v.license,
+  encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: `${permalink}essay.md`, sha256: v.sha256 },
+}];
+const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
+---
+<Base
+  title={`${v.title}${total > 1 ? ` · v${v.v}` : ''} · Brandon S. Byers`}
+  description={v.summary}
+  jsonld={jsonld}
+  canonical={permalink}
+  variant="essay"
+  ogType="article"
+  mdPath={`${base}essay.md`}
+  agentLine={`this is version ${v.v} of ${total}. SHA-256 of ${base}essay.md: ${v.sha256}. Cite as: ${citation}`}
+>
+  <meta slot="head" name="md-source" content={`${base}essay.md`}>
+  <Fragment slot="top"><div class="progress" id="prog" aria-hidden="true"></div></Fragment>
+  <div slot="bar" class="bar">
+    <a class="wm" href="/">Brandon S. Byers</a>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/writing/">writing</a> / <a href={`/writing/${slug}/`}>{slug}</a> / <b>v{v.v}</b></nav>
+    <span class="acts"><a class="btn-s" href={`${base}essay.md`} download="essay.md">↓ .md</a><button class="btn-s" id="toggle" type="button" aria-pressed="false" aria-label="Toggle the underlayer">◐</button></span>
+  </div>
+
+  <div class="page">
+    <header class="title">
+      <div class="kicker">{kicker}{!isCurrent && ' · superseded'}</div>
+      <h1 data-original>{v.title}</h1>
+      {v.subtitle && <p class="subt" data-original>{v.subtitle}</p>}
+      <div class="by">Brandon S. Byers, D.Sc.</div>
+      <div class="meta" data-x="sha256 of essay.md">{longDate(v.date)} · version {v.v} of {total} · {v.words.toLocaleString('en-US')} words · {v.minutes} min · sha256 {v.sha256.slice(0, 8)}…{v.sha256.slice(-6)}</div>
+    </header>
+    {!isCurrent && (
+      <p class="notice">This is version {v.v}. It was superseded by <a href={`/writing/${slug}/v${series.latest}/`}>version {series.latest}</a>. It stays online so that citations to it still resolve.</p>
+    )}
+    {v.dek && <p class="dek" data-original>{v.dek}</p>}
+    {v.dialectic?.length > 0 && (
+      <dl class="dialectic" data-original>
+        {v.dialectic.map((d: any) => <div><dt>{d.label}</dt><dd>{d.text}</dd></div>)}
+      </dl>
+    )}
+
+    <aside class="rail" aria-label="Versions and contents">
+      <h2 class="h5">Versions</h2>
+      <ul class="versions">
+        {slug === 'when-scarcity-inverts' && <li>v1 to v3 <small>internal drafts</small></li>}
+        {series.versions.map((x: any) => (
+          <li class:list={[{ cur: x.v === v.v }]}>
+            {x.v === v.v ? <span>v{x.v}</span> : <a href={`/writing/${slug}/v${x.v}/`}>v{x.v}</a>} <small>{dotDate(x.date)} · {status(x)}</small>
+          </li>
+        ))}
+      </ul>
+      {headings.length > 0 && (
+        <>
+          <h2 class="h5">Contents</h2>
+          <nav class="toc" aria-label="Contents">{headings.map((h: any, i: number) => <a href={`#${h.slug}`}>{tocLabel(h, i)}</a>)}</nav>
+        </>
+      )}
+    </aside>
+
+    <article id="art" class:list={[{ numbered }]} data-original set:html={html} />
+
+    <section class="end" aria-label="About this file">
+      <h2 class="h3">Cite this version</h2>
+      <div class="citation">Byers, B. S. ({year}). <em data-original>{titleFull}</em> (Version {v.v}). {v.source === 'zurich-institute' ? 'Zurich Institute. ' : ''}<span class="url">{permalink}</span></div>
+
+      <h2 class="h3">Take it with you</h2>
+      <div class="dl">
+        <a href={`${base}essay.md`} download>essay.md</a>
+        <a href={`${base}essay.txt`} download>essay.txt</a>
+        <a href={`${base}cite.bib`} download>cite.bib</a>
+        <a href={`${base}essay.jsonld`} download>essay.jsonld</a>
+        {proofExists && <a href={`${base}proof.ots`} download>proof.ots</a>}
+      </div>
+
+      <h2 class="h3">Provenance</h2>
+      <dl class="prov">
+        <dt>author</dt><dd>Brandon S. Byers, D.Sc. · orcid <a href={`https://orcid.org/${PERSON.orcid}`}>{PERSON.orcid}</a></dd>
+        <dt>file</dt><dd>{slug}/v{v.v}/essay.md</dd>
+        <dt>sha256</dt><dd>{v.sha256}</dd>
+        <dt>timestamp</dt>
+        {stamp.timestamp === 'complete' && <dd class="ok">OpenTimestamps proof, anchored to Bitcoin</dd>}
+        {stamp.timestamp === 'submitted' && <dd class="ok">OpenTimestamps proof submitted to the public calendars; the Bitcoin attestation is added by a later upgrade</dd>}
+        {stamp.timestamp === 'pending' && <dd class="pend">pending: the timestamp calendars could not be reached at build time</dd>}
+        <dt>signature</dt><dd class="pend">not yet signed · ed25519 · did:web:bsbyers.github.io (key to be published)</dd>
+        <dt>canonical</dt><dd>this page. Copies: {copies.map((c, i) => <>{i > 0 && ', '}<a href={c.url} rel="noopener">{c.venue}</a>{c.first && ' (first published)'}</>)}.</dd>
+        <dt>verify</dt><dd><code>sha256sum essay.md{proofExists && ' && ots verify proof.ots -f essay.md'}</code></dd>
+        <dt>license</dt><dd>{v.license} Quotation with attribution is welcome.</dd>
+      </dl>
+
+      {conc.length > 0 && (
+        <>
+          <h2 class="h3">This essay shares words with</h2>
+          <ul class="concord">
+            {conc.map((m: any) => (
+              <li><a href={`/constellation/#g-${m.canon.split(':')[1]}`}>{canonMeta[m.canon].author.split(' ').slice(-1)[0]}, <em>{canonMeta[m.canon].title}</em></a> <i>{m.shared_terms.slice(0, 3).join(' · ')}</i></li>
+            ))}
+          </ul>
+          <p class="fine">Shared distinctive vocabulary with public-domain texts, computed at build time. <a href="/colophon/#concordance">How</a>.</p>
+        </>
+      )}
+
+      <nav class="pn" aria-label="More writing">
+        {newer ? <a href={`/writing/${newer.slug}/`}>← newer: <span data-original>{newer.title}</span></a> : <span></span>}
+        {older ? <a href={`/writing/${older.slug}/`}>older: <span data-original>{older.title}</span> →</a> : <span></span>}
+      </nav>
+      <div class="sign">Thanks for reading all the way down. B.</div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--pen);width:0;z-index:6}
+  .bar{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 40px;border-bottom:1px solid var(--rule);font:400 12px var(--mono);color:var(--ink-2)}
+  .bar .wm{font:400 16px var(--display-sc);letter-spacing:.1em;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .bar .crumb a{text-decoration:none} .bar .crumb b{color:var(--ink);font-weight:500}
+  .bar .acts{display:flex;gap:10px}
+  .btn-s{font:400 12px var(--mono);background:none;border:1px solid var(--rule);color:var(--ink-2);padding:4px 9px;border-radius:2px;cursor:pointer;text-decoration:none}
+  .btn-s:hover{border-color:var(--ink);color:var(--ink)}
+
+  .page{display:grid;grid-template-columns:220px minmax(0,36rem) 260px;gap:0 56px;justify-content:center;padding:0 40px}
+  .title{grid-column:1/-1;text-align:center;padding:80px 0 30px}
+  .title .kicker{font:400 15px var(--text);font-variant-caps:all-small-caps;letter-spacing:.18em;color:var(--ink-2)}
+  .title h1{font:400 76px/1 var(--display);margin:14px 0 10px}
+  .title .subt{font:italic 400 24px var(--text);color:var(--ink-2);margin:0 0 26px}
+  .title .by{font:400 18px var(--text);font-variant-caps:all-small-caps;letter-spacing:.12em}
+  .title .meta{font:400 12px var(--mono);color:var(--ink-2);margin-top:8px;font-variant-numeric:normal;display:inline-block}
+  .notice{grid-column:1/-1;max-width:40rem;margin:0 auto 10px;text-align:center;font-size:17px;border:1px solid var(--red);padding:10px 16px;color:var(--ink)}
+  .dek{grid-column:1/-1;max-width:40rem;margin:10px auto 0;text-align:center;font:italic 400 21px/1.5 var(--text)}
+  dl.dialectic{grid-column:1/-1;max-width:56rem;margin:56px auto 30px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  dl.dialectic div{padding:16px 18px 18px;border-right:1px solid var(--rule)} dl.dialectic div:last-child{border:none}
+  dl.dialectic dt{font:400 16px var(--display-sc);letter-spacing:.08em;color:var(--pen);margin-bottom:6px}
+  dl.dialectic dd{margin:0;font-size:15.5px;line-height:1.45}
+
+  .rail{grid-column:1;grid-row:span 2;position:sticky;top:70px;align-self:start;padding-top:40px;font-size:15px;max-height:calc(100vh - 80px);overflow:auto}
+  .h5{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+  .versions{list-style:none;margin:0 0 34px;padding:0 0 0 14px;border-left:1px solid var(--ink)}
+  .versions li{position:relative;padding:3px 0;color:var(--ink-2)}
+  .versions li::before{content:"";position:absolute;left:-19px;top:12px;width:8px;height:8px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
+  .versions li.cur{color:var(--ink)} .versions li.cur::before{background:var(--ink)}
+  .versions small{font:400 11px var(--mono)}
+  .toc a{display:block;text-decoration:none;color:var(--ink-2);padding:3px 0;line-height:1.3} .toc a:hover{color:var(--ink)}
+
+  article{grid-column:2;padding-top:40px;hyphens:auto;position:relative;counter-reset:sec}
+  article :global(h2){font:400 31px/1.2 var(--display);margin:46px 0 18px}
+  article.numbered :global(h2:not(#so-what):not(#about-this-essay):not(#references))::before{counter-increment:sec;content:counter(sec, upper-roman) ". ";font-family:var(--display-sc);color:var(--ink-2);font-size:.7em}
+  article :global(h3){font:italic 400 23px/1.25 var(--display);margin:30px 0 12px}
+  article :global(p){margin:0 0 1em;text-align:justify}
+  article :global(h2 + p::first-letter){font-family:var(--display);float:left;font-size:4.3em;line-height:.8;padding:.06em .08em 0 0;color:var(--pen)}
+  article :global(img){display:block;margin:28px auto 8px;max-width:100%;height:auto;filter:sepia(.12) contrast(.97)}
+  article :global(blockquote){margin:24px 0;padding:4px 0 4px 18px;border-left:2px solid var(--rule);color:var(--ink-2);font-size:.95em}
+  article :global(ul),article :global(ol){padding-left:1.3em;margin:0 0 1em}
+  article :global(li){margin:.2em 0}
+  article :global(a){text-decoration-color:var(--rule)}
+  article :global(a:hover){text-decoration-color:var(--pen)}
+  article :global(code){font:400 .8em var(--mono)}
+  article :global(hr){border:0;border-top:1px solid var(--rule);margin:30px 0}
+  article :global(.note){float:right;clear:right;width:240px;margin:0 -300px 10px 0;font:400 21px/1.12 var(--hand);color:var(--pen);transform:rotate(var(--r,-2deg))}
+  article :global(.note.side){font:400 13px/1.45 var(--text);color:var(--ink-2);transform:none;border-left:1px solid var(--rule);padding-left:10px}
+  :global(body.underlayer) article :global(img){filter:grayscale(1) brightness(.85)}
+  :global(body.underlayer) article :global(p){text-align:left;hyphens:manual}
+
+  .end{grid-column:2;margin:70px 0 40px;border-top:1px solid var(--ink);padding-top:22px}
+  .h3{font:400 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:26px 0 10px}
+  .citation{font-size:17px;line-height:1.5;background:var(--paper-2);padding:14px 16px;border-left:2px solid var(--pen);word-break:break-word}
+  .prov{font:400 12.5px/1.7 var(--mono);display:grid;grid-template-columns:110px 1fr;gap:2px 14px;color:var(--ink);font-variant-numeric:normal}
+  .prov dt{color:var(--ink-2)} .prov dd{margin:0;word-break:break-all}
+  .prov .ok{color:var(--ok)} .prov .pend{color:var(--red)}
+  :global(body.underlayer) .prov dt::before{content:"▸ ";color:var(--cyan)}
+  .dl{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+  .dl a{font:400 13px var(--mono);border:1px solid var(--ink);padding:6px 12px;border-radius:2px;text-decoration:none}
+  .dl a:hover{background:var(--ink);color:var(--paper)}
+  .concord{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+  .concord li{font-size:15px;border:1px solid var(--rule);padding:3px 10px;border-radius:20px}
+  .concord a{text-decoration:none}
+  .concord i{color:var(--ink-2);font-size:13px}
+  .fine{font-size:13px;color:var(--ink-2);margin-top:8px}
+  .pn{display:flex;justify-content:space-between;gap:20px;margin-top:40px;font-size:16px}
+  .pn a{text-decoration:none} .pn a:hover{text-decoration:underline}
+  .sign{font:400 30px var(--hand);color:var(--pen);margin-top:28px;transform:rotate(-2deg)}
+  :global(body.underlayer) .title h1{color:var(--pen);font-size:84px;text-shadow:0 0 10px rgba(242,184,75,.35)}
+  :global(body.underlayer) .title h1::before{content:"> ";color:var(--cyan)}
+
+  @media (max-width:1100px){
+    .page{grid-template-columns:minmax(0,36rem)}
+    .rail{display:none}
+    article,.end{grid-column:1}
+    article :global(.note){float:none;width:auto;margin:0 0 1em;transform:none}
+    dl.dialectic{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:700px){
+    .page{padding:0 16px}
+    .bar{padding:10px 16px}
+    .bar .crumb{display:none}
+    .title{padding-top:40px}
+    .title h1{font-size:46px}
+    :global(body.underlayer) .title h1{font-size:52px}
+    dl.dialectic{grid-template-columns:1fr}
+    dl.dialectic div{border-right:none;border-bottom:1px solid var(--rule)}
+    article :global(p){text-align:left}
+    .prov{grid-template-columns:80px 1fr}
+    .pn{flex-direction:column}
+  }
+</style>
+
+<script>
+  const prog = document.getElementById('prog');
+  const art = document.getElementById('art');
+  addEventListener('scroll', () => {
+    if (!prog || !art) return;
+    const a = art.getBoundingClientRect();
+    prog.style.width = Math.min(100, Math.max(0, (-a.top / (a.height - innerHeight)) * 100)) + '%';
+  }, { passive: true });
+</script>

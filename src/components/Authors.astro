@@ -1,0 +1,4 @@
+---
+const { authors, truncated = false } = Astro.props;
+---
+<span class="authors">{authors.map((a: any, i: number) => <>{i > 0 && ', '}{a.me ? <b>{a.name}</b> : a.name}</>)}{truncated && ', et al.'}</span>

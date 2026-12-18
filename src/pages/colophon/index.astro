@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import conc from '../../data/generated/concordance.json';
+import writing from '../../data/generated/writing.json';
+const ex = (writing.series as any[])[0];
+const exv = ex.versions[ex.versions.length - 1];
+---
+<Base title="Colophon · Brandon S. Byers" description="How this site is made: type, tools, provenance, how to verify an essay file, and a note on AI assistance." agentLine="the verification steps here work on every essay.md.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Colophon</h1>
+      <p class="lede">How the site is made, and how to check that a file is the one I published.</p>
+    </header>
+    <div class="prose indent">
+      <h2 id="principle">One record, rendered twice</h2>
+      <p>Every page is generated from data files and Markdown. People get the typeset page; machines get the same facts as plain text: a Markdown twin of every page (add <code>index.md</code> to any address that ends in a slash), <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a>, <a href="/cv.json">/cv.json</a>, an <a href="/feed.xml">RSS feed</a>, and schema.org data in every page.</p>
+
+      <h2 id="type">Type</h2>
+      <p>Paper mode is set in <i>IM Fell English</i>, Igino Marini's digitization of the Fell types bought for Oxford in the 1670s, with <i>EB Garamond</i> for reading, <i>IBM Plex Mono</i> for the machine layer, <i>Cedarville Cursive</i> standing in for my own handwriting until it is digitized, and <i>Mrs Saint Delafield</i> for the signature. The underlayer switches to <i>VT323</i> and <i>IBM Plex Mono</i>. All fonts are served from this site; there are no font requests to anyone else.</p>
+      <p>The ◐ button in the masthead shows the underlayer: the same page, as data. Your choice is remembered on this device.</p>
+
+      <h2 id="tools">Tools</h2>
+      <p>Astro builds the pages from Markdown and JSON. Small Python scripts prepare the data before each build: the publication list, the essay versions and their hashes, the concordance, the music aggregates, the constellation (laid out with d3-force at build time), and the CV. GitHub Actions builds the site and GitHub Pages serves it. There are no trackers, no analytics, and no cookies.</p>
+
+      <h2 id="provenance">Provenance</h2>
+      <p>Each version of each essay is a Markdown file with front matter: author, ORCID, date, version, where it first appeared, license, and the SHA-256 of the body. The build computes the SHA-256 of the whole file exactly as served and prints it on the essay page, in its JSON-LD, and in <code>cv.json</code>.</p>
+      <p>The build also submits each file's hash to the public <a href="https://opentimestamps.org/">OpenTimestamps</a> calendars. The resulting <code>proof.ots</code> shows that the file existed no later than the moment it was stamped; once the calendars commit to Bitcoin, an upgraded proof anchors that moment in the Bitcoin chain. Older versions stay online with their own hashes, so a citation to version 4 still resolves to version 4. The git history of the site is a second, public timestamp trail.</p>
+      <p>Signatures are prepared but not yet active: an Ed25519 key will be published as <code>did:web:bsbyers.github.io</code>, with a detached signature beside each file.</p>
+
+      <h2 id="verify">How to verify a file</h2>
+      <p>Take any essay, for example <a href={`${exv.url}`}><span data-original>{exv.title}</span></a>:</p>
+      <pre class="code">curl -O https://bsbyers.github.io{exv.url}essay.md
+curl -O https://bsbyers.github.io{exv.url}proof.ots
+sha256sum essay.md
+# expect {exv.sha256}
+pip install opentimestamps-client
+ots verify proof.ots -f essay.md</pre>
+      <p>If the hash matches the one on the page, you have the exact file I published. If <code>ots verify</code> reports a Bitcoin block, the file existed by that block's time.</p>
+
+      <h2 id="concordance">The concordance</h2>
+      <p>The "shares words with" chips on each essay, and the outer ring of the <a href="/constellation/">constellation</a>, come from a deliberately simple method that can show its work:</p>
+      <p class="method">{(conc as any).method}</p>
+      <p>The fifteen texts come from Project Gutenberg. Shared vocabulary is a hint of kinship, not a claim of influence.</p>
+
+      <h2 id="ai">A note on AI assistance</h2>
+      <p>This site was built with Claude, an AI model made by Anthropic, working from my data, my published writing, and design decisions I made and approved in a sandbox first. Claude wrote the code and the short interface text; it checked every claim about me against verified sources, and left out what it could not verify. The essays and papers are my own, published here exactly as they first appeared. Where an essay used AI assistance, the essay says so itself.</p>
+
+      <h2 id="contact">Corrections</h2>
+      <p>If something here is wrong, <a href="/work-with-me/#contact">tell me</a>, and I will fix it and note the change.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .method{white-space:pre-line;font-size:16px;background:var(--paper-2);padding:12px 14px;border-left:2px solid var(--pen)}
+</style>

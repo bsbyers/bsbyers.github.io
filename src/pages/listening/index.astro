@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import music from '../../data/generated/music.json';
+import world from '../../data/generated/world.json';
+import { SITE } from '../../config';
+
+const M = music as any;
+const order: string[] = M.order;
+const C = M.clusters;
+// streamgraph: share of each year's additions by cluster, centred (silhouette)
+const W = 1000, H = 340, padL = 24, padR = 24;
+const years = M.river.filter((r: any) => r.total >= 20);
+const x = (i: number) => padL + (i / (years.length - 1)) * (W - padL - padR);
+const layers = order.map(() => [] as [number, number, number][]);
+years.forEach((r: any, i: number) => {
+  let y0 = -0.5;
+  order.forEach((k, li) => { const v = r[k]; layers[li].push([x(i), y0, y0 + v]); y0 += v; });
+});
+const sy = (v: number) => H / 2 + v * (H - 40);
+const smooth = (pts: [number, number][]) => pts.map((p, i) => {
+  if (i === 0) return `M${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+  const q = pts[i - 1], mx = (q[0] + p[0]) / 2;
+  return `C${mx.toFixed(1)},${q[1].toFixed(1)} ${mx.toFixed(1)},${p[1].toFixed(1)} ${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+}).join('');
+const areas = layers.map((L) => {
+  const top = L.map(([px, , y1]) => [px, sy(y1)] as [number, number]);
+  const bot = L.map(([px, y0]) => [px, sy(y0)] as [number, number]).reverse();
+  return smooth(top) + 'L' + smooth(bot).slice(1) + 'Z';
+});
+const labelAt = (li: number) => {
+  let best = 0, bi = 0;
+  layers[li].forEach(([, a, b], i) => { if (b - a > best && i > 0 && i < years.length - 1) { best = b - a; bi = i; } });
+  const [px, a, b] = layers[li][bi];
+  return { x: px, y: sy((a + b) / 2) + 5, show: best > 0.07 };
+};
+// artists
+const A = M.artists as any[];
+const ax = A.map((a) => a.x), ay = A.map((a) => a.y);
+const avb = [Math.min(...ax) - 70, Math.min(...ay) - 30, Math.max(...ax) - Math.min(...ax) + 140, Math.max(...ay) - Math.min(...ay) + 60];
+const pos = new Map(A.map((a) => [a.name, a]));
+const labelled = new Set(A.slice(0, 45).map((a) => a.name));
+const maxW = Math.max(...M.edges.map((e: any) => e.w));
+// atlas
+const proj = (lat: number, lon: number) => [((lon + 180) / 360) * world.width, ((world.top - lat) / (world.top - world.bottom)) * world.height];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Listening: the music behind the work', url: `${SITE}/listening/`,
+  about: order.map((k) => ({ '@type': 'Thing', name: C[k].long })) }];
+---
+<Base title="Listening · Brandon S. Byers" description="The music behind the work, in aggregate: how the taste moved from 2012 to 2026, which artists travel together, and a listening atlas of fifteen travel playlists." jsonld={jsonld} agentLine="aggregates only; each figure has a table version.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Listening</h1>
+      <p class="lede">I keep playlists the way other people keep notebooks: {M.profile.playlists} public ones, {M.profile.tracks.toLocaleString('en-US')} tracks in all. Below is what they add up to, drawn from the public profile. The paper side of this site is scored by classical, jazz and folk; the underlayer, by electronic music.</p>
+    </header>
+
+    <h2 class="sec" id="river"><span class="n">i.</span><span class="t">The yearbook river <small>what I added, year by year</small></span></h2>
+    <figure class="indent fig" data-x="streamgraph · share of additions per year">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="river-t">
+        <title id="river-t">Streamgraph of the share of tracks added each year, by musical cluster, {years[0].year} to {years[years.length - 1].year}. Folk and indie dominate the early years; hip-hop, jazz and electronic grow later. The table below has the numbers.</title>
+        {areas.map((d, i) => <path d={d} class={`c-${order[i]}`} />)}
+        {order.map((k, i) => { const l = labelAt(i); return l.show && <text x={l.x} y={l.y} text-anchor="middle">{C[k].label}</text>; })}
+        {years.map((r: any, i: number) => (i % 2 === 0 || i === years.length - 1) && <text class="yr" x={x(i)} y={H - 2} text-anchor="middle">{r.year}</text>)}
+      </svg>
+      <p class="cap">Each band is one of nine clusters; its height is that cluster's share of the tracks added that year. Years with fewer than twenty additions are left out.</p>
+      <details class="twin-wrap">
+        <summary>The river as a table (percent of tracks added)</summary>
+        <div class="tw"><table class="twin"><thead><tr><th scope="col">year</th><th scope="col">tracks</th>{order.map((k) => <th scope="col">{C[k].label}</th>)}</tr></thead>
+          <tbody>{years.map((r: any) => <tr><td>{r.year}</td><td>{r.total}</td>{order.map((k) => <td>{Math.round(r[k] * 100)}</td>)}</tr>)}</tbody></table></div>
+      </details>
+    </figure>
+
+    <h2 class="sec" id="taste"><span class="n">ii.</span><span class="t">Taste constellation <small>artists that share playlists</small></span></h2>
+    <figure class="indent fig" data-x={`${A.length} artists · ${M.edges.length} edges`}>
+      <svg viewBox={avb.join(' ')} role="img" aria-labelledby="taste-t" class="taste">
+        <title id="taste-t">Network of the {A.length} artists with the most tracks, coloured by cluster and linked when they appear in the same playlists. The table below lists the leading artists in each cluster.</title>
+        <g class="e">{M.edges.map((e: any) => { const a = pos.get(e.a), b = pos.get(e.b); return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke-opacity={(0.08 + 0.5 * e.w / maxW).toFixed(2)} />; })}</g>
+        {A.map((a) => <circle cx={a.x} cy={a.y} r={(2 + Math.sqrt(a.tracks) * 0.9).toFixed(1)} class={`c-${a.cluster}`}><title>{a.name} · {C[a.cluster].label} · {a.tracks} tracks</title></circle>)}
+        {A.filter((a) => labelled.has(a.name)).map((a) => <text x={a.x} y={a.y - 6 - Math.sqrt(a.tracks) * 0.9} text-anchor="middle">{a.name}</text>)}
+      </svg>
+      <ul class="key">{order.map((k) => <li><span class={`sw c-${k}`}></span>{C[k].label} <small>{C[k].pct}%</small></li>)}</ul>
+      <details class="twin-wrap">
+        <summary>The clusters as a table</summary>
+        <div class="tw"><table class="twin"><thead><tr><th scope="col">cluster</th><th scope="col">share of library</th><th scope="col">median release year</th><th scope="col">median tempo</th><th scope="col">most tracks</th></tr></thead>
+          <tbody>{order.map((k) => <tr><td>{C[k].long}</td><td>{C[k].pct}%</td><td>{C[k].median_year}</td><td>{Math.round(C[k].median_bpm)} bpm</td><td>{C[k].top.join(', ')}</td></tr>)}</tbody></table></div>
+      </details>
+    </figure>
+
+    <h2 class="sec" id="atlas"><span class="n">iii.</span><span class="t">Listening atlas <small>fifteen travel playlists</small></span></h2>
+    <div class="indent atlas">
+      <figure class="fig" data-x="equirectangular · Natural Earth 110m">
+        <svg viewBox={`0 0 ${world.width} ${world.height}`} role="img" aria-labelledby="atlas-t">
+          <title id="atlas-t">World map with fifteen places, one per travel or heritage playlist. The list beside the map has the same places.</title>
+          <path d={world.land} class="land" />
+          {M.travel.map((t: any) => { const [px, py] = proj(t.lat, t.lon); return <g class="pin" data-id={t.id}><circle cx={px} cy={py} r="9" class="halo" /><circle cx={px} cy={py} r="4" /></g>; })}
+        </svg>
+      </figure>
+      <div>
+        <ol class="places">
+          {M.travel.map((t: any) => (
+            <li><button type="button" class="place" data-id={t.id} data-name={t.place}><b>{t.place}</b> <span data-original>{t.name}</span> <small>{t.tracks} track{t.tracks === 1 ? '' : 's'}</small></button></li>
+          ))}
+        </ol>
+        <div class="player" id="player" aria-live="polite"><p class="fine">Choose a place to load its playlist from Spotify. Nothing loads until you do.</p></div>
+      </div>
+    </div>
+
+    <h2 class="sec" id="now"><span class="n">iv.</span><span class="t">Now in rotation <small>as of {M.profile.fetched}</small></span></h2>
+    <div class="indent">
+      <ul class="now">{M.now.map((n: string, i: number) => <li style={`--r:${[-1.5, 1, -0.5, 1.8, -1.2][i]}deg`}>{n}</li>)}</ul>
+      <p class="fine">Mostly from the underlayer's side of the shelf.</p>
+    </div>
+
+    <h2 class="sec" id="golden"><span class="n">v.</span><span class="t">Two tracks from the golden record <small>Voyager, 1977</small></span></h2>
+    <div class="indent prose">
+      <p>Two of the 27 pieces on the Voyager golden record are in my library: {M.voyager.map((v: any, i: number) => <>{i > 0 && ', and '}<i>{v.title}</i> ({v.artist}), track {v.record_track}</>)}. The Bach is the same recording that flew.</p>
+      <p><button class="btn" type="button" data-open="voyager">open the golden record</button> <span class="fine">(or type <i>voyager</i> anywhere on the site)</span></p>
+    </div>
+    <p class="indent fine src-note">Source: the public Spotify profile, read on {M.profile.fetched}. Clusters were assigned from playlist names and artist tags; release years come from albums, so remasters can look newer than they are. The raw data stays off this site.</p>
+  </div>
+</Base>
+<style>
+  .fig{margin:0;border-top:1px solid var(--ink);padding-top:16px}
+  .fig svg{width:100%;height:auto;display:block}
+  .cap{font-size:15px;color:var(--ink-2);margin-top:8px}
+  .tw{overflow-x:auto}
+  .fig text{font:400 14px var(--text);fill:var(--paper);pointer-events:none;font-variant-caps:all-small-caps;letter-spacing:.06em}
+  .fig text.yr{fill:var(--ink-2);font:400 12px var(--mono)}
+  .taste text{fill:var(--ink);font:400 11px var(--text);font-variant-caps:normal;letter-spacing:0;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+  .taste line{stroke:var(--ink-2)}
+  .taste circle{stroke:var(--paper);stroke-width:1}
+  path.c-classical,circle.c-classical,.sw.c-classical{fill:#24386b;background:#24386b}
+  path.c-jazz,circle.c-jazz,.sw.c-jazz{fill:#7a5c12;background:#7a5c12}
+  path.c-folk,circle.c-folk,.sw.c-folk{fill:#4f6b3c;background:#4f6b3c}
+  path.c-indie,circle.c-indie,.sw.c-indie{fill:#8a5a3c;background:#8a5a3c}
+  path.c-soul,circle.c-soul,.sw.c-soul{fill:#b23a2a;background:#b23a2a}
+  path.c-hiphop,circle.c-hiphop,.sw.c-hiphop{fill:#3d3a35;background:#3d3a35}
+  path.c-electronic,circle.c-electronic,.sw.c-electronic{fill:#3f6f7a;background:#3f6f7a}
+  path.c-dark,circle.c-dark,.sw.c-dark{fill:#5e466e;background:#5e466e}
+  path.c-world,circle.c-world,.sw.c-world{fill:#a8841f;background:#a8841f}
+  :global(body.underlayer) path.c-classical,:global(body.underlayer) circle.c-classical,:global(body.underlayer) .sw.c-classical{fill:#6d8fd6;background:#6d8fd6}
+  :global(body.underlayer) path.c-hiphop,:global(body.underlayer) circle.c-hiphop,:global(body.underlayer) .sw.c-hiphop{fill:#b9b2a0;background:#b9b2a0}
+  :global(body.underlayer) path.c-electronic,:global(body.underlayer) circle.c-electronic,:global(body.underlayer) .sw.c-electronic{fill:#5ad1e6;background:#5ad1e6}
+  :global(body.underlayer) path.c-dark,:global(body.underlayer) circle.c-dark,:global(body.underlayer) .sw.c-dark{fill:#ff3d7f;background:#ff3d7f}
+  :global(body.underlayer) path.c-world,:global(body.underlayer) circle.c-world,:global(body.underlayer) .sw.c-world{fill:#f2b84b;background:#f2b84b}
+  :global(body.underlayer) .fig text{fill:#0e0f0d}
+  :global(body.underlayer) .taste text{fill:var(--ink);stroke:var(--paper)}
+  .key{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:10px 0 0;font-size:15px}
+  .key small{color:var(--ink-2);font:400 11px var(--mono)}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .atlas{display:grid;grid-template-columns:1.6fr 1fr;gap:30px}
+  .land{fill:var(--paper-2);stroke:var(--rule);stroke-width:.6}
+  .pin circle{fill:var(--pen)} .pin .halo{fill:var(--pen);opacity:.15}
+  .pin.on circle{fill:var(--red)} .pin.on .halo{fill:var(--red);opacity:.3}
+  .places{list-style:none;padding:0;margin:0;columns:1;font-size:15px}
+  .place{all:unset;cursor:pointer;display:block;padding:3px 0;width:100%}
+  .place b{font-weight:500}
+  .place span{color:var(--ink-2);font-style:italic}
+  .place small{font:400 11px var(--mono);color:var(--ink-2)}
+  .place:hover b,.place[aria-pressed="true"] b{color:var(--red)}
+  .place:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+  .player{margin-top:14px;min-height:90px}
+  .player iframe{width:100%;height:152px;border:0;border-radius:10px}
+  .now{display:flex;flex-wrap:wrap;gap:16px;list-style:none;padding:0;margin:0}
+  .now li{font:400 30px var(--hand);color:var(--pen);transform:rotate(var(--r))}
+  :global(body.underlayer) .now li{color:var(--cyan);transform:none}
+  .fine{font-size:14px;color:var(--ink-2)}
+  .src-note{margin-top:50px;max-width:46rem}
+  @media (max-width:900px){.atlas{grid-template-columns:1fr}}
+</style>
+<script>
+  const player = document.getElementById('player')!;
+  const pins = [...document.querySelectorAll<SVGGElement>('.pin')];
+  const places = [...document.querySelectorAll<HTMLButtonElement>('.place')];
+  const choose = (id: string) => {
+    places.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.id === id)));
+    pins.forEach((p) => p.classList.toggle('on', p.dataset.id === id));
+    const name = places.find((p) => p.dataset.id === id)?.dataset.name || '';
+    player.innerHTML = '';
+    const f = document.createElement('iframe');
+    f.src = `https://open.spotify.com/embed/playlist/${id}?theme=0`;
+    f.title = `Spotify playlist: ${name}`;
+    f.allow = 'encrypted-media';
+    f.loading = 'lazy';
+    player.appendChild(f);
+  };
+  places.forEach((p) => { p.setAttribute('aria-pressed', 'false'); p.addEventListener('click', () => choose(p.dataset.id!)); });
+  pins.forEach((p) => p.addEventListener('click', () => choose(p.dataset.id!)));
+</script>

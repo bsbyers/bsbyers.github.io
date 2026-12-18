@@ -1,0 +1,454 @@
+{
+ "series": [
+  {
+   "slug": "when-scarcity-inverts",
+   "title": "When Scarcity Inverts",
+   "latest": 5,
+   "date": "2026-10-21",
+   "first_date": "2026-08-14",
+   "versions": [
+    {
+     "v": 4,
+     "stem": "2026-08-14-when-scarcity-inverts-v4",
+     "date": "2026-08-14",
+     "updated": "2026-08-14",
+     "title": "When Scarcity Inverts",
+     "subtitle": "Property, Agency, and the Post-Scarcity Economy",
+     "summary": "An essay arguing that intellectual property was built for a world of scarce ideas, and that as AI and robotics make production abundant the scarce resource becomes human choice, which calls for a new form of agentic property.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "zurich-institute",
+      "theory",
+      "intellectual-property",
+      "agency",
+      "ai",
+      "post-scarcity"
+     ],
+     "source": "zurich-institute",
+     "venue": "Zurich Institute",
+     "original_url": "https://zurichinstitute.org/writing/when-scarcity-inverts/v4/",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": 5,
+     "margin_notes": [],
+     "words": 6687,
+     "minutes": 29,
+     "sha256": "a76393d65d78f489f0a63db02cdefd2ee00632b7b21432022b79ad507a6d2d44",
+     "sha256_body": "0c8ccbb1da0346f0c6d8f2c1852af139caf84bb2d182d2babc6b8f52ef26c9e8",
+     "url": "/writing/when-scarcity-inverts/v4/",
+     "permalink": "https://bsbyers.github.io/writing/when-scarcity-inverts/v4/",
+     "citekey": "byers2026whenv4"
+    },
+    {
+     "v": 5,
+     "stem": "2026-10-21-when-scarcity-inverts-v5",
+     "date": "2026-10-21",
+     "updated": "2026-10-21",
+     "title": "When Scarcity Inverts",
+     "subtitle": "Intellectual Property, Agency, and the Post-Abundance Economy",
+     "summary": "An essay arguing that as AI and robotics make useful ideas and labor abundant, value shifts from what is produced to the human capacity to choose, and proposing agentic property as a bundle of rights to protect that capacity.",
+     "dek": "Intellectual property was a response to incentivize useful ideas. What happens to intellectual property and to human agency when the scarcity of useful ideas is removed?",
+     "dialectic": [
+      {
+       "label": "Thesis",
+       "text": "Intellectual property emerged as a legal technology for allocating rights over scarce ideas and expressive labor in an economy of material constraint."
+      },
+      {
+       "label": "Antithesis",
+       "text": "AI and robotics collapse the cost of both ideation and physical production toward zero, inverting the scarcity of supply of useful ideas (and labor) to an abundance. The supply of useful ideas is commoditized, and relative scarcity moves to demand, rendering traditional IP economically and socially obsolete."
+      },
+      {
+       "label": "Synthesis",
+       "text": "Market value therefore migrates from the thing produced to the capacity of useful consumption. This suggests a new category, agentic property, which treats the human power of selection and direction as the fundamental scarce resource to be protected and allocated. Agentic property is not ownership of a thing, but a bundle of rights: the right to decide, the right to exclude others from deciding for you, and the right to delegate or transfer that power."
+      },
+      {
+       "label": "So what",
+       "text": "In a post-abundance economy, the scarce thing worth protecting is no longer what humans make, but the power to decide what gets made and consumed. Otherwise, humans risk becoming passengers in a system run by silicon intelligence. This is not a moral judgment against silicon-based intelligence. It is a posit that we must preserve the preferences and agency of carbon-based intelligence."
+      }
+     ],
+     "tags": [
+      "zurich-institute",
+      "theory",
+      "intellectual-property",
+      "agency",
+      "ai",
+      "post-scarcity"
+     ],
+     "source": "zurich-institute",
+     "venue": "Zurich Institute",
+     "original_url": "https://zurichinstitute.org/writing/when-scarcity-inverts/v5/",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 3203,
+     "minutes": 14,
+     "sha256": "dc25f3143945f973e5e7f600c309b898c920b742f62e1c6956daa40f8b4b3819",
+     "sha256_body": "7652d54b01f78baec4b457aafecc172e2bba3b521e6358ef49a68c63499c0f75",
+     "url": "/writing/when-scarcity-inverts/v5/",
+     "permalink": "https://bsbyers.github.io/writing/when-scarcity-inverts/v5/",
+     "citekey": "byers2026whenv5"
+    }
+   ],
+   "images": {
+    "https://zurichinstitute.org/images/wilde-sarony-1882-610.jpg": "/assets/writing/when-scarcity-inverts/d8f01ccc2bf7.webp",
+    "https://zurichinstitute.org/images/wilde-sarony-met-610.jpg": "/assets/writing/when-scarcity-inverts/0451fc7b09c3.webp"
+   }
+  },
+  {
+   "slug": "the-rise-of-the-slopitect",
+   "title": "The rise of the “Slopitect”: AI slop meets architecture and design",
+   "latest": 1,
+   "date": "2025-12-08",
+   "first_date": "2025-12-08",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2025-12-08-the-rise-of-the-slopitect",
+     "date": "2025-12-08",
+     "updated": "2025-12-08",
+     "title": "The rise of the “Slopitect”: AI slop meets architecture and design",
+     "subtitle": "",
+     "summary": "An essay arguing that generative AI tools in architecture will compress the middle of design quality, producing a new archetype called the slopitect alongside the competent generalist and the starchitect.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "design",
+      "ai-slop",
+      "ai",
+      "generative-ai-tools",
+      "architecture"
+     ],
+     "source": "medium",
+     "venue": "Medium",
+     "original_url": "https://medium.com/@bsquared215/the-rise-of-the-slopitect-ai-slop-meets-architecture-and-design-5af538aa849a",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 1203,
+     "minutes": 5,
+     "sha256": "a0039e349350d573355ed1483d6cb2c926dfbc3272386885d2878ebc6b3725a3",
+     "sha256_body": "681ff18770dcb78353c65aff473e7eea77ceb8e6e6fa41ebad27ec58d3b7c88e",
+     "url": "/writing/the-rise-of-the-slopitect/v1/",
+     "permalink": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/",
+     "citekey": "byers2025risev1"
+    }
+   ],
+   "images": {
+    "https://cdn-images-1.medium.com/max/942/1*uesO3YDT6J4T-1XhxlgPpQ.png": "/assets/writing/the-rise-of-the-slopitect/a71028695274.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*rrI8BXhYEzx_b1BcfsN_Vg.png": "/assets/writing/the-rise-of-the-slopitect/9b53c9fcdb1f.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*5V56fBuop1EWWXo5gJvCpQ.png": "/assets/writing/the-rise-of-the-slopitect/ae8457eee390.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*5OTDjkkK7PPn7Z0ypk0DyA.png": "/assets/writing/the-rise-of-the-slopitect/35be499195a0.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*RKcR-Vupt0sG0ZzneObXbg.jpeg": "/assets/writing/the-rise-of-the-slopitect/4b361c913228.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*IBVXxB9X_c_yoeAucaM1oQ.jpeg": "/assets/writing/the-rise-of-the-slopitect/6a7da4b7bc87.webp"
+   }
+  },
+  {
+   "slug": "circular-economy-is-about-mitigating-entropy",
+   "title": "Circular Economy is about Mitigating Entropy",
+   "latest": 1,
+   "date": "2024-05-07",
+   "first_date": "2024-05-07",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2024-05-07-circular-economy-is-about-mitigating-entropy",
+     "date": "2024-05-07",
+     "updated": "2024-05-07",
+     "title": "Circular Economy is about Mitigating Entropy",
+     "subtitle": "",
+     "summary": "An essay framing the circular economy in construction as the mitigation of three kinds of entropy in materials: physical order, embodied energy, and information.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "sustainability",
+      "entropy",
+      "construction",
+      "circulareconomy"
+     ],
+     "source": "medium",
+     "venue": "Medium",
+     "original_url": "https://medium.com/@bsquared215/circular-economy-is-about-mitigating-entropy-d2437185f1ec",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 1551,
+     "minutes": 7,
+     "sha256": "8883a59dd6b1ea83a8b458fa4af2332220962ace1a4991cc43f6869813e660ee",
+     "sha256_body": "fa35352a809257163d95cbb1471f888e894390769a4a2191ee151a24846d583a",
+     "url": "/writing/circular-economy-is-about-mitigating-entropy/v1/",
+     "permalink": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/",
+     "citekey": "byers2024circularv1"
+    }
+   ],
+   "images": {
+    "https://cdn-images-1.medium.com/max/1024/1*O2TZHNe2u291jOosoLajoQ.png": "/assets/writing/circular-economy-is-about-mitigating-entropy/9311be25f9dc.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*TQHCRK-i-bq9ACsjxpTQpw.jpeg": "/assets/writing/circular-economy-is-about-mitigating-entropy/a3c7a9b1b4d8.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*koaeI9DoWW61bJCdNiFNAg.jpeg": "/assets/writing/circular-economy-is-about-mitigating-entropy/ae1e82b16fdf.webp"
+   }
+  },
+  {
+   "slug": "future-of-living-decentralized-sustainability",
+   "title": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
+   "latest": 1,
+   "date": "2024-02-17",
+   "first_date": "2024-02-17",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2024-02-17-future-of-living-decentralized-sustainability",
+     "date": "2024-02-17",
+     "updated": "2024-02-17",
+     "title": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
+     "subtitle": "",
+     "summary": "An essay on how carbon accounting, self-sovereign identity, and peer-to-peer and business-to-business exchange could lead to a decentralized, circular way of living and building.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "circulareconomy",
+      "sustainability",
+      "decentralization",
+      "self-sovereign-identity"
+     ],
+     "source": "medium",
+     "venue": "Medium",
+     "original_url": "https://medium.com/@bsquared215/future-of-living-decentralized-sustainability-p2p-and-b2b-circularity-53ebf477315e",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 1210,
+     "minutes": 5,
+     "sha256": "7ef75fe993fe98dff97a3170db0cbc80da17096c7368eda85b8d30692da7eab8",
+     "sha256_body": "c9ec2c6d1fb67ae0aecc21ed80839ab3e6e9f74978eb3320f7c31141ff580e38",
+     "url": "/writing/future-of-living-decentralized-sustainability/v1/",
+     "permalink": "https://bsbyers.github.io/writing/future-of-living-decentralized-sustainability/v1/",
+     "citekey": "byers2024futurev1"
+    }
+   ],
+   "images": {
+    "https://cdn-images-1.medium.com/max/716/0*cYmo__t2IeQNHaMF": "/assets/writing/future-of-living-decentralized-sustainability/913056a226e7.webp",
+    "https://cdn-images-1.medium.com/max/1024/0*JtGOkbiKJrnONKdH": "/assets/writing/future-of-living-decentralized-sustainability/b557cb3b677a.webp",
+    "https://cdn-images-1.medium.com/max/970/1*S2ocyyVlhZv7u-AuE5de0Q.png": "/assets/writing/future-of-living-decentralized-sustainability/23e785c535a6.webp",
+    "https://cdn-images-1.medium.com/max/1024/0*hieLwfzMuB1nMTHa": "/assets/writing/future-of-living-decentralized-sustainability/322bf014dbb6.webp",
+    "https://cdn-images-1.medium.com/max/618/1*GU3HPZxfNbdnwNWzA9271Q.png": "/assets/writing/future-of-living-decentralized-sustainability/b10eaa59cb46.webp"
+   }
+  },
+  {
+   "slug": "what-if-we-let-our-buildings-become-ubiquitous-computers",
+   "title": "What if we let our buildings become [ubiquitous] computers?",
+   "latest": 1,
+   "date": "2023-01-30",
+   "first_date": "2023-01-30",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2023-01-30-what-if-we-let-our-buildings-become-ubiquitous-computers",
+     "date": "2023-01-30",
+     "updated": "2023-01-30",
+     "title": "What if we let our buildings become [ubiquitous] computers?",
+     "subtitle": "",
+     "summary": "An essay proposing that ubiquitous computing, digital twins, and material passports could bring information down to the level of individual building elements.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "ubiquitous-computing",
+      "construction",
+      "smart-buildings",
+      "circulareconomy"
+     ],
+     "source": "medium",
+     "venue": "Medium",
+     "original_url": "https://medium.com/@bsquared215/what-if-we-let-our-buildings-become-ubiquitous-computers-b0010a524788",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 1092,
+     "minutes": 5,
+     "sha256": "2b4ae0024f725fc5eca6c6abc96ec2ffd9cc0c6e07b2ef431fb868692062bd47",
+     "sha256_body": "1685939b6c7f9e457aeb7a96e351d09891cda7809a714b57489dd4dab54c4c85",
+     "url": "/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/",
+     "permalink": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/",
+     "citekey": "byers2023ifv1"
+    }
+   ],
+   "images": {
+    "https://cdn-images-1.medium.com/max/1024/1*-WRIj3kevCADohNyntlurA.png": "/assets/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/3fb529938c98.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*icqzH2cv8-uFF5T7c64wXw.png": "/assets/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/49b0e93bf7b1.webp",
+    "https://cdn-images-1.medium.com/max/1024/1*fdMB9uhOZt1fQAwUgibrUA.png": "/assets/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/2c5ba5ae9520.webp"
+   }
+  },
+  {
+   "slug": "green-triangle-greenwashing-and-goodharts-law",
+   "title": "Green Triangle, Greenwashing, and Goodhart's Law",
+   "latest": 1,
+   "date": "2022-10-30",
+   "first_date": "2022-10-30",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2022-10-30-green-triangle-greenwashing-and-goodharts-law",
+     "date": "2022-10-30",
+     "updated": "2026-04-10",
+     "title": "Green Triangle, Greenwashing, and Goodhart's Law",
+     "subtitle": "",
+     "summary": "An essay on how sustainability labels and metrics in construction can turn into targets, drawing on Goodhart's law to discuss greenwashing.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "sustainability",
+      "greenwashing",
+      "metrics",
+      "circulareconomy"
+     ],
+     "source": "linkedin",
+     "venue": "LinkedIn",
+     "original_url": "https://www.linkedin.com/pulse/green-triangle-greenwashing-goodharts-law-brandon-byers/",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 1382,
+     "minutes": 6,
+     "sha256": "54bd344cb31729415f8d5a7132d148c8d7c187d655b6048fb61292302e10235f",
+     "sha256_body": "dad8be8e62bd014372e4aa45e3c5b0fc3dac4da5c0cb0ee411e379127009f17c",
+     "url": "/writing/green-triangle-greenwashing-and-goodharts-law/v1/",
+     "permalink": "https://bsbyers.github.io/writing/green-triangle-greenwashing-and-goodharts-law/v1/",
+     "citekey": "byers2022greenv1"
+    }
+   ],
+   "images": {
+    "https://media.licdn.com/dms/image/v2/D4E12AQFq5TlDqcTknQ/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1667166191945?e=2147483647&v=beta&t=_BvJ_70VDAnE87SjhqaFXy9ezplWoDIv6Ga79s-NX5Q": "/assets/writing/green-triangle-greenwashing-and-goodharts-law/addae8030df9.webp",
+    "https://media.licdn.com/dms/image/v2/D4E12AQF3yzLxIoR0Ew/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1666539015562?e=2147483647&v=beta&t=yapAS8EjX_IGhpRNlnFpRpsCc1p53NiwrfHiumIjeAY": "/assets/writing/green-triangle-greenwashing-and-goodharts-law/d1d9ed99b861.webp",
+    "https://media.licdn.com/dms/image/v2/D4E12AQFzTOu2mg25KA/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1667166050926?e=2147483647&v=beta&t=6WuHp-b7TwHmtZjijiD1DlyiyVqGO-vVf7e-cLgikSo": "/assets/writing/green-triangle-greenwashing-and-goodharts-law/a939b75d00f3.webp"
+   }
+  },
+  {
+   "slug": "on-the-aesthetics-of-reuse",
+   "title": "On the Aesthetics of Reuse",
+   "latest": 1,
+   "date": "2022-07-01",
+   "first_date": "2022-07-01",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2022-07-01-on-the-aesthetics-of-reuse",
+     "date": "2022-07-01",
+     "updated": "2026-04-10",
+     "title": "On the Aesthetics of Reuse",
+     "subtitle": "",
+     "summary": "A reflection on whether reuse in architecture has its own aesthetic, proposing that form follows resources and that circularity is a design premise rather than a design language.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "design",
+      "reuse",
+      "aesthetics",
+      "circulareconomy"
+     ],
+     "source": "linkedin",
+     "venue": "LinkedIn",
+     "original_url": "https://www.linkedin.com/pulse/aesthetics-reuse-brandon-byers/",
+     "cross_posts": [
+      {
+       "source": "medium",
+       "url": "https://medium.com/@bsquared215/on-the-aesthetics-of-reuse-c181aaafdfac",
+       "date": "2024-05-07"
+      }
+     ],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 661,
+     "minutes": 3,
+     "sha256": "3b7977ed78c47737d36119cd7660c83e61a3750baa7985e7b6aea29bc9b8744a",
+     "sha256_body": "98fab97346da93095fb11324be37a169294a5012d51c83f75ccf2377c1f7d171",
+     "url": "/writing/on-the-aesthetics-of-reuse/v1/",
+     "permalink": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/",
+     "citekey": "byers2022thev1"
+    }
+   ],
+   "images": {
+    "https://media.licdn.com/dms/image/v2/D4E12AQHYEvln_jnnWg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1656693086735?e=2147483647&v=beta&t=rWzepiilaxmMa2n-tW6BJmMrLgnuS7Sx45zRRZF9Zl4": "/assets/writing/on-the-aesthetics-of-reuse/983e636cf5f0.webp",
+    "https://media.licdn.com/dms/image/v2/D4E12AQEtL_mPM6HZBA/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1656692146337?e=2147483647&v=beta&t=J7l6mFl1_8zhdpkZGW1VwJHzvj0cRe9Ugj4NFaqOnW4": "/assets/writing/on-the-aesthetics-of-reuse/02fef728e85b.webp"
+   }
+  },
+  {
+   "slug": "buckminster-fuller-and-the-circular-economy",
+   "title": "Buckminster Fuller and the Circular Economy",
+   "latest": 1,
+   "date": "2022-01-24",
+   "first_date": "2022-01-24",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2022-01-24-buckminster-fuller-and-the-circular-economy",
+     "date": "2022-01-24",
+     "updated": "2026-04-10",
+     "title": "Buckminster Fuller and the Circular Economy",
+     "subtitle": "",
+     "summary": "A reflection on Jonathan Keats's book about Buckminster Fuller and how Fuller's ideas could take shape in a circular economy for the built environment.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "circulareconomy",
+      "buckminster-fuller",
+      "design",
+      "books"
+     ],
+     "source": "linkedin",
+     "venue": "LinkedIn",
+     "original_url": "https://www.linkedin.com/pulse/buckminster-fuller-circular-economy-brandon-byers/",
+     "cross_posts": [],
+     "license": "© Brandon S. Byers. All rights reserved.",
+     "superseded_by": null,
+     "margin_notes": [],
+     "words": 1793,
+     "minutes": 8,
+     "sha256": "56e091420020b9a34dd68983f5b9f75192aaaefafd5529bc2948c92cfb2bc62c",
+     "sha256_body": "d5fdc99d15a19a07d79431839db44b68aa3736e4b51499295b518784e3e9f552",
+     "url": "/writing/buckminster-fuller-and-the-circular-economy/v1/",
+     "permalink": "https://bsbyers.github.io/writing/buckminster-fuller-and-the-circular-economy/v1/",
+     "citekey": "byers2022buckminsterv1"
+    }
+   ],
+   "images": {
+    "https://media.licdn.com/dms/image/v2/C4E12AQEhGUcZ1eJhdw/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1643046359123?e=2147483647&v=beta&t=trVWedba_dD6W5ZbSEwWCwBPzs5YE03AiY0mmfGn2D0": "/assets/writing/buckminster-fuller-and-the-circular-economy/2d9e09b771a2.webp",
+    "https://media.licdn.com/dms/image/v2/C4E12AQHG6ptcHy2MtA/article-inline_image-shrink_400_744/article-inline_image-shrink_400_744/0/1643046403875?e=2147483647&v=beta&t=mBeQxDppUNYNwyT8sR1C6ivzQyJNE1xZPlsm-kzBADU": "/assets/writing/buckminster-fuller-and-the-circular-economy/8f8236a9a76a.webp",
+    "https://media.licdn.com/dms/image/v2/C4E12AQFj0RD6M0ia8Q/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1643046185207?e=2147483647&v=beta&t=vEJcMSEIkY_6VFoJ2pjrnUSwdF-gMKVpeIDb8kRbQtI": "/assets/writing/buckminster-fuller-and-the-circular-economy/e71bf6a98dc1.webp",
+    "https://media.licdn.com/dms/image/v2/C4E12AQExh4BfQ6M0Dg/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1643045228002?e=2147483647&v=beta&t=vkkoW--KK7WvJeYVcymilTav4YjkTJ8cXc-eY_rj-q4": "/assets/writing/buckminster-fuller-and-the-circular-economy/7edcd8aede4c.webp",
+    "https://media.licdn.com/dms/image/v2/C4E12AQGHeejdSkbzsQ/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1643045093963?e=2147483647&v=beta&t=NlPzX9ebq8Tr5b5lGeSm2ZnwQvRjFOeTW-oE_5m0TqI": "/assets/writing/buckminster-fuller-and-the-circular-economy/da9baaa082fc.webp"
+   }
+  }
+ ],
+ "external": [
+  {
+   "title": "Leveraging tech in maximising construction material reuse",
+   "date": "2024-03-26",
+   "url": "https://theacademic.com/tech-construction-material-reuse/",
+   "venue": "The Academic (research summary; page updated 2024-06-25)",
+   "note": "",
+   "kind": ""
+  },
+  {
+   "title": "Peer review in a pickle: Policy approaches for academic peer review",
+   "date": "2023-08-31",
+   "url": "https://sciencepolicyreview.org/2023/08/mitspr-191618004004/",
+   "venue": "MIT Science Policy Review, Volume IV (Aug 2023), Science Enterprise",
+   "note": "",
+   "kind": ""
+  },
+  {
+   "title": "Beyond recycling: Why reuse is vital for resilience and regeneration",
+   "date": "2023-06-07",
+   "url": "https://www.holcimfoundation.org/media/articles/sounding-board-zurich-byers",
+   "venue": "Holcim Foundation, first Sounding Board talk, Zurich (write-up about his talk)",
+   "note": "As of 2026-12-17 the URL redirects to the Holcim news listing; a Wayback Machine snapshot exists (2026-08-10) but this environment could not fetch it. Date from search index; confirm.",
+   "kind": ""
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+---
+// /writing/<slug>/ always shows the latest version.
+import { getCollection } from 'astro:content';
+import EssayPage from '../../../components/EssayPage.astro';
+import writing from '../../../data/generated/writing.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writing');
+  return (writing.series as any[]).map((series) => {
+    const version = series.versions[series.versions.length - 1];
+    const entry = entries.find((e) => e.id === version.stem || e.filePath?.endsWith(`${version.stem}.md`));
+    return { params: { slug: series.slug }, props: { entry, series, version } };
+  });
+}
+const { entry, series, version } = Astro.props;
+---
+<EssayPage entry={entry} series={series} version={version} isLatestRoute={true} />

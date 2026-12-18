@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import talks from '../../data/generated/talks.json';
+import { SITE } from '../../config';
+import { longDate } from '../../lib';
+
+const T = talks as any[];
+const videos = T.filter((t) => t.kind === 'video');
+const groups = [
+  { id: 'talks', title: 'Talks', sub: 'invited and conference', items: T.filter((t) => t.kind === 'talk') },
+  { id: 'exhibition', title: 'Exhibition', sub: 'Venice, 2025', items: T.filter((t) => t.kind === 'exhibition') },
+  { id: 'podcasts', title: 'Podcasts', sub: 'as the interviewer', items: T.filter((t) => t.kind === 'podcast') },
+  { id: 'press', title: 'Press', sub: 'features and profiles', items: T.filter((t) => t.kind === 'press') },
+  { id: 'projects', title: 'Projects & code', sub: 'research builds', items: T.filter((t) => t.kind === 'project' || t.kind === 'code') },
+];
+const jsonld = [
+  ...videos.map((v) => ({
+    '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.description,
+    thumbnailUrl: `${SITE}${v.thumb}`, uploadDate: v.date, embedUrl: v.embed_url, contentUrl: v.url,
+    ...(v.duration === 'about 10 min' ? { duration: 'PT10M' } : {}), creator: { '@id': `${SITE}/#person` },
+  })),
+  ...T.filter((t) => t.kind === 'exhibition').map((e) => ({
+    '@context': 'https://schema.org', '@type': 'ExhibitionEvent', name: e.title, startDate: '2025-05-10', endDate: '2025-11-23',
+    location: { '@type': 'Place', name: 'Arsenale, La Biennale di Venezia', address: 'Venice, Italy' }, url: e.url,
+    contributor: { '@id': `${SITE}/#person` }, description: e.description,
+  })),
+  ...T.filter((t) => t.kind === 'podcast').map((p) => ({
+    '@context': 'https://schema.org', '@type': 'PodcastEpisode', name: p.title, url: p.url, datePublished: p.date,
+    partOfSeries: { '@type': 'PodcastSeries', name: 'Library of Reuse' }, description: p.description,
+  })),
+];
+const when = (d: string | null) => (d ? longDate(d) : 'undated');
+---
+<Base title="Talks · Brandon S. Byers" description="Recorded talks, conference presentations, press, podcasts and the 2025 Venice Architecture Biennale exhibition, verified items only." jsonld={jsonld} agentLine="only verified items are listed here; videos load from youtube-nocookie.com only after a click.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Talks</h1>
+      <p class="lede">Recorded talks first, then the rest of the public record: conference talks, an exhibition, podcasts I hosted, and press. Every item here is checked against a public source.</p>
+    </header>
+
+    <h2 class="sec" id="video"><span class="n">i.</span><span class="t">Recorded <small>click to play</small></span></h2>
+    <div class="videos indent">
+      {videos.map((v) => (
+        <figure class="video" data-x="schema:VideoObject">
+          <div class="frame">
+            <button type="button" class="play" data-embed={`${v.embed_url}?autoplay=1`} data-title={v.title} aria-label={`Play video: ${v.title}`}>
+              <img src={v.thumb} alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="pi" aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <figcaption>
+            <span class="d">{when(v.date)}{v.duration ? ` · ${v.duration}` : ''}</span>
+            <b>{v.title}</b>
+            <span class="v">{v.venue}</span>
+            <span class="desc">{v.description}</span>
+            <a href={v.url}>Watch on YouTube</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="indent fine">The player loads from youtube-nocookie.com only after you press play.</p>
+
+    {groups.map((g, gi) => (
+      <>
+        <h2 class="sec" id={g.id}><span class="n">{['ii.', 'iii.', 'iv.', 'v.', 'vi.'][gi]}</span><span class="t">{g.title} <small>{g.sub}</small></span></h2>
+        <ol class="tl indent">
+          {g.items.map((t: any) => (
+            <li>
+              <span class="d">{when(t.date)}</span>
+              <div>
+                <h3><a href={t.url}>{t.title}</a></h3>
+                <p class="v">{t.venue}</p>
+                <p class="desc">{t.description}</p>
+                {t.kind === 'podcast' && <p class="note">I am the interviewer on this episode, not the guest.</p>}
+                {t.kind === 'exhibition' && <p class="note">The Biennale lists me as a contributor to the CEA lab's installation.</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </>
+    ))}
+  </div>
+</Base>
+<style>
+  .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--ink);padding-top:20px}
+  .video{margin:0}
+  .frame{position:relative;aspect-ratio:16/9;background:var(--paper-2);overflow:hidden}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .play{all:unset;cursor:pointer;display:block;position:absolute;inset:0}
+  .play img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(.95);transition:filter .3s}
+  .play:hover img,.play:focus-visible img{filter:none}
+  .play:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+  .pi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  figcaption{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:16px}
+  figcaption b{font-weight:500;font-size:18px;line-height:1.25}
+  .d{font:400 12px var(--mono);color:var(--ink-2);font-variant-numeric:normal}
+  .v{color:var(--ink-2);font-style:italic;margin:0;font-size:15px}
+  .desc{font-size:16px;margin:4px 0}
+  .fine{font-size:14px;color:var(--ink-2)}
+  .tl{list-style:none;margin:0;padding:0 0 0 34px;border-left:1px solid var(--ink);margin-left:104px}
+  .tl li{position:relative;display:grid;grid-template-columns:1fr;padding:0 0 26px}
+  .tl li::before{content:"";position:absolute;left:-40px;top:9px;width:11px;height:11px;border:1px solid var(--ink);border-radius:50%;background:var(--paper)}
+  .tl .d{position:absolute;left:-180px;width:130px;text-align:right;top:4px}
+  .tl h3{font:400 22px/1.2 var(--text);margin:0 0 2px}
+  .tl h3 a{text-decoration-color:var(--rule)}
+  .tl .desc{max-width:44rem;margin:4px 0 0}
+  .note{font:400 20px var(--hand);color:var(--pen);margin:6px 0 0;transform:rotate(-1deg);transform-origin:left}
+  :global(body.underlayer) .note{color:var(--cyan);font-size:22px;transform:none}
+  :global(body.underlayer) .tl h3{font-size:17px}
+  @media (max-width:900px){
+    .videos{grid-template-columns:1fr}
+    .tl{margin-left:6px;padding-left:22px}
+    .tl li::before{left:-28px}
+    .tl .d{position:static;text-align:left;width:auto;margin-bottom:2px}
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.play').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = b.dataset.embed!;
+    f.title = b.dataset.title!;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+    f.focus();
+  }));
+</script>

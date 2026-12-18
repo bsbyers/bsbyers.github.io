@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { FACTS, LETTER_PLAYLIST } from '../../data/facts';
+---
+<Base title="Margins · Brandon S. Byers" description="The rest of the person: a few facts, one belief, and the music for writing letters." agentLine="these are the only personal facts the site states.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Margins</h1>
+      <p class="lede">The notes in the margin: a few facts, one belief, and a habit.</p>
+    </header>
+    <div class="margins indent">
+      {FACTS.map((f) => <div class="card" style={`--r:${f.r}`}>{f.text}<small>{f.tag}</small></div>)}
+    </div>
+    <h2 class="sec" id="letters"><span class="n">i.</span><span class="t">Letter writing music <small>a playlist</small></span></h2>
+    <div class="indent prose">
+      <p>I still write letters by hand. This is what plays while I do: Glass, Richter, Satie, Jóhann Jóhannsson, and a little Aphex Twin.</p>
+      <p><a class="btn" href={LETTER_PLAYLIST}>Letter writing music, on Spotify</a></p>
+      <p class="hand">If you would like a letter, send me yours first.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .margins{display:flex;flex-wrap:wrap;gap:26px;padding-top:30px}
+  .margins :global(.card){width:250px}
+  .hand{font:400 24px var(--hand);color:var(--pen);transform:rotate(-1.5deg);transform-origin:left;margin-top:20px}
+  :global(body.underlayer) .hand{color:var(--cyan);transform:none}
+</style>

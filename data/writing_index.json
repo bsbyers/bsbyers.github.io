@@ -1,0 +1,276 @@
+[
+ {
+  "title": "Two Words Crossed the Atlantic (outline)",
+  "date": "2026-12-16",
+  "source": "claude-playground",
+  "url": null,
+  "local_path": "content/drafts/2026-12-16-two-words-crossed-the-atlantic-outline.md",
+  "status": "draft",
+  "word_count": 1182,
+  "tags": [
+   "agency",
+   "sovereignty",
+   "ai",
+   "language",
+   "zurich-institute"
+  ],
+  "note": "Outline round 10; working titles also include \"The Agent Has No Agency\" and \"High Agency, Agentic AI\"."
+ },
+ {
+  "title": "The semantics of agency: findings (research companion)",
+  "date": "2026-12-16",
+  "source": "claude-playground",
+  "url": null,
+  "local_path": "content/drafts/2026-12-16-two-words-crossed-the-atlantic-findings.md",
+  "status": "draft",
+  "word_count": 11676,
+  "tags": [
+   "agency",
+   "sovereignty",
+   "ai",
+   "language",
+   "research-notes"
+  ],
+  "note": "Research notes; references figures and CSVs that live only on the branch."
+ },
+ {
+  "title": "From relay to handshake (outline)",
+  "date": "2026-11-30",
+  "source": "claude-playground",
+  "url": null,
+  "local_path": "content/drafts/2026-11-30-from-relay-to-handshake-outline.md",
+  "status": "draft",
+  "word_count": 1161,
+  "tags": [
+   "construction",
+   "ai-agents",
+   "preconstruction",
+   "productivity",
+   "guest-post"
+  ],
+  "note": "Planned as a LinkedIn guest post for Belidor; title options include \"Scope as a handshake\"."
+ },
+ {
+  "title": "From relay to handshake: findings (research companion)",
+  "date": "2026-11-30",
+  "source": "claude-playground",
+  "url": null,
+  "local_path": "content/drafts/2026-11-30-from-relay-to-handshake-findings.md",
+  "status": "draft",
+  "word_count": 1794,
+  "tags": [
+   "construction",
+   "ai-agents",
+   "research-notes"
+  ],
+  "note": "Research notes; references stats.csv and charts that live only on the branch."
+ },
+ {
+  "title": "When Scarcity Inverts",
+  "date": "2026-10-21",
+  "source": "zurich-institute",
+  "url": "https://zurichinstitute.org/writing/when-scarcity-inverts/v5/",
+  "local_path": "content/writing/2026-10-21-when-scarcity-inverts-v5.md",
+  "status": "published",
+  "word_count": 3090,
+  "tags": [
+   "zurich-institute",
+   "theory",
+   "intellectual-property",
+   "agency",
+   "ai",
+   "post-scarcity"
+  ],
+  "version": 5,
+  "note": "latest version; live at https://zurichinstitute.org/writing/when-scarcity-inverts/ and labeled \"Working draft\" on the site"
+ },
+ {
+  "title": "When Scarcity Inverts",
+  "date": "2026-08-14",
+  "source": "zurich-institute",
+  "url": "https://zurichinstitute.org/writing/when-scarcity-inverts/v4/",
+  "local_path": "content/writing/2026-08-14-when-scarcity-inverts-v4.md",
+  "status": "published",
+  "word_count": 6650,
+  "tags": [
+   "zurich-institute",
+   "theory",
+   "intellectual-property",
+   "agency",
+   "ai",
+   "post-scarcity"
+  ],
+  "version": 4,
+  "note": "superseded by v5; hidden on site (queued to return at https://zurichinstitute.org/writing/when-scarcity-inverts/v4/)"
+ },
+ {
+  "title": "The rise of the “Slopitect”: AI slop meets architecture and design",
+  "date": "2025-12-08",
+  "source": "medium",
+  "url": "https://medium.com/@bsquared215/the-rise-of-the-slopitect-ai-slop-meets-architecture-and-design-5af538aa849a",
+  "local_path": "content/writing/2025-12-08-the-rise-of-the-slopitect.md",
+  "status": "published",
+  "word_count": 1202,
+  "tags": [
+   "design",
+   "ai-slop",
+   "ai",
+   "generative-ai-tools",
+   "architecture"
+  ]
+ },
+ {
+  "title": "Circular Economy is about Mitigating Entropy",
+  "date": "2024-05-07",
+  "source": "medium",
+  "url": "https://medium.com/@bsquared215/circular-economy-is-about-mitigating-entropy-d2437185f1ec",
+  "local_path": "content/writing/2024-05-07-circular-economy-is-about-mitigating-entropy.md",
+  "status": "published",
+  "word_count": 1538,
+  "tags": [
+   "sustainability",
+   "entropy",
+   "construction",
+   "circulareconomy"
+  ]
+ },
+ {
+  "title": "Leveraging tech in maximising construction material reuse",
+  "date": "2024-03-26",
+  "source": "the-academic",
+  "url": "https://theacademic.com/tech-construction-material-reuse/",
+  "local_path": null,
+  "status": "external",
+  "word_count": null,
+  "tags": [
+   "circulareconomy",
+   "reuse",
+   "construction",
+   "digital-tools"
+  ],
+  "venue": "The Academic (research summary; page updated 2024-06-25)",
+  "summary": "A plain-language summary of his review of technologies that close the information gap for reusing building materials. It explains why reuse beats energy-intensive recycling and why non-standard materials, logistics and liability make reuse hard. It describes what material information is needed and which digital tools can capture it.",
+  "related_paper": "Byers, Raghu, Olumo, De Wolf & Haas (2024), Sustainable Production and Consumption 45:177-191, doi:10.1016/j.spc.2023.12.017"
+ },
+ {
+  "title": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
+  "date": "2024-02-17",
+  "source": "medium",
+  "url": "https://medium.com/@bsquared215/future-of-living-decentralized-sustainability-p2p-and-b2b-circularity-53ebf477315e",
+  "local_path": "content/writing/2024-02-17-future-of-living-decentralized-sustainability.md",
+  "status": "published",
+  "word_count": 1204,
+  "tags": [
+   "circulareconomy",
+   "sustainability",
+   "decentralization",
+   "self-sovereign-identity"
+  ]
+ },
+ {
+  "title": "Peer review in a pickle: Policy approaches for academic peer review",
+  "date": "2023-08-31",
+  "source": "mit-science-policy-review",
+  "url": "https://sciencepolicyreview.org/2023/08/mitspr-191618004004/",
+  "local_path": null,
+  "status": "external",
+  "word_count": null,
+  "tags": [
+   "peer-review",
+   "science-policy",
+   "academia"
+  ],
+  "coauthors": [
+   "Thomas R. Dougherty",
+   "Uzuki Horo"
+  ],
+  "doi": "10.38105/spr.dx30fr4j7c",
+  "venue": "MIT Science Policy Review, Volume IV (Aug 2023), Science Enterprise",
+  "summary": "A review of the history of academic peer review, the pressures that modern science places on it, and policy and market responses such as paid review, open review, standardization, and tooling. The authors note that academics typically have no formal mandate to review and often cite lack of time. They argue that changing incentives could improve review quality and reduce bottlenecks."
+ },
+ {
+  "title": "Beyond recycling: Why reuse is vital for resilience and regeneration",
+  "date": "2023-06-07",
+  "source": "holcim-foundation",
+  "url": "https://www.holcimfoundation.org/media/articles/sounding-board-zurich-byers",
+  "local_path": null,
+  "status": "external",
+  "word_count": null,
+  "tags": [
+   "reuse",
+   "resilience",
+   "talk",
+   "material-passports"
+  ],
+  "venue": "Holcim Foundation, first Sounding Board talk, Zurich (write-up about his talk)",
+  "summary": "A Holcim Foundation write-up of his Sounding Board talk in Zurich on reuse over recycling. He shows how a digital inventory of existing buildings before demolition, built partly by crowdsourcing data, can enable reuse of building elements. He also presents reuse as a strategy for post-disaster resilience supported by local participation and open data.",
+  "note": "As of 2026-12-17 the URL redirects to the Holcim news listing; a Wayback Machine snapshot exists (2026-08-10) but this environment could not fetch it. Date from search index; confirm."
+ },
+ {
+  "title": "What if we let our buildings become [ubiquitous] computers?",
+  "date": "2023-01-30",
+  "source": "medium",
+  "url": "https://medium.com/@bsquared215/what-if-we-let-our-buildings-become-ubiquitous-computers-b0010a524788",
+  "local_path": "content/writing/2023-01-30-what-if-we-let-our-buildings-become-ubiquitous-computers.md",
+  "status": "published",
+  "word_count": 1091,
+  "tags": [
+   "ubiquitous-computing",
+   "construction",
+   "smart-buildings",
+   "circulareconomy"
+  ]
+ },
+ {
+  "title": "Green Triangle, Greenwashing, and Goodhart's Law",
+  "date": "2022-10-30",
+  "source": "linkedin",
+  "url": "https://www.linkedin.com/pulse/green-triangle-greenwashing-goodharts-law-brandon-byers/",
+  "local_path": "content/writing/2022-10-30-green-triangle-greenwashing-and-goodharts-law.md",
+  "status": "published",
+  "word_count": 1375,
+  "tags": [
+   "sustainability",
+   "greenwashing",
+   "metrics",
+   "circulareconomy"
+  ]
+ },
+ {
+  "title": "On the Aesthetics of Reuse",
+  "date": "2022-07-01",
+  "source": "linkedin",
+  "url": "https://www.linkedin.com/pulse/aesthetics-reuse-brandon-byers/",
+  "local_path": "content/writing/2022-07-01-on-the-aesthetics-of-reuse.md",
+  "status": "published",
+  "word_count": 660,
+  "tags": [
+   "design",
+   "reuse",
+   "aesthetics",
+   "circulareconomy"
+  ],
+  "cross_posts": [
+   {
+    "source": "medium",
+    "url": "https://medium.com/@bsquared215/on-the-aesthetics-of-reuse-c181aaafdfac",
+    "date": "2024-05-07"
+   }
+  ]
+ },
+ {
+  "title": "Buckminster Fuller and the Circular Economy",
+  "date": "2022-01-24",
+  "source": "linkedin",
+  "url": "https://www.linkedin.com/pulse/buckminster-fuller-circular-economy-brandon-byers/",
+  "local_path": "content/writing/2022-01-24-buckminster-fuller-and-the-circular-economy.md",
+  "status": "published",
+  "word_count": 1765,
+  "tags": [
+   "circulareconomy",
+   "buckminster-fuller",
+   "design",
+   "books"
+  ]
+ }
+]

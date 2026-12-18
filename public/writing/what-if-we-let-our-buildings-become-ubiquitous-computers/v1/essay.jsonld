@@ -1,0 +1,32 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "What if we let our buildings become [ubiquitous] computers?",
+ "author": {
+  "@type": "Person",
+  "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
+  "sameAs": "https://orcid.org/0000-0002-8622-8529"
+ },
+ "datePublished": "2023-01-30",
+ "version": "1",
+ "url": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/",
+ "abstract": "An essay proposing that ubiquitous computing, digital twins, and material passports could bring information down to the level of individual building elements.",
+ "keywords": [
+  "ubiquitous-computing",
+  "construction",
+  "smart-buildings",
+  "circulareconomy"
+ ],
+ "license": "© Brandon S. Byers. All rights reserved.",
+ "inLanguage": "en",
+ "sameAs": [
+  "https://medium.com/@bsquared215/what-if-we-let-our-buildings-become-ubiquitous-computers-b0010a524788"
+ ],
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "text/markdown",
+  "contentUrl": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/essay.md",
+  "sha256": "2b4ae0024f725fc5eca6c6abc96ec2ffd9cc0c6e07b2ef431fb868692062bd47"
+ }
+}

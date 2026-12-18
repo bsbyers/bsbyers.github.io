@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Harmonograph from '../components/Harmonograph.astro';
+---
+<Base title="Not found · Brandon S. Byers" noindex mdPath="/404.md" agentLine="this address does not exist; /llms.txt lists the ones that do.">
+  <div class="wrap nf">
+    <header class="pagehead">
+      <h1>Ceci n'est pas une page.</h1>
+      <p class="lede">Whatever was here has gone the way of all entropy. <a href="/">Return home</a>, or try <a href="/writing/">the writing</a>.</p>
+    </header>
+    <div class="corner"><Harmonograph small /></div>
+  </div>
+</Base>
+<style>
+  .nf{position:relative;min-height:60vh}
+  .corner{position:absolute;right:40px;bottom:0;opacity:.85}
+  @media (max-width:700px){.corner{position:static;margin-top:30px}}
+</style>

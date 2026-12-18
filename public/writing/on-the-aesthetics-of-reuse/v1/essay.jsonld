@@ -1,0 +1,33 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "On the Aesthetics of Reuse",
+ "author": {
+  "@type": "Person",
+  "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
+  "sameAs": "https://orcid.org/0000-0002-8622-8529"
+ },
+ "datePublished": "2022-07-01",
+ "version": "1",
+ "url": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/",
+ "abstract": "A reflection on whether reuse in architecture has its own aesthetic, proposing that form follows resources and that circularity is a design premise rather than a design language.",
+ "keywords": [
+  "design",
+  "reuse",
+  "aesthetics",
+  "circulareconomy"
+ ],
+ "license": "© Brandon S. Byers. All rights reserved.",
+ "inLanguage": "en",
+ "sameAs": [
+  "https://www.linkedin.com/pulse/aesthetics-reuse-brandon-byers/",
+  "https://medium.com/@bsquared215/on-the-aesthetics-of-reuse-c181aaafdfac"
+ ],
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "text/markdown",
+  "contentUrl": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/essay.md",
+  "sha256": "3b7977ed78c47737d36119cd7660c83e61a3750baa7985e7b6aea29bc9b8744a"
+ }
+}

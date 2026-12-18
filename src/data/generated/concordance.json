@@ -1,0 +1,803 @@
+{
+ "method": "Method (deliberately simple and explainable, so the site can show its work):\n  1. Tokenize essays and fifteen Project Gutenberg texts: lowercase, drop stopwords, crude stemming.\n     Proper nouns and names are dropped (words capitalized mid-sentence most of the time, plus a stoplist).\n     Gutenberg front matter and editors' introductions are skipped (text starts at the first CHAPTER or BOOK heading).\n  2. TF-IDF over the combined corpus; each essay and each canon text is one document.\n  3. For every essay and canon pair: cosine similarity over shared terms, where a shared term must occur\n     at least 3 times in both documents. The terms that carry the most weight in both are what the page shows.\n  4. For each of the top 3 pairs, the canon sentence that best matches those terms (a pull quote).",
+ "min_count": 3,
+ "canon": {
+  "gutenberg:7370": {
+   "title": "Second Treatise of Government",
+   "author": "John Locke",
+   "gutenberg": 7370
+  },
+  "gutenberg:205": {
+   "title": "Walden",
+   "author": "Henry David Thoreau",
+   "gutenberg": 205
+  },
+  "gutenberg:1497": {
+   "title": "The Republic",
+   "author": "Plato",
+   "gutenberg": 1497
+  },
+  "gutenberg:1232": {
+   "title": "The Prince",
+   "author": "Niccolò Machiavelli",
+   "gutenberg": 1232
+  },
+  "gutenberg:3296": {
+   "title": "Confessions",
+   "author": "Augustine",
+   "gutenberg": 3296
+  },
+  "gutenberg:2680": {
+   "title": "Meditations",
+   "author": "Marcus Aurelius",
+   "gutenberg": 2680
+  },
+  "gutenberg:3300": {
+   "title": "The Wealth of Nations",
+   "author": "Adam Smith",
+   "gutenberg": 3300
+  },
+  "gutenberg:34901": {
+   "title": "On Liberty",
+   "author": "John Stuart Mill",
+   "gutenberg": 34901
+  },
+  "gutenberg:46333": {
+   "title": "The Social Contract",
+   "author": "Jean-Jacques Rousseau",
+   "gutenberg": 46333
+  },
+  "gutenberg:147": {
+   "title": "Common Sense",
+   "author": "Thomas Paine",
+   "gutenberg": 147
+  },
+  "gutenberg:20239": {
+   "title": "The Ten Books on Architecture",
+   "author": "Vitruvius",
+   "gutenberg": 20239
+  },
+  "gutenberg:1228": {
+   "title": "On the Origin of Species",
+   "author": "Charles Darwin",
+   "gutenberg": 1228
+  },
+  "gutenberg:4363": {
+   "title": "Beyond Good and Evil",
+   "author": "Friedrich Nietzsche",
+   "gutenberg": 4363
+  },
+  "gutenberg:5827": {
+   "title": "The Problems of Philosophy",
+   "author": "Bertrand Russell",
+   "gutenberg": 5827
+  },
+  "gutenberg:20203": {
+   "title": "Autobiography",
+   "author": "Benjamin Franklin",
+   "gutenberg": 20203
+  }
+ },
+ "essays": {
+  "2022-01-24-buckminster-fuller-and-the-circular-economy": {
+   "title": "Buckminster Fuller and the Circular Economy",
+   "matches": [
+    {
+     "canon": "gutenberg:34901",
+     "cosine": 0.0159,
+     "shared_stems": [
+      "thinker",
+      "comprehensive",
+      "society",
+      "human",
+      "interest",
+      "develop",
+      "think",
+      "view"
+     ],
+     "shared_terms": [
+      "thinker",
+      "comprehensive",
+      "society",
+      "human",
+      "interested",
+      "development",
+      "thinking",
+      "view"
+     ],
+     "canon_sentence": "A time, however, came, in the progress of human affairs, when men ceased to think it a necessity of nature that their governors should be an independent power, opposed in interest to themselves."
+    },
+    {
+     "canon": "gutenberg:4363",
+     "cosine": 0.014,
+     "shared_stems": [
+      "thinker",
+      "comprehensive",
+      "problem",
+      "view",
+      "learn",
+      "develop",
+      "think",
+      "science"
+     ],
+     "shared_terms": [
+      "thinker",
+      "comprehensive",
+      "problems",
+      "view",
+      "learn",
+      "development",
+      "thinking",
+      "science"
+     ],
+     "canon_sentence": "In each cardinal problem there speaks an unchangeable \"I am this\"; a thinker cannot learn anew about man and woman, for instance, but can only learn fully--he can only follow to the end what is \"fixed\" about them in himself."
+    },
+    {
+     "canon": "gutenberg:46333",
+     "cosine": 0.0126,
+     "shared_stems": [
+      "society",
+      "human",
+      "resourc",
+      "interest",
+      "thinker",
+      "resource",
+      "economy",
+      "view"
+     ],
+     "shared_terms": [
+      "society",
+      "human",
+      "resources",
+      "interested",
+      "thinker",
+      "resource",
+      "economy",
+      "view"
+     ],
+     "canon_sentence": "The common element in these different interests is what forms the social tie; and, were there no point of agreement between them all, no society could exist."
+    }
+   ]
+  },
+  "2022-07-01-on-the-aesthetics-of-reuse": {
+   "title": "On the Aesthetics of Reuse",
+   "matches": [
+    {
+     "canon": "gutenberg:20239",
+     "cosine": 0.0088,
+     "shared_stems": [
+      "circular",
+      "architecture",
+      "form",
+      "follow",
+      "build",
+      "design",
+      "material",
+      "built"
+     ],
+     "shared_terms": [
+      "circular",
+      "architecture",
+      "form",
+      "follows",
+      "building",
+      "design",
+      "materials",
+      "built"
+     ],
+     "canon_sentence": "Hence, the architects of the time designed for public buildings statues of these women, placed so as to carry a load, in order that the sin and the punishment of the people of Caryae might be known and handed down even to posterity."
+    },
+    {
+     "canon": "gutenberg:46333",
+     "cosine": 0.0059,
+     "shared_stems": [
+      "form",
+      "resourc",
+      "follow",
+      "language",
+      "economy",
+      "communicate",
+      "become",
+      "design"
+     ],
+     "shared_terms": [
+      "form",
+      "resources",
+      "follows",
+      "language",
+      "economy",
+      "communicate",
+      "become",
+      "design"
+     ],
+     "canon_sentence": "Politeness requires this thing; decorum that; ceremony has its forms, and fashion its laws, and these we must always follow, never the promptings of our own nature."
+    },
+    {
+     "canon": "gutenberg:1228",
+     "cosine": 0.0059,
+     "shared_stems": [
+      "form",
+      "locally",
+      "follow",
+      "economy",
+      "expression",
+      "become",
+      "language",
+      "material"
+     ],
+     "shared_terms": [
+      "form",
+      "locally",
+      "follows",
+      "economy",
+      "expression",
+      "become",
+      "language",
+      "materials"
+     ],
+     "canon_sentence": "But as from the high geometrical powers of increase of all organic beings, each area is already fully stocked with inhabitants, it follows that as each selected and favoured form increases in number, so will the less favoured forms decrease and become rare."
+    }
+   ]
+  },
+  "2022-10-30-green-triangle-greenwashing-and-goodharts-law": {
+   "title": "Green Triangle, Greenwashing, and Goodhart's Law",
+   "matches": [
+    {
+     "canon": "gutenberg:20203",
+     "cosine": 0.0081,
+     "shared_stems": [
+      "account",
+      "delivery",
+      "industry",
+      "project",
+      "company",
+      "report",
+      "order",
+      "manage"
+     ],
+     "shared_terms": [
+      "accounting",
+      "delivery",
+      "industry",
+      "projects",
+      "companies",
+      "report",
+      "order",
+      "management"
+     ],
+     "canon_sentence": "All these I took this occasion of exhibiting to the company, and was much flatter'd by their admiration; and Wygate, who was desirous of becoming a master, grew more and more attach'd to me on that account, as well as from the similarity of our studies."
+    },
+    {
+     "canon": "gutenberg:34901",
+     "cosine": 0.0077,
+     "shared_stems": [
+      "develop",
+      "embody",
+      "claim",
+      "important",
+      "energy",
+      "measure",
+      "account",
+      "industry"
+     ],
+     "shared_terms": [
+      "development",
+      "embodied",
+      "claims",
+      "important",
+      "energy",
+      "measure",
+      "accounting",
+      "industry"
+     ],
+     "canon_sentence": "It is accordingly on this battle-field, almost solely, that the rights of the individual against society have been asserted on broad grounds of principle, and the claim of society to exercise authority over dissentients, openly controverted."
+    },
+    {
+     "canon": "gutenberg:3300",
+     "cosine": 0.0076,
+     "shared_stems": [
+      "industry",
+      "account",
+      "lower",
+      "measure",
+      "project",
+      "manage",
+      "reduce",
+      "order"
+     ],
+     "shared_terms": [
+      "industry",
+      "accounting",
+      "lower",
+      "measure",
+      "projects",
+      "management",
+      "reduce",
+      "order"
+     ],
+     "canon_sentence": "If the custom of keeping accounts, and of expressing promissory-notes and other obligations for money, in this manner should ever become general, gold, and not silver, would be considered as the metal which was peculiarly the standard or measure of value."
+    }
+   ]
+  },
+  "2023-01-30-what-if-we-let-our-buildings-become-ubiquitous-computers": {
+   "title": "What if we let our buildings become [ubiquitous] computers?",
+   "matches": [
+    {
+     "canon": "gutenberg:5827",
+     "cosine": 0.0194,
+     "shared_stems": [
+      "object",
+      "data",
+      "concept",
+      "example",
+      "product",
+      "element",
+      "bring",
+      "system"
+     ],
+     "shared_terms": [
+      "object",
+      "data",
+      "concept",
+      "example",
+      "product",
+      "element",
+      "bring",
+      "systems"
+     ],
+     "canon_sentence": "According to this view, physical objects will, for example, really have colours, and we might, by good luck, see an object as of the colour it really is."
+    },
+    {
+     "canon": "gutenberg:46333",
+     "cosine": 0.0087,
+     "shared_stems": [
+      "object",
+      "finance",
+      "industry",
+      "condition",
+      "bring",
+      "product",
+      "produc",
+      "system"
+     ],
+     "shared_terms": [
+      "object",
+      "finance",
+      "industry",
+      "conditioning",
+      "bring",
+      "product",
+      "produced",
+      "systems"
+     ],
+     "canon_sentence": "Force made the first slaves, and their cowardice perpetuated the condition."
+    },
+    {
+     "canon": "gutenberg:3300",
+     "cosine": 0.0082,
+     "shared_stems": [
+      "industry",
+      "comput",
+      "object",
+      "company",
+      "bring",
+      "produc",
+      "system",
+      "condition"
+     ],
+     "shared_terms": [
+      "industry",
+      "computing",
+      "object",
+      "company",
+      "bring",
+      "produced",
+      "systems",
+      "conditioning"
+     ],
+     "canon_sentence": "The whole quantity of industry annually employed in order to bring any commodity to market, naturally suits itself in this manner to the effectual demand."
+    }
+   ]
+  },
+  "2024-02-17-future-of-living-decentralized-sustainability": {
+   "title": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
+   "matches": [
+    {
+     "canon": "gutenberg:20239",
+     "cosine": 0.0088,
+     "shared_stems": [
+      "circular",
+      "panel",
+      "account",
+      "level",
+      "includ",
+      "construction",
+      "model",
+      "individual"
+     ],
+     "shared_terms": [
+      "circular",
+      "panels",
+      "accounting",
+      "levels",
+      "including",
+      "construction",
+      "models",
+      "individual"
+     ],
+     "canon_sentence": "The height of the podium, starting from the level of the stage, is, including the corona and cymatium, one twelfth of the diameter of the orchestra."
+    },
+    {
+     "canon": "gutenberg:34901",
+     "cosine": 0.0087,
+     "shared_stems": [
+      "individual",
+      "develop",
+      "energy",
+      "allow",
+      "account",
+      "living",
+      "effort",
+      "manage"
+     ],
+     "shared_terms": [
+      "individual",
+      "developed",
+      "energy",
+      "allows",
+      "accounting",
+      "living",
+      "efforts",
+      "management"
+     ],
+     "canon_sentence": "But the evil is, that individual spontaneity is hardly recognised by the common modes of thinking, as having any intrinsic worth, or deserving any regard on its own account."
+    },
+    {
+     "canon": "gutenberg:46333",
+     "cosine": 0.0071,
+     "shared_stems": [
+      "individual",
+      "account",
+      "economy",
+      "product",
+      "waste",
+      "develop",
+      "servic",
+      "manage"
+     ],
+     "shared_terms": [
+      "individual",
+      "accounting",
+      "economy",
+      "product",
+      "waste",
+      "developed",
+      "services",
+      "management"
+     ],
+     "canon_sentence": "If I were a prince or a legislator, I should not waste time in saying what wants doing; I should do it, or hold my peace."
+    }
+   ]
+  },
+  "2024-05-07-circular-economy-is-about-mitigating-entropy": {
+   "title": "Circular Economy is about Mitigating Entropy",
+   "matches": [
+    {
+     "canon": "gutenberg:34901",
+     "cosine": 0.0056,
+     "shared_stems": [
+      "energy",
+      "embody",
+      "necessary",
+      "human",
+      "amount",
+      "theory",
+      "time",
+      "physical"
+     ],
+     "shared_terms": [
+      "energy",
+      "embodied",
+      "necessary",
+      "human",
+      "amount",
+      "theory",
+      "time",
+      "physical"
+     ],
+     "canon_sentence": "It is, perhaps, hardly necessary to say that this doctrine is meant to apply only to human beings in the maturity of their faculties."
+    },
+    {
+     "canon": "gutenberg:5827",
+     "cosine": 0.0056,
+     "shared_stems": [
+      "physical",
+      "concrete",
+      "complex",
+      "probabil",
+      "circular",
+      "theory",
+      "necessary",
+      "time"
+     ],
+     "shared_terms": [
+      "physical",
+      "concrete",
+      "complexity",
+      "probability",
+      "circular",
+      "theory",
+      "necessary",
+      "time"
+     ],
+     "canon_sentence": "Thus we have to consider the relation of sense-data to physical objects."
+    },
+    {
+     "canon": "gutenberg:46333",
+     "cosine": 0.0053,
+     "shared_stems": [
+      "necessary",
+      "time",
+      "order",
+      "economy",
+      "chang",
+      "energy",
+      "human",
+      "inevitable"
+     ],
+     "shared_terms": [
+      "necessary",
+      "time",
+      "order",
+      "economy",
+      "changes",
+      "energy",
+      "human",
+      "inevitable"
+     ],
+     "canon_sentence": "As then, to establish slavery, it was necessary to do violence to nature, so, in order to perpetuate such a right, nature would have to be changed."
+    }
+   ]
+  },
+  "2025-12-08-the-rise-of-the-slopitect": {
+   "title": "The rise of the “Slopitect”: AI slop meets architecture and design",
+   "matches": [
+    {
+     "canon": "gutenberg:20239",
+     "cosine": 0.0173,
+     "shared_stems": [
+      "slop",
+      "architecture",
+      "plac",
+      "compress",
+      "middle",
+      "tail",
+      "work",
+      "architectural"
+     ],
+     "shared_terms": [
+      "slop",
+      "architecture",
+      "placed",
+      "compressed",
+      "middle",
+      "tails",
+      "work",
+      "architectural"
+     ],
+     "canon_sentence": "It cannot be that the triglyphs represent windows, as some have erroneously said, since the triglyphs are placed at the corners and over the middle of columns--places where, from the nature of the case, there can be no windows at all."
+    },
+    {
+     "canon": "gutenberg:205",
+     "cosine": 0.0086,
+     "shared_stems": [
+      "architecture",
+      "slop",
+      "architectural",
+      "tail",
+      "work",
+      "think",
+      "middle",
+      "tool"
+     ],
+     "shared_terms": [
+      "architecture",
+      "slop",
+      "architectural",
+      "tails",
+      "work",
+      "thinking",
+      "middle",
+      "tools"
+     ],
+     "canon_sentence": "Drive a nail home and clinch it so faithfully that you can wake up in the night and think of your work with satisfaction,—a work at which you would not be ashamed to invoke the Muse."
+    },
+    {
+     "canon": "gutenberg:3300",
+     "cosine": 0.0073,
+     "shared_stems": [
+      "industry",
+      "augment",
+      "premium",
+      "company",
+      "render",
+      "distribution",
+      "work",
+      "plac"
+     ],
+     "shared_terms": [
+      "industry",
+      "augmentation",
+      "premium",
+      "company",
+      "renderings",
+      "distribution",
+      "work",
+      "placed"
+     ],
+     "canon_sentence": "It is not by augmenting the capital of the country, but by rendering a greater part of that capital active and productive than would otherwise be so, that the most judicious operations of banking can increase the industry of the country."
+    }
+   ]
+  },
+  "2026-08-14-when-scarcity-inverts-v4": {
+   "title": "When Scarcity Inverts",
+   "matches": [
+    {
+     "canon": "gutenberg:46333",
+     "cosine": 0.0839,
+     "shared_stems": [
+      "right",
+      "property",
+      "institution",
+      "human",
+      "liberty",
+      "cannot",
+      "nature",
+      "author"
+     ],
+     "shared_terms": [
+      "right",
+      "property",
+      "institution",
+      "human",
+      "liberty",
+      "cannot",
+      "nature",
+      "author"
+     ],
+     "canon_sentence": "To renounce liberty is to renounce being a man, to surrender the rights of humanity and even its duties."
+    },
+    {
+     "canon": "gutenberg:7370",
+     "cosine": 0.0812,
+     "shared_stems": [
+      "property",
+      "right",
+      "scarce",
+      "power",
+      "liberty",
+      "consent",
+      "cannot",
+      "nature"
+     ],
+     "shared_terms": [
+      "property",
+      "right",
+      "scarce",
+      "power",
+      "liberty",
+      "consent",
+      "cannot",
+      "nature"
+     ],
+     "canon_sentence": "Thus the grass my horse has bit; the turfs my servant has cut; and the ore I have digged in any place, where I have a right to them in common with others, become my property, without the assignation or consent of any body."
+    },
+    {
+     "canon": "gutenberg:34901",
+     "cosine": 0.0718,
+     "shared_stems": [
+      "right",
+      "human",
+      "liberty",
+      "intellectual",
+      "institution",
+      "cannot",
+      "case",
+      "property"
+     ],
+     "shared_terms": [
+      "right",
+      "human",
+      "liberty",
+      "intellectual",
+      "institution",
+      "cannot",
+      "case",
+      "property"
+     ],
+     "canon_sentence": "The great writers to whom the world owes what religious liberty it possesses, have mostly asserted freedom of conscience as an indefeasible right, and denied absolutely that a human being is accountable to others for his religious belief."
+    }
+   ]
+  },
+  "2026-10-21-when-scarcity-inverts-v5": {
+   "title": "When Scarcity Inverts",
+   "matches": [
+    {
+     "canon": "gutenberg:7370",
+     "cosine": 0.0601,
+     "shared_stems": [
+      "right",
+      "property",
+      "scarce",
+      "author",
+      "liberty",
+      "power",
+      "society",
+      "person"
+     ],
+     "shared_terms": [
+      "right",
+      "property",
+      "scarce",
+      "author",
+      "liberty",
+      "power",
+      "society",
+      "person"
+     ],
+     "canon_sentence": "THE natural liberty of man is to be free from any superior power on earth, and not to be under the will or legislative authority of man, but to have only the law of nature for his rule."
+    },
+    {
+     "canon": "gutenberg:46333",
+     "cosine": 0.0527,
+     "shared_stems": [
+      "right",
+      "property",
+      "liberty",
+      "human",
+      "author",
+      "scarc",
+      "idea",
+      "society"
+     ],
+     "shared_terms": [
+      "right",
+      "property",
+      "liberty",
+      "human",
+      "author",
+      "scarcity",
+      "ideas",
+      "society"
+     ],
+     "canon_sentence": "To renounce liberty is to renounce being a man, to surrender the rights of humanity and even its duties."
+    },
+    {
+     "canon": "gutenberg:34901",
+     "cosine": 0.0457,
+     "shared_stems": [
+      "right",
+      "human",
+      "liberty",
+      "intellectual",
+      "person",
+      "author",
+      "property",
+      "other"
+     ],
+     "shared_terms": [
+      "right",
+      "human",
+      "liberty",
+      "intellectual",
+      "person",
+      "author",
+      "property",
+      "others"
+     ],
+     "canon_sentence": "The great writers to whom the world owes what religious liberty it possesses, have mostly asserted freedom of conscience as an indefeasible right, and denied absolutely that a human being is accountable to others for his religious belief."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Authors from '../../../components/Authors.astro';
+import data from '../../../data/generated/papers.json';
+import { paperLd } from '../../../components/paperld';
+import { longDate } from '../../../lib';
+
+export function getStaticPaths() {
+  return (data.papers as any[]).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const authorsPlain = p.authors.map((a: any) => a.name).join(', ') + (p.authors_truncated ? ', et al.' : '');
+const citation = `${authorsPlain} (${p.year}). ${p.title}. ${p.venue}.${p.doi ? ` https://doi.org/${p.doi}` : ''}`;
+---
+<Base title={`${p.title} · Brandon S. Byers`} description={(p.abstract || `${p.type_label} in ${p.venue}, ${p.year}.`).slice(0, 300)} jsonld={[paperLd(p)]} ogType="article" agentLine={`a ${p.type_label} record. BibTeX is below the abstract.`}>
+  <div class="wrap">
+    <header class="pagehead">
+      <p class="kick"><a href="/papers/">papers</a> · {p.type_label} · {p.year}{p.first_author ? ' · first author' : ''}</p>
+      <h1 class="ptitle">{p.title}</h1>
+      {p.title_en && <p class="lede">{p.title_en}</p>}
+      <p class="lede">{p.venue}{p.date && p.date.length > 4 ? `, ${longDate(p.date)}` : ''}</p>
+    </header>
+    <div class="prose indent">
+      <p class="au"><Authors authors={p.authors} truncated={p.authors_truncated} /></p>
+      <h2>Abstract</h2>
+      {p.abstract ? <p class="abs" data-original>{p.abstract}</p> : <p><i>No abstract is available for this record.</i></p>}
+      <h3>Links</h3>
+      <ul class="lnk">
+        {p.doi && <li>DOI: <a href={`https://doi.org/${p.doi}`}>{p.doi}</a></li>}
+        {p.oa_pdf_url && <li><a href={p.oa_pdf_url}>Open-access PDF</a></li>}
+        {p.url && p.url !== `https://doi.org/${p.doi}` && <li><a href={p.url}>Publisher page</a></li>}
+      </ul>
+      {p.keywords?.length > 0 && (<><h3>Keywords</h3><p>{p.keywords.join(' · ')}</p></>)}
+      <h3>Cite</h3>
+      <p class="cite">{citation}</p>
+      <pre class="code" id="bib">{p.bibtex}</pre>
+      <button class="btn" type="button" data-copy="bib">copy BibTeX</button>
+    </div>
+  </div>
+</Base>
+<style>
+  .kick{font:400 12px var(--mono);color:var(--ink-2);margin:0 0 10px}
+  .ptitle{font-size:44px!important;line-height:1.1!important;max-width:50rem}
+  .au{font-size:17px}.au :global(b){color:var(--pen);font-weight:600}
+  .abs{text-align:justify;hyphens:auto}
+  .cite{font-size:16px;background:var(--paper-2);padding:12px 14px;border-left:2px solid var(--pen)}
+  .lnk{font:400 14px var(--mono);padding-left:1.2em}
+  @media (max-width:700px){.ptitle{font-size:32px!important}}
+</style>
+<script>
+  document.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('bib')!.textContent!); (window as any).bsbSay?.('BibTeX copied'); } catch { (window as any).bsbSay?.('select the text to copy'); }
+  });
+</script>

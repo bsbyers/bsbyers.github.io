@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { ROUTES } from './routes';
+
+for (const mode of ['paper', 'underlayer'] as const) {
+  for (const route of ROUTES) {
+    test(`${mode} ${route}: loads, no console errors, no external requests, axe clean`, async ({ page }) => {
+      const errors: string[] = [];
+      const external: string[] = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol.startsWith('http')) external.push(r.url()); });
+      if (mode === 'underlayer') await page.addInitScript(() => localStorage.setItem('bsb-mode', 'underlayer'));
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const res = await page.goto(route, { waitUntil: 'networkidle' });
+      expect(res?.status()).toBe(route === '/404.html' ? 200 : 200);
+      await expect(page.locator('body')).toHaveClass(mode === 'underlayer' ? /underlayer/ : /^(?!.*underlayer).*$/);
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      const bad = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(bad.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+      expect(errors).toEqual([]);
+      expect(external).toEqual([]);
+    });
+  }
+}

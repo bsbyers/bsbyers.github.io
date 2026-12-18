@@ -1,0 +1,20 @@
+---
+// The golden record overlay (typing "voyager"). Spotify iframes get their src only when the overlay opens.
+---
+<div class="voyager" id="voyager" role="dialog" aria-modal="true" aria-labelledby="voyager-h" hidden>
+  <div class="inner">
+    <svg class="disc" viewBox="0 0 360 360" aria-hidden="true" focusable="false"><defs><radialGradient id="gold" cx="40%" cy="35%"><stop offset="0" stop-color="#f6e7a6"/><stop offset=".55" stop-color="#c9a227"/><stop offset="1" stop-color="#7a5c12"/></radialGradient></defs>
+<circle cx="180" cy="180" r="178" fill="url(#gold)"/><g fill="none" stroke="#6b5010" stroke-opacity=".28" stroke-width=".7"><circle cx="180" cy="180" r="56"/><circle cx="180" cy="180" r="62"/><circle cx="180" cy="180" r="68"/><circle cx="180" cy="180" r="74"/><circle cx="180" cy="180" r="80"/><circle cx="180" cy="180" r="86"/><circle cx="180" cy="180" r="92"/><circle cx="180" cy="180" r="98"/><circle cx="180" cy="180" r="104"/><circle cx="180" cy="180" r="110"/><circle cx="180" cy="180" r="116"/><circle cx="180" cy="180" r="122"/><circle cx="180" cy="180" r="128"/><circle cx="180" cy="180" r="134"/><circle cx="180" cy="180" r="140"/><circle cx="180" cy="180" r="146"/><circle cx="180" cy="180" r="152"/><circle cx="180" cy="180" r="158"/><circle cx="180" cy="180" r="164"/><circle cx="180" cy="180" r="170"/></g>
+<circle cx="180" cy="180" r="50" fill="#d8bb5a" stroke="#6b5010" stroke-opacity=".5"/><g stroke="#4a3608" stroke-width="1.1" stroke-linecap="round"><line x1="180" y1="180" x2="264.1" y2="179.2"/><line x1="180" y1="180" x2="249.6" y2="215.1"/><line x1="180" y1="180" x2="257.5" y2="261.3"/><line x1="180" y1="180" x2="191.8" y2="248.6"/><line x1="180" y1="180" x2="157.0" y2="244.4"/><line x1="180" y1="180" x2="143.6" y2="222.3"/><line x1="180" y1="180" x2="142.4" y2="200.0"/><line x1="180" y1="180" x2="124.7" y2="180.6"/><line x1="180" y1="180" x2="128.9" y2="162.5"/><line x1="180" y1="180" x2="113.8" y2="94.6"/><line x1="180" y1="180" x2="152.7" y2="81.1"/><line x1="180" y1="180" x2="205.9" y2="63.0"/><line x1="180" y1="180" x2="207.5" y2="150.4"/><line x1="180" y1="180" x2="219.6" y2="157.4"/></g>
+<circle cx="180" cy="180" r="4" fill="#2a1e04"/><text x="180" y="150" text-anchor="middle" font-family="IM Fell English" font-size="10" fill="#4a3608" letter-spacing="2">THE SOUNDS OF EARTH</text></svg>
+    <div>
+      <h2 id="voyager-h">The golden record</h2>
+      <p>In 1977 NASA bolted a gold-plated record to each Voyager probe: greetings, whale song, and 27 pieces of music, for whoever finds them. Both probes have since left the heliosphere.</p>
+      <p>Two of those 27 tracks are in my library. The Bach is the same recording that flew: Karl Richter and the Munich Bach Orchestra.</p>
+      <iframe data-src="https://open.spotify.com/embed/track/12EazBCuka2FhDM9E6xuF6?theme=0" allow="encrypted-media" title="Bach, Brandenburg Concerto No. 2, first movement"></iframe>
+      <iframe data-src="https://open.spotify.com/embed/track/2P9nh9pTK96dE0b6NBbTSs?theme=0" allow="encrypted-media" title="Blind Willie Johnson, Dark Was the Night, Cold Was the Ground"></iframe>
+      <p class="fine">Track 1 of the record, and track 26. This site is a smaller bottle in a smaller ocean. Esc to return to Earth.</p>
+    </div>
+    <button class="closer" type="button" data-close>close</button>
+  </div>
+</div>

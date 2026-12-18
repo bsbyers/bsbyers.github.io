@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import writing from '../../data/generated/writing.json';
+import { SITE } from '../../config';
+import { dotDate } from '../../lib';
+
+const VENUE: Record<string, string> = {
+  'the-academic': 'The Academic', 'mit-science-policy-review': 'MIT SPR', 'holcim-foundation': 'Holcim Foundation',
+};
+const items = [
+  ...(writing.series as any[]).map((s) => {
+    const v = s.versions[s.versions.length - 1];
+    return { date: v.date, title: v.title, subtitle: v.subtitle, href: `/writing/${s.slug}/`, md: `${v.url}essay.md`, venue: v.venue,
+      summary: v.summary, versions: s.versions, slug: s.slug, cross: v.cross_posts, external: false };
+  }),
+  ...(writing.external as any[]).map((e) => {
+    const venue = e.url.includes('sciencepolicyreview') ? 'MIT SPR' : e.url.includes('theacademic') ? 'The Academic' : e.url.includes('holcim') ? 'Holcim Foundation' : 'External';
+    return { date: e.date, title: e.title, href: e.url, venue, external: true, note: venue === 'Holcim Foundation' ? 'A write-up of my talk, by the Holcim Foundation.' : '' };
+  }),
+].sort((a, b) => b.date.localeCompare(a.date));
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Writing by Brandon S. Byers', url: `${SITE}/writing/`,
+  hasPart: items.filter((i) => !i.external).map((i) => ({ '@type': 'ScholarlyArticle', headline: i.title, url: `${SITE}${i.href}`, datePublished: i.date, author: { '@id': `${SITE}/#person` } })),
+}];
+---
+<Base title="Writing · Brandon S. Byers" description="Essays by Brandon S. Byers on circular construction, product passports, decentralized data, intellectual property and human agency, each with a versioned Markdown source." jsonld={jsonld} agentLine="each essay row links its Markdown source; cite essays by version.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Writing</h1>
+      <p class="lede">Essays, newest first. This site is their canonical home: each one has a Markdown source with a SHA-256 hash, and copies on Medium, LinkedIn or the Zurich Institute point back here.</p>
+    </header>
+    <div class="list indent" data-x={`${items.length} items · ${writing.series.length} with .md sources`}>
+      {items.map((i: any) => (
+        <div class="row">
+          <span class="y">{dotDate(i.date)}</span>
+          <span class="tt">
+            <a href={i.href} data-original>{i.title}</a>{i.external && <span class="sr-only"> (external)</span>}
+            <em>{i.subtitle ? <span data-original>{i.subtitle}</span> : i.summary ? i.summary : i.note}</em>
+            {i.versions?.length > 1 && <small class="vers">versions: {i.versions.map((v: any, k: number) => <>{k > 0 && ' · '}<a href={`/writing/${i.slug}/v${v.v}/`}>v{v.v}</a></>)}</small>}
+          </span>
+          <span class="chips-r">
+            <span class="src">{i.venue}</span>
+            {i.external ? <a class="src" href={i.href} aria-label={`${i.title} on ${i.venue}`}>↗</a> : <a class="src md" href={i.md} aria-label={`.md: Markdown source of ${i.title}`}>.md</a>}
+          </span>
+        </div>
+      ))}
+    </div>
+    <p class="indent fine">Also available as an <a href="/feed.xml">RSS feed</a>, and as one file for machines: <a href="/llms-full.txt">/llms-full.txt</a>.</p>
+  </div>
+</Base>
+<style>
+  .list{border-top:1px solid var(--ink);margin-top:30px}
+  .list .row{grid-template-columns:72px 1fr auto}
+  .list .tt em{font-style:italic}
+  .vers{display:block;font:400 12px var(--mono);color:var(--ink-2);margin-top:4px}
+  .chips-r{display:flex;gap:6px;align-items:baseline}
+  .fine{font-size:15px;color:var(--ink-2);margin-top:20px}
+  @media (max-width:700px){.list .row{grid-template-columns:1fr}.chips-r{justify-content:flex-start}}
+</style>

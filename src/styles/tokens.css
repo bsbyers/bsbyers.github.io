@@ -1,0 +1,33 @@
+/* Design tokens. Paper is the default; body.underlayer is N2 "Terminal". */
+
+/* Metric-matched fallbacks so the swap from system fonts causes as little shift as possible. */
+@font-face{font-family:"EB Garamond Fallback";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif");size-adjust:88%;ascent-override:104%;descent-override:30%}
+@font-face{font-family:"IM Fell Fallback";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif");size-adjust:92%;ascent-override:96%;descent-override:30%}
+@font-face{font-family:"Plex Mono Fallback";src:local("Courier New"),local("Liberation Mono"),local("DejaVu Sans Mono");size-adjust:100%;ascent-override:102%;descent-override:27%}
+@font-face{font-family:"Hand Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:85%;font-style:italic}
+
+:root{
+  --paper:#f4efe4; --paper-2:#ebe4d4; --ink:#1f1c18; --ink-2:#635b4f; --rule:#cfc5b1;
+  --pen:#24386b; --red:#b23a2a; --ok:#2f6b3c;
+  --cyan:#5ad1e6; --hot:#ff3d7f; --phos:#f2b84b;
+  --display:"IM Fell English","IM Fell Fallback",serif;
+  --display-sc:"IM Fell English SC","IM Fell Fallback",serif;
+  --text:"EB Garamond","EB Garamond Fallback",serif;
+  /* Swap Brandon's own hand in here, one line: --hand:"BrandonHand",cursive; (see CONFIRM.md) */
+  --hand:"Cedarville Cursive","Hand Fallback",cursive;
+  --mono:"IBM Plex Mono","Plex Mono Fallback",monospace;
+  --sig:"Mrs Saint Delafield","Hand Fallback",cursive;
+  --beat:490ms;
+  --t:.6s cubic-bezier(.2,.7,.2,1);
+  --reveal:900ms cubic-bezier(.2,.7,.2,1);
+  --grain:radial-gradient(rgba(60,40,10,.035) 1px,transparent 1px);
+  --grain-size:3px 3px;
+}
+body.underlayer{
+  --paper:#0e0f0d; --paper-2:#171915; --ink:#e9e2cf; --ink-2:#9a9382; --rule:#2c2e29;
+  --pen:#f2b84b; --red:#ff6b8b; --ok:#7fd49a; --cyan:#5ad1e6; --hot:#ff3d7f;
+  --display:"VT323","Plex Mono Fallback",monospace; --display-sc:"VT323","Plex Mono Fallback",monospace;
+  --text:"IBM Plex Mono","Plex Mono Fallback",monospace; --hand:"VT323","Plex Mono Fallback",monospace;
+  --grain:linear-gradient(rgba(242,184,75,.025) 1px,transparent 1px);
+  --grain-size:100% 3px;
+}
