@@ -1,0 +1,176 @@
+# Source of truth for cv.json and the CV-derived parts of the site.
+# From Brandon's full CV (LaTeX), received 19 Dec 2026. Only uncommented content is included.
+# Deliberately excluded: phone, postal address, anything commented out in the source.
+# Contact goes through the site's work-with-me page (CONTACT_EMAIL in src/config.ts).
+
+name: Brandon S. Byers, D.Sc.
+headline: Deep Tech Commercialization | Technology & Venture Consultant
+summary: >-
+  Engineer and technology consultant who sources and diligences early-stage technologies from federal labs
+  and universities for government startup studios and commercialization programs. Brings a doctorate in
+  construction materials and digital systems, NSF Innovation-Corps (I-Corps) training, and field engineering
+  in Iraq and post-hurricane recovery.
+profiles:
+  linkedin: https://www.linkedin.com/in/brandon-s-byers/
+  scholar: https://scholar.google.com/citations?user=7ksucksAAAAJ
+  researchgate: https://www.researchgate.net/profile/Brandon-Byers
+  medium: https://medium.com/@bsquared215
+  orcid: https://orcid.org/0000-0002-8622-8529
+metrics: {scholar_citations: 616, h_index: 12, as_of: "2026-12"}
+
+education:
+  - {institution: ETH Zurich, location: "Zurich, Switzerland", year: 2024, degree: "D.Sc. Civil Engineering (Ph.D. equivalent)",
+     advisors: ["Prof. Catherine De Wolf", "Prof. Daniel Hall (second advisor)"],
+     dissertation: "Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials",
+     doi: 10.3929/ethz-b-000715671}
+  - {institution: Stanford University, location: "Palo Alto, CA", year: 2021, degree: "M.Sc. Sustainable Design and Construction",
+     advisors: ["Prof. Sarah Billington"], notes: "Concentration in structures"}
+  - {institution: Georgia Institute of Technology, location: "Atlanta, GA", year: 2017, degree: "B.Sc. Civil Engineering (High Honors)",
+     notes: "Academic exchange at Nanyang Technological University, Singapore"}
+
+experience:
+  - org: FedTech
+    location: Arlington, VA
+    title: Technology & Venture Consultant   # full CV says "Associate"; 2-pager and LinkedIn say "Consultant" (confirm)
+    start: 2026-06
+    end: present
+    highlights:
+      - "Led sourcing and diligence for a Department of War dual-use startup studio: sourced 247 lab technologies, diligenced 39, and selected 12"
+      - "Led technology sourcing for a DHS startup studio: screened 744 technologies from 48 tech transfer offices, diligenced 33, and selected 10"
+      - "Led company sourcing for a DOE pilot to license national lab technology: profiled 748 companies for 27 technologies, contacted 199, and recommended 14"
+      - "Led NSF-funded research on what drives university spinouts, using data from 310 institutions over 21 years (about 2,500 institution-years) and 73,742 financing rounds"
+      - "Led a technology scouting pilot for a U.S. electric equipment manufacturer (client unnamed under NDA): 186 leads, 11 recommended"
+  - {org: Clark Construction, location: "BART Union City, CA", title: Summer Associate, start: 2020-06, end: 2020-07,
+     highlights: ["Built a Power BI dashboard for subcontractor performance", "Developed construction site plans with SketchUp and CAD"]}
+  - org: AECOM
+    location: Washington DC Metro
+    title: Structural Engineer
+    start: 2017-07
+    end: 2019-08
+    highlights:
+      - Modeled steel surge tanks at a hydropower facility using finite element analysis
+      - Designed dam rehabilitation alternatives, including calculations, drawings, and cost estimates
+      - Quality engineer on a FEMA hurricane relief assignment that shipped 17.5M meals in 775 truckloads to Puerto Rico and the U.S. Virgin Islands
+  - org: AECOM
+    location: Mosul Dam, Iraq
+    title: Office Engineer (field assignment)
+    start: 2018-07
+    end: 2019-02
+    highlights:
+      - Developed a technical training program for Ministry of Water Resources engineers
+      - Calculated grouting pressures for a grout curtain beneath the dam foundation
+      - Performed quality control of subsurface grouting mix design and batch tests
+  - {org: "Savannah River Remediation, LLC", location: "Aiken, SC", title: Structural Engineering Intern, start: 2016-05, end: 2016-08,
+     highlights: ["Designed stiffener beams and cover plates for sub-surface shoring during closure of high-level waste tanks at the DOE Savannah River Site",
+                  "Calculated deflection and bending and axial stresses for steel reinforcing sheet piling"]}
+
+research:
+  - org: "RISE Infrastructure Materials Laboratory, Michigan State University"
+    location: East Lansing, MI
+    title: Research Associate
+    supervisor: Dr. Qingxu "Bill" Jin
+    start: 2025-03
+    end: 2026-04
+    highlights:
+      - Researched rare earth recovery from secondary feedstocks, energy infrastructure for extreme environments, and lunar construction materials
+      - Completed NSF Innovation-Corps (I-Corps) for technology-to-market scaling
+      - Co-developed BridgeLVM, which adapts language-vision models for bridge inspection
+      - Advised doctoral students on research design, scientific writing, and publication strategy
+  - org: "Circular Engineering for Architecture, ETH Zurich"
+    location: Zurich, Switzerland
+    title: Doctoral Researcher and Postdoctoral Researcher
+    supervisor: Dr. Catherine De Wolf
+    start: 2021-09
+    end: 2025-03
+    highlights:
+      - Built a decentralized tracking system for reused building components, released it on the App Store, and validated it at TRL 6 with industry partners in three countries
+      - A variant of the tracking system was deployed for windows shipped to Ukraine for reconstruction
+      - Supervised 15 Master's theses and projects; one student was hired to build the research into an energy modeling startup's product
+      - Published 10 journal articles and 9 conference papers on digital product passports, data carriers, and material reuse
+  - {org: Tecnalia Research & Innovation Centre, location: "Bilbao, Spain", title: Visiting Researcher, start: 2023-09, end: 2023-10,
+     highlights: ["Horizon Europe ReCharged project on resilience for critical infrastructure systems",
+                  "Built a taxonomy of critical transport and energy assets and their interdependencies"]}
+  - {org: "Hybrid Physical + Digital Spaces, Stanford University", location: "Palo Alto, CA", title: Graduate Research Assistant,
+     supervisor: Dr. Sarah Billington, start: 2020-03, end: 2021-06,
+     highlights: ["Led a team of three in recreating a lab study in virtual reality and comparing occupant impacts between the physical and virtual room",
+                  "Analyzed test data for statistical reliability and variance to show the influence of room environment on occupant wellbeing"]}
+  - {org: "Structural Engineering, Mechanics and Materials Group, Georgia Tech", location: "Atlanta, GA", title: Undergraduate Research Assistant,
+     supervisor: Dr. Abdul-Hamid Zureick, start: 2017-01, end: 2017-05,
+     highlights: ["Analyzed destructive testing of pultruded fiberglass reinforced plastic members",
+                  "Developed industry code recommendations for bolt edge distance performance equations"]}
+
+under_review:
+  - {authors: "*Li, Z., *Byers, B.S., Li, T., Jin, Q.", title: "BridgeLVM: A generalized framework to adapt vision foundation models for interpretable infrastructure inspection", venue: Advanced Engineering Informatics, preprint: "https://dx.doi.org/10.2139/ssrn.6141566"}
+  - {authors: "Byers, B.S., Cione, G., Kirchherr, J., Jin, Q.", title: "Infrastructure shearing layers of change", venue: Circular Economy and Sustainability}
+  - {authors: "Leon-Miquel, M., Ni, X., Greiner, Q., Paul, A., You, Z., Byers, B.S., Jin, Q.", title: "Overview on the current practice of penetrating sealers for preventative maintenance of concrete bridges in the United States", venue: Journal of Traffic and Transportation Engineering}
+
+honors:
+  - Best Young Scientist Oral Presentation, International Conference on Resource Sustainability, Bangkok, Thailand, 2024
+  - Highly Rated and Plenary Paper, European Conference on Computing in Construction, Rhodes, Greece, 2022
+  - Dean E. Stephan and Charles Pankow Builders Fellowship in Civil Engineering, Stanford University, 2019 to 2020
+  - Chi Epsilon, Civil Engineering Honor Society, inducted 2016
+
+teaching:
+  - {course: Digital Transformation for Circular Construction, code: 101-0531-00L, institution: ETH Zurich, role: "Course Assistant (Prof. Catherine De Wolf)", years: "2023 to 2024",
+     notes: "About 40 graduate students in civil engineering, architecture, and computer science; developed, taught, and managed modules on deconstruction, material passports, blockchain, extended reality (XR), and the metaverse"}
+  - {course: Materials for Sustainable Built Environments, code: CEE-223, institution: Stanford University, role: "Course Assistant (Prof. Sarah Billington)", years: "2021",
+     notes: "About 25 graduate students; developed a module and assignments on embodied carbon of buildings; extended the final project to include carbon calculations and constructability estimates"}
+  - {course: Structural Design, code: CEE-182, institution: Stanford University, role: "Course Assistant (Prof. Sarah Billington)", years: "2021",
+     notes: "About 20 undergraduates; helped develop the syllabus for the first year of a combined structural steel and reinforced concrete design course"}
+  - {course: Building Modeling for Design and Construction, code: CEE-220A, institution: Stanford University, role: "Course Assistant (Glenn Katz)", years: "2020",
+     notes: "About 40 undergraduate and graduate students"}
+
+invited_talks:
+  - {host: "Michigan State University, CE 406 Design of Concrete Structures", title: "Introduction to Generative AI for Concrete Design", place: "East Lansing, MI", date: 2026-02, notes: "lecture and workshop"}
+  - {host: "Michigan State University, Center for Community and Economic Development", title: "Circular Economy Models and their Impact on the Future of Construction", place: Webinar, date: 2025-07}
+  - {host: "University of Southern California, School of Architecture", title: "Design and Build with Repurposed Materials with Digital Tools", place: Hybrid, date: 2025-02}
+  - {host: "Delft University of Technology, Faculty of Architecture and the Built Environment", title: "What is Research for Construction? How to do it and Common Pitfalls", place: "Delft, Netherlands", date: 2024-06}
+  - {host: "Swiss Society of Engineers and Architects (SIA)", title: "Circular Engineering for Architecture", place: "ETH Zurich, Switzerland", date: 2024-04}
+  - {host: "Massachusetts Institute of Technology, 3.088 / EC.988 The Social Life of Materials", title: "Digital Transformation for Circular Construction", place: Hybrid, date: 2024-03}
+  - {host: "Implenia, Future of Living", title: "Decentralized Sustainability: P2P and B2B Circularity", place: Zurich, date: 2023-09}
+  - {host: "1st Holcim Foundation Sounding Board", title: "Beyond Recycling: Why Reuse is Vital for Resilience and Regeneration", place: Zurich, date: 2023-03}
+  - {host: The Future of Construction Symposium, title: "Computation for Circular Construction", place: ETH Zurich, date: 2022-06}
+
+academic_presentations:
+  - {host: Blockchain in Construction Research Workshop, title: "Decentralized Phygital Asset Identification for Circular Construction", place: "Delft, Netherlands", date: 2024-06}
+  - {host: Eighth International Symposium on Life-Cycle Civil Engineering (IALCCE), title: "Calculating embodied carbon for reused structural components with laser scanning", place: "Milan, Italy", date: 2023-07}
+  - {host: "European Conference on Computing in Construction (plenary speaker)", title: "Using Engraved QR Codes to Connect Building Components to Materials Passports for Circular Construction", place: "Rhodes, Greece", date: 2022-07}
+
+exhibitions_media:
+  - {host: World Resources Forum, title: "The Need for Circularity in the Building and Construction Sector", kind: exhibition, date: 2023-09}
+  - {host: "BBC News, Click", title: "Digitalization for Circular Construction", kind: interview, date: 2023-02}
+  - {host: Swiss Sustainability Forum, title: "Sustainable Digital Construction: Use Less, Use Alternative, Reuse", kind: exhibition, date: 2022-09}
+
+advising:
+  summary: "Supervised 15 Master's theses and projects (ETH Zurich, University of Zurich, TU Delft). One student was hired to build the research into an energy modeling startup's product; four went on to publish journal papers; two went on to PhDs."
+  masters:
+    - {student: K. Newton, kind: thesis, title: "Efficacy and long-term potential of DNA-based information storage in cast concrete using silica nanoparticles", institution: ETH Zurich, year: 2024}
+    - {student: P. Emmenegger, kind: thesis, title: "Design, Implementation, and Analysis of Decentralized Product Passport Systems for Circular Construction", institution: University of Zurich, year: 2024}
+    - {student: C. von Bodelschwingh, kind: thesis, title: "Integrating blockchain-based Material Passports (BBMPs) into practice for a circular built environment: a closer look at opportunities and challenges", institution: TU Delft, year: 2024}
+    - {student: K. Stengele, kind: project, title: "Internet of Things for Component Tracking and Product Passports", institution: ETH Zurich, year: 2024}
+    - {student: O. Kehrli, kind: project, title: "Guiding post-hazard Infrastructure Interventions towards Circularity and Resilience", institution: ETH Zurich, year: 2024}
+    - {student: F. Hansen, kind: thesis, title: "Development of Heuristics for Component Tracking for Reuse", institution: ETH Zurich, year: 2023}
+    - {student: L. Schönfelder, kind: thesis, title: "Formalization of Inventory Processes: Towards a steel element reuse ontology for reuse of steel elements in the building industry", institution: ETH Zurich, year: 2023}
+    - {student: K. Kulik, kind: thesis, title: "Building preservation and circularity in the built environment: a literature review mapping the research gap", institution: ETH Zurich, year: 2023}
+    - {student: M. Hoch, kind: project, title: "Strategies for the Implementation of a Material Passport into the Swiss Standard", institution: ETH Zurich, year: 2023}
+    - {student: S. Sanchez, kind: thesis, title: "Development of an IFC-based tool for an automated assessment of the cost and environmental impact of buildings to support circular construction decision-makers", institution: ETH Zurich, year: 2023}
+    - {student: F. Geiser, kind: thesis, title: "Writing a guideline to measure and apply circularity in construction for Switzerland", institution: ETH Zurich, year: 2022}
+    - {student: S. Cheriyamulla, kind: thesis, title: "Application of lean management principles to the data management of building materials for reuse", institution: ETH Zurich, year: 2022}
+    - {student: K. Kulik, kind: project, title: "BIM-based Material Passport Testing", institution: ETH Zurich, year: 2022}
+    - {student: L. Schönfelder, kind: project, title: "Integration of Reuse-Potential Assessments in Building Inventories by Non-Reuse-Experts: A Case Study", institution: ETH Zurich, year: 2022}
+    - {student: A. Menasce, kind: thesis, title: "Information flow for building components reuse. Potential applications of Materials Passports", institution: ETH Zurich, year: 2021}
+
+service:
+  - Graduate Consulting Club, ETH Zurich, 2024
+  - Board Member, Association of Scientific Staff at D-BAUG, ETH Zurich, 2023 to 2024
+  - Invited Guest Critic, Chair of Affective Architectures, ETH Zurich, 2022
+  - Events Coordinator, Leaders of the Built Environment, Stanford University, 2019 to 2020
+  - Team Captain, Stanford Integrated Project Delivery team, Associated Schools of Construction Student Competition, 2020
+  - CEE Peer Mentoring Program, Stanford University, 2020
+  - Team Lead, Engineers Without Borders, Georgia Tech, 2016
+
+skills:
+  technology_assessment: [technology readiness level (TRL) and adoption readiness level (ARL) scales, patent claim analysis, market research, tech transfer and inventor diligence]
+  credentials: [WELL Accredited Professional, Engineer-In-Training (EIT)]
+  programming: [R, Python, HTML, LaTeX]
+  software: [BIM, Revit, EC3, SimaPro, OneClickLCA, Power BI]
