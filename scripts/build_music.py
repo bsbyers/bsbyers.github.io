@@ -2,7 +2,7 @@
 
 Writes src/data/generated/music.json (kept under 150 KB) and src/data/generated/world.json (land outline).
 """
-import json, pathlib, re, subprocess
+import json, random, pathlib, re, subprocess
 from collections import Counter
 from itertools import combinations
 
@@ -46,6 +46,18 @@ def main():
         for a, b in combinations(present, 2):
             co[(a, b)] += 1
     edges = [{"a": a, "b": b, "w": w} for (a, b), w in co.most_common(600)]
+    # per cluster, a fixed sample of tracks from my own playlists for the "play something" buttons
+    rnd = random.Random(1977)
+    picks = {}
+    for k in ORDER:
+        seen, pool = set(), []
+        for p in own:
+            for t in p["tracks"]:
+                if t.get("cluster") == k and t.get("uri", "").startswith("spotify:track:") and t["uri"] not in seen:
+                    seen.add(t["uri"])
+                    pool.append({"id": t["uri"].split(":")[-1], "title": clean(t["name"]), "artist": ", ".join((t.get("artists") or [])[:2])})
+        pool.sort(key=lambda x: x["id"])
+        picks[k] = rnd.sample(pool, min(40, len(pool)))
     travel = []
     for p in s["playlists"]:
         if p["id"] in TRAVEL:
@@ -56,7 +68,10 @@ def main():
                  "top": [a for a, _ in s["cluster_stats"][k]["top_artists"][:5]]} for k in ORDER}
     out = {
         "order": ORDER, "clusters": stats, "river": river,
-        "artists": [{"name": a["name"], "cluster": a["cluster"], "tracks": a["track_count"]} for a in top],
+        "artists": [{"name": a["name"], "cluster": a["cluster"], "tracks": a["track_count"],
+                     "playlists": [clean(n) for n, _ in Counter(p["name"] for p in own for t in p["tracks"] if a["name"] in (t.get("artists") or [])[:1]).most_common(3)]}
+                    for a in top],
+        "picks": picks,
         "edges": edges, "travel": sorted(travel, key=lambda t: t["lon"]),
         "now": s["profile"]["recently_played_artists_at_fetch"][:5],
         "voyager": [

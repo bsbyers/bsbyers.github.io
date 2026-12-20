@@ -125,3 +125,13 @@ document.querySelectorAll<HTMLAnchorElement>('a.mail[data-u]').forEach((a) => {
 
 // buttons that open an overlay directly (e.g. the golden record from /listening/)
 document.querySelectorAll<HTMLElement>('[data-open]').forEach((b) => b.addEventListener('click', () => openOverlay(document.getElementById(b.dataset.open!))));
+
+// margins: a different six facts on each visit
+document.querySelectorAll<HTMLElement>('[data-facts]').forEach((box) => {
+  const cards = [...box.children] as HTMLElement[];
+  const k = Number(box.dataset.facts) || 6;
+  const idx = cards.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const keep = new Set(idx.slice(0, k));
+  cards.forEach((c, i) => { c.hidden = !keep.has(i); });
+});

@@ -28,6 +28,20 @@
   "why": ""
  },
  {
+  "id": "wizard-of-the-crow",
+  "title": "Wizard of the Crow",
+  "author": "Ngũgĩ wa Thiong'o",
+  "year": 2006,
+  "rect": [
+   882,
+   172,
+   50,
+   210
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
   "id": "catcher",
   "title": "The Catcher in the Rye",
   "author": "J. D. Salinger",
@@ -37,6 +51,48 @@
    195,
    30,
    225
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "cradle-to-cradle",
+  "title": "Cradle to Cradle",
+  "author": "William McDonough and Michael Braungart",
+  "year": 2002,
+  "rect": [
+   980,
+   182,
+   27,
+   232
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "dune",
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": 1965,
+  "rect": [
+   1008,
+   238,
+   36,
+   182
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "the-only-one-left",
+  "title": "The Only One Left",
+  "author": "Riley Sager",
+  "year": 2023,
+  "rect": [
+   1044,
+   207,
+   34,
+   213
   ],
   "gutenberg": null,
   "why": ""
@@ -140,6 +196,76 @@
   "why": ""
  },
  {
+  "id": "bicycle-race",
+  "title": "Bicycle/Race",
+  "author": "Adonia E. Lugo",
+  "year": 2018,
+  "rect": [
+   621,
+   547,
+   23,
+   222
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "the-immortal-class",
+  "title": "The Immortal Class",
+  "author": "Travis Hugh Culley",
+  "year": 2001,
+  "rect": [
+   645,
+   568,
+   22,
+   202
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "my-first-summer-in-the-sierra",
+  "title": "My First Summer in the Sierra",
+  "author": "John Muir",
+  "year": 1911,
+  "rect": [
+   663,
+   552,
+   15,
+   220
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "the-california-field-atlas",
+  "title": "The California Field Atlas",
+  "author": "Obi Kaufmann",
+  "year": 2017,
+  "rect": [
+   680,
+   550,
+   45,
+   228
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "the-well-tempered-city",
+  "title": "The Well-Tempered City",
+  "author": "Jonathan F. P. Rose",
+  "year": 2016,
+  "rect": [
+   727,
+   512,
+   53,
+   262
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
   "id": "fitzgerald",
   "title": "F. Scott Fitzgerald: Classic Works",
   "author": "F. Scott Fitzgerald",
@@ -163,6 +289,20 @@
    555,
    50,
    215
+  ],
+  "gutenberg": null,
+  "why": ""
+ },
+ {
+  "id": "the-art-of-connecting",
+  "title": "The Art of Connecting",
+  "author": null,
+  "year": null,
+  "rect": [
+   899,
+   537,
+   46,
+   232
   ],
   "gutenberg": null,
   "why": ""

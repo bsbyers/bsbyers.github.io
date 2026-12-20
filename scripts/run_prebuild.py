@@ -9,6 +9,7 @@ STEPS = [
     ["python3", "build_talks.py"],
     ["python3", "concordance.py"],
     ["python3", "build_music.py"],
+    ["python3", "fetch_book_subjects.py"],
     ["python3", "build_constellation.py"],
     ["python3", "build_cv.py"],
     ["python3", "build_plates.py"],

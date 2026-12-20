@@ -1,12 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import books from '../../data/shelf.json';
-import graph from '../../data/generated/constellation.json';
+import conc from '../../data/generated/concordance.json';
 import { SITE } from '../../config';
+import reads from '../../../data/goodreads.json';
+
+const GR = (reads as any).books as any[];
+const clean = (t: string) => t.replace(/\s*\([^)]*#[^)]*\)\s*$/, '');
+const LEAD = ['10483171', '30659', '20518872', '6771658'];
+const recommended = [...LEAD.map((id) => GR.find((b) => b.goodreads_id === id)).filter(Boolean),
+  ...GR.filter((b) => b.rating === 5 && !LEAD.includes(b.goodreads_id)).sort((a, b) => clean(a.title).localeCompare(clean(b.title)))];
+const current = GR.filter((b) => b.shelf === 'currently-reading');
+const gr = (id: string) => `https://www.goodreads.com/book/show/${id}`;
 
 // hotspots are marked on the full photo (1512 x 2016); the page shows the book shelves only
 const OX = 330, OY = 150, W = 820, H = 990;
-const canonIds = new Set((graph.nodes as any[]).filter((n) => n.kind === 'canon').map((n) => n.id.split(':')[1]));
+const canonIds = new Set(Object.values((conc as any).essays).flatMap((d: any) => d.matches.map((m: any) => m.canon.split(':')[1])));
 const B = (books as any[]).map((b) => ({ ...b, conc: b.gutenberg && canonIds.has(String(b.gutenberg)) ? `/constellation/#g-${b.gutenberg}` : null }));
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "Books on Brandon S. Byers's shelf", url: `${SITE}/shelf/`,
   itemListElement: B.map((b, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Book', name: b.title, ...(b.author ? { author: b.author } : {}) } })) }];
@@ -39,6 +48,21 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
         </ol>
       </div>
     </div>
+    <h2 class="sec" id="reading"><span class="n">i.</span><span class="t">Currently reading <small>{current.length} books</small></span></h2>
+    <ul class="strip indent">
+      {current.map((b) => <li><a href={gr(b.goodreads_id)} data-original>{clean(b.title)}</a><span data-original>{b.author}</span></li>)}
+    </ul>
+
+    <h2 class="sec" id="recommended"><span class="n">ii.</span><span class="t">Recommended reading <small>five stars, and one short essay</small></span></h2>
+    <ol class="rec indent">
+      {recommended.map((b, i) => (
+        <li class:list={[{ lead: i < LEAD.length }]}>
+          <a href={gr(b.goodreads_id)} data-original>{clean(b.title)}</a> {b.author !== "Unknown" && <span class="ba" data-original>{b.author}</span>}
+          {b.review && <p class="rv">“<span data-original>{b.review}</span>”</p>}
+        </li>
+      ))}
+    </ol>
+    <p class="indent fine">From my Goodreads export; each title links to its Goodreads page.</p>
     <script type="application/json" id="books" set:html={JSON.stringify(B)} />
   </div>
 </Base>
@@ -64,6 +88,17 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
   .bt:hover{text-decoration:underline;text-decoration-color:var(--pen)}
   .ba,.by{color:var(--ink-2)}
   .books .src{margin-left:6px}
+  .strip{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--ink);padding-top:16px}
+  .strip li{display:flex;flex-direction:column;gap:4px;border-left:2px solid var(--pen);padding-left:12px}
+  .strip a{font:italic 400 19px/1.25 var(--display);text-decoration:none}
+  .strip span{color:var(--ink-2);font-size:15px}
+  .rec{columns:2;column-gap:40px;padding-left:1.4em;margin:0;border-top:1px solid var(--ink);padding-top:16px}
+  .rec li{break-inside:avoid;padding:3px 0;font-size:17px}
+  .rec li.lead a{font-weight:500}
+  .rec .rv{margin:2px 0 6px;font:400 19px var(--hand);color:var(--pen)}
+  .rec .ba{color:var(--ink-2);font-size:15px}
+  .fine{font-size:14px;color:var(--ink-2)}
+  @media (max-width:900px){.strip{grid-template-columns:1fr 1fr}.rec{columns:1}}
   @media (max-width:900px){.shelf{grid-template-columns:1fr}.side{position:static}.books{max-height:none}}
 </style>
 <script>

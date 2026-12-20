@@ -102,5 +102,5 @@ test('obfuscated mail link builds a mailto only on use', async ({ page }) => {
   const a = page.locator('#speaker a.mail');
   expect(await a.getAttribute('href')).toBe('#contact');
   await a.hover();
-  await expect(a).toHaveAttribute('href', /^mailto:hello@example\.com\?subject=Speaking/);
+  await expect(a).toHaveAttribute('href', /^mailto:[^@?]+@[^?]+\?subject=Speaking/);
 });

@@ -3,69 +3,131 @@ import Base from '../../layouts/Base.astro';
 import Constellation from '../../components/Constellation.astro';
 import graph from '../../data/generated/constellation.json';
 import conc from '../../data/generated/concordance.json';
+import writing from '../../data/generated/writing.json';
 import { SITE } from '../../config';
 
-const N = graph.nodes as any[];
-const concepts = N.filter((n) => n.kind === 'concept').sort((a, b) => b.n - a.n);
-const coauthors = N.filter((n) => n.kind === 'coauthor');
-const kindred = N.filter((n) => n.kind === 'kindred');
-const canon = N.filter((n) => n.kind === 'canon');
-const c = graph.counts;
-const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Constellation: concepts, co-authors and canon', url: `${SITE}/constellation/`,
-  about: concepts.map((x) => ({ '@type': 'Thing', name: x.label })) }];
+const G = graph as any;
+const by = new Map(G.nodes.map((n: any) => [n.id, n]));
+const adj = new Map<string, any[]>();
+G.edges.forEach((e: any) => { for (const [x, y] of [[e.a, e.b], [e.b, e.a]]) (adj.get(x) ?? adj.set(x, []).get(x)!).push({ other: by.get(y), why: e.why, kind: e.kind }); });
+const KIND: Record<string, string> = { essay: 'essay', article: 'article', paper: 'paper', talk: 'talk', book: 'book', canon: 'public-domain text' };
+const c = G.counts;
+const year = (d: string) => (d ? d.slice(0, 4) : '');
+// every public-domain text of the concordance keeps an anchor (#g-<gutenberg id>), drawn or not
+const latestStem = new Map((writing.series as any[]).flatMap((s) => s.versions.map((v: any) => [v.stem, { title: v.title, url: v.url }])));
+const canon = Object.entries((conc as any).canon).map(([cid, meta]: any) => ({
+  gid: cid.split(':')[1], ...meta,
+  essays: Object.entries((conc as any).essays).flatMap(([stem, d]: any) => d.matches.filter((m: any) => m.canon === cid).map((m: any) => ({ ...latestStem.get(stem), terms: m.shared_terms.slice(0, 5), sentence: m.canon_sentence }))).filter((e: any) => e.url),
+})).filter((x) => x.essays.length);
+const payload = { nodes: G.nodes.map(({ id, kind, title, sub, date, url, cluster, r, x, y, z, star, reading }: any) => ({ id, kind, title, sub, date, url, cluster, r, x, y, z, star, reading })), edges: G.edges.map(({ a, b, kind, why }: any) => ({ a, b, kind, why })), clusters: G.clusters, start: G.start, end: G.end };
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Constellation: how the work clusters', url: `${SITE}/constellation/`,
+  about: G.clusters.map((x: any) => ({ '@type': 'Thing', name: x.label })) }];
 ---
-<Base title="Constellation · Brandon S. Byers" description="A map of Brandon S. Byers's recurring concepts, his co-authors, kindred researchers, and the public-domain texts that share vocabulary with his essays." jsonld={jsonld} agentLine="the lists below the figure carry the same data as the graph.">
+<Base title="Constellation · Brandon S. Byers" description="Brandon S. Byers's essays, papers and talks, and the books he read, grouped into seven thematic clusters computed from his own texts, growing from 2021 to now." jsonld={jsonld} agentLine="the tables below the figure carry the same nodes and the reason for every edge.">
   <div class="wrap">
     <header class="pagehead">
       <h1>Constellation</h1>
-      <p class="lede">Three rings around one name. Inside: {c.concepts} concepts that recur across the essays and papers. Middle: the {c.coauthors} most frequent of {c.coauthors_total} co-authors, sized by joint work, and {c.kindred} kindred researchers, dashed, who work nearby but have never written with me. Outside: {c.canon} public-domain books that share vocabulary with the essays.</p>
+      <p class="lede">My own work and what I read, as thought clusters. {c.works} essays, papers and talks, and {c.books + c.canon} books, linked where they share vocabulary, cite each other, or present the same work. The seven clusters are computed from the texts; the names are mine.</p>
     </header>
-    <div class="indent">
-      <Constellation id="full">
-        <p><b>How to read it.</b> Every line is either a shared work (a co-author and the concept of the paper you wrote together), an overlap of field (kindred researchers), or shared words (the canon).</p>
-        <p>Hover, focus, or tap a node.</p>
-      </Constellation>
+    <div class="cg-root" data-cg-root>
+      <div class="cg-stage" data-cg-stage>
+        <Constellation />
+      </div>
+      <aside class="cg-side">
+        <div class="cg-time">
+          <label for="cg-range" class="k">grow it from 2021 to now</label>
+          <input type="range" id="cg-range" min="0" max="72" step="1" value="72" data-cg-range>
+          <p class="when" data-cg-when aria-live="polite"></p>
+          <p class="btns"><button type="button" class="btn" data-cg-play>grow it</button> <button type="button" class="btn" data-cg-spin hidden>pause rotation</button></p>
+        </div>
+        <div class="panel" data-cg-panel aria-live="polite"><p class="hint">Hover, tap or focus a node to see what it is and why each line exists. Drag to turn the figure; click a node to open it.</p></div>
+        <ul class="keys">
+          {G.clusters.map((x: any) => <li><button type="button" class={`k-${x.id}`} data-cg-cluster={x.id}><span class="dot" aria-hidden="true"></span>{x.label} <small>{x.works} + {x.books}</small></button></li>)}
+        </ul>
+        <p class="fine">Filled dots are my works, sized by length or citations; rings are books, a heavier ring for five stars. Solid lines are shared vocabulary or the same work; dotted lines are citations and shared subjects.</p>
+      </aside>
+      <script type="application/json" data-cg-data set:html={JSON.stringify(payload)} />
     </div>
 
-    <h2 class="sec" id="lists"><span class="n">i.</span><span class="t">The same, as lists <small>for reading and for machines</small></span></h2>
+    <h2 class="sec" id="lists"><span class="n">i.</span><span class="t">The same, as tables <small>every node, every edge, and why</small></span></h2>
     <div class="indent lists">
-      <section>
-        <h3>Concepts</h3>
-        <table class="twin"><thead><tr><th scope="col">concept</th><th scope="col">works</th></tr></thead>
-          <tbody>{concepts.map((x) => <tr><td>{x.label}</td><td>{x.n}</td></tr>)}</tbody></table>
-      </section>
-      <section>
-        <h3>Co-authors</h3>
-        <table class="twin"><thead><tr><th scope="col">name</th><th scope="col">joint works</th><th scope="col">affiliation</th></tr></thead>
-          <tbody>{coauthors.map((x) => <tr><td>{x.label}</td><td>{x.joint}</td><td>{x.affiliation}</td></tr>)}</tbody></table>
-        <p class="fine">The remaining {c.coauthors_total - c.coauthors} co-authors each share one work; all appear on <a href="/papers/">the papers page</a>.</p>
-      </section>
-      <section>
-        <h3>Kindred researchers <small>not co-authors</small></h3>
-        <table class="twin"><thead><tr><th scope="col">name</th><th scope="col">overlap</th><th scope="col">affiliation</th></tr></thead>
-          <tbody>{kindred.map((x) => <tr><td>{x.label}</td><td>{x.overlap}</td><td>{x.affiliation}</td></tr>)}</tbody></table>
-      </section>
+      {G.clusters.map((x: any) => (
+        <section id={`cluster-${x.id}`}>
+          <h3><span class={`k-${x.id} sw`}>{x.label}</span> <small>{x.works} works, {x.books} books · terms: {x.terms.join(', ')}</small></h3>
+          <table class="twin">
+            <thead><tr><th scope="col">node</th><th scope="col">kind</th><th scope="col">date</th><th scope="col">connects to, and why</th></tr></thead>
+            <tbody>
+              {G.nodes.filter((n: any) => n.cluster === x.id).sort((a: any, b: any) => (a.date || '').localeCompare(b.date || '')).map((n: any) => (
+                <tr>
+                  <th scope="row"><a href={n.url} data-original>{n.title}</a>{n.sub && <small data-original> · {n.sub}</small>}</th>
+                  <td>{KIND[n.kind]}</td>
+                  <td>{year(n.date)}</td>
+                  <td><ul>{(adj.get(n.id) ?? []).map((e: any) => <li><a href={e.other.url} data-original>{e.other.title.length > 70 ? e.other.title.slice(0, 68) + '…' : e.other.title}</a> <i>{e.why}</i></li>)}</ul></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
+      <p class="fine">{c.books_unlinked} of the {c.books_total} books in the reading export share no subject or citation with the work and are not drawn; they are on <a href="/shelf/">the shelf</a>. The export carries no reading dates, so each book appears on the timeline with the first piece of mine it connects to.</p>
+
       <section id="canon">
-        <h3>Canon</h3>
-        {canon.map((x) => (
-          <div class="canon" id={`g-${x.id.split(':')[1]}`}>
-            <h4>{x.author}, <em>{x.title}</em> <a class="src" href={x.gutenberg}>Gutenberg</a></h4>
+        <h3>Public-domain texts that share words with the essays</h3>
+        {canon.map((x: any) => (
+          <div class="canon" id={`g-${x.gid}`}>
+            <h4>{x.author}, <em>{x.title}</em> <a class="src" href={`https://www.gutenberg.org/ebooks/${x.gid}`}>Gutenberg</a></h4>
             <ul>{x.essays.map((e: any) => <li><a href={e.url} data-original>{e.title}</a>: <i>{e.terms.join(' · ')}</i></li>)}</ul>
             {x.essays[0]?.sentence && <blockquote data-original>“{x.essays[0].sentence}”</blockquote>}
           </div>
         ))}
-        <p class="fine">Method: {(conc as any).method}</p>
+        <p class="fine">Concordance method: {(conc as any).method}</p>
       </section>
+      <p class="fine">Constellation method: {G.method}</p>
     </div>
   </div>
 </Base>
+<script>
+  import '../../scripts/constellation.ts';
+</script>
 <style>
-  .lists{display:grid;gap:40px}
-  .lists h3{font:400 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+  .cg-root{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin:24px -40px 0 0;align-items:start}
+  .cg-stage{position:relative;min-height:420px}
+  .cg-stage.live :global(.cg){display:none}
+  .cg-stage :global(canvas){display:block;cursor:grab;touch-action:none}
+  .cg-stage :global(canvas:focus-visible){outline:2px solid var(--pen);outline-offset:4px}
+  .cg-side{font-size:16px;position:sticky;top:20px}
+  .k{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+  .cg-time input{width:100%;accent-color:var(--pen)}
+  .when{font:400 13px var(--mono);margin:4px 0}
+  .btns{display:flex;gap:8px;margin:8px 0 0}
+  .panel{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;min-height:9em}
+  .panel :global(h3){font:italic 400 21px/1.2 var(--display);margin:4px 0}
+  .panel :global(h3 a){text-decoration:none}
+  .panel :global(.sub){color:var(--ink-2);margin:0 0 6px;font-size:15px}
+  .panel :global(ul){margin:4px 0 0;padding-left:1.1em;font-size:15px;max-height:260px;overflow:auto}
+  .panel :global(li){margin:3px 0}
+  .panel :global(i){color:var(--ink-2)}
+  :global(.sw){color:var(--kc)}
+  .keys{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}
+  .keys button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:15px;padding:2px 0}
+  .keys button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+  .keys small{color:var(--ink-2);font:400 11px var(--mono)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--kc);flex:none}
+  .fine{font-size:14px;color:var(--ink-2);white-space:pre-line}
+  .lists{display:grid;gap:34px}
+  .lists h3{font:400 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+  .lists h3 small{text-transform:none;letter-spacing:0;color:var(--ink-2)}
+  .twin{width:100%;border-collapse:collapse;font-size:15px}
+  .twin th,.twin td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--rule)}
+  .twin thead th{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+  .twin tbody th{font-weight:400;width:34%}
+  .twin tbody th small{color:var(--ink-2)}
+  .twin ul{margin:0;padding-left:1em}
+  .twin i{color:var(--ink-2)}
   .canon{border-top:1px solid var(--rule);padding:12px 0;scroll-margin-top:20px}
   .canon h4{font:400 20px var(--text);margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   .canon ul{margin:0;padding-left:1.1em;font-size:16px}
   .canon blockquote{margin:8px 0 0;font:italic 400 17px var(--display);color:var(--ink-2)}
   .canon:target{background:var(--paper-2)}
-  .fine{font-size:14px;color:var(--ink-2);white-space:pre-line}
+  @media (max-width:1000px){.cg-root{grid-template-columns:1fr;margin-right:0}.cg-side{position:static}.twin tbody th{width:auto}}
 </style>

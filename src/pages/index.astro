@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Harmonograph from '../components/Harmonograph.astro';
 import Constellation from '../components/Constellation.astro';
 import papersData from '../data/generated/papers.json';
-import { FACTS } from '../data/facts';
+import { FACTS, FACTS_SHOWN } from '../data/facts';
 import { latestVersions, latestFirstAuthorPapers, paper, dotDate } from '../lib';
 import { SITE, BIO } from '../config';
 
@@ -24,6 +24,11 @@ const threads = [
   { n: 'iv', title: 'Agency, property & institutions', yrs: '2023 →', topic: 'policy',
     text: 'When production goes to parity, the scarce thing is the choosing. Agentic property, peer review, and the history of how rules get made.',
     items: [{ title: 'When Scarcity Inverts, v5', year: 2026, href: '/writing/when-scarcity-inverts/v5/' }, P('byers-2023-peer-review-in-a-pickle')] },
+  { n: 'v', title: 'Innovation history & deep tech', yrs: '2026 →', label: '3 works',
+    text: 'How new technology leaves the lab. Scouting and diligence of lab technologies for federal startup studios at FedTech; fixes that are known and cheap but wait on commercialization; and the long history of the rules, from patents to standards, that decide what gets adopted.',
+    items: [{ title: 'Get Your Operational Technology Off the Internet', year: 2026, href: '/writing/get-your-operational-technology-off-the-internet/' },
+      { title: 'Technology & Venture Consultant, FedTech', year: 2026, href: '/cv/#experience' },
+      { title: 'When Scarcity Inverts, v5', year: 2026, href: '/writing/when-scarcity-inverts/v5/' }] },
 ];
 const short = (t: string) => t.split(/:\s/)[0];
 const jsonld = [{
@@ -58,10 +63,10 @@ const jsonld = [{
     </div>
     <p class="engage-note indent">I answer every real letter, eventually.</p>
 
-    <h2 class="sec" id="threads"><span class="n">ii.</span><span class="t">Threads <small>four lines of work</small></span></h2>
+    <h2 class="sec" id="threads"><span class="n">ii.</span><span class="t">Threads <small>five lines of work</small></span></h2>
     <div class="threads">
       {threads.map((t) => (
-        <div class="thread" data-x={`${count(t.topic)} works`}>
+        <div class="thread" data-x={t.label ?? `${count(t.topic)} works`}>
           <span class="rn" aria-hidden="true">{t.n}</span>
           <div>
             <h3>{t.title}</h3>
@@ -101,23 +106,29 @@ const jsonld = [{
       </div>
     </div>
 
-    <h2 class="sec" id="constellation"><span class="n">iv.</span><span class="t">Constellation <small>ideas, and who else had them</small></span></h2>
-    <div class="indent">
-      <Constellation teaser id="home">
-        <p><b>Shared vocabulary.</b> At build time each essay is compared with fifteen public-domain texts from Project Gutenberg. Where a distinctive word appears at least three times in both, it becomes an edge.</p>
-        <p>Hover or focus a node. <a href="/constellation/">The full map</a> adds co-authors and kindred researchers.</p>
-      </Constellation>
+    <h2 class="sec" id="constellation"><span class="n">iv.</span><span class="t">Constellation <small>how the work clusters</small></span></h2>
+    <div class="indent teaser-c">
+      <a href="/constellation/" class="tlink"><span class="sr-only">Open the constellation: essays, papers, talks and books in seven clusters</span><Constellation teaser /></a>
+      <div class="tside">
+        <p><b>Seven thought clusters,</b> computed from the vocabulary of my own essays, papers and talks, with the books I read attached where they share subjects or are cited.</p>
+        <p><a href="/constellation/">The full constellation</a> turns in three dimensions and grows from 2021 to now.</p>
+      </div>
     </div>
 
     <h2 class="sec" id="margins"><span class="n">v.</span><span class="t">Margins <small>the rest of the person</small></span></h2>
-    <div class="margins indent">
-      {FACTS.slice(0, 6).map((f) => <div class="card" style={`--r:${f.r}`}>{f.text}<small>{f.tag}</small></div>)}
+    <div class="margins indent" data-facts={FACTS_SHOWN}>
+      {FACTS.map((f, i) => <div class="card" style={`--r:${f.r}`} hidden={i >= FACTS_SHOWN}>{f.text}<small>{f.tag}</small></div>)}
     </div>
     <p class="indent more"><a href="/margins/">more margins →</a></p>
   </div>
 </Base>
 
 <style>
+  .teaser-c{display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center;padding-top:18px}
+  .tlink{display:block;text-decoration:none}
+  .tside{font-size:16px;color:var(--ink-2)}
+  .tside b{font-weight:500;color:var(--ink)}
+  @media (max-width:900px){.teaser-c{grid-template-columns:1fr}}
   .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:620px;padding:30px 0 10px}
   .hero h1{font:400 92px/.95 var(--display);margin:0 0 4px;letter-spacing:-.01em}
   .hero .deg{font:400 15px var(--text);font-variant-caps:all-small-caps;letter-spacing:.16em;color:var(--ink-2);margin:0 0 34px}

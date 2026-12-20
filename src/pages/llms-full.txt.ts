@@ -4,10 +4,11 @@ import path from 'node:path';
 import writing from '../data/generated/writing.json';
 import papers from '../data/generated/papers.json';
 import { SITE } from '../config';
+import { SUMMARY, WELCOME } from '../llmsIntro';
 
 export function GET() {
   const parts: string[] = [
-    '# Brandon S. Byers, D.Sc.: full text\n\nAll essays as published here (Markdown with front matter, exactly as served at each essay.md URL), followed by every paper abstract. Generated at build time.\n',
+    `# Brandon S. Byers, D.Sc.: full text\n\n${SUMMARY}\n\n${WELCOME}\nBelow: all essays as published here (Markdown with front matter, exactly as served at each essay.md URL), followed by every paper abstract. Generated at build time.\n`,
     '# Essays\n',
   ];
   for (const s of writing.series as any[]) {

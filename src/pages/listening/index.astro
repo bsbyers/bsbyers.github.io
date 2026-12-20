@@ -70,13 +70,16 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
 
     <h2 class="sec" id="taste"><span class="n">ii.</span><span class="t">Taste constellation <small>artists that share playlists</small></span></h2>
     <figure class="indent fig" data-x={`${A.length} artists · ${M.edges.length} edges`}>
-      <svg viewBox={avb.join(' ')} role="img" aria-labelledby="taste-t" class="taste">
+      <svg viewBox={avb.join(' ')} role="group" aria-labelledby="taste-t" class="taste">
         <title id="taste-t">Network of the {A.length} artists with the most tracks, coloured by cluster and linked when they appear in the same playlists. The table below lists the leading artists in each cluster.</title>
-        <g class="e">{M.edges.map((e: any) => { const a = pos.get(e.a), b = pos.get(e.b); return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke-opacity={(0.08 + 0.5 * e.w / maxW).toFixed(2)} />; })}</g>
-        {A.map((a) => <circle cx={a.x} cy={a.y} r={(2 + Math.sqrt(a.tracks) * 0.9).toFixed(1)} class={`c-${a.cluster}`}><title>{a.name} · {C[a.cluster].label} · {a.tracks} tracks</title></circle>)}
+        <g class="e">{M.edges.map((e: any) => { const a = pos.get(e.a), b = pos.get(e.b); return <line data-a={e.a} data-b={e.b} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke-opacity={(0.08 + 0.5 * e.w / maxW).toFixed(2)} />; })}</g>
+        {A.map((a, i) => <g class="art" tabindex="0" role="button" data-i={i} aria-label={`${a.name}: ${C[a.cluster].label}, ${a.tracks} tracks`}><circle cx={a.x} cy={a.y} r={(2 + Math.sqrt(a.tracks) * 0.9).toFixed(1)} class={`c-${a.cluster}`} /><circle class="hit" cx={a.x} cy={a.y} r={Math.max(9, 4 + Math.sqrt(a.tracks) * 0.9).toFixed(1)} /></g>)}
         {A.filter((a) => labelled.has(a.name)).map((a) => <text x={a.x} y={a.y - 6 - Math.sqrt(a.tracks) * 0.9} text-anchor="middle">{a.name}</text>)}
       </svg>
-      <ul class="key">{order.map((k) => <li><span class={`sw c-${k}`}></span>{C[k].label} <small>{C[k].pct}%</small></li>)}</ul>
+      <div class="tpanel" id="tpanel" aria-live="polite"><p class="hint">Hover, tap or focus an artist to see their cluster, track count and the playlists they turn up in most.</p></div>
+      <ul class="key">{order.map((k) => <li><span class={`sw c-${k}`}></span>{C[k].label} <small>{C[k].pct}%</small> <button type="button" class="play-k" data-k={k} aria-label={`Play something from ${C[k].label}`}>play something</button></li>)}</ul>
+      <div class="kplayer" id="kplayer" aria-live="polite"></div>
+      <script type="application/json" id="taste-data" set:html={JSON.stringify({ artists: A.map((a) => ({ name: a.name, cluster: a.cluster, tracks: a.tracks, playlists: a.playlists })), labels: Object.fromEntries(order.map((k) => [k, C[k].long])), picks: M.picks, edges: M.edges })} />
       <details class="twin-wrap">
         <summary>The clusters as a table</summary>
         <div class="tw"><table class="twin"><thead><tr><th scope="col">cluster</th><th scope="col">share of library</th><th scope="col">median release year</th><th scope="col">median tempo</th><th scope="col">most tracks</th></tr></thead>
@@ -145,6 +148,17 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   :global(body.underlayer) .taste text{fill:var(--ink);stroke:var(--paper)}
   .key{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:10px 0 0;font-size:15px}
   .key small{color:var(--ink-2);font:400 11px var(--mono)}
+  .play-k{font:400 11px var(--mono);border:1px solid var(--rule);background:none;color:var(--ink-2);padding:1px 6px;border-radius:2px;cursor:pointer;margin-left:2px}
+  .play-k:hover,.play-k:focus-visible{border-color:var(--ink);color:var(--ink)}
+  .taste .art{cursor:pointer;outline:none}
+  .taste .hit{fill:transparent;stroke:none}
+  .taste .art:focus-visible circle:not(.hit),.taste .art.on circle:not(.hit){stroke:var(--ink);stroke-width:2}
+  .taste.focus line:not(.on){opacity:.12}
+  .taste line.on{stroke:var(--pen);stroke-opacity:.9}
+  .tpanel{min-height:4.5em;border-left:2px solid var(--pen);padding:2px 0 2px 12px;margin:12px 0 0;font-size:16px}
+  .tpanel b{font-weight:500}
+  .tpanel .hint{color:var(--ink-2);font-style:italic;margin:0}
+  .kplayer iframe{width:100%;max-width:560px;height:152px;border:0;border-radius:12px;margin-top:12px}
   .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   .atlas{display:grid;grid-template-columns:1.6fr 1fr;gap:30px}
   .land{fill:var(--paper-2);stroke:var(--rule);stroke-width:.6}
@@ -167,6 +181,35 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   @media (max-width:900px){.atlas{grid-template-columns:1fr}}
 </style>
 <script>
+  // taste constellation: details on hover, tap or focus; "play something" loads one track from a cluster, on click only
+  {
+    const T = JSON.parse(document.getElementById('taste-data')!.textContent!);
+    const svg = document.querySelector<SVGSVGElement>('svg.taste')!;
+    const panel = document.getElementById('tpanel')!;
+    const lines = [...svg.querySelectorAll<SVGLineElement>('line[data-a]')];
+    const esc = (s: string) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const groups = [...svg.querySelectorAll<SVGGElement>('g.art')];
+    const show = (g: SVGGElement) => {
+      const a = T.artists[+g.dataset.i!];
+      groups.forEach((x) => x.classList.toggle('on', x === g));
+      svg.classList.add('focus');
+      lines.forEach((l) => l.classList.toggle('on', l.dataset.a === a.name || l.dataset.b === a.name));
+      const n = lines.filter((l) => l.classList.contains('on')).length;
+      panel.innerHTML = `<b>${esc(a.name)}</b> · ${esc(T.labels[a.cluster])} · ${a.tracks} tracks · shares playlists with ${n} of the artists shown<br>Most often in: ${a.playlists.map((p: string) => `<i>${esc(p)}</i>`).join(', ')}`;
+    };
+    groups.forEach((g) => { g.addEventListener('mouseenter', () => show(g)); g.addEventListener('focus', () => show(g)); g.addEventListener('click', () => show(g)); });
+    const kp = document.getElementById('kplayer')!;
+    document.querySelectorAll<HTMLButtonElement>('.play-k').forEach((b) => b.addEventListener('click', () => {
+      const list = T.picks[b.dataset.k!];
+      const t = list[Math.floor(Math.random() * list.length)];
+      kp.innerHTML = `<p class="fine">From ${esc(T.labels[b.dataset.k!])}: ${esc(t.title)}, ${esc(t.artist)}. Press again for another.</p>`;
+      const f = document.createElement('iframe');
+      f.src = `https://open.spotify.com/embed/track/${t.id}?theme=0`;
+      f.title = `Spotify: ${t.title}, ${t.artist}`;
+      f.allow = 'encrypted-media';
+      kp.appendChild(f);
+    }));
+  }
   const player = document.getElementById('player')!;
   const pins = [...document.querySelectorAll<SVGGElement>('.pin')];
   const places = [...document.querySelectorAll<HTMLButtonElement>('.place')];

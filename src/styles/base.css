@@ -169,3 +169,9 @@ body.underlayer .bio{font:400 15px/1.6 var(--mono)}
 body.underlayer .plate .pday,body.underlayer .pthumb .pday{display:none}
 body.underlayer .plate .pnight,body.underlayer .pthumb .pnight{display:block;image-rendering:pixelated}
 .title .plate{margin:22px auto 0;max-width:420px;text-align:left}
+/* Constellation cluster colours: inks on paper, neon at night */
+.k-entropy{--kc:#8a5a2b}.k-passports{--kc:#24386b}.k-identity{--kc:#2f6b3c}.k-materials{--kc:#7a6a1f}
+.k-agency{--kc:#b23a2a}.k-ai{--kc:#5b3a6b}.k-innovation{--kc:#1f6b6b}
+body.underlayer .k-entropy{--kc:#39ff88}body.underlayer .k-passports{--kc:#5ad1e6}body.underlayer .k-identity{--kc:#b9ffd6}
+body.underlayer .k-materials{--kc:#e8f55b}body.underlayer .k-agency{--kc:#ff3b5c}body.underlayer .k-ai{--kc:#c77dff}body.underlayer .k-innovation{--kc:#ff8a3d}
+[hidden].card{display:none}
