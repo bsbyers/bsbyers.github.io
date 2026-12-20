@@ -22,7 +22,7 @@ const nodes = [...G.nodes].sort((p: any, q: any) => q.z - p.z);
 const kindLabel: Record<string, string> = { essay: 'essay', article: 'article', paper: 'paper', talk: 'talk', book: 'book', canon: 'public-domain text' };
 ---
 <figure class:list={['cg', { teaser }]} data-x={`${G.counts.works} works · ${G.counts.books + G.counts.canon} books · ${G.counts.edges} edges · 7 clusters`}>
-  <svg class="cg-svg" viewBox={`0 0 ${W} ${H}`} aria-hidden={teaser ? "true" : undefined} role={teaser ? undefined : "group"} aria-label={teaser ? 'A network of Brandon\'s essays, papers, talks and books, grouped into seven thematic clusters. The full page has a list version.' : 'A network of Brandon\'s essays, papers, talks and the books he read, grouped into seven clusters. The tables below carry the same data.'}>
+  <svg class="cg-svg" viewBox={`0 0 ${W} ${H}`} aria-hidden={teaser ? "true" : undefined} role={teaser ? undefined : "group"} aria-label={teaser ? undefined : 'A network of Brandon\'s essays, papers, talks and the books he read, grouped into seven clusters. The tables below carry the same data.'}>
     <g class="cg-edges" aria-hidden="true">
       {G.edges.map((e: any) => <path d={curve(e)} class={`k-${(by.get(e.a) as any).cluster} e-${e.kind.replace(' ', '-')}`} data-a={e.a} data-b={e.b} />)}
     </g>

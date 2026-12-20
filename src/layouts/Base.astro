@@ -77,7 +77,10 @@ const graph = [PERSON_JSONLD, ...jsonld];
 <meta property="og:description" content={description}>
 <meta property="og:type" content={ogType}>
 <meta property="og:url" content={canon}>
-<meta property="og:image" content={`${SITE}/og.png`}>
+<meta property="og:image" content={`${SITE}/assets/photos/headshot-square.jpg`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Portrait of Brandon S. Byers">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4efe4">
 <Fragment set:html={agentComment} />
@@ -132,6 +135,8 @@ const graph = [PERSON_JSONLD, ...jsonld];
     <p class="ceci">Ceci n'est pas un site web.</p>
   </footer>
 </div>
+<canvas class="rain" id="rain" aria-hidden="true"></canvas>
+<div class="konami" id="konami" hidden data-src="/assets/photos/suit-sunglasses-2x.webp" data-alt="Brandon in a dark suit and sunglasses, holding a glass, on a pier by the water."></div>
 <Letter />
 <GoldenRecord />
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

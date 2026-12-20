@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import talks from '../../data/generated/talks.json';
 import { SITE } from '../../config';
 import { longDate } from '../../lib';
+import Photo from '../../components/Photo.astro';
 
 const T = talks as any[];
 const videos = T.filter((t) => t.kind === 'video');
@@ -83,6 +84,7 @@ const when = (d: string | null) => (d ? longDate(d) : 'undated');
                 {t.kind === 'podcast' && <p class="note">I am the interviewer on this episode, not the guest.</p>}
                 {t.kind === 'exhibition' && /Biennale/.test(t.venue) && <p class="note">The Biennale lists me as a contributor to the CEA lab's installation.</p>}
                 {t.honor && <p class="honor">{t.honor}</p>}
+                {t.id === 'talk-icrs-2024-post-hazard' && <Photo name="icrs-2024-award" w={380} h={285} cls="award" caption="Best Young Scientist Oral Presentation, icRS 2024, Bangkok, with co-author Ana Bendiek-Laranjo" alt="Brandon and Ana Bendiek-Laranjo holding award certificates in front of the icRS 2024 conference backdrop." />}
               </div>
             </li>
           ))}
@@ -107,6 +109,7 @@ const when = (d: string | null) => (d ? longDate(d) : 'undated');
   .v{color:var(--ink-2);font-style:italic;margin:0;font-size:15px}
   .desc{font-size:16px;margin:4px 0}
   .fine{font-size:14px;color:var(--ink-2)}
+  .tl :global(.award){max-width:380px;margin-top:12px}
   .honor{font:400 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--red);margin:4px 0 0}
   :global(body.underlayer) .honor{color:var(--cyan)}
   .tl{list-style:none;margin:0;padding:0 0 0 34px;border-left:1px solid var(--ink);margin-left:104px}

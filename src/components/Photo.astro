@@ -1,0 +1,11 @@
+---
+// A photo: warm paper tone by day (CSS), a dithered duotone at night (scripts/build_photos.py). WebP 1x/2x.
+interface Props { name: string; alt: string; w: number; h: number; caption?: string; cls?: string; eager?: boolean }
+const { name, alt, w, h, caption, cls = '', eager = false } = Astro.props;
+const b = `/assets/photos/${name}`;
+---
+<figure class:list={['ph', cls]}>
+  <img class="pday" src={`${b}-1x.webp`} srcset={`${b}-1x.webp 1x, ${b}-2x.webp 2x`} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async">
+  <img class="pnight" src={`${b}-night.png`} alt={alt} width={w} height={h} loading="lazy" decoding="async">
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

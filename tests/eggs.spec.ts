@@ -17,13 +17,17 @@ test('toggle button switches modes and is remembered', async ({ page }) => {
   await expect(page.locator('body')).toHaveClass(/underlayer/);
 });
 
-test('typing entropy scatters headings and toasts', async ({ page }) => {
+test('typing entropy scatters the words, more each time, and puts them back', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.type('entropy');
-  await expect(page.locator('#toast')).toContainText('entropy increases. information restores order.');
-  await expect(page.locator('.scattered').first()).toBeAttached();
-  await page.waitForTimeout(2000);
-  await expect(page.locator('.scattered')).toHaveCount(0);
+  const before = await page.locator('main').innerHTML();
+  for (const lvl of [1, 2, 3, 1]) {
+    await page.keyboard.type('entropy');
+    await expect(page.locator('#toast')).toContainText('entropy increases. information restores order.');
+    await expect(page.locator('.ew').first()).toBeAttached();
+    expect(await page.evaluate(() => sessionStorage.getItem('bsb-entropy'))).toBe(String(lvl));
+    await expect(page.locator('.ew')).toHaveCount(0, { timeout: 6000 });
+    expect(await page.locator('main').innerHTML()).toBe(before);
+  }
 });
 
 test('typing eggs ignore inputs', async ({ page }) => {

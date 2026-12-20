@@ -33,7 +33,7 @@ body.underlayer .mast nav{font-variant-caps:normal;text-transform:lowercase;lett
 .pagehead{padding:56px 0 8px}
 .pagehead h1{font:400 64px/1 var(--display);margin:0 0 10px;letter-spacing:-.01em}
 .pagehead .lede{font:italic 400 21px/1.5 var(--text);color:var(--ink-2);max-width:44rem;margin:0}
-body.underlayer .pagehead h1{color:var(--pen);font-size:72px;text-shadow:0 0 10px rgba(242,184,75,.35)}
+body.underlayer .pagehead h1{color:var(--pen);font-size:72px;text-shadow:0 0 10px rgba(57,255,136,.35)}
 body.underlayer .pagehead h1::before,body.underlayer .hero h1::before{content:"> ";color:var(--cyan)}
 body.underlayer .pagehead .lede{font-style:normal}
 
@@ -54,7 +54,7 @@ body.underlayer h2.sec .t{animation:jit 11s steps(1) infinite;display:inline-blo
 /* the underlayer: annotations become visible */
 [data-x]{position:relative}
 body.underlayer [data-x]::after{content:attr(data-x);position:absolute;right:0;top:-1.5em;font:400 10.5px var(--mono);letter-spacing:.04em;color:var(--cyan);opacity:.9;white-space:nowrap;pointer-events:none;font-variant-numeric:normal;font-style:normal}
-body.underlayer .hero h1,body.underlayer h2.sec .t{text-shadow:0 0 18px rgba(242,184,75,.18)}
+body.underlayer .hero h1,body.underlayer h2.sec .t{text-shadow:0 0 18px rgba(57,255,136,.18)}
 
 /* ledger rows (home, writing, papers) */
 .row{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline}
@@ -131,7 +131,7 @@ details.twin-wrap{margin-top:14px}
 details.twin-wrap summary{cursor:pointer;font:400 13px var(--mono);color:var(--ink-2)}
 
 /* prose pages */
-.prose{max-width:40rem}
+.prose{max-width:41rem}
 .prose p{margin:0 0 1em}
 .prose h2{font:400 31px/1.2 var(--display);margin:46px 0 14px}
 .prose h3{font:400 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:30px 0 8px}
@@ -175,3 +175,23 @@ body.underlayer .plate .pnight,body.underlayer .pthumb .pnight{display:block;ima
 body.underlayer .k-entropy{--kc:#39ff88}body.underlayer .k-passports{--kc:#5ad1e6}body.underlayer .k-identity{--kc:#b9ffd6}
 body.underlayer .k-materials{--kc:#e8f55b}body.underlayer .k-agency{--kc:#ff3b5c}body.underlayer .k-ai{--kc:#c77dff}body.underlayer .k-innovation{--kc:#ff8a3d}
 [hidden].card{display:none}
+/* Photos (Photo.astro) */
+.ph{margin:0}
+.ph img{display:block;width:100%;height:auto}
+.ph .pday{filter:sepia(.28) saturate(.85) contrast(.96) brightness(1.02)}
+.ph .pnight{display:none;image-rendering:pixelated}
+body.underlayer .ph .pday{display:none}
+body.underlayer .ph .pnight{display:block}
+.ph figcaption{font:400 13px/1.4 var(--mono);color:var(--ink-2);margin-top:6px}
+/* Konami cameo */
+.konami{position:fixed;right:28px;bottom:70px;z-index:59;width:180px;opacity:0;transform:translateY(12px) rotate(2deg);transition:opacity .4s,transform .4s;pointer-events:none;border:1px solid var(--rule);background:var(--paper-2);padding:6px}
+.konami.on{opacity:1;transform:none}
+.konami img{display:block;width:100%;height:auto;filter:contrast(1.1) saturate(.6) hue-rotate(60deg)}
+@media (prefers-reduced-motion: reduce){.konami{transition:none;transform:none}}
+/* Underlayer code rain: a fixed canvas behind the page, drawn only in the underlayer and never under reduced motion */
+.rain{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:none}
+body.underlayer .rain{display:block}
+html:has(body.underlayer){background:#0e0f0d}
+body.underlayer{background-color:transparent}
+/* entropy egg: words and letters become boxes that can move */
+.ew,.el{display:inline-block;white-space:pre;will-change:transform}

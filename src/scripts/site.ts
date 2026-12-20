@@ -69,6 +69,78 @@ overlays.forEach((el) => {
   });
 });
 
+// entropy egg: typing "entropy" scatters the words on screen, more each time (three levels, then it starts over),
+// and always puts them back. Transforms and opacity on the words; one filter on the page for blur and colour.
+let entropyBusy = false;
+const entropy = () => {
+  if (entropyBusy) return;
+  const msg = 'entropy increases. information restores order.';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { say(msg); return; }
+  entropyBusy = true;
+  let lvl = 1;
+  try { lvl = (Number(sessionStorage.getItem('bsb-entropy') || 0) % 3) + 1; sessionStorage.setItem('bsb-entropy', String(lvl)); } catch (e) { /* storage blocked */ }
+  const main = document.querySelector<HTMLElement>('main') || document.body;
+  const vh = innerHeight;
+  const restore: (() => void)[] = [];
+  const words: HTMLElement[] = [];
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => {
+      const p = n.parentElement;
+      if (!p || !n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      if (p.closest('script,style,svg,canvas,textarea,input,select,pre,code,.sr-only,.sr-agent,[hidden],.toast')) return NodeFilter.FILTER_REJECT;
+      const r = p.getBoundingClientRect();
+      return r.bottom > -150 && r.top < vh + 150 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    },
+  });
+  const nodes: Text[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n as Text);
+  for (const node of nodes) {
+    const parts = node.nodeValue!.split(/(\s+)/);
+    const frag = document.createDocumentFragment();
+    const made: Node[] = [];
+    for (const part of parts) {
+      if (!part) continue;
+      let el: Node;
+      if (/^\s+$/.test(part)) el = document.createTextNode(part);
+      else { const s = document.createElement('span'); s.className = 'ew'; s.textContent = part; words.push(s); el = s; }
+      made.push(el); frag.appendChild(el);
+    }
+    node.replaceWith(frag);
+    restore.push(() => { made[0].parentNode?.insertBefore(node, made[0]); made.forEach((m) => m.parentNode?.removeChild(m)); });
+  }
+  const R = (a: number) => (Math.random() * 2 - 1) * a;
+  const anims: Animation[] = [];
+  const dur = [0, 700, 1100, 1500][lvl];
+  const target = (el: HTMLElement, scale: number) => (
+    lvl === 1 ? `translate(${R(2) * scale}px,${R(2) * scale}px) rotate(${R(2)}deg)`
+    : lvl === 2 ? `translate(${R(9) * scale}px,${R(6) * scale}px) rotate(${R(7)}deg)`
+    : `translate(${R(70) * scale}px,${(20 + Math.random() * 110) * scale}px) rotate(${R(120)}deg)`);
+  for (const w of words) {
+    const split = (lvl === 2 && Math.random() < 0.15) || (lvl === 3 && Math.random() < 0.4);
+    if (split && w.textContent!.length > 1 && w.textContent!.length < 18) {
+      const letters = [...w.textContent!];
+      w.textContent = '';
+      letters.forEach((ch) => {
+        const l = document.createElement('span'); l.className = 'el'; l.textContent = ch; w.appendChild(l);
+        anims.push(l.animate([{ transform: 'none' }, { transform: `translate(${R(lvl === 3 ? 28 : 10)}px,${R(lvl === 3 ? 28 : 10)}px) rotate(${R(lvl === 3 ? 160 : 40)}deg)` }], { duration: dur, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
+      });
+    }
+    anims.push(w.animate([{ transform: 'none', opacity: 1 }, { transform: target(w, 1), opacity: lvl === 3 ? 0.35 + Math.random() * 0.5 : lvl === 2 ? 0.85 : 1 }], { duration: dur, easing: 'cubic-bezier(.3,.6,.2,1)', fill: 'forwards' }));
+  }
+  if (lvl > 1) anims.push(main.animate([{ filter: 'none' }, { filter: lvl === 2 ? 'blur(.6px)' : 'blur(.4px) hue-rotate(90deg) saturate(1.6)' }], { duration: dur, fill: 'forwards' }));
+  say(msg);
+  window.setTimeout(() => {
+    anims.forEach((a) => { a.playbackRate = 1.15; a.reverse(); });
+    Promise.all(anims.map((a) => a.finished.catch(() => null))).then(() => {
+      anims.forEach((a) => a.cancel());
+      words.forEach((w) => { if (w.querySelector('.el')) w.textContent = w.textContent; });
+      restore.forEach((f) => f());
+      main.normalize();
+      entropyBusy = false;
+    });
+  }, dur + 250);
+};
+
 // keyboard eggs; typing triggers ignore inputs and text areas
 const typing = (e: KeyboardEvent) => {
   const t = e.target as HTMLElement;
@@ -82,22 +154,20 @@ addEventListener('keydown', (e) => {
   if (typing(e)) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   ki = k === seq[ki] ? ki + 1 : k === seq[0] ? 1 : 0;
-  if (ki === seq.length) { ki = 0; flip(true); say('↑↑↓↓←→←→BA · welcome, fellow traveler'); }
+  if (ki === seq.length) {
+    ki = 0; flip(true); say('↑↑↓↓←→←→BA · welcome, fellow traveler');
+    // a brief cameo when the code switches to the underlayer
+    const k = document.getElementById('konami');
+    if (k && body.classList.contains('underlayer')) {
+      if (!k.firstChild) { const img = new Image(220, 293); img.src = k.dataset.src!; img.alt = k.dataset.alt!; k.appendChild(img); }
+      k.hidden = false;
+      requestAnimationFrame(() => k.classList.add('on'));
+      window.setTimeout(() => { k.classList.remove('on'); window.setTimeout(() => { k.hidden = true; }, 500); }, 1800);
+    }
+  }
   if (e.key.length !== 1) return;
   buf = (buf + k).slice(-7);
-  if (buf === 'entropy') {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll<HTMLElement>('h1, h2, h3').forEach((el) => {
-      if (el.closest('.voyager, .letter')) return;
-      if (!reduce) {
-        el.style.transition = 'transform 1.6s';
-        el.style.transform = `rotate(${(Math.random() - 0.5) * 4}deg) translate(${(Math.random() - 0.5) * 14}px,${(Math.random() - 0.5) * 8}px)`;
-      }
-      el.classList.add('scattered');
-      window.setTimeout(() => { el.style.transform = ''; el.classList.remove('scattered'); }, 1800);
-    });
-    say('entropy increases. information restores order.');
-  }
+  if (buf === 'entropy') entropy();
   if (buf === 'voyager') openOverlay(document.getElementById('voyager'));
 });
 
@@ -135,3 +205,40 @@ document.querySelectorAll<HTMLElement>('[data-facts]').forEach((box) => {
   const keep = new Set(idx.slice(0, k));
   cards.forEach((c, i) => { c.hidden = !keep.has(i); });
 });
+
+// underlayer: slow falling binary at low opacity; paused under reduced motion, off the screen and in paper mode
+{
+  const cv = document.getElementById('rain') as HTMLCanvasElement | null;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (cv) {
+    const ctx = cv.getContext('2d')!;
+    const S = 16;
+    let cols: number[] = [], w = 0, h = 0, raf = 0, last = 0;
+    const size = () => {
+      const d = Math.min(2, devicePixelRatio || 1);
+      w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      cols = Array.from({ length: Math.ceil(w / S) }, () => Math.random() * -h / S);
+    };
+    const frame = (t: number) => {
+      raf = requestAnimationFrame(frame);
+      if (t - last < 90 || document.hidden) return;
+      last = t;
+      ctx.fillStyle = 'rgba(14,15,13,.22)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.font = `13px "IBM Plex Mono", monospace`;
+      cols.forEach((y, i) => {
+        if (y > 0) { ctx.fillStyle = i % 9 === 0 ? 'rgba(255,77,106,.16)' : 'rgba(57,255,136,.12)'; ctx.fillText(Math.random() < 0.5 ? '0' : '1', i * S, y * S); }
+        cols[i] = y * S > h && Math.random() > 0.975 ? 0 : y + 0.35;
+      });
+    };
+    const sync = () => {
+      const on = body.classList.contains('underlayer') && !rm.matches;
+      if (on && !raf) { size(); raf = requestAnimationFrame(frame); }
+      if (!on && raf) { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, w, h); }
+    };
+    addEventListener('resize', () => { if (raf) size(); });
+    addEventListener('bsb:mode', sync);
+    rm.addEventListener?.('change', sync);
+    sync();
+  }
+}

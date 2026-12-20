@@ -4,6 +4,7 @@ import papers from '../../data/generated/papers.json';
 import { SITE, CONTACT_EMAIL, SCHOLAR, BIO } from '../../config';
 import { mailParts } from '../../lib';
 import CV from '../../data/generated/cv.json';
+import Photo from '../../components/Photo.astro';
 
 const t = papers.totals;
 const m = mailParts(CONTACT_EMAIL);
@@ -51,7 +52,8 @@ const jsonld = doors.map((d) => ({
 ---
 <Base title="Work with me · Brandon S. Byers" description="Paid engagements with Brandon S. Byers, D.Sc.: co-author, speaker, advisor, collaborator." jsonld={jsonld} agentLine="four kinds of paid engagement, each with proof points that link to the record.">
   <div class="wrap">
-    <header class="pagehead">
+    <header class="pagehead wwm-head">
+      <Photo name="headshot-portrait" w={320} h={479} cls="portrait" eager alt="Portrait of Brandon S. Byers in a grey suit and white shirt with a bolo tie, against a grey backdrop." />
       <h1>Work with me</h1>
       <p class="lede">Four doors, deliberately open. If what you have in mind fits none of them, write anyway; the best projects rarely arrive pre-sorted.</p>
       <p class="bio" data-original>{BIO}</p>
@@ -96,6 +98,10 @@ const jsonld = doors.map((d) => ({
   .door li::before{content:"↳ ";color:var(--ink-2)}
   .cta{display:inline-block;font:400 16px var(--text);font-variant-caps:all-small-caps;letter-spacing:.1em;border:1px solid var(--ink);padding:6px 14px;text-decoration:none;border-radius:2px}
   .cta:hover{background:var(--ink);color:var(--paper)}
+  .wwm-head{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:40px}
+  .wwm-head > :global(*){grid-column:1}
+  .wwm-head :global(.portrait){grid-column:2;grid-row:1 / span 4;align-self:start;margin-top:8px}
+  @media (max-width:800px){.wwm-head{grid-template-columns:1fr}.wwm-head :global(.portrait){grid-row:auto;grid-column:1;max-width:200px}}
   .record{margin-top:50px;max-width:46rem}
   .record .h{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 6px}
   .honors{font-size:17px;margin:0}
