@@ -1,8 +1,9 @@
+// Facts with href link to where they are shown in full.
 // The only fun facts the site may state (Brandon's own, from his previous site; spec section 3).
 export const FACTS = [
   { text: 'Through-hiked the John Muir Trail.', tag: 'fact · verified by blisters', r: '-2deg' },
   { text: 'Zürich to Geneva, by bicycle, in one day.', tag: 'fact', r: '1.5deg' },
-  { text: 'Erdős number: at most eight.', tag: 'fact · upper bound', r: '-1deg' },
+  { text: 'Erdős number: 4.', tag: 'fact · see the chain', r: '-1deg', href: '/margins/#erdos' },
   { text: 'Optimism is a moral imperative.', tag: 'belief', r: '2.2deg' },
   { text: 'Still writes letters. In cursive.', tag: 'habit · see footer', r: '-2.5deg' },
   { text: 'Eight months at Mosul Dam, on the grouting program for the foundation.', tag: 'fact · 2018 to 2019', r: '1deg' },

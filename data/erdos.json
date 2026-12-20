@@ -1,0 +1,51 @@
+{
+ "number": 4,
+ "computed": "2026-12-20",
+ "source": "OpenAlex co-author graph, bidirectional breadth-first search (scripts/erdos_bfs.py)",
+ "start": {
+  "name": "Brandon S. Byers",
+  "openalex": "A5077410153",
+  "orcid": "0000-0002-8622-8529"
+ },
+ "goal": {
+  "name": "Paul Erdős",
+  "openalex": "A5077107126"
+ },
+ "hops": [
+  {
+   "from": "Brandon S. Byers",
+   "to": "Robert N. Grass",
+   "work": "Construction memory: Data in building materials via DNA-encoded digital product passports",
+   "venue": "Structural Concrete",
+   "year": 2026,
+   "doi": "10.1002/suco.70895"
+  },
+  {
+   "from": "Robert N. Grass",
+   "to": "Zohar Yakhini",
+   "work": "A Security Framework for Chemical Functions",
+   "venue": "IEEE Transactions on Molecular, Biological, and Multi-Scale Communications",
+   "year": 2026,
+   "doi": "10.1109/TMBMC.2026.3732978"
+  },
+  {
+   "from": "Zohar Yakhini",
+   "to": "Nathan Linial",
+   "work": "Efficient Calculation of Interval Scores for DNA Copy Number Data Analysis",
+   "venue": "Journal of Computational Biology",
+   "year": 2006,
+   "doi": "10.1089/cmb.2006.13.215"
+  },
+  {
+   "from": "Nathan Linial",
+   "to": "Paul Erdős",
+   "work": "Optima of dual integer linear programs",
+   "venue": "Combinatorica",
+   "year": 1988,
+   "doi": "10.1007/BF02122549"
+  }
+ ],
+ "verification": "Every hop checked against the publisher's Crossref record for its DOI, which lists both people as authors. Yakhini's ORCID (0000-0002-0420-5412) is on the 2026 paper in OpenAlex and lists the 2006 paper, so both hops name the same person.",
+ "method": "Bidirectional BFS from both ends; at each step the smaller frontier is expanded by fetching all its works from OpenAlex. Works with more than 30 authors, and problem sections, errata, editorials and similar listings, are not counted as co-authorship. No path of length 3 or less exists in the graph so searched, so 4 is the shortest found.",
+ "caveat": "OpenAlex assigns works to people automatically, and its author disambiguation makes mistakes (an early run found a false 'co-author' of Erdős through a journal problem section). Each hop here was checked by hand, but a shorter path through a work OpenAlex misses, or through a paper with more than 30 authors, cannot be ruled out."
+}

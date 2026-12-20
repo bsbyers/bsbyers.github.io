@@ -117,7 +117,7 @@ const jsonld = [{
 
     <h2 class="sec" id="margins"><span class="n">v.</span><span class="t">Margins <small>the rest of the person</small></span></h2>
     <div class="margins indent" data-facts={FACTS_SHOWN}>
-      {FACTS.map((f, i) => <div class="card" style={`--r:${f.r}`} hidden={i >= FACTS_SHOWN}>{f.text}<small>{f.tag}</small></div>)}
+      {FACTS.map((f: any, i) => <div class="card" style={`--r:${f.r}`} hidden={i >= FACTS_SHOWN}>{f.href ? <a href={f.href}>{f.text}</a> : f.text}<small>{f.tag}</small></div>)}
     </div>
     <p class="indent more"><a href="/margins/">more margins →</a></p>
   </div>

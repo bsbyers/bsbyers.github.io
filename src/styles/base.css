@@ -195,3 +195,4 @@ html:has(body.underlayer){background:#0e0f0d}
 body.underlayer{background-color:transparent}
 /* entropy egg: words and letters become boxes that can move */
 .ew,.el{display:inline-block;white-space:pre;will-change:transform}
+.card a{color:inherit;text-decoration-color:var(--rule)}
