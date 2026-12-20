@@ -14,8 +14,9 @@ tags:
 - decentralization
 - self-sovereign-identity
 summary: An essay on how carbon accounting, self-sovereign identity, and peer-to-peer and business-to-business exchange could lead to a decentralized, circular way of living and building.
-license: © Brandon S. Byers. All rights reserved.
-license_note: Quotation with attribution is welcome.
+license: CC BY-NC 4.0
+license_url: https://creativecommons.org/licenses/by-nc/4.0/
+license_note: © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.
 sha256_body: c9ec2c6d1fb67ae0aecc21ed80839ab3e6e9f74978eb3320f7c31141ff580e38
 ---
 

@@ -7,8 +7,10 @@ export const PERSON = {
   degree: 'D.Sc.',
   fullName: 'Brandon S. Byers, D.Sc.',
   degreeGloss: 'D.Sc., the Swiss spelling of a PhD',
-  role: 'Technology and ventures at FedTech; co-founder of the Zurich Institute',
-  roleShort: 'technology & ventures at FedTech; co-founder, the Zurich Institute',
+  title: 'Technology & Venture Consultant',
+  headline: 'Deep Tech Commercialization | Technology & Venture Consultant',
+  role: 'Technology & Venture Consultant at FedTech; co-founder of the Zurich Institute',
+  roleShort: 'Technology & Venture Consultant at FedTech; co-founder, the Zurich Institute',
   instituteBlurb: 'an independent think tank on knowledge, technology and human agency',
   description:
     'Engineer and writer on circular construction, digital product passports, decentralized identity, critical materials, and human agency.',
@@ -24,6 +26,13 @@ export const PERSON = {
     'human agency',
   ],
 };
+
+// Essays and decks: CC BY-NC 4.0 (decided 20 Dec 2026).
+export const LICENSE = { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/', note: 'Share and adapt for noncommercial purposes, with attribution.' };
+
+// Brandon's LinkedIn summary, his own words (mirrored as `bio` in data/cv.yaml).
+export const BIO =
+  'Dr. Brandon Byers drives progress in upscaling deep tech across the future of heavy industries. As a Technology & Venture Consultant at FedTech he is involved in technology scouting and commercialization across governmental, academic, and private sectors. His technical background spans field engineering with AECOM, including onsite work at Mosul Dam in Iraq, through doctoral research at ETH Zurich, equipping him as a comprehensive anticipatory design scientist (a nod to Buckminster Fuller) with field and academic experience across critical materials, infrastructure, and emerging digital technologies. He holds a BS from Georgia Tech, an MS from Stanford, and a DSc from ETH Zurich, all in civil engineering. Brandon also enjoys writing in the third-person.';
 
 export const CONTACT_EMAIL = 'brandonsbyers@gmail.com';
 
@@ -59,7 +68,7 @@ export const PERSON_JSONLD = {
   honorificSuffix: PERSON.degree,
   url: `${SITE}/`,
   description: PERSON.description,
-  jobTitle: 'Technology and ventures',
+  jobTitle: PERSON.title,
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'ETH Zurich' },
     { '@type': 'CollegeOrUniversity', name: 'Stanford University' },

@@ -85,4 +85,4 @@ As the world digitalizes, technological advancements are equipping us with the t
 
 In envisioning our Future of Living decentralized sustainability systems will be a key component. SSI will be a pivotal technology within and between these systems, facilitating interoperability between physical and digital realms. With better product tracking and transparency technologies, new P2P and B2B systems between people and materials will develop to enable a circular economy in how we live and build.
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.

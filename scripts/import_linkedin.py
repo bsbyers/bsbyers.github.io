@@ -35,7 +35,7 @@ def main(src, out="imports/linkedin"):
         body_html = re.sub(r"<p[^>]*>\s*(Created|Published) on [^<]*</p>", "", body_html)
         body = html_to_md(body_html)
         fm = {"title": title, "subtitle": "", "author": "Brandon S. Byers, D.Sc.", "date": date, "updated": date, "source": "linkedin",
-              "original_url": "", "canonical": "self", "tags": [], "summary": "", "license": "© Brandon S. Byers. All rights reserved.",
+              "original_url": "", "canonical": "self", "tags": [], "summary": "", "license": "CC BY-NC 4.0",
               "status": "imported, needs review"}
         name = f"{date}-{slugify(title)}.md"
         (out / "articles" / name).write_text("---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=1000) + "---\n\n" + body)

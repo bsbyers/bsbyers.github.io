@@ -18,7 +18,11 @@
   "aesthetics",
   "circulareconomy"
  ],
- "license": "© Brandon S. Byers. All rights reserved.",
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "copyrightHolder": {
+  "@type": "Person",
+  "name": "Brandon S. Byers"
+ },
  "inLanguage": "en",
  "sameAs": [
   "https://www.linkedin.com/pulse/aesthetics-reuse-brandon-byers/",
@@ -28,6 +32,6 @@
   "@type": "MediaObject",
   "encodingFormat": "text/markdown",
   "contentUrl": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/essay.md",
-  "sha256": "3b7977ed78c47737d36119cd7660c83e61a3750baa7985e7b6aea29bc9b8744a"
+  "sha256": "c27430c26ecbca8b477ff3fb22cbd14a80ebc8bc8bb208096ca87b7960f676bc"
  }
 }

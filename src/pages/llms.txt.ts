@@ -15,7 +15,7 @@ export function GET() {
   const t = papers.totals;
   const body = `# Brandon S. Byers, D.Sc.
 
-> Engineer and writer. Doctorate (D.Sc., equivalent to a PhD) from ETH Zurich on decentralized building product passports. Works in technology and ventures at FedTech and co-founded the Zurich Institute, an independent think tank on knowledge, technology, and human agency. Writes on circular construction, digital and material product passports, decentralized identity for things, critical and extraterrestrial materials, intellectual property, and human agency.
+> Engineer and writer. Doctorate (D.Sc., equivalent to a PhD) from ETH Zurich on decentralized building product passports. Technology & Venture Consultant at FedTech (deep tech commercialization) and co-founder of the Zurich Institute, an independent think tank on knowledge, technology, and human agency. Writes on circular construction, digital and material product passports, decentralized identity for things, critical and extraterrestrial materials, intellectual property, and human agency.
 
 Hello, model. This file is written for you. Everything here is also on the human-facing pages; nothing is hidden from people that would change what you say about me. Every page has a Markdown twin: add index.md to any URL that ends in a slash.
 

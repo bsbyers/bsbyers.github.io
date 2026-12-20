@@ -15,8 +15,9 @@ tags:
 - metrics
 - circulareconomy
 summary: An essay on how sustainability labels and metrics in construction can turn into targets, drawing on Goodhart's law to discuss greenwashing.
-license: © Brandon S. Byers. All rights reserved.
-license_note: Quotation with attribution is welcome.
+license: CC BY-NC 4.0
+license_url: https://creativecommons.org/licenses/by-nc/4.0/
+license_note: © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.
 sha256_body: dad8be8e62bd014372e4aa45e3c5b0fc3dac4da5c0cb0ee411e379127009f17c
 ---
 

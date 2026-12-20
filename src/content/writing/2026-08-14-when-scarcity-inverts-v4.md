@@ -16,7 +16,7 @@ tags:
 - post-scarcity
 version: 4
 summary: An essay arguing that intellectual property was built for a world of scarce ideas, and that as AI and robotics make production abundant the scarce resource becomes human choice, which calls for a new form of agentic property.
-license: © Brandon S. Byers. All rights reserved.
+license: CC BY-NC 4.0
 essay_series: when-scarcity-inverts
 version_note: First public version. Versions 1 to 3 circulated within the Institute.
 site_status: working draft

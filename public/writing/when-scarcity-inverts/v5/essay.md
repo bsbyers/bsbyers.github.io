@@ -27,8 +27,9 @@ dialectic:
   text: 'Market value therefore migrates from the thing produced to the capacity of useful consumption. This suggests a new category, agentic property, which treats the human power of selection and direction as the fundamental scarce resource to be protected and allocated. Agentic property is not ownership of a thing, but a bundle of rights: the right to decide, the right to exclude others from deciding for you, and the right to delegate or transfer that power.'
 - label: So what
   text: In a post-abundance economy, the scarce thing worth protecting is no longer what humans make, but the power to decide what gets made and consumed. Otherwise, humans risk becoming passengers in a system run by silicon intelligence. This is not a moral judgment against silicon-based intelligence. It is a posit that we must preserve the preferences and agency of carbon-based intelligence.
-license: © Brandon S. Byers. All rights reserved.
-license_note: Quotation with attribution is welcome.
+license: CC BY-NC 4.0
+license_url: https://creativecommons.org/licenses/by-nc/4.0/
+license_note: © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.
 sha256_body: 7652d54b01f78baec4b457aafecc172e2bba3b521e6358ef49a68c63499c0f75
 ---
 

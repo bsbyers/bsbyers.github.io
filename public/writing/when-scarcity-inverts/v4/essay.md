@@ -18,8 +18,9 @@ tags:
 - post-scarcity
 summary: An essay arguing that intellectual property was built for a world of scarce ideas, and that as AI and robotics make production abundant the scarce resource becomes human choice, which calls for a new form of agentic property.
 superseded_by: 5
-license: © Brandon S. Byers. All rights reserved.
-license_note: Quotation with attribution is welcome.
+license: CC BY-NC 4.0
+license_url: https://creativecommons.org/licenses/by-nc/4.0/
+license_note: © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.
 sha256_body: 0c8ccbb1da0346f0c6d8f2c1852af139caf84bb2d182d2babc6b8f52ef26c9e8
 ---
 

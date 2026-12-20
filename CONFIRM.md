@@ -34,7 +34,7 @@ The sandbox homepage said "Past rooms: EC3 plenary, Holcim Foundation, SIA, MIT,
 | Question | Default used |
 |---|---|
 | Public contact email | Placeholder, obfuscated |
-| License for essays and downloads | "© Brandon S. Byers. All rights reserved." plus "Quotation with attribution is welcome." |
+| License for essays and decks | CC BY-NC 4.0 (decided 20 Dec 2026) |
 | *When Scarcity Inverts* v4 public? | Yes, at `/writing/when-scarcity-inverts/v4/`, marked "superseded" with a notice pointing to v5 |
 | Unverified items | Hidden |
 | Handwriting font | Cedarville Cursive. To swap in your own: add `BrandonHand.woff2` (an `@font-face` in `src/styles/tokens.css`) and change the one `--hand:` line there |

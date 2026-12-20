@@ -5,7 +5,7 @@ import Constellation from '../components/Constellation.astro';
 import papersData from '../data/generated/papers.json';
 import { FACTS } from '../data/facts';
 import { latestVersions, latestFirstAuthorPapers, paper, dotDate } from '../lib';
-import { SITE } from '../config';
+import { SITE, BIO } from '../config';
 
 const essays = latestVersions().slice(0, 4);
 const recentPapers = latestFirstAuthorPapers(4);
@@ -43,10 +43,11 @@ const jsonld = [{
           <span>in the built environment,</span>
           <span>and lately, <em>of human agency.</em></span>
         </p>
-        <p class="now">currently: technology &amp; ventures at FedTech; co-founder, the Zurich Institute. <span class="x">PhD</span> D.Sc., the Swiss spelling of a PhD.</p>
+        <p class="now">currently: Technology &amp; Venture Consultant at FedTech; co-founder, the Zurich Institute. <span class="x">PhD</span> D.Sc., the Swiss spelling of a PhD.</p>
       </div>
       <Harmonograph />
     </section>
+    <p class="bio indent" data-original data-x="schema:Person · description">{BIO}</p>
 
     <h2 class="sec" id="work"><span class="n">i.</span><span class="t">Work with me <small>paid engagements</small></span></h2>
     <div class="engage indent" data-x="schema:Service × 4">

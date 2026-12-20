@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import conc from '../../data/generated/concordance.json';
+import { LICENSE } from '../../config';
 import writing from '../../data/generated/writing.json';
 const ex = (writing.series as any[])[0];
 const exv = ex.versions[ex.versions.length - 1];
@@ -26,6 +27,9 @@ const exv = ex.versions[ex.versions.length - 1];
       <p>Each version of each essay is a Markdown file with front matter: author, ORCID, date, version, where it first appeared, license, and the SHA-256 of the body. The build computes the SHA-256 of the whole file exactly as served and prints it on the essay page, in its JSON-LD, and in <code>cv.json</code>.</p>
       <p>The build also submits each file's hash to the public <a href="https://opentimestamps.org/">OpenTimestamps</a> calendars. The resulting <code>proof.ots</code> shows that the file existed no later than the moment it was stamped; once the calendars commit to Bitcoin, an upgraded proof anchors that moment in the Bitcoin chain. Older versions stay online with their own hashes, so a citation to version 4 still resolves to version 4. The git history of the site is a second, public timestamp trail.</p>
       <p>Signatures are prepared but not yet active: an Ed25519 key will be published as <code>did:web:bsbyers.github.io</code>, with a detached signature beside each file.</p>
+
+      <h2 id="license">License</h2>
+      <p>Essays and slide decks are © Brandon S. Byers and licensed <a href={LICENSE.url} rel="license">Creative Commons Attribution-NonCommercial 4.0</a> (CC BY-NC 4.0): you may share and adapt them for noncommercial purposes, with attribution. Each essay file carries the license in its front matter, its JSON-LD and its <code>cite.bib</code>. Published papers keep the license of their journal.</p>
 
       <h2 id="verify">How to verify a file</h2>
       <p>Take any essay, for example <a href={`${exv.url}`}><span data-original>{exv.title}</span></a>:</p>

@@ -18,7 +18,11 @@
   "smart-buildings",
   "circulareconomy"
  ],
- "license": "© Brandon S. Byers. All rights reserved.",
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "copyrightHolder": {
+  "@type": "Person",
+  "name": "Brandon S. Byers"
+ },
  "inLanguage": "en",
  "sameAs": [
   "https://medium.com/@bsquared215/what-if-we-let-our-buildings-become-ubiquitous-computers-b0010a524788"
@@ -27,6 +31,6 @@
   "@type": "MediaObject",
   "encodingFormat": "text/markdown",
   "contentUrl": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/essay.md",
-  "sha256": "2b4ae0024f725fc5eca6c6abc96ec2ffd9cc0c6e07b2ef431fb868692062bd47"
+  "sha256": "b1393f2f0d5676deb0ee1818fe4e29be7416539afd0a791ba052eb989eb602c0"
  }
 }

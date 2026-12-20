@@ -5,6 +5,8 @@ and published essays. Roles and education are limited to what the repository's d
 """
 import json, pathlib
 
+import yaml
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEN = ROOT / "src" / "data" / "generated"
 SITE = "https://bsbyers.github.io"
@@ -12,17 +14,17 @@ SITE = "https://bsbyers.github.io"
 
 def main():
     papers = json.loads((GEN / "papers.json").read_text())["papers"]
+    src = yaml.safe_load((ROOT / "data" / "cv.yaml").read_text())
     writing = json.loads((GEN / "writing.json").read_text())
     talks = [t for t in json.loads((ROOT / "data" / "talks_press.json").read_text()) if t.get("verified") is True]
     cv = {
         "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
         "basics": {
             "name": "Brandon S. Byers",
-            "label": "D.Sc. (ETH Zurich). Technology and ventures at FedTech; co-founder of the Zurich Institute.",
+            "label": "Deep Tech Commercialization | Technology & Venture Consultant",
             "url": SITE + "/",
-            "summary": ("Engineer and writer on circular construction, digital and material product passports, decentralized identity "
-                        "for things, critical and extraterrestrial materials, intellectual property, and human agency. "
-                        "Open to paid engagements as a co-author, speaker, consultant or advisor, and collaborator: " + SITE + "/work-with-me/"),
+            "summary": src["bio"],
+            "workWithMe": SITE + "/work-with-me/",
             "email": None,
             "profiles": [
                 {"network": "ORCID", "username": "0000-0002-8622-8529", "url": "https://orcid.org/0000-0002-8622-8529"},
@@ -34,7 +36,7 @@ def main():
             ],
         },
         "work": [
-            {"name": "FedTech", "position": "Technology and ventures", "summary": "Current role."},
+            {"name": "FedTech", "position": "Technology & Venture Consultant", "summary": "Technology scouting and commercialization across governmental, academic, and private sectors."},
             {"name": "Zurich Institute", "url": "https://www.zurichinstitute.org/", "position": "Co-founder",
              "summary": "An independent think tank on knowledge, technology and human agency."},
             {"name": "ETH Zurich, Chair of Circular Engineering for Architecture", "url": "https://cea.ibi.ethz.ch/",

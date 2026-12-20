@@ -19,7 +19,8 @@ ORCID = "0000-0002-8622-8529"
 REQUIRED = ["title", "date", "author", "source", "original_url", "tags", "summary", "license"]
 INTERNAL = {"notes", "change_log", "changelog", "change log", "visibility", "site_status", "word_count", "canonical", "status"}
 VENUE = {"linkedin": "LinkedIn", "medium": "Medium", "zurich-institute": "Zurich Institute"}
-LICENSE_NOTE = "Quotation with attribution is welcome."
+LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
+LICENSE_NOTE = "© Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution."
 # Known date error in the sandbox: "On the Aesthetics of Reuse" is the LinkedIn original of 1 July 2022.
 DATE_FIXES = {"on-the-aesthetics-of-reuse": "2022-07-01"}
 
@@ -157,6 +158,7 @@ def main():
                 **({"dialectic": fm["dialectic"]} if fm.get("dialectic") else {}),
                 **({"superseded_by": fm["superseded_by"]} if fm.get("superseded_by") else {}),
                 "license": fm["license"],
+                "license_url": LICENSE_URL,
                 "license_note": LICENSE_NOTE,
                 "sha256_body": body_sha,
             }
@@ -171,19 +173,19 @@ def main():
             file_sha = hashlib.sha256(essay_md.encode()).hexdigest()
             title_full = fm["title"] + (f": {fm['subtitle']}" if fm.get("subtitle") else "")
             (d / "essay.txt").write_text(
-                f"{title_full}\n{fm['author']}\n{x['date']} · version {v} of {vs[-1]["v"]}\n{perm}\n\n{plain_text(body)}\n{fm['license']} {LICENSE_NOTE}\n")
+                f"{title_full}\n{fm['author']}\n{x['date']} · version {v} of {vs[-1]["v"]}\n{perm}\n\n{plain_text(body)}\nLicense: {fm['license']} ({LICENSE_URL}). {LICENSE_NOTE}\n")
             year = x["date"][:4]
             key = f"byers{year}{re.sub(r'[^a-z]', '', slug.split('-')[0] if slug.split('-')[0] not in ('the', 'on', 'what') else slug.split('-')[1])}v{v}"
             bib = (f"@misc{{{key},\n  author = {{Byers, Brandon S.}},\n  title = {{{{{bib_escape(title_full)}}}}},\n"
                    f"  year = {{{year}}},\n  month = {{{int(x['date'][5:7])}}},\n  version = {{{v}}},\n"
-                   f"  howpublished = {{\\url{{{perm}}}}},\n  note = {{Version {v}. Originally published on {VENUE.get(fm['source'], fm['source'])}. SHA-256 of essay.md: {file_sha}}}\n}}\n")
+                   f"  howpublished = {{\\url{{{perm}}}}},\n  license = {{{fm['license']}}},\n  note = {{Version {v}. Originally published on {VENUE.get(fm['source'], fm['source'])}. SHA-256 of essay.md: {file_sha}}}\n}}\n")
             (d / "cite.bib").write_text(bib)
             jsonld = {
                 "@context": "https://schema.org", "@type": "ScholarlyArticle",
                 "headline": fm["title"], **({"alternativeHeadline": fm["subtitle"]} if fm.get("subtitle") else {}),
                 "author": {"@type": "Person", "name": "Brandon S. Byers", "honorificSuffix": "D.Sc.", "sameAs": f"https://orcid.org/{ORCID}"},
                 "datePublished": x["date"], "version": str(v), "url": perm, "abstract": fm["summary"], "keywords": fm["tags"],
-                "license": fm["license"], "inLanguage": "en",
+                "license": LICENSE_URL, "copyrightHolder": {"@type": "Person", "name": "Brandon S. Byers"}, "inLanguage": "en",
                 **({"publisher": {"@type": "Organization", "name": "Zurich Institute"}} if fm["source"] == "zurich-institute" else {}),
                 "sameAs": [fm["original_url"]] + [c["url"] for c in fm.get("cross_posts") or []],
                 "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": perm + "essay.md", "sha256": file_sha},

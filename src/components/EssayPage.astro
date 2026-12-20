@@ -5,7 +5,7 @@ import writing from '../data/generated/writing.json';
 import stamps from '../data/generated/stamps.json';
 import concordance from '../data/generated/concordance.json';
 import { longDate, dotDate } from '../lib';
-import { SITE, PERSON } from '../config';
+import { SITE, PERSON, LICENSE } from '../config';
 
 interface Props { entry: any; series: any; version: any; isLatestRoute: boolean }
 const { entry, series, version: v, isLatestRoute } = Astro.props;
@@ -65,7 +65,7 @@ const jsonld = [{
   author: { '@type': 'Person', '@id': `${SITE}/#person`, name: PERSON.name, honorificSuffix: 'D.Sc.', sameAs: `https://orcid.org/${PERSON.orcid}` },
   datePublished: v.date, version: String(v.v), url: permalink, abstract: v.summary, keywords: v.tags, inLanguage: 'en',
   ...(v.source === 'zurich-institute' ? { publisher: { '@type': 'Organization', name: 'Zurich Institute', url: 'https://www.zurichinstitute.org/' } } : {}),
-  sameAs: copies.map((c) => c.url), wordCount: v.words, license: v.license,
+  sameAs: copies.map((c) => c.url), wordCount: v.words, license: LICENSE.url, copyrightHolder: { '@type': 'Person', '@id': `${SITE}/#person`, name: PERSON.name },
   encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: `${permalink}essay.md`, sha256: v.sha256 },
 }];
 const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
@@ -129,6 +129,7 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
     <section class="end" aria-label="About this file">
       <h2 class="h3">Cite this version</h2>
       <div class="citation">Byers, B. S. ({year}). <em data-original>{titleFull}</em> (Version {v.v}). {v.source === 'zurich-institute' ? 'Zurich Institute. ' : ''}<span class="url">{permalink}</span></div>
+      <p class="fine">Licensed <a href={LICENSE.url} rel="license">{LICENSE.name}</a>: {LICENSE.note.charAt(0).toLowerCase() + LICENSE.note.slice(1)}</p>
 
       <h2 class="h3">Take it with you</h2>
       <div class="dl">
@@ -151,7 +152,7 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
         <dt>signature</dt><dd class="pend">not yet signed · ed25519 · did:web:bsbyers.github.io (key to be published)</dd>
         <dt>canonical</dt><dd>this page. Copies: {copies.map((c, i) => <>{i > 0 && ', '}<a href={c.url} rel="noopener">{c.venue}</a>{c.first && ' (first published)'}</>)}.</dd>
         <dt>verify</dt><dd><code>sha256sum essay.md{proofExists && ' && ots verify proof.ots -f essay.md'}</code></dd>
-        <dt>license</dt><dd>{v.license} Quotation with attribution is welcome.</dd>
+        <dt>license</dt><dd>© Brandon S. Byers · <a href={LICENSE.url} rel="license">{LICENSE.name}</a>. {LICENSE.note}</dd>
       </dl>
 
       {conc.length > 0 && (

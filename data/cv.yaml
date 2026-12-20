@@ -5,6 +5,9 @@
 
 name: Brandon S. Byers, D.Sc.
 headline: Deep Tech Commercialization | Technology & Venture Consultant
+# Brandon's LinkedIn summary, used wherever a bio fits (decided 20 Dec 2026). Mirrored as BIO in src/config.ts.
+bio: >-
+  Dr. Brandon Byers drives progress in upscaling deep tech across the future of heavy industries. As a Technology & Venture Consultant at FedTech he is involved in technology scouting and commercialization across governmental, academic, and private sectors. His technical background spans field engineering with AECOM, including onsite work at Mosul Dam in Iraq, through doctoral research at ETH Zurich, equipping him as a comprehensive anticipatory design scientist (a nod to Buckminster Fuller) with field and academic experience across critical materials, infrastructure, and emerging digital technologies. He holds a BS from Georgia Tech, an MS from Stanford, and a DSc from ETH Zurich, all in civil engineering. Brandon also enjoys writing in the third-person.
 summary: >-
   Engineer and technology consultant who sources and diligences early-stage technologies from federal labs
   and universities for government startup studios and commercialization programs. Brings a doctorate in
@@ -31,7 +34,7 @@ education:
 experience:
   - org: FedTech
     location: Arlington, VA
-    title: Technology & Venture Consultant   # full CV says "Associate"; 2-pager and LinkedIn say "Consultant" (confirm)
+    title: Technology & Venture Consultant   # decided 20 Dec 2026
     start: 2026-06
     end: present
     highlights:

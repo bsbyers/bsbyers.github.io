@@ -18,7 +18,11 @@
   "metrics",
   "circulareconomy"
  ],
- "license": "© Brandon S. Byers. All rights reserved.",
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "copyrightHolder": {
+  "@type": "Person",
+  "name": "Brandon S. Byers"
+ },
  "inLanguage": "en",
  "sameAs": [
   "https://www.linkedin.com/pulse/green-triangle-greenwashing-goodharts-law-brandon-byers/"
@@ -27,6 +31,6 @@
   "@type": "MediaObject",
   "encodingFormat": "text/markdown",
   "contentUrl": "https://bsbyers.github.io/writing/green-triangle-greenwashing-and-goodharts-law/v1/essay.md",
-  "sha256": "54bd344cb31729415f8d5a7132d148c8d7c187d655b6048fb61292302e10235f"
+  "sha256": "016614d1d235f1de1ef5765a9f4a94d69760935ca56eae81e8b0377b25f787a8"
  }
 }

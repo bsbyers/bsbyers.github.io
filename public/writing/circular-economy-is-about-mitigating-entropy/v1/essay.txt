@@ -76,4 +76,4 @@ Entropy is inevitable, and to borrow from Steven Pinker (https://www.edge.org/r
 
 Circular economy strategies include reuse, repair, and refurbishment of materials over time as needs change or quality decays. Though it may be tempting to become defeatist or to embrace entropy in architecture (https://futurearchitectureplatform.org/projects/dcbe8a55-fce2-47f5-9b37-074ceb8e36d3/) without resistance, I’d admonish the opposite and that we should continually strive to mitigate the second law through a circular economy in the built environment.
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.

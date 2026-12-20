@@ -31,7 +31,7 @@ dialectic:
     text: >-
       In a post-abundance economy, the scarce thing worth protecting is no longer what humans make, but the power to decide what gets made and consumed. Otherwise, humans risk becoming passengers in a system run by silicon intelligence. This is not a moral judgment against silicon-based intelligence. It is a posit that we must preserve the preferences and agency of carbon-based intelligence.
 summary: An essay arguing that as AI and robotics make useful ideas and labor abundant, value shifts from what is produced to the human capacity to choose, and proposing agentic property as a bundle of rights to protect that capacity.
-license: © Brandon S. Byers. All rights reserved.
+license: CC BY-NC 4.0
 essay_series: when-scarcity-inverts
 version_note: First public version. Earlier drafts circulated within the Institute, with editorial input from Luke Reeve and Jake Lesinski.
 site_status: working draft

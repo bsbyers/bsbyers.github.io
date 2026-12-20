@@ -14,7 +14,7 @@ tags:
 - generative-ai-tools
 - architecture
 summary: An essay arguing that generative AI tools in architecture will compress the middle of design quality, producing a new archetype called the slopitect alongside the competent generalist and the starchitect.
-license: © Brandon S. Byers. All rights reserved.
+license: CC BY-NC 4.0
 word_count: 1202
 ---
 

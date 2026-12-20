@@ -13,7 +13,7 @@ tags:
 - aesthetics
 - circulareconomy
 summary: A reflection on whether reuse in architecture has its own aesthetic, proposing that form follows resources and that circularity is a design premise rather than a design language.
-license: © Brandon S. Byers. All rights reserved.
+license: CC BY-NC 4.0
 cross_posts:
 - source: medium
   url: https://medium.com/@bsquared215/on-the-aesthetics-of-reuse-c181aaafdfac

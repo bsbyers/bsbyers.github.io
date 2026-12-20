@@ -2,9 +2,10 @@
  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
  "basics": {
   "name": "Brandon S. Byers",
-  "label": "D.Sc. (ETH Zurich). Technology and ventures at FedTech; co-founder of the Zurich Institute.",
+  "label": "Deep Tech Commercialization | Technology & Venture Consultant",
   "url": "https://bsbyers.github.io/",
-  "summary": "Engineer and writer on circular construction, digital and material product passports, decentralized identity for things, critical and extraterrestrial materials, intellectual property, and human agency. Open to paid engagements as a co-author, speaker, consultant or advisor, and collaborator: https://bsbyers.github.io/work-with-me/",
+  "summary": "Dr. Brandon Byers drives progress in upscaling deep tech across the future of heavy industries. As a Technology & Venture Consultant at FedTech he is involved in technology scouting and commercialization across governmental, academic, and private sectors. His technical background spans field engineering with AECOM, including onsite work at Mosul Dam in Iraq, through doctoral research at ETH Zurich, equipping him as a comprehensive anticipatory design scientist (a nod to Buckminster Fuller) with field and academic experience across critical materials, infrastructure, and emerging digital technologies. He holds a BS from Georgia Tech, an MS from Stanford, and a DSc from ETH Zurich, all in civil engineering. Brandon also enjoys writing in the third-person.",
+  "workWithMe": "https://bsbyers.github.io/work-with-me/",
   "profiles": [
    {
     "network": "ORCID",
@@ -41,8 +42,8 @@
  "work": [
   {
    "name": "FedTech",
-   "position": "Technology and ventures",
-   "summary": "Current role."
+   "position": "Technology & Venture Consultant",
+   "summary": "Technology scouting and commercialization across governmental, academic, and private sectors."
   },
   {
    "name": "Zurich Institute",
@@ -898,7 +899,7 @@
    "version": 5,
    "url": "https://bsbyers.github.io/writing/when-scarcity-inverts/v5/",
    "source": "https://bsbyers.github.io/writing/when-scarcity-inverts/v5/essay.md",
-   "sha256": "dc25f3143945f973e5e7f600c309b898c920b742f62e1c6956daa40f8b4b3819",
+   "sha256": "2df998f14f9ee0ef51a19aa3265b1a7d3e5c44d63072b45e045c8d6a56f725be",
    "originallyPublished": "Zurich Institute",
    "originalUrl": "https://zurichinstitute.org/writing/when-scarcity-inverts/v5/",
    "summary": "An essay arguing that as AI and robotics make useful ideas and labor abundant, value shifts from what is produced to the human capacity to choose, and proposing agentic property as a bundle of rights to protect that capacity."
@@ -909,7 +910,7 @@
    "version": 4,
    "url": "https://bsbyers.github.io/writing/when-scarcity-inverts/v4/",
    "source": "https://bsbyers.github.io/writing/when-scarcity-inverts/v4/essay.md",
-   "sha256": "a76393d65d78f489f0a63db02cdefd2ee00632b7b21432022b79ad507a6d2d44",
+   "sha256": "43c6afd7252eda14c9acc7f494fdb49c129733a2464af45c7e8de1e81f2543bd",
    "originallyPublished": "Zurich Institute",
    "originalUrl": "https://zurichinstitute.org/writing/when-scarcity-inverts/v4/",
    "summary": "An essay arguing that intellectual property was built for a world of scarce ideas, and that as AI and robotics make production abundant the scarce resource becomes human choice, which calls for a new form of agentic property.",
@@ -921,7 +922,7 @@
    "version": 1,
    "url": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/",
    "source": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/essay.md",
-   "sha256": "a0039e349350d573355ed1483d6cb2c926dfbc3272386885d2878ebc6b3725a3",
+   "sha256": "a06bfcd1b1f062255f37b7d71dc20eb73c26edf5c1368afbbdca90e6e1f5a5cd",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/the-rise-of-the-slopitect-ai-slop-meets-architecture-and-design-5af538aa849a",
    "summary": "An essay arguing that generative AI tools in architecture will compress the middle of design quality, producing a new archetype called the slopitect alongside the competent generalist and the starchitect."
@@ -932,7 +933,7 @@
    "version": 1,
    "url": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/",
    "source": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/essay.md",
-   "sha256": "8883a59dd6b1ea83a8b458fa4af2332220962ace1a4991cc43f6869813e660ee",
+   "sha256": "ac08ea4b68c17db7cc1451b7a260d0df2663677a52fa329a7009fac42fb384eb",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/circular-economy-is-about-mitigating-entropy-d2437185f1ec",
    "summary": "An essay framing the circular economy in construction as the mitigation of three kinds of entropy in materials: physical order, embodied energy, and information."
@@ -943,7 +944,7 @@
    "version": 1,
    "url": "https://bsbyers.github.io/writing/future-of-living-decentralized-sustainability/v1/",
    "source": "https://bsbyers.github.io/writing/future-of-living-decentralized-sustainability/v1/essay.md",
-   "sha256": "7ef75fe993fe98dff97a3170db0cbc80da17096c7368eda85b8d30692da7eab8",
+   "sha256": "ce748fc75571d608106288b07adc1519b4fb8334b179736da7c47acd38768bee",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/future-of-living-decentralized-sustainability-p2p-and-b2b-circularity-53ebf477315e",
    "summary": "An essay on how carbon accounting, self-sovereign identity, and peer-to-peer and business-to-business exchange could lead to a decentralized, circular way of living and building."
@@ -954,7 +955,7 @@
    "version": 1,
    "url": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/",
    "source": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/essay.md",
-   "sha256": "2b4ae0024f725fc5eca6c6abc96ec2ffd9cc0c6e07b2ef431fb868692062bd47",
+   "sha256": "b1393f2f0d5676deb0ee1818fe4e29be7416539afd0a791ba052eb989eb602c0",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/what-if-we-let-our-buildings-become-ubiquitous-computers-b0010a524788",
    "summary": "An essay proposing that ubiquitous computing, digital twins, and material passports could bring information down to the level of individual building elements."
@@ -965,7 +966,7 @@
    "version": 1,
    "url": "https://bsbyers.github.io/writing/green-triangle-greenwashing-and-goodharts-law/v1/",
    "source": "https://bsbyers.github.io/writing/green-triangle-greenwashing-and-goodharts-law/v1/essay.md",
-   "sha256": "54bd344cb31729415f8d5a7132d148c8d7c187d655b6048fb61292302e10235f",
+   "sha256": "016614d1d235f1de1ef5765a9f4a94d69760935ca56eae81e8b0377b25f787a8",
    "originallyPublished": "LinkedIn",
    "originalUrl": "https://www.linkedin.com/pulse/green-triangle-greenwashing-goodharts-law-brandon-byers/",
    "summary": "An essay on how sustainability labels and metrics in construction can turn into targets, drawing on Goodhart's law to discuss greenwashing."
@@ -976,7 +977,7 @@
    "version": 1,
    "url": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/",
    "source": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/essay.md",
-   "sha256": "3b7977ed78c47737d36119cd7660c83e61a3750baa7985e7b6aea29bc9b8744a",
+   "sha256": "c27430c26ecbca8b477ff3fb22cbd14a80ebc8bc8bb208096ca87b7960f676bc",
    "originallyPublished": "LinkedIn",
    "originalUrl": "https://www.linkedin.com/pulse/aesthetics-reuse-brandon-byers/",
    "summary": "A reflection on whether reuse in architecture has its own aesthetic, proposing that form follows resources and that circularity is a design premise rather than a design language."
@@ -987,7 +988,7 @@
    "version": 1,
    "url": "https://bsbyers.github.io/writing/buckminster-fuller-and-the-circular-economy/v1/",
    "source": "https://bsbyers.github.io/writing/buckminster-fuller-and-the-circular-economy/v1/essay.md",
-   "sha256": "56e091420020b9a34dd68983f5b9f75192aaaefafd5529bc2948c92cfb2bc62c",
+   "sha256": "f68d75219af37f40203146ef85ecacdaadbbb74a0931c3c6a803f02ac8a6ff44",
    "originallyPublished": "LinkedIn",
    "originalUrl": "https://www.linkedin.com/pulse/buckminster-fuller-circular-economy-brandon-byers/",
    "summary": "A reflection on Jonathan Keats's book about Buckminster Fuller and how Fuller's ideas could take shape in a circular economy for the built environment."

@@ -42,7 +42,7 @@ def main(src, out="imports/medium"):
             body = re.sub(r"^#+ " + re.escape(subtitle) + r"\s*\n", "", body).lstrip()
         fm = {"title": title, "subtitle": subtitle, "author": "Brandon S. Byers, D.Sc.", "date": date, "updated": date,
               "source": "medium", "original_url": url, "canonical": "self", "tags": [], "summary": "",
-              "license": "© Brandon S. Byers. All rights reserved.", "status": "imported, needs review"}
+              "license": "CC BY-NC 4.0", "status": "imported, needs review"}
         name = f"{date}-{slugify(title)}.md"
         (out / name).write_text("---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=1000) + "---\n\n" + body)
         report.append({"file": f.name, "wrote": name, "words": len(body.split())})

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import papers from '../../data/generated/papers.json';
-import { SITE, CONTACT_EMAIL, SCHOLAR } from '../../config';
+import { SITE, CONTACT_EMAIL, SCHOLAR, BIO } from '../../config';
 import { mailParts } from '../../lib';
 
 const t = papers.totals;
@@ -27,7 +27,7 @@ const doors = [
     subject: 'Advisory: a first conversation',
     text: 'Technology and venture diligence where materials, data, and policy meet. Short sprints or standing counsel, for founders, funds, and institutions.',
     proof: [
-      { t: 'Technology and ventures at FedTech' },
+      { t: 'Technology & Venture Consultant at FedTech: technology scouting and commercialization' },
       { t: 'Doctorate (D.Sc., ETH Zurich, 2024) on decentralized building product passports', href: '/papers/byers-2024-phd-thesis-circular-construction-supply-chains/' },
       { t: 'Co-founder of the Zurich Institute, an independent think tank on knowledge, technology and human agency', href: 'https://www.zurichinstitute.org/' },
     ] },
@@ -51,6 +51,7 @@ const jsonld = doors.map((d) => ({
     <header class="pagehead">
       <h1>Work with me</h1>
       <p class="lede">Four doors, deliberately open. If what you have in mind fits none of them, write anyway; the best projects rarely arrive pre-sorted.</p>
+      <p class="bio" data-original>{BIO}</p>
     </header>
     <div class="doors indent" data-x="schema:Service × 4">
       {doors.map((d, i) => (

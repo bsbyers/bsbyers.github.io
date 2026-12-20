@@ -18,7 +18,11 @@
   "construction",
   "circulareconomy"
  ],
- "license": "© Brandon S. Byers. All rights reserved.",
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "copyrightHolder": {
+  "@type": "Person",
+  "name": "Brandon S. Byers"
+ },
  "inLanguage": "en",
  "sameAs": [
   "https://medium.com/@bsquared215/circular-economy-is-about-mitigating-entropy-d2437185f1ec"
@@ -27,6 +31,6 @@
   "@type": "MediaObject",
   "encodingFormat": "text/markdown",
   "contentUrl": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/essay.md",
-  "sha256": "8883a59dd6b1ea83a8b458fa4af2332220962ace1a4991cc43f6869813e660ee"
+  "sha256": "ac08ea4b68c17db7cc1451b7a260d0df2663677a52fa329a7009fac42fb384eb"
  }
 }

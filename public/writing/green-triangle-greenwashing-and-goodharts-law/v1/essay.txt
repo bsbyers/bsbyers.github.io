@@ -51,4 +51,4 @@ Conclusion
 
 To ensure that the AEC industry is productively moving towards ecological preservation and the laid-out environmental goals, we need ways to measure progress. A proposed Green Triangle for simplified project KPIs may be a bit reductionist, but if carbon accounting is done thoroughly, properly, and transparently, then it may help accelerate the industry's movement to a net-zero sector. As coined by Cradle 2 Cradle, being less bad is not the same as being more good. While reaching true net-zero is the start of our journey, let our imaginations wonder to a future scenario where instead of sustainable design we move into regenerative design, and instead of off-setting impacts we help our ecosystems thrive.
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.

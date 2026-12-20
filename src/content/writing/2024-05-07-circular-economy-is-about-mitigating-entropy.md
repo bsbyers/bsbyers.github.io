@@ -13,7 +13,7 @@ tags:
 - construction
 - circulareconomy
 summary: 'An essay framing the circular economy in construction as the mitigation of three kinds of entropy in materials: physical order, embodied energy, and information.'
-license: © Brandon S. Byers. All rights reserved.
+license: CC BY-NC 4.0
 word_count: 1538
 ---
 

@@ -23,4 +23,4 @@ One popular adage guiding the procedure of design in our built environment is �
 
 Circularity, or reuse, is not a design language, more so it acts as a design premise, a cultural attitude or scaffolding upon which language is then built. This is the rub, part of the crux of why many from the architect to the building owner struggle with the reuse strategy. How do you communicate its idiosyncrasies or sustainability value if we cannot overtly color it green or don it with a sustainable building label. Yet, the aims of a circular economy in our built environment are humbler than standards, labeling, or design expression. The integration of reuse may not ever become visually homogeneous or possess traits of a common pattern language, but perhaps may yet become ever more ubiquitous as the shape of our economic and material flows now arc towards circularity.
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.

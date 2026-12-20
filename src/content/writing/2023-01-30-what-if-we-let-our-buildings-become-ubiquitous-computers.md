@@ -13,7 +13,7 @@ tags:
 - smart-buildings
 - circulareconomy
 summary: An essay proposing that ubiquitous computing, digital twins, and material passports could bring information down to the level of individual building elements.
-license: © Brandon S. Byers. All rights reserved.
+license: CC BY-NC 4.0
 word_count: 1091
 ---
 

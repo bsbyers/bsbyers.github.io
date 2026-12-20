@@ -37,4 +37,4 @@ As the objects around us everyday are becoming “smarter” and making our live
 
 The future of architecture, engineering, and construction will have smart construction objects connect to material passports. Ubiquitous computing will bring information down to the level of the building element, helping transmit data and value amongst the stakeholders and between the physical and digital, breaking down the current inhibiting information silos. We can begin to make information available at the fundamental levels, opening up opportunities for adaptive architecture, circular economies, and smart buildings and cities.
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.

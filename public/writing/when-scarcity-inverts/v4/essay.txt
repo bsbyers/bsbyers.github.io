@@ -181,4 +181,4 @@ Graphite analysis of Common Crawl (65,000 URLs, January 2020 – May 2025), repo
 
 Deutsch, D., The Beginning of Infinity (Viking, 2011).
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.

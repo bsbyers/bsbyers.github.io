@@ -14,7 +14,7 @@ import '@fontsource/mrs-saint-delafield/latin-400.css';
 import '@fontsource/vt323/latin-400.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
-import { SITE, PERSON, LINKS, NAV, PERSON_JSONLD } from '../config';
+import { SITE, PERSON, LINKS, NAV, PERSON_JSONLD, LICENSE } from '../config';
 import GoldenRecord from '../components/GoldenRecord.astro';
 import Letter from '../components/Letter.astro';
 
@@ -127,6 +127,7 @@ const graph = [PERSON_JSONLD, ...jsonld];
       <li><a href="/colophon/">colophon</a></li>
     </ul>
     <button class="sig" id="sig" type="button" title="sign here" aria-label="Signature: Brandon S. Byers">Brandon S. Byers</button>
+    <p class="lic">Essays and slides © Brandon S. Byers, <a href={LICENSE.url} rel="license">{LICENSE.name}</a>.</p>
     <p class="ceci">Ceci n'est pas un site web.</p>
   </footer>
 </div>

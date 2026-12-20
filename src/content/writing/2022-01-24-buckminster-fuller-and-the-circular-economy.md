@@ -13,7 +13,7 @@ tags:
 - design
 - books
 summary: A reflection on Jonathan Keats's book about Buckminster Fuller and how Fuller's ideas could take shape in a circular economy for the built environment.
-license: © Brandon S. Byers. All rights reserved.
+license: CC BY-NC 4.0
 word_count: 1765
 ---
 

@@ -19,7 +19,11 @@
   "generative-ai-tools",
   "architecture"
  ],
- "license": "© Brandon S. Byers. All rights reserved.",
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "copyrightHolder": {
+  "@type": "Person",
+  "name": "Brandon S. Byers"
+ },
  "inLanguage": "en",
  "sameAs": [
   "https://medium.com/@bsquared215/the-rise-of-the-slopitect-ai-slop-meets-architecture-and-design-5af538aa849a"
@@ -28,6 +32,6 @@
   "@type": "MediaObject",
   "encodingFormat": "text/markdown",
   "contentUrl": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/essay.md",
-  "sha256": "a0039e349350d573355ed1483d6cb2c926dfbc3272386885d2878ebc6b3725a3"
+  "sha256": "a06bfcd1b1f062255f37b7d71dc20eb73c26edf5c1368afbbdca90e6e1f5a5cd"
  }
 }

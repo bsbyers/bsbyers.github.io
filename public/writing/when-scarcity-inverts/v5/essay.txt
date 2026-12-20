@@ -146,4 +146,4 @@ Trinh, T. H. et al. (2024). Solving olympiad geometry without human demonstratio
 
 U.S. Constitution, Article I, Section 8, Clause 8. constitution.congress.gov (https://constitution.congress.gov/browse/article-1/section-8/clause-8/)
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.

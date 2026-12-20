@@ -63,4 +63,4 @@ The market will likely bifurcate, unevenly, between the ultra-cheap automated sl
 
 In the ensuing age of slopitects, architecture is not cooked, but they do need to prepare accordingly. The question isn’t whether you’ll use AI. It’s whether you’ll be distinctive enough that AI can’t replace you, or skilled enough that AI makes you irreplaceable.
 
-© Brandon S. Byers. All rights reserved. Quotation with attribution is welcome.
+License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). © Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution.
