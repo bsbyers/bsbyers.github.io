@@ -1,4 +1,5 @@
 // Single source for identity, links and the contact placeholder.
+import CV from './data/generated/cv.json';
 // Public contact address, confirmed by Brandon on 18 Dec 2026. Assembled in the browser so it never appears as plain text.
 export const SITE = 'https://bsbyers.github.io';
 
@@ -69,12 +70,19 @@ export const PERSON_JSONLD = {
   url: `${SITE}/`,
   description: PERSON.description,
   jobTitle: PERSON.title,
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'ETH Zurich' },
-    { '@type': 'CollegeOrUniversity', name: 'Stanford University' },
-    { '@type': 'CollegeOrUniversity', name: 'Georgia Institute of Technology' },
+  image: `${SITE}/assets/photos/headshot-square.jpg`,
+  alumniOf: (CV.education as any[]).map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
+  hasCredential: [
+    ...(CV.education as any[]).map((e) => ({
+      '@type': 'EducationalOccupationalCredential', name: e.studyType, credentialCategory: 'degree',
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: e.institution }, dateCreated: e.endDate,
+    })),
+    ...((CV.skills as any[]).find((s) => s.name === 'Credentials')?.keywords ?? []).map((k: string) => ({
+      '@type': 'EducationalOccupationalCredential', name: k, credentialCategory: 'certification',
+    })),
   ],
-  worksFor: { '@type': 'Organization', name: 'FedTech' },
+  award: (CV.awards as any[]).map((a) => a.text),
+  worksFor: { '@type': 'Organization', name: 'FedTech', url: 'https://www.fedtech.io/' },
   memberOf: { '@type': 'Organization', name: 'Zurich Institute', url: LINKS.zurichInstitute },
   sameAs: [LINKS.orcid, LINKS.scholar, LINKS.medium, LINKS.linkedin, LINKS.github, LINKS.researchgate],
   knowsAbout: PERSON.knowsAbout,

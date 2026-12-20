@@ -1,7 +1,8 @@
-"""Write public/cv.json: JSON Resume (https://jsonresume.org/schema) extended with publications, talks and writing.
+"""Write public/cv.json (JSON Resume, https://jsonresume.org/schema, extended) and src/data/generated/cv.json.
 
-Only verified items: the 35 records of publications.json, talks_press.json items with verified: true,
-and published essays. Roles and education are limited to what the repository's data supports.
+Sources: data/cv.yaml (Brandon's full CV, sanitized), the 35 records of publications.json, talks_press.json items
+with verified: true, and the published essays. Never written: phone, postal address, a plain-text e-mail address.
+The generated copy under src/ feeds the /cv/ page and the Person JSON-LD.
 """
 import json, pathlib
 
@@ -10,72 +11,118 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEN = ROOT / "src" / "data" / "generated"
 SITE = "https://bsbyers.github.io"
+FORBIDDEN = ("phone", "address", "email", "postal")
+
+
+def ym(v):
+    return None if v in (None, "present") else str(v)[:7]
+
+
+def role(x, kind=None):
+    out = {"name": x["org"], "location": x.get("location"), "position": x["title"].split("#")[0].strip(),
+           "startDate": ym(x.get("start")), "endDate": ym(x.get("end")), "current": x.get("end") == "present",
+           "highlights": x.get("highlights") or []}
+    if x.get("supervisor"):
+        out["supervisor"] = x["supervisor"]
+    if kind:
+        out["type"] = kind
+    return {k: v for k, v in out.items() if v not in (None, [], "", False)}
+
+
+def talk(x, kind):
+    return {k: v for k, v in {"title": x["title"], "host": x["host"], "place": x.get("place"), "date": ym(x.get("date")),
+                              "kind": x.get("kind") or kind, "notes": x.get("notes")}.items() if v}
+
+
+def award(h):
+    head, tail = h.rsplit(", ", 1)
+    year = next((w for w in tail.split() if w.isdigit() and len(w) == 4), None)
+    return {"title": head, "date": year, "text": h}
 
 
 def main():
-    papers = json.loads((GEN / "papers.json").read_text())["papers"]
     src = yaml.safe_load((ROOT / "data" / "cv.yaml").read_text())
+    papers = json.loads((GEN / "papers.json").read_text())["papers"]
     writing = json.loads((GEN / "writing.json").read_text())
     talks = [t for t in json.loads((ROOT / "data" / "talks_press.json").read_text()) if t.get("verified") is True]
+    p = src["profiles"]
+    zi = {"name": "Zurich Institute", "url": "https://www.zurichinstitute.org/", "position": "Co-founder", "current": True,
+          "summary": "An independent think tank on knowledge, technology and human agency."}
+    work = [role(x) for x in src["experience"]]
+    work.insert(1, zi)
     cv = {
         "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
         "basics": {
             "name": "Brandon S. Byers",
-            "label": "Deep Tech Commercialization | Technology & Venture Consultant",
+            "honorificSuffix": "D.Sc.",
+            "label": src["headline"],
+            "image": SITE + "/assets/photos/headshot-square.jpg",
             "url": SITE + "/",
             "summary": src["bio"],
             "workWithMe": SITE + "/work-with-me/",
-            "email": None,
             "profiles": [
-                {"network": "ORCID", "username": "0000-0002-8622-8529", "url": "https://orcid.org/0000-0002-8622-8529"},
-                {"network": "Google Scholar", "username": "7ksucksAAAAJ", "url": "https://scholar.google.com/citations?user=7ksucksAAAAJ"},
-                {"network": "Medium", "username": "bsquared215", "url": "https://medium.com/@bsquared215"},
-                {"network": "LinkedIn", "username": "brandon-s-byers", "url": "https://www.linkedin.com/in/brandon-s-byers/"},
+                {"network": "ORCID", "username": "0000-0002-8622-8529", "url": p["orcid"]},
+                {"network": "Google Scholar", "username": "7ksucksAAAAJ", "url": p["scholar"]},
+                {"network": "Medium", "username": "bsquared215", "url": p["medium"]},
+                {"network": "LinkedIn", "username": "brandon-s-byers", "url": p["linkedin"]},
                 {"network": "GitHub", "username": "bsbyers", "url": "https://github.com/bsbyers"},
-                {"network": "ResearchGate", "username": "Brandon-Byers", "url": "https://www.researchgate.net/profile/Brandon-Byers"},
+                {"network": "ResearchGate", "username": "Brandon-Byers", "url": p["researchgate"]},
             ],
         },
-        "work": [
-            {"name": "FedTech", "position": "Technology & Venture Consultant", "summary": "Technology scouting and commercialization across governmental, academic, and private sectors."},
-            {"name": "Zurich Institute", "url": "https://www.zurichinstitute.org/", "position": "Co-founder",
-             "summary": "An independent think tank on knowledge, technology and human agency."},
-            {"name": "ETH Zurich, Chair of Circular Engineering for Architecture", "url": "https://cea.ibi.ethz.ch/",
-             "position": "Doctoral researcher", "startDate": "2021-09",
-             "summary": "Doctoral research on decentralized building product passports for tracking and tracing reused materials (D.Sc. 2024)."},
-            {"name": "AECOM", "position": "Engineer",
-             "summary": "Eight months at Mosul Dam (2018 to 2019), on the grouting program for the foundation."},
-        ],
+        "work": work,
+        "research": [role(x, "research") for x in src["research"]],
         "education": [
-            {"institution": "ETH Zurich", "studyType": "D.Sc. (Doctor of Sciences, equivalent to a PhD)", "endDate": "2024",
-             "area": "Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials",
-             "url": "https://doi.org/10.3929/ethz-b-000715671"},
-            {"institution": "Stanford University", "studyType": "M.S."},
-            {"institution": "Georgia Institute of Technology", "studyType": "B.S."},
+            {k: v for k, v in {"institution": e["institution"], "location": e.get("location"), "studyType": e["degree"],
+                               "endDate": str(e["year"]), "advisors": e.get("advisors"), "dissertation": e.get("dissertation"),
+                               "url": f"https://doi.org/{e['doi']}" if e.get("doi") else None, "notes": e.get("notes")}.items() if v}
+            for e in src["education"]
         ],
         "publications": [
-            {"name": p["title"], "publisher": p["venue"], "releaseDate": p["date"] or str(p["year"]), "url": p["url"],
-             "doi": p["doi"], "type": p["type"], "authors": [a["name"] for a in p["authors"]] + (["et al."] if p["authors_truncated"] else []),
-             "firstAuthor": p["first_author"], "summary": p["abstract"], "page": f"{SITE}/papers/{p['id']}/"}
-            for p in papers
+            {"name": x["title"], "publisher": x["venue"], "releaseDate": x["date"] or str(x["year"]), "url": x["url"],
+             "doi": x["doi"], "type": x["type"], "status": "published",
+             "authors": [a["name"] for a in x["authors"]] + (["et al."] if x["authors_truncated"] else []),
+             "firstAuthor": x["first_author"], "summary": x["abstract"], "page": f"{SITE}/papers/{x['id']}/"}
+            for x in papers
+        ] + [
+            {k: v for k, v in {"name": u["title"], "publisher": u["venue"], "status": "under review", "under_review": True,
+                               "authors": u["authors"], "url": u.get("preprint"),
+                               "note": "An asterisk marks co-first authors." if "*" in u["authors"] else None}.items() if v}
+            for u in src["under_review"]
         ],
+        "awards": [award(h) for h in src["honors"]],
+        "teaching": src["teaching"],
+        "invitedTalks": [talk(x, "invited talk") for x in src["invited_talks"]],
+        "academicPresentations": [talk(x, "conference presentation") for x in src["academic_presentations"]],
+        "exhibitionsAndMedia": [talk(x, None) for x in src["exhibitions_media"]],
+        "advising": {"summary": src["advising"]["summary"],
+                     "doctoral": "Advised doctoral students at Michigan State University on research design, scientific writing, and publication strategy.",
+                     "masters": src["advising"]["masters"]},
+        "service": src["service"],
+        "skills": [{"name": k.replace("_", " ").capitalize(), "keywords": v} for k, v in src["skills"].items()],
         "talks": [
             {"name": t["title"], "kind": t["kind"], "date": t.get("date"), "venue": t.get("venue"), "url": t.get("url"),
-             "summary": t.get("description")}
+             "summary": t.get("description"), **({"honor": t["honor"]} if t.get("honor") else {})}
             for t in talks
         ],
         "writing": [
             {"name": v["title"] + (f": {v['subtitle']}" if v["subtitle"] else ""), "date": v["date"], "version": v["v"],
              "url": f"{SITE}{v['url']}", "source": f"{SITE}{v['url']}essay.md", "sha256": v["sha256"],
              "originallyPublished": v["venue"], "originalUrl": v["original_url"], "summary": v["summary"],
-             **({"supersededBy": v["superseded_by"]} if v.get("superseded_by") else {})}
+             "license": "CC BY-NC 4.0", **({"supersededBy": v["superseded_by"]} if v.get("superseded_by") else {})}
             for s in writing["series"] for v in reversed(s["versions"])
-        ] + [{"name": e["title"], "date": e["date"], "url": e["url"], "external": True} for e in writing["external"]],
-        "meta": {"canonical": f"{SITE}/cv.json", "version": "1", "note": "Generated at build time from the site's data files. Only verified items are included."},
+        ] + [{"name": e["title"], "date": e["date"], "url": e["url"], "external": True,
+              **({"venue": e["venue"]} if e.get("venue") else {})} for e in writing["external"]],
+        "meta": {"canonical": f"{SITE}/cv.json", "version": "2", "human": f"{SITE}/cv/",
+                 "note": "Generated at build time from the site's data files and Brandon's CV. No phone, postal address or e-mail address."},
     }
-    cv["basics"].pop("email")
-    out = ROOT / "public" / "cv.json"
-    out.write_text(json.dumps(cv, ensure_ascii=False, indent=1))
-    print(f"cv.json: {len(cv['publications'])} publications, {len(cv['talks'])} talks, {len(cv['writing'])} writing items")
+    text = json.dumps(cv, ensure_ascii=False, indent=1)
+    for k in FORBIDDEN:
+        assert f'"{k}"' not in text.lower(), f"forbidden key in cv.json: {k}"
+    assert "@" not in text.replace("@bsquared215", ""), "something that looks like an e-mail address is in cv.json"
+    (ROOT / "public" / "cv.json").write_text(text)
+    (GEN / "cv.json").write_text(text)
+    print(f"cv.json: {len(cv['publications'])} publications ({len(src['under_review'])} under review), {len(cv['talks'])} talks, "
+          f"{len(cv['writing'])} writing items, {len(cv['advising']['masters'])} Master's advisees")
 
 
 if __name__ == "__main__":

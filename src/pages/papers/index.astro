@@ -4,6 +4,8 @@ import Authors from '../../components/Authors.astro';
 import data from '../../data/generated/papers.json';
 import { SITE, SCHOLAR } from '../../config';
 import { paperLd } from '../../components/paperld';
+import CV from '../../data/generated/cv.json';
+const under = (CV as any).publications.filter((x: any) => x.under_review);
 
 const papers = data.papers as any[];
 const years = data.totals.years;
@@ -24,6 +26,16 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       <div><span class="fl">topic</span><ul class="chips">{topics.map((t) => <li><button class="chip" type="button" aria-pressed="false" data-f="topic" data-v={t.k}>{t.label} <small>{t.n}</small></button></li>)}</ul></div>
       <p class="count" aria-live="polite" id="count">Showing all {papers.length}.</p>
     </div>
+
+    <section class="review indent" id="under-review" aria-labelledby="ur-h">
+      <h2 class="yh" id="ur-h">Under review</h2>
+      <ul class="ur">
+        {under.map((u: any) => (
+          <li><span class="tt"><span data-original>{u.title}</span><em>{u.publisher}</em></span><span class="au" data-original>{u.authors}</span>{u.url && <a href={u.url}>preprint</a>}</li>
+        ))}
+      </ul>
+      <p class="fine">Submitted, not yet accepted; listed from my CV. An asterisk marks co-first authors.</p>
+    </section>
 
     <div class="indent" id="plist">
       {years.map((y: number) => (
@@ -60,6 +72,13 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .chip small{opacity:.7}
   .count{font:400 12px var(--mono);color:var(--ink-2);margin:4px 0 0}
   .yh{font:400 30px var(--display);margin:34px 0 6px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+  .ur{list-style:none;margin:0;padding:0}
+  .ur li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px dotted var(--rule)}
+  .ur .tt{font-size:19px}
+  .ur .tt em{display:block;font-size:15px;color:var(--ink-2)}
+  .ur .au{font-size:15px;color:var(--ink-2)}
+  .ur a{font:400 12px var(--mono);align-self:flex-start}
+  .review .fine{font-size:14px;color:var(--ink-2)}
   .paper{border-bottom:1px solid var(--rule)}
   .paper summary{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;cursor:pointer;list-style:none;align-items:baseline}
   .paper summary::-webkit-details-marker{display:none}
@@ -91,7 +110,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
         (!state.topic.size || p.dataset.topic!.split(' ').some((t) => state.topic.has(t)));
       p.classList.toggle('hide', !ok); if (ok) n++;
     });
-    document.querySelectorAll<HTMLElement>('.year').forEach((y) => y.classList.toggle('hide', !y.querySelector('.paper:not(.hide)')));
+    document.querySelectorAll<HTMLElement>('#plist .year').forEach((y) => y.classList.toggle('hide', !y.querySelector('.paper:not(.hide)')));
     document.getElementById('count')!.textContent = n === papers.length ? `Showing all ${n}.` : `Showing ${n} of ${papers.length}.`;
   };
   document.querySelectorAll<HTMLButtonElement>('.chip[data-f]').forEach((b) => b.addEventListener('click', () => {

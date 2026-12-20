@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import papers from '../../data/generated/papers.json';
 import { SITE, CONTACT_EMAIL, SCHOLAR, BIO } from '../../config';
 import { mailParts } from '../../lib';
+import CV from '../../data/generated/cv.json';
 
 const t = papers.totals;
 const m = mailParts(CONTACT_EMAIL);
@@ -19,22 +20,24 @@ const doors = [
     subject: 'Speaking invitation',
     text: 'Keynotes, panels, workshops, and guest lectures on reuse, product passports, decentralized identity for things, and what AI does to property and agency.',
     proof: [
-      { t: 'EC3 2022 and EC3 2024, both recorded', href: '/talks/#video' },
+      { t: 'EC3 2022 plenary talk (a Highly Rated and Plenary Paper) and EC3 2024, both recorded', href: '/talks/#video' },
       { t: 'Holcim Foundation Sounding Board, Zurich (2023)', href: '/talks/#talks' },
-      { t: 'icRS 2024, Bangkok, and a Michigan State University CCED webinar (2025)', href: '/talks/#talks' },
+      { t: 'Guest lectures at MIT, TU Delft and USC; the SIA; icRS 2024 in Bangkok, Best Young Scientist Oral Presentation', href: '/talks/#talks' },
     ] },
   { id: 'advisor', title: 'Advisor', type: 'Technology and venture advisory', cta: 'start a conversation',
     subject: 'Advisory: a first conversation',
     text: 'Technology and venture diligence where materials, data, and policy meet. Short sprints or standing counsel, for founders, funds, and institutions.',
     proof: [
       { t: 'Technology & Venture Consultant at FedTech: technology scouting and commercialization' },
-      { t: 'Doctorate (D.Sc., ETH Zurich, 2024) on decentralized building product passports', href: '/papers/byers-2024-phd-thesis-circular-construction-supply-chains/' },
+      { t: "Supervised 15 Master's theses and projects; one student was hired to build the research into an energy modeling startup's product; four went on to publish journal papers; two went on to PhDs", href: '/cv/#advising' },
+      { t: 'Also advised doctoral students at Michigan State University', href: '/cv/#research' },
       { t: 'Co-founder of the Zurich Institute, an independent think tank on knowledge, technology and human agency', href: 'https://www.zurichinstitute.org/' },
     ] },
   { id: 'collaborator', title: 'Collaborator', type: 'Research and project collaboration', cta: 'write a letter',
     subject: 'Collaboration',
     text: 'Workshops, grant consortia, standards bodies, exhibitions, and the occasional strange project. Ask anyway.',
     proof: [
+      { t: 'Lecture and workshop, Introduction to Generative AI for Concrete Design, Michigan State University, CE 406 Design of Concrete Structures, February 2026', href: '/talks/#talks' },
       { t: 'Contributor to Insieme, Venice Architecture Biennale 2025', href: '/talks/#exhibition' },
       { t: 'Featured on BBC Click (2023) and in ETH News (2022)', href: '/talks/#press' },
       { t: 'Host on the Library of Reuse podcast', href: '/talks/#podcasts' },
@@ -65,6 +68,13 @@ const jsonld = doors.map((d) => ({
         </section>
       ))}
     </div>
+    <section class="record indent" aria-labelledby="record-h">
+      <h2 class="h" id="record-h">Honors</h2>
+      <p class="honors">{(CV as any).awards.map((a: any, i: number) => <>{i > 0 && <span aria-hidden="true"> · </span>}{a.text}</>)}</p>
+      <h2 class="h">Teaching</h2>
+      <ul class="teach">{(CV as any).teaching.map((t: any) => <li><b>{t.course}</b>, {t.institution}, {t.years}. <span class="v">{t.role}</span></li>)}</ul>
+      <p><a href="/cv/">The full CV</a> · <a href="/cv.json">cv.json</a></p>
+    </section>
     <section class="contact indent" id="contact">
       <h2 class="h">How to reach me</h2>
       <p>Every door above opens an e-mail with a subject line already filled in. Say who you are, what you have in mind, and when. I answer every real letter, eventually.</p>
@@ -86,6 +96,12 @@ const jsonld = doors.map((d) => ({
   .door li::before{content:"↳ ";color:var(--ink-2)}
   .cta{display:inline-block;font:400 16px var(--text);font-variant-caps:all-small-caps;letter-spacing:.1em;border:1px solid var(--ink);padding:6px 14px;text-decoration:none;border-radius:2px}
   .cta:hover{background:var(--ink);color:var(--paper)}
+  .record{margin-top:50px;max-width:46rem}
+  .record .h{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 6px}
+  .honors{font-size:17px;margin:0}
+  .teach{list-style:none;padding:0;margin:0;font-size:17px}
+  .teach li{padding:3px 0}
+  .teach .v{color:var(--ink-2);font-style:italic}
   .contact{margin-top:60px;max-width:40rem}
   .contact .h{font:400 31px var(--display);margin:0 0 10px}
   .hand{font:400 23px var(--hand);color:var(--pen);transform:rotate(-1.5deg);transform-origin:left}

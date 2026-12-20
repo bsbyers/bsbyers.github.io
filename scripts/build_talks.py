@@ -29,7 +29,7 @@ def main():
     for t in items:
         if t.get("verified") is not True:
             continue
-        x = {k: t.get(k) for k in ("id", "kind", "title", "date", "venue", "url", "embed_url", "duration", "description")}
+        x = {k: t.get(k) for k in ("id", "kind", "group", "title", "title_note", "honor", "date", "venue", "url", "page_url", "embed_url", "duration", "description")}
         x["thumb"] = thumb(t["thumbnail"]) if t.get("thumbnail") else None
         out.append(x)
     out.sort(key=lambda x: x["date"] or "0000", reverse=True)

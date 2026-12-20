@@ -2,7 +2,9 @@
  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
  "basics": {
   "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
   "label": "Deep Tech Commercialization | Technology & Venture Consultant",
+  "image": "https://bsbyers.github.io/assets/photos/headshot-square.jpg",
   "url": "https://bsbyers.github.io/",
   "summary": "Dr. Brandon Byers drives progress in upscaling deep tech across the future of heavy industries. As a Technology & Venture Consultant at FedTech he is involved in technology scouting and commercialization across governmental, academic, and private sectors. His technical background spans field engineering with AECOM, including onsite work at Mosul Dam in Iraq, through doctoral research at ETH Zurich, equipping him as a comprehensive anticipatory design scientist (a nod to Buckminster Fuller) with field and academic experience across critical materials, infrastructure, and emerging digital technologies. He holds a BS from Georgia Tech, an MS from Stanford, and a DSc from ETH Zurich, all in civil engineering. Brandon also enjoys writing in the third-person.",
   "workWithMe": "https://bsbyers.github.io/work-with-me/",
@@ -42,43 +44,171 @@
  "work": [
   {
    "name": "FedTech",
+   "location": "Arlington, VA",
    "position": "Technology & Venture Consultant",
-   "summary": "Technology scouting and commercialization across governmental, academic, and private sectors."
+   "startDate": "2026-06",
+   "current": true,
+   "highlights": [
+    "Led sourcing and diligence for a Department of War dual-use startup studio: sourced 247 lab technologies, diligenced 39, and selected 12",
+    "Led technology sourcing for a DHS startup studio: screened 744 technologies from 48 tech transfer offices, diligenced 33, and selected 10",
+    "Led company sourcing for a DOE pilot to license national lab technology: profiled 748 companies for 27 technologies, contacted 199, and recommended 14",
+    "Led NSF-funded research on what drives university spinouts, using data from 310 institutions over 21 years (about 2,500 institution-years) and 73,742 financing rounds",
+    "Led a technology scouting pilot for a U.S. electric equipment manufacturer (client unnamed under NDA): 186 leads, 11 recommended"
+   ]
   },
   {
    "name": "Zurich Institute",
    "url": "https://www.zurichinstitute.org/",
    "position": "Co-founder",
+   "current": true,
    "summary": "An independent think tank on knowledge, technology and human agency."
   },
   {
-   "name": "ETH Zurich, Chair of Circular Engineering for Architecture",
-   "url": "https://cea.ibi.ethz.ch/",
-   "position": "Doctoral researcher",
-   "startDate": "2021-09",
-   "summary": "Doctoral research on decentralized building product passports for tracking and tracing reused materials (D.Sc. 2024)."
+   "name": "Clark Construction",
+   "location": "BART Union City, CA",
+   "position": "Summer Associate",
+   "startDate": "2020-06",
+   "endDate": "2020-07",
+   "highlights": [
+    "Built a Power BI dashboard for subcontractor performance",
+    "Developed construction site plans with SketchUp and CAD"
+   ]
   },
   {
    "name": "AECOM",
-   "position": "Engineer",
-   "summary": "Eight months at Mosul Dam (2018 to 2019), on the grouting program for the foundation."
+   "location": "Washington DC Metro",
+   "position": "Structural Engineer",
+   "startDate": "2017-07",
+   "endDate": "2019-08",
+   "highlights": [
+    "Modeled steel surge tanks at a hydropower facility using finite element analysis",
+    "Designed dam rehabilitation alternatives, including calculations, drawings, and cost estimates",
+    "Quality engineer on a FEMA hurricane relief assignment that shipped 17.5M meals in 775 truckloads to Puerto Rico and the U.S. Virgin Islands"
+   ]
+  },
+  {
+   "name": "AECOM",
+   "location": "Mosul Dam, Iraq",
+   "position": "Office Engineer (field assignment)",
+   "startDate": "2018-07",
+   "endDate": "2019-02",
+   "highlights": [
+    "Developed a technical training program for Ministry of Water Resources engineers",
+    "Calculated grouting pressures for a grout curtain beneath the dam foundation",
+    "Performed quality control of subsurface grouting mix design and batch tests"
+   ]
+  },
+  {
+   "name": "Savannah River Remediation, LLC",
+   "location": "Aiken, SC",
+   "position": "Structural Engineering Intern",
+   "startDate": "2016-05",
+   "endDate": "2016-08",
+   "highlights": [
+    "Designed stiffener beams and cover plates for sub-surface shoring during closure of high-level waste tanks at the DOE Savannah River Site",
+    "Calculated deflection and bending and axial stresses for steel reinforcing sheet piling"
+   ]
+  }
+ ],
+ "research": [
+  {
+   "name": "RISE Infrastructure Materials Laboratory, Michigan State University",
+   "location": "East Lansing, MI",
+   "position": "Research Associate",
+   "startDate": "2025-03",
+   "endDate": "2026-04",
+   "highlights": [
+    "Researched rare earth recovery from secondary feedstocks, energy infrastructure for extreme environments, and lunar construction materials",
+    "Completed NSF Innovation-Corps (I-Corps) for technology-to-market scaling",
+    "Co-developed BridgeLVM, which adapts language-vision models for bridge inspection",
+    "Advised doctoral students on research design, scientific writing, and publication strategy"
+   ],
+   "supervisor": "Dr. Qingxu \"Bill\" Jin",
+   "type": "research"
+  },
+  {
+   "name": "Circular Engineering for Architecture, ETH Zurich",
+   "location": "Zurich, Switzerland",
+   "position": "Doctoral Researcher and Postdoctoral Researcher",
+   "startDate": "2021-09",
+   "endDate": "2025-03",
+   "highlights": [
+    "Built a decentralized tracking system for reused building components, released it on the App Store, and validated it at TRL 6 with industry partners in three countries",
+    "A variant of the tracking system was deployed for windows shipped to Ukraine for reconstruction",
+    "Supervised 15 Master's theses and projects; one student was hired to build the research into an energy modeling startup's product",
+    "Published 10 journal articles and 9 conference papers on digital product passports, data carriers, and material reuse"
+   ],
+   "supervisor": "Dr. Catherine De Wolf",
+   "type": "research"
+  },
+  {
+   "name": "Tecnalia Research & Innovation Centre",
+   "location": "Bilbao, Spain",
+   "position": "Visiting Researcher",
+   "startDate": "2023-09",
+   "endDate": "2023-10",
+   "highlights": [
+    "Horizon Europe ReCharged project on resilience for critical infrastructure systems",
+    "Built a taxonomy of critical transport and energy assets and their interdependencies"
+   ],
+   "type": "research"
+  },
+  {
+   "name": "Hybrid Physical + Digital Spaces, Stanford University",
+   "location": "Palo Alto, CA",
+   "position": "Graduate Research Assistant",
+   "startDate": "2020-03",
+   "endDate": "2021-06",
+   "highlights": [
+    "Led a team of three in recreating a lab study in virtual reality and comparing occupant impacts between the physical and virtual room",
+    "Analyzed test data for statistical reliability and variance to show the influence of room environment on occupant wellbeing"
+   ],
+   "supervisor": "Dr. Sarah Billington",
+   "type": "research"
+  },
+  {
+   "name": "Structural Engineering, Mechanics and Materials Group, Georgia Tech",
+   "location": "Atlanta, GA",
+   "position": "Undergraduate Research Assistant",
+   "startDate": "2017-01",
+   "endDate": "2017-05",
+   "highlights": [
+    "Analyzed destructive testing of pultruded fiberglass reinforced plastic members",
+    "Developed industry code recommendations for bolt edge distance performance equations"
+   ],
+   "supervisor": "Dr. Abdul-Hamid Zureick",
+   "type": "research"
   }
  ],
  "education": [
   {
    "institution": "ETH Zurich",
-   "studyType": "D.Sc. (Doctor of Sciences, equivalent to a PhD)",
+   "location": "Zurich, Switzerland",
+   "studyType": "D.Sc. Civil Engineering (Ph.D. equivalent)",
    "endDate": "2024",
-   "area": "Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials",
+   "advisors": [
+    "Prof. Catherine De Wolf",
+    "Prof. Daniel Hall (second advisor)"
+   ],
+   "dissertation": "Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials",
    "url": "https://doi.org/10.3929/ethz-b-000715671"
   },
   {
    "institution": "Stanford University",
-   "studyType": "M.S."
+   "location": "Palo Alto, CA",
+   "studyType": "M.Sc. Sustainable Design and Construction",
+   "endDate": "2021",
+   "advisors": [
+    "Prof. Sarah Billington"
+   ],
+   "notes": "Concentration in structures"
   },
   {
    "institution": "Georgia Institute of Technology",
-   "studyType": "B.S."
+   "location": "Atlanta, GA",
+   "studyType": "B.Sc. Civil Engineering (High Honors)",
+   "endDate": "2017",
+   "notes": "Academic exchange at Nanyang Technological University, Singapore"
   }
  ],
  "publications": [
@@ -89,6 +219,7 @@
    "url": "https://doi.org/10.1002/suco.70895",
    "doi": "10.1002/suco.70895",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Francesca Granito",
     "Kirk Newton",
@@ -108,6 +239,7 @@
    "url": "https://doi.org/10.1061/jmcee7.mteng-22054",
    "doi": "10.1061/jmcee7.mteng-22054",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Paula Melo",
     "Brandon S. Byers",
@@ -125,6 +257,7 @@
    "url": "https://doi.org/10.1038/s44453-026-00047-8",
    "doi": "10.1038/s44453-026-00047-8",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Matias Leon-Miquel",
     "Brandon S. Byers",
@@ -141,6 +274,7 @@
    "url": "https://doi.org/10.1016/j.checir.2026.100068",
    "doi": "10.1016/j.checir.2026.100068",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Yinjian Li",
@@ -162,6 +296,7 @@
    "url": "https://doi.org/10.1021/acsomega.6c02054",
    "doi": "10.1021/acsomega.6c02054",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Yinjian Li",
     "Diego Aparicio",
@@ -183,6 +318,7 @@
    "url": "https://doi.org/10.17632/y9dbgc6th7",
    "doi": "10.17632/y9dbgc6th7",
    "type": "dataset",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Yinjian Li",
@@ -204,6 +340,7 @@
    "url": "https://doi.org/10.2139/ssrn.6141566",
    "doi": "10.2139/ssrn.6141566",
    "type": "preprint",
+   "status": "published",
    "authors": [
     "Zhiying Li",
     "Brandon S. Byers",
@@ -221,6 +358,7 @@
    "url": "https://doi.org/10.1061/9780784486139.040",
    "doi": "10.1061/9780784486139.040",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Veikko Eeva",
@@ -238,6 +376,7 @@
    "url": "https://doi.org/10.1061/9780784486139.048",
    "doi": "10.1061/9780784486139.048",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Gabriel Earle",
     "Emmanouil Katsimpalis",
@@ -257,6 +396,7 @@
    "url": "https://doi.org/10.1108/ci-02-2025-0074",
    "doi": "10.1108/ci-02-2025-0074",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Pascal Emmenegger",
@@ -277,6 +417,7 @@
    "url": "https://doi.org/10.1109/icai-tems64510.2025.11467703",
    "doi": "10.1109/icai-tems64510.2025.11467703",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Eleftherios Triantafyllidis",
@@ -295,6 +436,7 @@
    "url": "https://doi.org/10.1201/9781003655442-18",
    "doi": "10.1201/9781003655442-18",
    "type": "book-chapter",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Qingxu Jin",
@@ -312,6 +454,7 @@
    "url": "https://doi.org/10.35490/ec3.2025.324",
    "doi": "10.35490/ec3.2025.324",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Clara Blum",
     "Brandon S. Byers",
@@ -329,6 +472,7 @@
    "url": "https://doi.org/10.36680/j.itcon.2025.034",
    "doi": "10.36680/j.itcon.2025.034",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "David F. Bucher",
     "Jens J. Hunhevicz",
@@ -348,6 +492,7 @@
    "url": "https://doi.org/10.55845/jos-2025-117",
    "doi": "10.55845/jos-2025-117",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Dan V. Bompa",
@@ -366,6 +511,7 @@
    "url": "https://doi.org/10.3929/ethz-b-000726176",
    "doi": "10.3929/ethz-b-000726176",
    "type": "dataset",
+   "status": "published",
    "authors": [
     "Brandon S. Byers"
    ],
@@ -380,6 +526,7 @@
    "url": "https://doi.org/10.1016/j.dibe.2025.100638",
    "doi": "10.1016/j.dibe.2025.100638",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Leonhard Schönfelder",
     "Brandon S. Byers",
@@ -397,6 +544,7 @@
    "url": "https://doi.org/10.1016/j.jclepro.2025.145053",
    "doi": "10.1016/j.jclepro.2025.145053",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Kaspar Stengele",
@@ -413,6 +561,7 @@
    "url": "https://doi.org/10.1038/s44296-024-00034-8",
    "doi": "10.1038/s44296-024-00034-8",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Catherine De Wolf",
     "Brandon S. Byers",
@@ -432,6 +581,7 @@
    "url": "https://doi.org/10.35490/ec3.2024.265",
    "doi": "10.35490/ec3.2024.265",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Jens J. Hunhevicz",
@@ -449,6 +599,7 @@
    "url": "https://www.prisma.fi/tuotteet/110956233/ril-277-2024-puukerrostalon-elinkaarisuunnittelu-tiedonhallinta-ja-kestava-kehitys-110956233",
    "doi": null,
    "type": "other",
+   "status": "published",
    "authors": [
     "Katja Rodionova",
     "Mikko Ahonen",
@@ -473,6 +624,7 @@
    "url": "https://doi.org/10.17632/5djpm5r4r8",
    "doi": "10.17632/5djpm5r4r8",
    "type": "dataset",
+   "status": "published",
    "authors": [
     "Brandon S. Byers"
    ],
@@ -487,6 +639,7 @@
    "url": "https://theacademic.com/tech-construction-material-reuse/",
    "doi": null,
    "type": "magazine",
+   "status": "published",
    "authors": [
     "Brandon S. Byers"
    ],
@@ -501,6 +654,7 @@
    "url": "https://doi.org/10.3929/ethz-b-000656624",
    "doi": "10.3929/ethz-b-000656624",
    "type": "dataset",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Jens J. Hunhevicz",
@@ -518,6 +672,7 @@
    "url": "http://hdl.handle.net/20.500.11850/715671",
    "doi": "10.3929/ethz-b-000715671",
    "type": "thesis",
+   "status": "published",
    "authors": [
     "Brandon S. Byers"
    ],
@@ -532,6 +687,7 @@
    "url": "https://doi.org/10.1016/j.spc.2023.12.017",
    "doi": "10.1016/j.spc.2023.12.017",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Deepika Raghu",
@@ -550,6 +706,7 @@
    "url": "https://doi.org/10.1016/j.jclepro.2023.139525",
    "doi": "10.1016/j.jclepro.2023.139525",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Aida Mollaei",
     "Brandon S. Byers",
@@ -570,6 +727,7 @@
    "url": "https://doi.org/10.38105/spr.dx30fr4j7c",
    "doi": "10.38105/spr.dx30fr4j7c",
    "type": "policy",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Thomas R. Dougherty",
@@ -586,6 +744,7 @@
    "url": "https://doi.org/10.35490/ec3.2023.297",
    "doi": "10.35490/ec3.2023.297",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Theodoros Dounas",
     "Jens J. Hunhevicz",
@@ -602,6 +761,7 @@
    "url": "https://doi.org/10.55845/iweb6031",
    "doi": "10.55845/iweb6031",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Catherine De Wolf"
@@ -617,6 +777,7 @@
    "url": "https://doi.org/10.1201/9781003323020-15",
    "doi": "10.1201/9781003323020-15",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Matthew Gordon",
@@ -634,6 +795,7 @@
    "url": "https://doi.org/10.1016/j.resconrec.2022.106642",
    "doi": "10.1016/j.resconrec.2022.106642",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Catherine De Wolf",
     "Mauro Cordella",
@@ -652,6 +814,7 @@
    "url": "https://www.ingentaconnect.com/content/iass/piass/2022/00002022/00000010/art00007",
    "doi": "10.3929/ethz-b-000580345",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Zhijia Xiong",
     "Matthew Gordon",
@@ -669,6 +832,7 @@
    "url": "https://doi.org/10.35490/ec3.2022.226",
    "doi": "10.35490/ec3.2022.226",
    "type": "conference-paper",
+   "status": "published",
    "authors": [
     "Brandon S. Byers",
     "Shiji Cheriyamulla",
@@ -687,6 +851,7 @@
    "url": "https://doi.org/10.3389/frsc.2022.780376",
    "doi": "10.3389/frsc.2022.780376",
    "type": "journal-article",
+   "status": "published",
    "authors": [
     "Basma Altaf",
     "Eva Bianchi",
@@ -704,6 +869,352 @@
    "firstAuthor": false,
    "summary": "There has been growing interest among scholars regarding the role of the built environment on occupant wellbeing. Across five studies conducted online from January 2018 to July 2021, we investigate the impact of design interventions (materials, light, and decor representing diverse identities) on several constructs indicative of wellbeing (sense of belonging, self-efficacy, and environmental efficacy), using self-reported metrics. We hypothesize that natural materials, natural light and diverse representations lead to higher self-reported scores compared to artificial materials, no natural light and non-diverse representations. We find that, while our results vary across individual experiments, the synthesized effects of materials and light on all three dependent measures hold consistent across studies, supporting our hypothesized outcomes. We also examine the influence of seasonality, survey platform and design, and independent variables' dosage on survey results. We conclude with a discussion on the challenges associated with researching the psychological as well as behavioral impacts of design interventions in indoor spaces.",
    "page": "https://bsbyers.github.io/papers/altaf-2022-crowdsourced-surveys-wellbeing/"
+  },
+  {
+   "name": "BridgeLVM: A generalized framework to adapt vision foundation models for interpretable infrastructure inspection",
+   "publisher": "Advanced Engineering Informatics",
+   "status": "under review",
+   "under_review": true,
+   "authors": "*Li, Z., *Byers, B.S., Li, T., Jin, Q.",
+   "url": "https://dx.doi.org/10.2139/ssrn.6141566",
+   "note": "An asterisk marks co-first authors."
+  },
+  {
+   "name": "Infrastructure shearing layers of change",
+   "publisher": "Circular Economy and Sustainability",
+   "status": "under review",
+   "under_review": true,
+   "authors": "Byers, B.S., Cione, G., Kirchherr, J., Jin, Q."
+  },
+  {
+   "name": "Overview on the current practice of penetrating sealers for preventative maintenance of concrete bridges in the United States",
+   "publisher": "Journal of Traffic and Transportation Engineering",
+   "status": "under review",
+   "under_review": true,
+   "authors": "Leon-Miquel, M., Ni, X., Greiner, Q., Paul, A., You, Z., Byers, B.S., Jin, Q."
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Young Scientist Oral Presentation, International Conference on Resource Sustainability, Bangkok, Thailand",
+   "date": "2024",
+   "text": "Best Young Scientist Oral Presentation, International Conference on Resource Sustainability, Bangkok, Thailand, 2024"
+  },
+  {
+   "title": "Highly Rated and Plenary Paper, European Conference on Computing in Construction, Rhodes, Greece",
+   "date": "2022",
+   "text": "Highly Rated and Plenary Paper, European Conference on Computing in Construction, Rhodes, Greece, 2022"
+  },
+  {
+   "title": "Dean E. Stephan and Charles Pankow Builders Fellowship in Civil Engineering, Stanford University",
+   "date": "2019",
+   "text": "Dean E. Stephan and Charles Pankow Builders Fellowship in Civil Engineering, Stanford University, 2019 to 2020"
+  },
+  {
+   "title": "Chi Epsilon, Civil Engineering Honor Society",
+   "date": "2016",
+   "text": "Chi Epsilon, Civil Engineering Honor Society, inducted 2016"
+  }
+ ],
+ "teaching": [
+  {
+   "course": "Digital Transformation for Circular Construction",
+   "code": "101-0531-00L",
+   "institution": "ETH Zurich",
+   "role": "Course Assistant (Prof. Catherine De Wolf)",
+   "years": "2023 to 2024",
+   "notes": "About 40 graduate students in civil engineering, architecture, and computer science; developed, taught, and managed modules on deconstruction, material passports, blockchain, extended reality (XR), and the metaverse"
+  },
+  {
+   "course": "Materials for Sustainable Built Environments",
+   "code": "CEE-223",
+   "institution": "Stanford University",
+   "role": "Course Assistant (Prof. Sarah Billington)",
+   "years": "2021",
+   "notes": "About 25 graduate students; developed a module and assignments on embodied carbon of buildings; extended the final project to include carbon calculations and constructability estimates"
+  },
+  {
+   "course": "Structural Design",
+   "code": "CEE-182",
+   "institution": "Stanford University",
+   "role": "Course Assistant (Prof. Sarah Billington)",
+   "years": "2021",
+   "notes": "About 20 undergraduates; helped develop the syllabus for the first year of a combined structural steel and reinforced concrete design course"
+  },
+  {
+   "course": "Building Modeling for Design and Construction",
+   "code": "CEE-220A",
+   "institution": "Stanford University",
+   "role": "Course Assistant (Glenn Katz)",
+   "years": "2020",
+   "notes": "About 40 undergraduate and graduate students"
+  }
+ ],
+ "invitedTalks": [
+  {
+   "title": "Introduction to Generative AI for Concrete Design",
+   "host": "Michigan State University, CE 406 Design of Concrete Structures",
+   "place": "East Lansing, MI",
+   "date": "2026-02",
+   "kind": "invited talk",
+   "notes": "lecture and workshop"
+  },
+  {
+   "title": "Circular Economy Models and their Impact on the Future of Construction",
+   "host": "Michigan State University, Center for Community and Economic Development",
+   "place": "Webinar",
+   "date": "2025-07",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Design and Build with Repurposed Materials with Digital Tools",
+   "host": "University of Southern California, School of Architecture",
+   "place": "Hybrid",
+   "date": "2025-02",
+   "kind": "invited talk"
+  },
+  {
+   "title": "What is Research for Construction? How to do it and Common Pitfalls",
+   "host": "Delft University of Technology, Faculty of Architecture and the Built Environment",
+   "place": "Delft, Netherlands",
+   "date": "2024-06",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Circular Engineering for Architecture",
+   "host": "Swiss Society of Engineers and Architects (SIA)",
+   "place": "ETH Zurich, Switzerland",
+   "date": "2024-04",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Digital Transformation for Circular Construction",
+   "host": "Massachusetts Institute of Technology, 3.088 / EC.988 The Social Life of Materials",
+   "place": "Hybrid",
+   "date": "2024-03",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Decentralized Sustainability: P2P and B2B Circularity",
+   "host": "Implenia, Future of Living",
+   "place": "Zurich",
+   "date": "2023-09",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Beyond Recycling: Why Reuse is Vital for Resilience and Regeneration",
+   "host": "1st Holcim Foundation Sounding Board",
+   "place": "Zurich",
+   "date": "2023-03",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Computation for Circular Construction",
+   "host": "The Future of Construction Symposium",
+   "place": "ETH Zurich",
+   "date": "2022-06",
+   "kind": "invited talk"
+  }
+ ],
+ "academicPresentations": [
+  {
+   "title": "Decentralized Phygital Asset Identification for Circular Construction",
+   "host": "Blockchain in Construction Research Workshop",
+   "place": "Delft, Netherlands",
+   "date": "2024-06",
+   "kind": "conference presentation"
+  },
+  {
+   "title": "Calculating embodied carbon for reused structural components with laser scanning",
+   "host": "Eighth International Symposium on Life-Cycle Civil Engineering (IALCCE)",
+   "place": "Milan, Italy",
+   "date": "2023-07",
+   "kind": "conference presentation"
+  },
+  {
+   "title": "Using Engraved QR Codes to Connect Building Components to Materials Passports for Circular Construction",
+   "host": "European Conference on Computing in Construction (plenary speaker)",
+   "place": "Rhodes, Greece",
+   "date": "2022-07",
+   "kind": "conference presentation"
+  }
+ ],
+ "exhibitionsAndMedia": [
+  {
+   "title": "The Need for Circularity in the Building and Construction Sector",
+   "host": "World Resources Forum",
+   "date": "2023-09",
+   "kind": "exhibition"
+  },
+  {
+   "title": "Digitalization for Circular Construction",
+   "host": "BBC News, Click",
+   "date": "2023-02",
+   "kind": "interview"
+  },
+  {
+   "title": "Sustainable Digital Construction: Use Less, Use Alternative, Reuse",
+   "host": "Swiss Sustainability Forum",
+   "date": "2022-09",
+   "kind": "exhibition"
+  }
+ ],
+ "advising": {
+  "summary": "Supervised 15 Master's theses and projects (ETH Zurich, University of Zurich, TU Delft). One student was hired to build the research into an energy modeling startup's product; four went on to publish journal papers; two went on to PhDs.",
+  "doctoral": "Advised doctoral students at Michigan State University on research design, scientific writing, and publication strategy.",
+  "masters": [
+   {
+    "student": "K. Newton",
+    "kind": "thesis",
+    "title": "Efficacy and long-term potential of DNA-based information storage in cast concrete using silica nanoparticles",
+    "institution": "ETH Zurich",
+    "year": 2024
+   },
+   {
+    "student": "P. Emmenegger",
+    "kind": "thesis",
+    "title": "Design, Implementation, and Analysis of Decentralized Product Passport Systems for Circular Construction",
+    "institution": "University of Zurich",
+    "year": 2024
+   },
+   {
+    "student": "C. von Bodelschwingh",
+    "kind": "thesis",
+    "title": "Integrating blockchain-based Material Passports (BBMPs) into practice for a circular built environment: a closer look at opportunities and challenges",
+    "institution": "TU Delft",
+    "year": 2024
+   },
+   {
+    "student": "K. Stengele",
+    "kind": "project",
+    "title": "Internet of Things for Component Tracking and Product Passports",
+    "institution": "ETH Zurich",
+    "year": 2024
+   },
+   {
+    "student": "O. Kehrli",
+    "kind": "project",
+    "title": "Guiding post-hazard Infrastructure Interventions towards Circularity and Resilience",
+    "institution": "ETH Zurich",
+    "year": 2024
+   },
+   {
+    "student": "F. Hansen",
+    "kind": "thesis",
+    "title": "Development of Heuristics for Component Tracking for Reuse",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "L. Schönfelder",
+    "kind": "thesis",
+    "title": "Formalization of Inventory Processes: Towards a steel element reuse ontology for reuse of steel elements in the building industry",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "K. Kulik",
+    "kind": "thesis",
+    "title": "Building preservation and circularity in the built environment: a literature review mapping the research gap",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "M. Hoch",
+    "kind": "project",
+    "title": "Strategies for the Implementation of a Material Passport into the Swiss Standard",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "S. Sanchez",
+    "kind": "thesis",
+    "title": "Development of an IFC-based tool for an automated assessment of the cost and environmental impact of buildings to support circular construction decision-makers",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "F. Geiser",
+    "kind": "thesis",
+    "title": "Writing a guideline to measure and apply circularity in construction for Switzerland",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "S. Cheriyamulla",
+    "kind": "thesis",
+    "title": "Application of lean management principles to the data management of building materials for reuse",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "K. Kulik",
+    "kind": "project",
+    "title": "BIM-based Material Passport Testing",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "L. Schönfelder",
+    "kind": "project",
+    "title": "Integration of Reuse-Potential Assessments in Building Inventories by Non-Reuse-Experts: A Case Study",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "A. Menasce",
+    "kind": "thesis",
+    "title": "Information flow for building components reuse. Potential applications of Materials Passports",
+    "institution": "ETH Zurich",
+    "year": 2021
+   }
+  ]
+ },
+ "service": [
+  "Graduate Consulting Club, ETH Zurich, 2024",
+  "Board Member, Association of Scientific Staff at D-BAUG, ETH Zurich, 2023 to 2024",
+  "Invited Guest Critic, Chair of Affective Architectures, ETH Zurich, 2022",
+  "Events Coordinator, Leaders of the Built Environment, Stanford University, 2019 to 2020",
+  "Team Captain, Stanford Integrated Project Delivery team, Associated Schools of Construction Student Competition, 2020",
+  "CEE Peer Mentoring Program, Stanford University, 2020",
+  "Team Lead, Engineers Without Borders, Georgia Tech, 2016"
+ ],
+ "skills": [
+  {
+   "name": "Technology assessment",
+   "keywords": [
+    "technology readiness level (TRL) and adoption readiness level (ARL) scales",
+    "patent claim analysis",
+    "market research",
+    "tech transfer and inventor diligence"
+   ]
+  },
+  {
+   "name": "Credentials",
+   "keywords": [
+    "WELL Accredited Professional",
+    "Engineer-In-Training (EIT)"
+   ]
+  },
+  {
+   "name": "Programming",
+   "keywords": [
+    "R",
+    "Python",
+    "HTML",
+    "LaTeX"
+   ]
+  },
+  {
+   "name": "Software",
+   "keywords": [
+    "BIM",
+    "Revit",
+    "EC3",
+    "SimaPro",
+    "OneClickLCA",
+    "Power BI"
+   ]
   }
  ],
  "talks": [
@@ -737,7 +1248,8 @@
    "date": "2022-07-25",
    "venue": "European Conference on Computing in Construction (EC3 2022), Ixia, Rhodes, Greece; European Council on Computing in Construction YouTube channel",
    "url": "https://youtu.be/FlVnKiC1-nQ",
-   "summary": "Conference presentation of a case study in which QR codes were laser engraved onto reclaimed timber members and linked to online materials passports. Co-authored with Shiji Cheriyamulla, Jephta Ewason, Daniel M. Hall and Catherine De Wolf."
+   "summary": "Plenary talk at EC3 2022 on a case study in which QR codes were laser engraved onto reclaimed timber members and linked to online materials passports; the paper was named a Highly Rated and Plenary Paper. Co-authored with Shiji Cheriyamulla, Jephta Ewason, Daniel M. Hall and Catherine De Wolf.",
+   "honor": "Highly Rated and Plenary Paper"
   },
   {
    "name": "Circular economy for post-hazard infrastructure restoration: strategies for resilience and resource efficiency",
@@ -745,7 +1257,8 @@
    "date": "2024-11-08",
    "venue": "2024 International Conference on Resource Sustainability (icRS 2024), Bangkok, Thailand",
    "url": "https://www.icrsconf.com/icrs_2024.html",
-   "summary": "Oral presentation (Paper ID 460) with Dan Bompa, Qingxu Jin and Catherine De Wolf on bringing circular economy principles into the restoration of infrastructure damaged by natural hazards. Scheduled in the 9:20 to 9:35 slot on Friday 8 November 2024."
+   "summary": "Oral presentation (Paper ID 460) with Dan Bompa, Qingxu Jin and Catherine De Wolf on bringing circular economy principles into the restoration of infrastructure damaged by natural hazards. Scheduled in the 9:20 to 9:35 slot on Friday 8 November 2024.",
+   "honor": "Best Young Scientist Oral Presentation"
   },
   {
    "name": "Best Young Scientist Oral Presentation Award, icRS 2024",
@@ -757,11 +1270,11 @@
   },
   {
    "name": "Circular Economy Models and their Impact on the Future of Construction",
-   "kind": "talk",
+   "kind": "video",
    "date": "2025-07",
-   "venue": "Michigan State University Center for Community and Economic Development (CCED), webinar",
-   "url": "https://ced.msu.edu/foundations-of-socially-just-and-equitable-communities/circular-economies",
-   "summary": "Webinar for the MSU CCED circular economy program on circular economy models and how they could reshape construction. Listed on the CCED circular economies resource page."
+   "venue": "Michigan State University Center for Community and Economic Development (CCED), webinar; MSU Center for Community and Economic Development YouTube channel",
+   "url": "https://www.youtube.com/watch?v=3_YRDuE-8P0&t=726s",
+   "summary": "Invited webinar for the MSU CCED circular economy program on circular economy models and how they could reshape construction. The link starts at the talk (12:06)."
   },
   {
    "name": "Insieme: Track, Trace, and Transform Reclaimed Stories",
@@ -860,36 +1373,100 @@
    "summary": "Public repository named for the HackZurich 2022 hackathon in Zurich. The repository currently has no commits, so the project itself is not documented."
   },
   {
-   "name": "Invited talk, Swiss Society of Engineers and Architects (SIA)",
-   "kind": "talk",
-   "date": null,
-   "venue": "SIA (Schweizerischer Ingenieur- und Architektenverein)",
-   "url": null,
-   "summary": "Invited talk to the Swiss Society of Engineers and Architects on reuse and digital product passports. Details to be confirmed."
-  },
-  {
-   "name": "Future of Construction Symposium",
-   "kind": "talk",
-   "date": null,
-   "venue": "Future of Construction Symposium (ETH Zurich 2022 or 2026, TUM 2023, USI Mendrisio 2024)",
-   "url": null,
-   "summary": "Presentation at the Future of Construction Symposium series. Edition, date and format to be confirmed."
-  },
-  {
-   "name": "Guest lectures at MIT, USC, TU Delft and ETH Zurich",
-   "kind": "talk",
-   "date": null,
-   "venue": "MIT; University of Southern California; TU Delft; ETH Zurich",
-   "url": null,
-   "summary": "Guest lectures on circular construction, product passports and construction informatics. Course names and dates to be confirmed."
-  },
-  {
    "name": "Re-Win: repurposing Swiss windows for reconstruction in Ukraine",
    "kind": "project",
    "date": null,
    "venue": "RE-WIN association with ETH Zurich CEA lab",
    "url": "https://sciencebusiness.net/network-updates/how-eth-knowledge-and-local-expertise-are-helping-reconstruction-ukraine",
    "summary": "Initiative in which windows from demolished Swiss buildings, including ETH's Huber Pavilions, are collected and reinstalled in Ukraine. The CEA lab's involvement is documented, but his individual role is not."
+  },
+  {
+   "name": "Introduction to Generative AI for Concrete Design",
+   "kind": "talk",
+   "date": "2026-02",
+   "venue": "Michigan State University, CE 406 Design of Concrete Structures, East Lansing, MI",
+   "url": null,
+   "summary": "Lecture and workshop in the course Design of Concrete Structures."
+  },
+  {
+   "name": "Design and Build with Repurposed Materials with Digital Tools",
+   "kind": "talk",
+   "date": "2025-02",
+   "venue": "University of Southern California, School of Architecture (hybrid)",
+   "url": null,
+   "summary": "Guest lecture, hybrid."
+  },
+  {
+   "name": "What is Research for Construction? How to do it and Common Pitfalls",
+   "kind": "talk",
+   "date": "2024-06",
+   "venue": "Delft University of Technology, Faculty of Architecture and the Built Environment, Delft, Netherlands",
+   "url": null,
+   "summary": "Guest lecture."
+  },
+  {
+   "name": "Circular Engineering for Architecture",
+   "kind": "talk",
+   "date": "2024-04",
+   "venue": "Swiss Society of Engineers and Architects (SIA), at ETH Zurich",
+   "url": null,
+   "summary": "Invited talk to the Swiss Society of Engineers and Architects."
+  },
+  {
+   "name": "Digital Transformation for Circular Construction",
+   "kind": "talk",
+   "date": "2024-03",
+   "venue": "Massachusetts Institute of Technology, 3.088 / EC.988 The Social Life of Materials (hybrid)",
+   "url": null,
+   "summary": "Guest lecture in the course The Social Life of Materials, hybrid."
+  },
+  {
+   "name": "Decentralized Sustainability: P2P and B2B Circularity",
+   "kind": "talk",
+   "date": "2023-09",
+   "venue": "Implenia, Future of Living, Zurich",
+   "url": null,
+   "summary": "Invited talk. An essay with the same title followed in February 2024."
+  },
+  {
+   "name": "Computation for Circular Construction",
+   "kind": "talk",
+   "date": "2022-06",
+   "venue": "The Future of Construction Symposium, ETH Zurich",
+   "url": null,
+   "summary": "Symposium talk."
+  },
+  {
+   "name": "Decentralized Phygital Asset Identification for Circular Construction",
+   "kind": "talk",
+   "date": "2024-06",
+   "venue": "Blockchain in Construction Research Workshop, Delft, Netherlands",
+   "url": null,
+   "summary": "Research presentation."
+  },
+  {
+   "name": "Calculating embodied carbon for reused structural components with laser scanning",
+   "kind": "talk",
+   "date": "2023-07",
+   "venue": "Eighth International Symposium on Life-Cycle Civil Engineering (IALCCE 2023), Milan, Italy",
+   "url": null,
+   "summary": "Conference presentation."
+  },
+  {
+   "name": "The Need for Circularity in the Building and Construction Sector",
+   "kind": "exhibition",
+   "date": "2023-09",
+   "venue": "World Resources Forum",
+   "url": null,
+   "summary": "Exhibition contribution."
+  },
+  {
+   "name": "Sustainable Digital Construction: Use Less, Use Alternative, Reuse",
+   "kind": "exhibition",
+   "date": "2022-09",
+   "venue": "Swiss Sustainability Forum",
+   "url": null,
+   "summary": "Exhibition contribution."
   }
  ],
  "writing": [
@@ -902,7 +1479,8 @@
    "sha256": "2df998f14f9ee0ef51a19aa3265b1a7d3e5c44d63072b45e045c8d6a56f725be",
    "originallyPublished": "Zurich Institute",
    "originalUrl": "https://zurichinstitute.org/writing/when-scarcity-inverts/v5/",
-   "summary": "An essay arguing that as AI and robotics make useful ideas and labor abundant, value shifts from what is produced to the human capacity to choose, and proposing agentic property as a bundle of rights to protect that capacity."
+   "summary": "An essay arguing that as AI and robotics make useful ideas and labor abundant, value shifts from what is produced to the human capacity to choose, and proposing agentic property as a bundle of rights to protect that capacity.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "When Scarcity Inverts: Property, Agency, and the Post-Scarcity Economy",
@@ -914,6 +1492,7 @@
    "originallyPublished": "Zurich Institute",
    "originalUrl": "https://zurichinstitute.org/writing/when-scarcity-inverts/v4/",
    "summary": "An essay arguing that intellectual property was built for a world of scarce ideas, and that as AI and robotics make production abundant the scarce resource becomes human choice, which calls for a new form of agentic property.",
+   "license": "CC BY-NC 4.0",
    "supersededBy": 5
   },
   {
@@ -925,7 +1504,8 @@
    "sha256": "a06bfcd1b1f062255f37b7d71dc20eb73c26edf5c1368afbbdca90e6e1f5a5cd",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/the-rise-of-the-slopitect-ai-slop-meets-architecture-and-design-5af538aa849a",
-   "summary": "An essay arguing that generative AI tools in architecture will compress the middle of design quality, producing a new archetype called the slopitect alongside the competent generalist and the starchitect."
+   "summary": "An essay arguing that generative AI tools in architecture will compress the middle of design quality, producing a new archetype called the slopitect alongside the competent generalist and the starchitect.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "Circular Economy is about Mitigating Entropy",
@@ -936,7 +1516,8 @@
    "sha256": "ac08ea4b68c17db7cc1451b7a260d0df2663677a52fa329a7009fac42fb384eb",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/circular-economy-is-about-mitigating-entropy-d2437185f1ec",
-   "summary": "An essay framing the circular economy in construction as the mitigation of three kinds of entropy in materials: physical order, embodied energy, and information."
+   "summary": "An essay framing the circular economy in construction as the mitigation of three kinds of entropy in materials: physical order, embodied energy, and information.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
@@ -947,7 +1528,8 @@
    "sha256": "ce748fc75571d608106288b07adc1519b4fb8334b179736da7c47acd38768bee",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/future-of-living-decentralized-sustainability-p2p-and-b2b-circularity-53ebf477315e",
-   "summary": "An essay on how carbon accounting, self-sovereign identity, and peer-to-peer and business-to-business exchange could lead to a decentralized, circular way of living and building."
+   "summary": "An essay on how carbon accounting, self-sovereign identity, and peer-to-peer and business-to-business exchange could lead to a decentralized, circular way of living and building.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "What if we let our buildings become [ubiquitous] computers?",
@@ -958,7 +1540,8 @@
    "sha256": "b1393f2f0d5676deb0ee1818fe4e29be7416539afd0a791ba052eb989eb602c0",
    "originallyPublished": "Medium",
    "originalUrl": "https://medium.com/@bsquared215/what-if-we-let-our-buildings-become-ubiquitous-computers-b0010a524788",
-   "summary": "An essay proposing that ubiquitous computing, digital twins, and material passports could bring information down to the level of individual building elements."
+   "summary": "An essay proposing that ubiquitous computing, digital twins, and material passports could bring information down to the level of individual building elements.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "Green Triangle, Greenwashing, and Goodhart's Law",
@@ -969,7 +1552,8 @@
    "sha256": "016614d1d235f1de1ef5765a9f4a94d69760935ca56eae81e8b0377b25f787a8",
    "originallyPublished": "LinkedIn",
    "originalUrl": "https://www.linkedin.com/pulse/green-triangle-greenwashing-goodharts-law-brandon-byers/",
-   "summary": "An essay on how sustainability labels and metrics in construction can turn into targets, drawing on Goodhart's law to discuss greenwashing."
+   "summary": "An essay on how sustainability labels and metrics in construction can turn into targets, drawing on Goodhart's law to discuss greenwashing.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "On the Aesthetics of Reuse",
@@ -980,7 +1564,8 @@
    "sha256": "c27430c26ecbca8b477ff3fb22cbd14a80ebc8bc8bb208096ca87b7960f676bc",
    "originallyPublished": "LinkedIn",
    "originalUrl": "https://www.linkedin.com/pulse/aesthetics-reuse-brandon-byers/",
-   "summary": "A reflection on whether reuse in architecture has its own aesthetic, proposing that form follows resources and that circularity is a design premise rather than a design language."
+   "summary": "A reflection on whether reuse in architecture has its own aesthetic, proposing that form follows resources and that circularity is a design premise rather than a design language.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "Buckminster Fuller and the Circular Economy",
@@ -991,30 +1576,35 @@
    "sha256": "f68d75219af37f40203146ef85ecacdaadbbb74a0931c3c6a803f02ac8a6ff44",
    "originallyPublished": "LinkedIn",
    "originalUrl": "https://www.linkedin.com/pulse/buckminster-fuller-circular-economy-brandon-byers/",
-   "summary": "A reflection on Jonathan Keats's book about Buckminster Fuller and how Fuller's ideas could take shape in a circular economy for the built environment."
+   "summary": "A reflection on Jonathan Keats's book about Buckminster Fuller and how Fuller's ideas could take shape in a circular economy for the built environment.",
+   "license": "CC BY-NC 4.0"
   },
   {
    "name": "Leveraging tech in maximising construction material reuse",
    "date": "2024-03-26",
    "url": "https://theacademic.com/tech-construction-material-reuse/",
-   "external": true
+   "external": true,
+   "venue": "The Academic (research summary; page updated 2024-06-25)"
   },
   {
    "name": "Peer review in a pickle: Policy approaches for academic peer review",
    "date": "2023-08-31",
    "url": "https://sciencepolicyreview.org/2023/08/mitspr-191618004004/",
-   "external": true
+   "external": true,
+   "venue": "MIT Science Policy Review, Volume IV (Aug 2023), Science Enterprise"
   },
   {
    "name": "Beyond recycling: Why reuse is vital for resilience and regeneration",
    "date": "2023-06-07",
    "url": "https://www.holcimfoundation.org/media/articles/sounding-board-zurich-byers",
-   "external": true
+   "external": true,
+   "venue": "Holcim Foundation, first Sounding Board talk, Zurich (write-up about his talk)"
   }
  ],
  "meta": {
   "canonical": "https://bsbyers.github.io/cv.json",
-  "version": "1",
-  "note": "Generated at build time from the site's data files. Only verified items are included."
+  "version": "2",
+  "human": "https://bsbyers.github.io/cv/",
+  "note": "Generated at build time from the site's data files and Brandon's CV. No phone, postal address or e-mail address."
  }
 }

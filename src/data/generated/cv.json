@@ -1,0 +1,1610 @@
+{
+ "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+ "basics": {
+  "name": "Brandon S. Byers",
+  "honorificSuffix": "D.Sc.",
+  "label": "Deep Tech Commercialization | Technology & Venture Consultant",
+  "image": "https://bsbyers.github.io/assets/photos/headshot-square.jpg",
+  "url": "https://bsbyers.github.io/",
+  "summary": "Dr. Brandon Byers drives progress in upscaling deep tech across the future of heavy industries. As a Technology & Venture Consultant at FedTech he is involved in technology scouting and commercialization across governmental, academic, and private sectors. His technical background spans field engineering with AECOM, including onsite work at Mosul Dam in Iraq, through doctoral research at ETH Zurich, equipping him as a comprehensive anticipatory design scientist (a nod to Buckminster Fuller) with field and academic experience across critical materials, infrastructure, and emerging digital technologies. He holds a BS from Georgia Tech, an MS from Stanford, and a DSc from ETH Zurich, all in civil engineering. Brandon also enjoys writing in the third-person.",
+  "workWithMe": "https://bsbyers.github.io/work-with-me/",
+  "profiles": [
+   {
+    "network": "ORCID",
+    "username": "0000-0002-8622-8529",
+    "url": "https://orcid.org/0000-0002-8622-8529"
+   },
+   {
+    "network": "Google Scholar",
+    "username": "7ksucksAAAAJ",
+    "url": "https://scholar.google.com/citations?user=7ksucksAAAAJ"
+   },
+   {
+    "network": "Medium",
+    "username": "bsquared215",
+    "url": "https://medium.com/@bsquared215"
+   },
+   {
+    "network": "LinkedIn",
+    "username": "brandon-s-byers",
+    "url": "https://www.linkedin.com/in/brandon-s-byers/"
+   },
+   {
+    "network": "GitHub",
+    "username": "bsbyers",
+    "url": "https://github.com/bsbyers"
+   },
+   {
+    "network": "ResearchGate",
+    "username": "Brandon-Byers",
+    "url": "https://www.researchgate.net/profile/Brandon-Byers"
+   }
+  ]
+ },
+ "work": [
+  {
+   "name": "FedTech",
+   "location": "Arlington, VA",
+   "position": "Technology & Venture Consultant",
+   "startDate": "2026-06",
+   "current": true,
+   "highlights": [
+    "Led sourcing and diligence for a Department of War dual-use startup studio: sourced 247 lab technologies, diligenced 39, and selected 12",
+    "Led technology sourcing for a DHS startup studio: screened 744 technologies from 48 tech transfer offices, diligenced 33, and selected 10",
+    "Led company sourcing for a DOE pilot to license national lab technology: profiled 748 companies for 27 technologies, contacted 199, and recommended 14",
+    "Led NSF-funded research on what drives university spinouts, using data from 310 institutions over 21 years (about 2,500 institution-years) and 73,742 financing rounds",
+    "Led a technology scouting pilot for a U.S. electric equipment manufacturer (client unnamed under NDA): 186 leads, 11 recommended"
+   ]
+  },
+  {
+   "name": "Zurich Institute",
+   "url": "https://www.zurichinstitute.org/",
+   "position": "Co-founder",
+   "current": true,
+   "summary": "An independent think tank on knowledge, technology and human agency."
+  },
+  {
+   "name": "Clark Construction",
+   "location": "BART Union City, CA",
+   "position": "Summer Associate",
+   "startDate": "2020-06",
+   "endDate": "2020-07",
+   "highlights": [
+    "Built a Power BI dashboard for subcontractor performance",
+    "Developed construction site plans with SketchUp and CAD"
+   ]
+  },
+  {
+   "name": "AECOM",
+   "location": "Washington DC Metro",
+   "position": "Structural Engineer",
+   "startDate": "2017-07",
+   "endDate": "2019-08",
+   "highlights": [
+    "Modeled steel surge tanks at a hydropower facility using finite element analysis",
+    "Designed dam rehabilitation alternatives, including calculations, drawings, and cost estimates",
+    "Quality engineer on a FEMA hurricane relief assignment that shipped 17.5M meals in 775 truckloads to Puerto Rico and the U.S. Virgin Islands"
+   ]
+  },
+  {
+   "name": "AECOM",
+   "location": "Mosul Dam, Iraq",
+   "position": "Office Engineer (field assignment)",
+   "startDate": "2018-07",
+   "endDate": "2019-02",
+   "highlights": [
+    "Developed a technical training program for Ministry of Water Resources engineers",
+    "Calculated grouting pressures for a grout curtain beneath the dam foundation",
+    "Performed quality control of subsurface grouting mix design and batch tests"
+   ]
+  },
+  {
+   "name": "Savannah River Remediation, LLC",
+   "location": "Aiken, SC",
+   "position": "Structural Engineering Intern",
+   "startDate": "2016-05",
+   "endDate": "2016-08",
+   "highlights": [
+    "Designed stiffener beams and cover plates for sub-surface shoring during closure of high-level waste tanks at the DOE Savannah River Site",
+    "Calculated deflection and bending and axial stresses for steel reinforcing sheet piling"
+   ]
+  }
+ ],
+ "research": [
+  {
+   "name": "RISE Infrastructure Materials Laboratory, Michigan State University",
+   "location": "East Lansing, MI",
+   "position": "Research Associate",
+   "startDate": "2025-03",
+   "endDate": "2026-04",
+   "highlights": [
+    "Researched rare earth recovery from secondary feedstocks, energy infrastructure for extreme environments, and lunar construction materials",
+    "Completed NSF Innovation-Corps (I-Corps) for technology-to-market scaling",
+    "Co-developed BridgeLVM, which adapts language-vision models for bridge inspection",
+    "Advised doctoral students on research design, scientific writing, and publication strategy"
+   ],
+   "supervisor": "Dr. Qingxu \"Bill\" Jin",
+   "type": "research"
+  },
+  {
+   "name": "Circular Engineering for Architecture, ETH Zurich",
+   "location": "Zurich, Switzerland",
+   "position": "Doctoral Researcher and Postdoctoral Researcher",
+   "startDate": "2021-09",
+   "endDate": "2025-03",
+   "highlights": [
+    "Built a decentralized tracking system for reused building components, released it on the App Store, and validated it at TRL 6 with industry partners in three countries",
+    "A variant of the tracking system was deployed for windows shipped to Ukraine for reconstruction",
+    "Supervised 15 Master's theses and projects; one student was hired to build the research into an energy modeling startup's product",
+    "Published 10 journal articles and 9 conference papers on digital product passports, data carriers, and material reuse"
+   ],
+   "supervisor": "Dr. Catherine De Wolf",
+   "type": "research"
+  },
+  {
+   "name": "Tecnalia Research & Innovation Centre",
+   "location": "Bilbao, Spain",
+   "position": "Visiting Researcher",
+   "startDate": "2023-09",
+   "endDate": "2023-10",
+   "highlights": [
+    "Horizon Europe ReCharged project on resilience for critical infrastructure systems",
+    "Built a taxonomy of critical transport and energy assets and their interdependencies"
+   ],
+   "type": "research"
+  },
+  {
+   "name": "Hybrid Physical + Digital Spaces, Stanford University",
+   "location": "Palo Alto, CA",
+   "position": "Graduate Research Assistant",
+   "startDate": "2020-03",
+   "endDate": "2021-06",
+   "highlights": [
+    "Led a team of three in recreating a lab study in virtual reality and comparing occupant impacts between the physical and virtual room",
+    "Analyzed test data for statistical reliability and variance to show the influence of room environment on occupant wellbeing"
+   ],
+   "supervisor": "Dr. Sarah Billington",
+   "type": "research"
+  },
+  {
+   "name": "Structural Engineering, Mechanics and Materials Group, Georgia Tech",
+   "location": "Atlanta, GA",
+   "position": "Undergraduate Research Assistant",
+   "startDate": "2017-01",
+   "endDate": "2017-05",
+   "highlights": [
+    "Analyzed destructive testing of pultruded fiberglass reinforced plastic members",
+    "Developed industry code recommendations for bolt edge distance performance equations"
+   ],
+   "supervisor": "Dr. Abdul-Hamid Zureick",
+   "type": "research"
+  }
+ ],
+ "education": [
+  {
+   "institution": "ETH Zurich",
+   "location": "Zurich, Switzerland",
+   "studyType": "D.Sc. Civil Engineering (Ph.D. equivalent)",
+   "endDate": "2024",
+   "advisors": [
+    "Prof. Catherine De Wolf",
+    "Prof. Daniel Hall (second advisor)"
+   ],
+   "dissertation": "Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials",
+   "url": "https://doi.org/10.3929/ethz-b-000715671"
+  },
+  {
+   "institution": "Stanford University",
+   "location": "Palo Alto, CA",
+   "studyType": "M.Sc. Sustainable Design and Construction",
+   "endDate": "2021",
+   "advisors": [
+    "Prof. Sarah Billington"
+   ],
+   "notes": "Concentration in structures"
+  },
+  {
+   "institution": "Georgia Institute of Technology",
+   "location": "Atlanta, GA",
+   "studyType": "B.Sc. Civil Engineering (High Honors)",
+   "endDate": "2017",
+   "notes": "Academic exchange at Nanyang Technological University, Singapore"
+  }
+ ],
+ "publications": [
+  {
+   "name": "Construction memory: Data in building materials via DNA-encoded digital product passports",
+   "publisher": "Structural Concrete",
+   "releaseDate": "2026-12-06",
+   "url": "https://doi.org/10.1002/suco.70895",
+   "doi": "10.1002/suco.70895",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Francesca Granito",
+    "Kirk Newton",
+    "Brandon S. Byers",
+    "Wendelin Jan Stark",
+    "Catherine De Wolf",
+    "Robert N. Grass"
+   ],
+   "firstAuthor": false,
+   "summary": "Concrete component reuse in a structural capacity can greatly reduce global warming potential compared to new and recycled concrete, yet widespread adoption is hindered by the high cost and complexity of structural assessments. The feasibility of reuse depends on access to reliable material information, yet properties specified at design that are relevant for reuse are rarely retained throughout a component's service life and remain difficult to recover retrospectively. This study explores the application of DNA of Things (DoT) technology within construction materials as a material‐integrated data carrier to enable the long‐term archival of component specific properties directly within concrete. As a proof of concept, approximately 2 kB of digital product passport (DPP) metadata information was encapsulated within silica nanoparticles and was shown to be recoverable from concrete. The data could be decoded error free after both standard curing conditions and after 30 days of accelerated aging at 60°C, equivalent to hundreds of years of storage at mean annual Central European ambient temperature. These findings demonstrate the potential for embedding durable DPPs stored in DNA into concrete itself, supporting future opportunities in reuse assessments towards a circular economy (CE) for construction.",
+   "page": "https://bsbyers.github.io/papers/granito-2026-construction-memory-dna-passports/"
+  },
+  {
+   "name": "Effects of Desert Sands on the Fresh and Hardened Properties of Cement-Based Materials",
+   "publisher": "Journal of Materials in Civil Engineering",
+   "releaseDate": "2026-12-01",
+   "url": "https://doi.org/10.1061/jmcee7.mteng-22054",
+   "doi": "10.1061/jmcee7.mteng-22054",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Paula Melo",
+    "Brandon S. Byers",
+    "Qingxu Jin",
+    "Álvaro Paúl"
+   ],
+   "firstAuthor": false,
+   "summary": "The use of desert sands as an alternative to river sand in concrete may be limited by the presence of internally sourced sulfate and chloride ions, which may affect hydration and long-term performance. This study investigates the influence of naturally contaminated desert sands on the fresh and hardened properties of cement-based materials. Mortar mixtures produced with sands from three sites of the Atacama Desert were compared with mixtures containing artificially contaminated sands designed to reproduce equivalent ionic release during mixing. Hydration kinetics by isothermal calorimetry, strength development, and susceptibility to internal sulfate attack (ISA) were evaluated using isothermal calorimetry, compressive strength testing, and length change measurements. Results show that chloride contents up to 1.0% by mass of dry sand accelerated early hydration and increased 7-day compressive strength by up to 15% relative to the reference mixture. Conversely, sulfate contents of 0.24% reduced 28-day compressive strength by up to 18% and promoted long-term expansion associated with ISA. Mixtures containing combined moderate sulfate and high chloride levels exhibited enhanced early hydration without significant strength loss at later ages. The novelty of this study lies in linking ion release from natural desert sands to equivalent artificial contamination, enabling a systematic evaluation of internal sulfate–chloride interactions in cement-based materials.",
+   "page": "https://bsbyers.github.io/papers/melo-2026-desert-sands-cement/"
+  },
+  {
+   "name": "Assessing the cementitious reactivity of lunar and Martian regolith simulants for extraterrestrial construction",
+   "publisher": "npj Space Exploration",
+   "releaseDate": "2026-07-03",
+   "url": "https://doi.org/10.1038/s44453-026-00047-8",
+   "doi": "10.1038/s44453-026-00047-8",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Matias Leon-Miquel",
+    "Brandon S. Byers",
+    "Qingxu Jin"
+   ],
+   "firstAuthor": false,
+   "summary": "For later-stage construction on the Moon and Mars utilizing in-situ resources, a key unresolved question is whether the cohesionless and edgy surface soil (regolith) can act as a reactive cementitious material or as an inert filler. This study presents a multimodal reactivity assessment of lunar and Martian regolith simulants to evaluate their potential as active binders or fillers in cement-based systems. Six simulants were investigated in untreated, burned, and milled conditions, and a total of 18 blended mixtures were prepared with OPC. All untreated simulants exhibited negligible heat release in both water and potassium hydroxide solutions, indicating non-reactive behavior. Thermal and mechanical processing did not produce meaningful increases in reactivity, with cumulative heating remaining below known thresholds associated with hydraulic or pozzolanic materials. Conductivity measurements confirmed non-pozzolanic behavior for lunar simulants, while Martian simulants showed apparent ionic depletion, suggesting non-pozzolanic mechanisms in calcium hydroxide environments. Blend mixtures displayed similar hydration kinetics and cumulative heat (100–150 J g⁻¹), with no enhancement in portlandite consumption. Compressive strengths of blended systems ranged from 11.2 to 29.8 MPa, confirming that regolith primarily functions as an inert filler. These findings establish a practical baseline for extraterrestrial construction strategies based on in-situ resource utilization.",
+   "page": "https://bsbyers.github.io/papers/leon-miquel-2026-regolith-cementitious-reactivity/"
+  },
+  {
+   "name": "Resource accessibility of rare earths across secondary feedstocks",
+   "publisher": "Chem Circularity",
+   "releaseDate": "2026-06-23",
+   "url": "https://doi.org/10.1016/j.checir.2026.100068",
+   "doi": "10.1016/j.checir.2026.100068",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Yinjian Li",
+    "Diego Aparicio",
+    "Alison G. Fritz",
+    "Julian Kirchherr",
+    "Yuanzhi Tang",
+    "Fan Shi",
+    "Qingxu Jin"
+   ],
+   "firstAuthor": true,
+   "summary": "Global deposits for rare earth elements (REEs) remain concentrated in a limited number of geographic sources, exposing advanced energy and defense technologies to supply risk. Reclaiming REEs from secondary feedstocks offers a path to supply chain resilience, but no prior study has systematically characterized their technical and economic accessibility across feedstock types. Through a quantitative systematic review of 305 studies, this work applies an accessibility framework based on REE concentration, extraction efficiency, and breakeven processing cost to evaluate 19 secondary feedstock categories. Results reveal a large gap between high-grade anthropogenic sources (e.g., permanent magnets and lighting phosphors), with breakeven processing costs exceeding $10,000 per metric ton, and dilute geogenic residues (e.g., fly ash and acid mine drainage), which face allowable cost ceilings below $100 per metric ton. By establishing a baseline for feedstock prioritization, this framework informs near-term reclamation investment and resource resilience strategies.",
+   "page": "https://bsbyers.github.io/papers/byers-2026-rare-earths-secondary-feedstocks/"
+  },
+  {
+   "name": "AI-Aided Design of Carbonated Ductile Well Cement for Enhanced Recovery",
+   "publisher": "ACS Omega",
+   "releaseDate": "2026-06-12",
+   "url": "https://doi.org/10.1021/acsomega.6c02054",
+   "doi": "10.1021/acsomega.6c02054",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Yinjian Li",
+    "Diego Aparicio",
+    "Tianyu Wang",
+    "Brandon S. Byers",
+    "Fan Shi",
+    "Dustin Crandall",
+    "Guoxiang Liu",
+    "Qingxu Jin"
+   ],
+   "firstAuthor": false,
+   "summary": "The long-term integrity of wellbores in enhanced oil recovery and enhanced gas recovery is critically dependent on the mechanical resilience of the cement sheath against tensile subsurface loads. This study developed a series of mix designs for ductile well cements using American Petroleum Institute Class H cement, silica flour, and fly ash and reinforced with polyethylene fibers to address the inherent brittleness of traditional oil well cements. The mechanical behavior and microstructural evolution of the composites were evaluated under normal/ambient and carbonation (10% CO2) curing conditions using uniaxial tensile testing, thermogravimetric analysis, and X-ray diffraction. Results indicated that PE fiber reinforcement transformed the failure mechanism from brittle fracture to ductile strain hardening, achieving a peak tensile ductility of 6.3% in the ternary blend after 7 days of normal curing. Carbonation curing accelerated hydration kinetics and matrix densification through extensive calcite precipitation, resulting in a CO2 uptake of 17.4 wt % by 28 days. While matrix densification limited the strain capacity to approximately 4%, carbonation curing stabilized the strain-hardening behavior across all test ages, effectively preventing the late-age embrittlement observed in air-cured specimens. An interpretable supervised machine learning framework was further employed to establish quantitative links between hydration and carbonation-driven microstructural evolution and the resulting strength and ductility. These findings demonstrate that fiber-reinforced Class H composites offer huge potential to improve zonal isolation and circular economy viability in CO2-rich subsurface environments.",
+   "page": "https://bsbyers.github.io/papers/li-2026-ai-aided-carbonated-well-cement/"
+  },
+  {
+   "name": "Resource Accessibility of Rare Earths across Secondary Feedstocks. Byers et al.",
+   "publisher": "Mendeley Data",
+   "releaseDate": "2026",
+   "url": "https://doi.org/10.17632/y9dbgc6th7",
+   "doi": "10.17632/y9dbgc6th7",
+   "type": "dataset",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Yinjian Li",
+    "Diego Aparicio",
+    "Alison G. Fritz",
+    "Julian Kirchherr",
+    "Yuanzhi Tang",
+    "Fan Shi",
+    "Qingxu Jin"
+   ],
+   "firstAuthor": true,
+   "summary": "Research Hypothesis and Context: Global supply chains for rare earth elements (REEs) remain concentrated in a small number of geographic sources, creating persistent supply risk. Reclaiming REEs from secondary feedstocks offers a path to supply chain resilience, but no prior study has systematically compared their technical and economic accessibility within a unified framework. This dataset was compiled to evaluate how REE accessibility, defined by elemental concentration, extraction efficiency, and breakeven processing cost, varies across secondary feedstock types. Data Description: This dataset contains 826 entries extracted from 305 peer-reviewed studies published between 2020 and 2025, compiled through a quantitative systematic literature review using Scopus and screened with Covidence. Each entry reports REE concentration (ppm) and extraction yield (%) for individual elements across 19 secondary feedstock categories, including e-waste (permanent magnets, batteries, lighting phosphors, catalytic converters, consumer electronics), industrial residues (LYSO crystals, metallurgical slag, phosphogypsum, bauxite residue, mine tailings, polishing powder, process tailings), combustion products (fly ash, bottom ash, incinerator ash), and wastewater sources (acid mine drainage, industrial process wastewater, environmental water). Additional fields include geographic source, extraction method (hydrometallurgy, pyrometallurgy, biometallurgy, electrometallurgy, physical), circular economy strategy classification, lifecycle stage of intervention, co-product and byproduct profiles, and economic notes where reported. Concentration data are normalized to elemental parts-per-million on a mass basis. Light REE (LREE), heavy REE (HREE), scandium, and total REE (TREE) sums are calculated per entry. Notable Findings: The data reveal an order-of-magnitude viability gap between high-grade anthropogenic feedstocks (e.g., permanent magnets, LYSO crystal waste, lighting phosphors) and dilute geogenic sources (e.g., fly ash, acid mine drainage). E-waste feedstocks consistently show the highest REE concentrations, highest extraction efficiencies, and widest economic margins. Users can filter by feedstock category, geographic origin, extraction method, or individual REE to conduct comparative analyses, identify reclamation targets, or benchmark new feedstock characterization data against the compiled literature.",
+   "page": "https://bsbyers.github.io/papers/byers-2026-rare-earths-dataset/"
+  },
+  {
+   "name": "BridgeLVM: A Generalized Framework to Adapt Vision Foundation Models for Interpretable Infrastructure Inspection",
+   "publisher": "SSRN (preprint)",
+   "releaseDate": "2026",
+   "url": "https://doi.org/10.2139/ssrn.6141566",
+   "doi": "10.2139/ssrn.6141566",
+   "type": "preprint",
+   "status": "published",
+   "authors": [
+    "Zhiying Li",
+    "Brandon S. Byers",
+    "Tianxing Li",
+    "Qingxu Jin"
+   ],
+   "firstAuthor": false,
+   "summary": null,
+   "page": "https://bsbyers.github.io/papers/li-2026-bridgelvm/"
+  },
+  {
+   "name": "Self-Sovereign Identity of Things (SSIoT): Digital Identities for Circular Construction Supply Chains",
+   "publisher": "Computing in Civil Engineering 2024 (ASCE i3CE 2024, Pittsburgh)",
+   "releaseDate": "2025-12-11",
+   "url": "https://doi.org/10.1061/9780784486139.040",
+   "doi": "10.1061/9780784486139.040",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Veikko Eeva",
+    "Daniel M. Hall",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": "This paper explores the integration of decentralized and distributed digital identity technologies within the Architecture, Engineering, and Construction (AEC) industry, emphasizing their role in enhancing sustainability through circular construction supply chains (CCSC). The challenges with information management and certification along a material’s lifecycle impact sustainability accounting and material reuse. Therefore, this work introduces the concept of Self-Sovereign Identity of Things (SSIoT), which combines Self-Sovereign Identity (SSI) with IoT devices in building products for certifying product information and managing construction materials more efficiently. SSIoT fosters a transparent cyber-physical-social system in CCSCs by facilitating distributed information storage at the component level. The paper underscores the criticality of transitioning to a circular economy in AEC by advocating for the use of digital identity technologies with product passports for information management. It outlines future research directions, highlighting the transformative impact of these technologies on cyber-physical-social systems and circular construction supply chains.",
+   "page": "https://bsbyers.github.io/papers/byers-2025-ssiot-self-sovereign-identity-of-things/"
+  },
+  {
+   "name": "Gamified Virtual Reality for Building Material Reuse Planning",
+   "publisher": "Computing in Civil Engineering 2024 (ASCE i3CE 2024, Pittsburgh)",
+   "releaseDate": "2025-12-11",
+   "url": "https://doi.org/10.1061/9780784486139.048",
+   "doi": "10.1061/9780784486139.048",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Gabriel Earle",
+    "Emmanouil Katsimpalis",
+    "Brandon S. Byers",
+    "Carl T. Haas",
+    "Catherine De Wolf",
+    "Bryan Tyrone Adey"
+   ],
+   "firstAuthor": false,
+   "summary": "Material reuse offers the construction industry a chance to massively reduce the natural resources it consumes and the amount of waste it sends to landfills. However, adopting a “circular economy” of building materials requires many new workflows. In this paper, we present and test a virtual reality approach for building material reuse planning based on reality capture and gamified virtual reality (VR). Using 3D data captured from real assets, we develop a simulation where users deconstruct and rebuild structures in an engaging, realistic, and risk-free environment. Users simultaneously conduct deconstruction planning and reuse-based architectural design. We conduct a workshop to test the simulation with an audience of multi-disciplinary professors, students, and non-academics. We use qualitative observation and surveys to observe the way that users of different demographics engage and react to the simulation. In particular, users either struggle or excel with the lack of structured objectives in the simulation. Additionally, users disagree on whether the simulation should be more technical and precise or more intuitive and creative. We propose that future simulations can increase material reuse by empowering project planners to experiment and imagine effective configurations.",
+   "page": "https://bsbyers.github.io/papers/earle-2025-gamified-vr-material-reuse/"
+  },
+  {
+   "name": "Decentralized phygital identifier systems for digital passports in circular construction: a design science evaluation",
+   "publisher": "Construction Innovation",
+   "releaseDate": "2025-12-09",
+   "url": "https://doi.org/10.1108/ci-02-2025-0074",
+   "doi": "10.1108/ci-02-2025-0074",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Pascal Emmenegger",
+    "Jens J. Hunhevicz",
+    "Daria Schumm",
+    "Felix Heisel",
+    "Daniel M. Hall",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": "Circular construction promotes the reuse of building components, yet a key challenge is to reliably link long-term information with physical products. This study aims to investigate how to implement a decentralized identifier system linking physical products to their digital data, and the design requirements necessary to evaluate these systems within circular construction.\n \n \n \n A pragmatist sequential multi-methods approach is applied, integrating technical prototyping, performance evaluation, and stakeholder validation. This study explores different identifiers (decentralized identifiers (DIDs) and tokens) and data carriers (QR codes and NFC chips). A mobile application prototype is developed and tested for operational efficiency, cost-effectiveness, and usability.\n \n \n \n QR codes outperform NFC chips in ease of use and efficiency, while DIDs offer higher interoperability compared to token-based identifiers. Blockchain technologies ensure long-term data integrity but introduce cost and complexity trade-offs. Stakeholder feedback highlights the importance of accessibility, user interface clarity, and legacy system interoperability for successful adoption.\n \n \n \n This study is exploratory, with validation conducted in controlled environments rather than active deconstruction sites. Future work should test long-term performance in real-world reuse scenarios. Nonetheless, the findings have broad implications for research, practice, and society by guiding the development of robust traceability systems that enhance building component reuse and tracking for construction practices.\n \n \n \n This research contributes to circular construction by systematically evaluating decentralized and physically backed identifiers for tracking building components. It provides empirical insights into various technological configurations and establishes a foundational design framework for digital product passports in circular supply chains.",
+   "page": "https://bsbyers.github.io/papers/byers-2025-decentralized-phygital-identifiers/"
+  },
+  {
+   "name": "Assessing the User Experience of Extended Reality Devices for (Dis)Assembly: A Classroom Study",
+   "publisher": "2025 IEEE 1st International Conference on Application of Information Technologies in Engineering, Management and Science (ICAI-TEMS)",
+   "releaseDate": "2025-11-11",
+   "url": "https://doi.org/10.1109/icai-tems64510.2025.11467703",
+   "doi": "10.1109/icai-tems64510.2025.11467703",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Eleftherios Triantafyllidis",
+    "Thibaut Menny",
+    "Martin Schulte",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": "Despite the current rise and promising capabilities of Extended Reality (XR) technologies, the architecture, engineering, and construction industry lacks informed guidance when choosing between these technologies, especially for complex processes like assembly and disassembly tasks. This research compares the user experience across different XR devices for (dis)assembly utilizing the NASA Task Load Index and System Usability Scale metrics. Through a workshop and surveys with graduate civil engineering and architecture students, the study found that Augmented Reality scored highest in usability, followed closely by Mixed Reality. However, Mixed Reality showed the best task load index score, indicating low cognitive demand. The findings presented in this research may aid academics and practitioners in making informed decisions when selecting XR systems in practical, real-world assembly scenarios. Moreover, this study suggests opportunities and guidelines for more detailed XR system comparisons and exploration of XR's further role in circular construction practices.",
+   "page": "https://bsbyers.github.io/papers/byers-2025-xr-devices-disassembly-classroom/"
+  },
+  {
+   "name": "Circular Economy Perspectives and Innovations for Decarbonizing the Construction Industry",
+   "publisher": "Industrial Decarbonization (CRC Press)",
+   "releaseDate": "2025-10-27",
+   "url": "https://doi.org/10.1201/9781003655442-18",
+   "doi": "10.1201/9781003655442-18",
+   "type": "book-chapter",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Qingxu Jin",
+    "Zain Karsan",
+    "Luke Lombardi"
+   ],
+   "firstAuthor": true,
+   "summary": "The construction industry contributes 37% of global CO₂-equivalent emissions, demanding innovative solutions beyond conventional decarbonization. Although lowering emissions is vital, focusing solely on CO₂ overlooks other greenhouse gases and broader resource constraints. In addition, most of the conversation around decarbonizing the built environment is limited to operational energy and neglects embodied impacts. A circular economy approach may be important to address the twin challenges of mitigating embodied carbon impacts and managing resource constraints. Acknowledging the construction industry’s considerable share of environmental impact, the chapter begins with introducing circular economy principles. Then, example cases are provided for the different circular strategies. Following, the chapter reviews innovative processes, technologies, and materials that contribute to a more efficient and, therefore, a decarbonizing built environment. To enable future development, the chapter briefly reviews existing policies enabling circular decarbonization practices. Lastly, on account of the rising intensity and frequency of natural disasters damaging the built environment, the emerging synergy of circular economy practices and post-hazard restoration is highlighted. In summation, on account of its total impact, adopting circular economy perspectives in the construction industry and built environment is critical for resource management and for achieving the broader aims of decarbonization.",
+   "page": "https://bsbyers.github.io/papers/byers-2025-crc-circular-economy-decarbonizing-construction/"
+  },
+  {
+   "name": "Towards Tracking Circular Construction Supply Chains: Data Carrier Performance in Realistic Experiments",
+   "publisher": "Proceedings of the 2025 European Conference on Computing in Construction (EC3 2025)",
+   "releaseDate": "2025-07-14",
+   "url": "https://doi.org/10.35490/ec3.2025.324",
+   "doi": "10.35490/ec3.2025.324",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Clara Blum",
+    "Brandon S. Byers",
+    "Jens J. Hunhevicz",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": false,
+   "summary": "Due to the need for effective track and trace systems to enable circular construction supply chains (CCSC), this study evaluated the performance of radio-frequency identification (RFID), near-field communication (NFC) chips, quick response (QR) codes and Direct Product Marking (DPM) in identifying and reading material information. Key metrics - detection speed, error rates, and user experience - were assessed and gave consideration to the differential impacts of controlled and uncontrolled experimental conditions. Findings indicate that, relative to DPM, RFID and NFC offered improved usability and reduced reading times, with minimal differences in error rates; results were strongly influenced by usability and experimental context.",
+   "page": "https://bsbyers.github.io/papers/blum-2025-data-carrier-performance-realistic-experiments/"
+  },
+  {
+   "name": "Decentralized Data Networks for Lifecycle Management in the Built Environment",
+   "publisher": "Journal of Information Technology in Construction",
+   "releaseDate": "2025-05-27",
+   "url": "https://doi.org/10.36680/j.itcon.2025.034",
+   "doi": "10.36680/j.itcon.2025.034",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "David F. Bucher",
+    "Jens J. Hunhevicz",
+    "Brandon S. Byers",
+    "Meliha Honic-Eser",
+    "Catherine De Wolf",
+    "Daniel M. Hall"
+   ],
+   "firstAuthor": false,
+   "summary": "The management of lifecycle data poses significant challenges for the built environment, hindering effective transformation toward important concepts such as a circular economy. Many recent scholars propose blockchain technologies as a solution; however, there is almost no investigation into decentralized data networks, which also offer significant potential for lifecycle data management. This might be due to a lack of clarity in understanding the fundamental characteristics and potential use cases for decentralized data networks. Therefore, this paper combines a comprehensive review with inductive reasoning to classify three functional typologies—immutable, comprehensive, and privacy-centric – of decentralized data networks. Through testing with material passport data, we evaluate the practical implications of these typologies for lifecycle data management in the built environment. The findings highlight that decentralized data networks can improve data sovereignty and interoperability, but their effectiveness depends on use-case-specific trade-offs, such as mutability, access control, and storage location control. To navigate these trade-offs, the paper derives a decision framework that guides practitioners and researchers in selecting the most suitable decentralized data network. These insights contribute to a better understanding of decentralized technologies beyond blockchain and provide actionable recommendations for the future of data management in the built environment.",
+   "page": "https://bsbyers.github.io/papers/bucher-2025-decentralized-data-networks/"
+  },
+  {
+   "name": "Circular Economy for Post-Hazard Infrastructure Restoration: Strategies for Resilience and Resource Efficiency",
+   "publisher": "Journal of Sustainability",
+   "releaseDate": "2025-04-09",
+   "url": "https://doi.org/10.55845/jos-2025-117",
+   "doi": "10.55845/jos-2025-117",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Dan V. Bompa",
+    "Qingxu Jin",
+    "Catherine De Wolf",
+    "Ana Bendiek-Laranjo"
+   ],
+   "firstAuthor": true,
+   "summary": "Climate change, resource depletion, and increasing natural disasters pose significant challenges to society, which combined highlight the need for resource-efficient infrastructure restoration. Whilst circular economy research in the built environment has largely focused on buildings, limited studies address infrastructure assets. Specifically, integrating circular economy principles into post-hazard infrastructure repairs remains unaddressed in existing literature. This research aims to provide relevant definitions and applications of circular R-strategies for infrastructure restoration. A survey distributed to practitioners in Europe and North America reports on the current state of integrating circular practices and perceptions of different R-strategies. Latent Dirichlet allocation and multi-criteria assessment help determine promising strategies, guiding tailored post-hazard recovery interventions. Results demonstrate that Disposal is the most common approach, with Repair and Refurbish strategies currently adopted, and that there is promising interest in Recycle and Reduce strategies for future implementation. This work serves as a reference for academics and practitioners, acknowledging the varying needs of infrastructure resilience planning and promoting both immediate functionality and long-term circularity.",
+   "page": "https://bsbyers.github.io/papers/byers-2025-post-hazard-infrastructure-restoration/"
+  },
+  {
+   "name": "Survey on Circular Economy for Post-Hazard Infrastructure Restoration",
+   "publisher": "ETH Research Collection",
+   "releaseDate": "2025-03-10",
+   "url": "https://doi.org/10.3929/ethz-b-000726176",
+   "doi": "10.3929/ethz-b-000726176",
+   "type": "dataset",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers"
+   ],
+   "firstAuthor": true,
+   "summary": null,
+   "page": "https://bsbyers.github.io/papers/byers-2025-post-hazard-survey-dataset/"
+  },
+  {
+   "name": "A steel element reuse ontology for building audits in circular construction",
+   "publisher": "Developments in the Built Environment",
+   "releaseDate": "2025-03-01",
+   "url": "https://doi.org/10.1016/j.dibe.2025.100638",
+   "doi": "10.1016/j.dibe.2025.100638",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Leonhard Schönfelder",
+    "Brandon S. Byers",
+    "Meliha Honic-Eser",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": false,
+   "summary": "The construction sector’s transition to a circular economy necessitates the closure of material loops through reuse. However, there is little consensus regarding the information to assess the reusability of building elements. This paper determines the necessary information for evaluating steel member reusability and explores the structure of an ontology for conducting building audits. The methodology involves surveys and interviews with European experts in reuse to create the Steel Element Reuse Ontology (SERO). The results show 1) that economic, technical, and condition factors are important to define reusability, and 2) an ontology to assess the reusability should account for the condition and documentation of steel members. SERO establishes definitions and a human- and machine-readable framework for assessing the reuse potential of steel H- and I-profiles in a European context. This framework could be employed in developing digital tools aimed at streamlining inventory procedures in construction, fostering the practical implementation of CE principles.",
+   "page": "https://bsbyers.github.io/papers/schonfelder-2025-steel-element-reuse-ontology/"
+  },
+  {
+   "name": "Data carriers for circular construction supply chains: An exploratory quantitative analysis",
+   "publisher": "Journal of Cleaner Production",
+   "releaseDate": "2025-02-01",
+   "url": "https://doi.org/10.1016/j.jclepro.2025.145053",
+   "doi": "10.1016/j.jclepro.2025.145053",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Kaspar Stengele",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": "This article is an exploratory study on data carriers for circular construction supply chains (CCSC) essential for the reuse of building components and the transition to a circular economy in construction. Different track and trace technologies (Quick Response (QR) codes, Near Field Communication (NFC) chips, and Direct Product Marking (DPM)) were investigated on how they perform as data carriers in CCSC. Using a quantitative and experimental design , the study evaluates these technologies based on speed, user experience, and error rates in a controlled setting. The use of QR codes and NFC chips significantly improves efficiency and user satisfaction compared to DPM, which could help facilitate material reuse in the construction industry. The research offers evidence-based recommendations for selecting efficient and user-friendly data carriers that contribute to supply chain and circular economy practices within the construction sector.",
+   "page": "https://bsbyers.github.io/papers/byers-2025-data-carriers-circular-construction/"
+  },
+  {
+   "name": "D5 digital circular workflow: five digital steps towards matchmaking for material reuse in construction",
+   "publisher": "npj Materials Sustainability",
+   "releaseDate": "2024-11-01",
+   "url": "https://doi.org/10.1038/s44296-024-00034-8",
+   "doi": "10.1038/s44296-024-00034-8",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Catherine De Wolf",
+    "Brandon S. Byers",
+    "Deepika Raghu",
+    "Matthew Gordon",
+    "Vanessa Schwarzkopf",
+    "Eleftherios Triantafyllidis"
+   ],
+   "firstAuthor": false,
+   "summary": "The intersection of digital transformation and circular construction practices presents significant potential to mitigate environmental impacts through optimised material reuse. We propose a five-step (D5) digital circular workflow that integrates these digital innovations towards reuse, validated through real-world case studies. We assessed a variety of digital tools for enhancing the reuse of construction materials, including digital product passports, material classification assisted by artificial intelligence (AI), reality capture, computational design, design inspired by generative AI, digital fabrication techniques, extended reality, and blockchain technology. Using action research through a multiple case study approach, we disassembled several buildings that were set for demolition and subsequently designed and executed construction projects using the salvaged materials. Our findings indicate that digital transformation for detection, disassembly, distribution, design, and finally deployment significantly support the application of circular economy principles. We demonstrate the potential of the proposed workflow for industry implementation and scalability.",
+   "page": "https://bsbyers.github.io/papers/de-wolf-2024-d5-digital-circular-workflow/"
+  },
+  {
+   "name": "Exploring Tokenized Product Passports for Circular Construction Supply Chains",
+   "publisher": "Proceedings of the 2024 European Conference on Computing in Construction (EC3 2024, Chania)",
+   "releaseDate": "2024-07-14",
+   "url": "https://doi.org/10.35490/ec3.2024.265",
+   "doi": "10.35490/ec3.2024.265",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Jens J. Hunhevicz",
+    "Meliha Honic-Eser",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": "A token is a cryptoeconomic entity on a blockchain that can be used to digitally secure, represent, and trade assets. Existing research does not sufficiently explore the use of tokenization as digital representations of physical construction assets within the context of circular supply chains. Thus, this research explores why tokenization for circular construction may be helpful by employing a mixed methods approach via quantitative and qualitative analysis of expert surveys and a technical review of tokens. The contribution proposes scenarios of tokenization's potential for blockchain-based product tracking and product passports for AEC.",
+   "page": "https://bsbyers.github.io/papers/byers-2024-tokenized-product-passports-ec3/"
+  },
+  {
+   "name": "RIL 277-2024 Puukerrostalon elinkaarisuunnittelu, tiedonhallinta ja kestävä kehitys",
+   "publisher": "RIL ry (Finnish Association of Civil Engineers), RIL guideline series; 175 pp.; ISBN 978-951-758-705-1",
+   "releaseDate": "2024-06",
+   "url": "https://www.prisma.fi/tuotteet/110956233/ril-277-2024-puukerrostalon-elinkaarisuunnittelu-tiedonhallinta-ja-kestava-kehitys-110956233",
+   "doi": null,
+   "type": "other",
+   "status": "published",
+   "authors": [
+    "Katja Rodionova",
+    "Mikko Ahonen",
+    "Brandon S. Byers",
+    "Veikko Eeva",
+    "Juha Erholm",
+    "Elli Kinnunen",
+    "Tommi Koskinen",
+    "Sonja Laasonen",
+    "Jesse Lietzen",
+    "Ulla Nykter",
+    "et al."
+   ],
+   "firstAuthor": false,
+   "summary": null,
+   "page": "https://bsbyers.github.io/papers/rodionova-2024-ril-277-timber-lifecycle-design/"
+  },
+  {
+   "name": "Results from Data Carrier Analysis for Circular Construction Supply Chains",
+   "publisher": "Mendeley Data",
+   "releaseDate": "2024-04-12",
+   "url": "https://doi.org/10.17632/5djpm5r4r8",
+   "doi": "10.17632/5djpm5r4r8",
+   "type": "dataset",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers"
+   ],
+   "firstAuthor": true,
+   "summary": "This anonymized data is a result from an experiment testing three data carriers (QR Codes, NFC Chips, and Direct Product Marking) for Circular Construction Supply Chains. Using a quantitative experimental design, the study evaluates these technologies based on speed, SUS user experience, and error rates. The task was to use the data carriers on 12 components and count how many components were older than 25 years old. The participants were timed, any errors in the final result was counted, and they subsequently filled out a System User Scale for the data carrier used. There were three stated hypotheses explored: 1) Higher levels of data carrier device digitization are expected to lead to a decrease in reading time. 2) Higher levels of device digitization are anticipated to result in a decrease in the number of errors. 3) Higher levels of device digitization are anticipated to result in higher SUS scores. The findings reveal that the use of QR codes and NFC chips significantly improves efficiency and user satisfaction compared to DPM. The Location had no statistically significant impact on results, and there was no shown difference for the Errors.",
+   "page": "https://bsbyers.github.io/papers/byers-2024-data-carrier-analysis-dataset/"
+  },
+  {
+   "name": "Leveraging tech in maximising construction material reuse",
+   "publisher": "The Academic",
+   "releaseDate": "2024-03-26",
+   "url": "https://theacademic.com/tech-construction-material-reuse/",
+   "doi": null,
+   "type": "magazine",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers"
+   ],
+   "firstAuthor": true,
+   "summary": "Harnessing digital tools for material reuse is crucial. What technologies can help acquire information needed for reusing building components?",
+   "page": "https://bsbyers.github.io/papers/byers-2024-the-academic-construction-material-reuse/"
+  },
+  {
+   "name": "Survey Responses on Tokenized Product Passports: Advancing Circular Construction and Supply Chains",
+   "publisher": "ETH Research Collection",
+   "releaseDate": "2024-01-31",
+   "url": "https://doi.org/10.3929/ethz-b-000656624",
+   "doi": "10.3929/ethz-b-000656624",
+   "type": "dataset",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Jens J. Hunhevicz",
+    "Meliha Honic-Eser",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": null,
+   "page": "https://bsbyers.github.io/papers/byers-2024-tokenized-passports-survey-dataset/"
+  },
+  {
+   "name": "Circular Construction Supply Chains: Implementing Decentralized Building Product Passports for Tracking and Tracing Reused Materials",
+   "publisher": "ETH Zurich (Doctoral thesis, Diss. ETH No. 30732)",
+   "releaseDate": "2024",
+   "url": "http://hdl.handle.net/20.500.11850/715671",
+   "doi": "10.3929/ethz-b-000715671",
+   "type": "thesis",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers"
+   ],
+   "firstAuthor": true,
+   "summary": "The construction industry is infamous for its inefficient consumption of resources and production of waste, along with negative financial and environmental externalities. Calls for shifts towards a circular and digitalized built environment continue to grow, but the technologies to facilitate this remain nascent. This dissertation addresses a significant challenge in reusing building components, the persistent lack of detailed information regarding their original production and prior uses, exacerbated by the involvement of numerous fragmented stakeholders. The challenge of information persistence for reusing building components in circular construction is addressed through the specific question of how to implement product passports with the aid of decentralized technologies. This work is broken into several parts to address the aim of the work. After the introduction, the first part examines managing and acquiring componentlevel knowledge to aid reuse. The next part dives into data carriers as the bridge between the physical and digital. The subsequent part focuses on integrating decentralized technologies for product passports in a track and trace system. To explore both the physical and digital aspects of the solutions, a multi-method pragmatist research approach was employed. These methods included expert surveys and interviews to gather insights on current practices and ideal implementations, qualitative case study prototypes, and quantitative experiments comparing various data carriers. The findings demonstrate effective strategies for enhancing information transparency and accessibility in construction supply chains. This research is significant for stakeholders in the construction industry, particularly in aligning with emerging European Union regulations on digital product passports and calls within industry to develop material passports for better material transparency and accounting. The work through this thesis sets a foundation for future research on integrating digital tools in circular economy practices, particularly through developing track and trace systems and alignment with decentralized data storage. Researchers can use the findings and limitations as starting points for more advanced track and trace development and field testing, and practitioners can use the results to guide the development of their tailored solutions. The facilitation of material reuse will help reduce the vast amount of waste produced by the construction industry and bring down the embodied emissions resulting from the production of new materials, driving the built environment toward a circular economy.",
+   "page": "https://bsbyers.github.io/papers/byers-2024-phd-thesis-circular-construction-supply-chains/"
+  },
+  {
+   "name": "From research to practice: A review on technologies for addressing the information gap for building material reuse in circular construction",
+   "publisher": "Sustainable Production and Consumption",
+   "releaseDate": "2023-12-28",
+   "url": "https://doi.org/10.1016/j.spc.2023.12.017",
+   "doi": "10.1016/j.spc.2023.12.017",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Deepika Raghu",
+    "Adama Olumo",
+    "Catherine De Wolf",
+    "Carl T. Haas"
+   ],
+   "firstAuthor": true,
+   "summary": "Reusing high-value construction materials from existing buildings that otherwise would be discarded as waste is a key strategy for achieving a circular economy. However, this potential for reuse is often hindered by a critical information gap between material life cycles. Reliable, accurate, and sufficient information in digital form for the characterization and assessment of recovered materials for reuse is typically not available, nor are there well-established processes for generating such information. This review aims to understand how to address this broad knowledge gap to help scale up material reuse in the built environment. A flexible pattern-matching methodology is used to illuminate the research-industry gap by synthesizing insights from state-of-the-art literature on material reuse strategies as well as empirical data from various real-world case studies. Results show that the organization of construction material information for reuse can be categorized into three main categories: information property attributes, information source, and reuse actions. This research contributes to the existing body of literature on building material reuse by a) synthesizing the current state-of-the-art in building material reuse research, b) identifying gaps and recurring themes across research and industrial practices, and c) contrasting theoretical approaches with real-world applications, highlighting areas of convergence and divergence. This study provides a taxonomy that can be useful for industry practitioners and academics, offering actionable insights to accelerate the transition to a more circular construction paradigm.",
+   "page": "https://bsbyers.github.io/papers/byers-2024-spc-review-information-gap-material-reuse/"
+  },
+  {
+   "name": "A global perspective on building material recovery incorporating the impact of regional factors",
+   "publisher": "Journal of Cleaner Production",
+   "releaseDate": "2023-11-05",
+   "url": "https://doi.org/10.1016/j.jclepro.2023.139525",
+   "doi": "10.1016/j.jclepro.2023.139525",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Aida Mollaei",
+    "Brandon S. Byers",
+    "Carolina Christovan",
+    "Adama Olumo",
+    "Catherine De Wolf",
+    "Chris Bachmann",
+    "Carl T. Haas"
+   ],
+   "firstAuthor": false,
+   "summary": null,
+   "page": "https://bsbyers.github.io/papers/mollaei-2023-global-building-material-recovery/"
+  },
+  {
+   "name": "Peer review in a pickle: Policy approaches for academic peer review",
+   "publisher": "MIT Science Policy Review",
+   "releaseDate": "2023-08-31",
+   "url": "https://doi.org/10.38105/spr.dx30fr4j7c",
+   "doi": "10.38105/spr.dx30fr4j7c",
+   "type": "policy",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Thomas R. Dougherty",
+    "Uzuki Horo"
+   ],
+   "firstAuthor": true,
+   "summary": "While the universal proliferation of peer review has improved the quality control of academic work, increased pressures on peer review from modern science have exposed cracks in its current implementation. This paper aims to provide an introduction to the world of academic peer review for academic audiences and policymakers, focusing on changes in its incentives since inception and possible paths forward. Looking through a historical lens on the issues of today permits this paper to contextualize modern problems in peer review and explore possible trajectories between governmental decision-making and the peer review process. The goal of this review paper is to introduce policy strategies based on incentive systems that can address modern issues in peer review to improve the quality and significance of peer-reviewed research.",
+   "page": "https://bsbyers.github.io/papers/byers-2023-peer-review-in-a-pickle/"
+  },
+  {
+   "name": "Design dimensions for blockchain oracles in the AEC industry",
+   "publisher": "Proceedings of the 2023 European Conference on Computing in Construction and 40th CIB W78 Conference (EC3 2023)",
+   "releaseDate": "2023-07-10",
+   "url": "https://doi.org/10.35490/ec3.2023.297",
+   "doi": "10.35490/ec3.2023.297",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Theodoros Dounas",
+    "Jens J. Hunhevicz",
+    "Brandon S. Byers"
+   ],
+   "firstAuthor": false,
+   "summary": "The literature on blockchain for AEC often has limited discussion on the design of the blockchain Oracle, the entity that ensures trusted information input from the real world. This work aims to illuminate an often-unaddressed topic of how to best design Oracles in application to the AEC industry. To answer this, the paper reviews the state-of-the-art of existing Oracle taxonomies, literature on blockchain for AEC that implement Oracles, and proposes Oracle design dimensions to frame future blockchain work. The work can help researchers and practitioners to think about relevant dimensions when designing and discussing Oracles for AEC use cases.",
+   "page": "https://bsbyers.github.io/papers/dounas-2023-blockchain-oracles-aec/"
+  },
+  {
+   "name": "QR Code-Based Material Passports for Component Reuse Across Life Cycle Stages in Small-Scale Construction",
+   "publisher": "Journal of Circular Economy",
+   "releaseDate": "2023-06-29",
+   "url": "https://doi.org/10.55845/iweb6031",
+   "doi": "10.55845/iweb6031",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": "The rise of attention to the circular economy in the built environment faces a pervasive problem that buildings are designed to last longer than the careers of those who built them. Predicting how to best preserve and convey information on building construction and materials from the beginning to the end of life is difficult. This paper explores the impact of track and trace technology, specifically quick-response (QR) codes, on reusing elements at the end of a building’s life. In two case studies, we tested the effectiveness of using a material passport (MP) in small-scale construction, providing insights into the digital and physical processes. Ultimately, QR codes are shown to be good stores of static information but are not optimized for dynamic process information during construction life cycles. Despite the challenges of ensuring sustainable, circular construction, the results of this study should motivate those in the construction industry to implement and improve these processes in anticipation of future policy, environmental, and economic demands.",
+   "page": "https://bsbyers.github.io/papers/byers-2023-qr-code-material-passports/"
+  },
+  {
+   "name": "Calculating embodied carbon for reused structural components with laser scanning",
+   "publisher": "Life-Cycle of Structures and Infrastructure Systems: Proceedings of IALCCE 2023 (CRC Press)",
+   "releaseDate": "2023-06-28",
+   "url": "https://doi.org/10.1201/9781003323020-15",
+   "doi": "10.1201/9781003323020-15",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Matthew Gordon",
+    "Catherine De Wolf",
+    "Ornella Iuorio"
+   ],
+   "firstAuthor": true,
+   "summary": "The global warming potential (GWP) of reused building elements can be evaluated based on two variables: structural material quantity (SMQ) and embodied carbon coefficient (ECC). The volume of the SMQ can often be unknown, however, and it is not clear how to best estimate the ECC of a reused element. This paper illustrates a method for extracting the volume of reused metal structural elements to calculate their GWP in buildings that lack documentation. The authors use laser scanning and voxelization to extract the volume and a method based on the Swiss Society of Engineers and Architects (SIA) 2032 norms for calculating the GWP of reused materials. The reality capture method is accurate enough to approximate structural material volume, although it requires exposed structures. The results are important for building managers to understand the relative environmental impact savings from reused versus new building elements.",
+   "page": "https://bsbyers.github.io/papers/byers-2023-embodied-carbon-laser-scanning-ialcce/"
+  },
+  {
+   "name": "Whole life cycle environmental impact assessment of buildings: Developing software tool and database support for the EU framework Level(s)",
+   "publisher": "Resources, Conservation and Recycling",
+   "releaseDate": "2022-10-12",
+   "url": "https://doi.org/10.1016/j.resconrec.2022.106642",
+   "doi": "10.1016/j.resconrec.2022.106642",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Catherine De Wolf",
+    "Mauro Cordella",
+    "Nicholas Dodd",
+    "Brandon S. Byers",
+    "Shane Donatello"
+   ],
+   "firstAuthor": false,
+   "summary": "The European Commission has published a framework on the environmental sustainability of buildings, called Level(s), a set of indicators addressing the resource efficiency and environmental impact of buildings. This framework is now a key element of European initiatives to develop a circular economy and aims to address whole life cycle greenhouse gas (GHG) emissions and to drive a renovation wave for existing buildings. Analysis of the whole life cycle environmental impact of buildings, with an emphasis on GHG emissions, is also the focus of initiatives in several EU Member States. To support users, Level(s) was accompanied by a list of Life Cycle Assessment (LCA) software tools and databases for calculating such indicators. A need was identified for practical, user-orientated information about the scope, consistency, cost, and accessibility of LCA software tools and databases. Therefore, a list of LCA tools and databases used in Europe for the assessment of the whole life cycle environmental impacts of buildings was compiled in 2017–2020 and their characteristics analysed based on a set of criteria. This paper describes the policy context of Level(s) and discusses criteria that can be used for the characterisation of LCA software tools and databases from the list compiled for Level(s). The methods included a literature review, surveys/interviews, and the co-creation of criteria for the categorization of tools and databases. The results are criteria including construction-specificity, system boundaries & scope, indicators, modelling granularity, methodological adherence to Level(s) and EN standards, data quality, transparency and verification, accessibility, data exchange and interoperability, cost, training and support, as well as additional information. By providing greater visibility regarding the features of tools and databases, this paper contributes to the mainstream use of Level(s) and also to the implementation of key EU policy initiatives aimed at enhancing the environmental sustainability of the built environment, such as the EU Renovation Wave, the New European Bauhaus, and the EU taxonomy for sustainable activities.",
+   "page": "https://bsbyers.github.io/papers/de-wolf-2023-whole-life-cycle-eu-levels/"
+  },
+  {
+   "name": "Reality capture and site-scanning techniques for material reuse planning",
+   "publisher": "Proceedings of the IASS Annual Symposium 2022 (IASS/APCS 2022, Beijing)",
+   "releaseDate": "2022-09",
+   "url": "https://www.ingentaconnect.com/content/iass/piass/2022/00002022/00000010/art00007",
+   "doi": "10.3929/ethz-b-000580345",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Zhijia Xiong",
+    "Matthew Gordon",
+    "Brandon S. Byers",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": false,
+   "summary": null,
+   "page": "https://bsbyers.github.io/papers/xiong-2022-reality-capture-site-scanning-iass/"
+  },
+  {
+   "name": "Using engraved QR codes to connect building components to materials passports for circular construction",
+   "publisher": "Proceedings of the 2022 European Conference on Computing in Construction (EC3 2022, Rhodes)",
+   "releaseDate": "2022-07-24",
+   "url": "https://doi.org/10.35490/ec3.2022.226",
+   "doi": "10.35490/ec3.2022.226",
+   "type": "conference-paper",
+   "status": "published",
+   "authors": [
+    "Brandon S. Byers",
+    "Shiji Cheriyamulla",
+    "Jephta Ewason",
+    "Daniel M. Hall",
+    "Catherine De Wolf"
+   ],
+   "firstAuthor": true,
+   "summary": "There is an increased need for tracking building component information through its lifecycle(s) in order to reduce risk and uncertainty for reuse. Existing literature for material tracking focuses primarily on RFID for location tracking on equipment. However, Quick Response (QR) codes were used in this case study because of the low cost, speed of implementation, and accessibility. QR codes were applied to the structural wooden members through laser engraving. This proof of concept analyzes the challenges and advantages associated with using QR codes as the chosen tracking technology as well as engraving them as a permanent fixture.",
+   "page": "https://bsbyers.github.io/papers/byers-2022-engraved-qr-codes-ec3/"
+  },
+  {
+   "name": "Use of Crowdsourced Online Surveys to Study the Impact of Architectural and Design Choices on Wellbeing",
+   "publisher": "Frontiers in Sustainable Cities",
+   "releaseDate": "2022-02-15",
+   "url": "https://doi.org/10.3389/frsc.2022.780376",
+   "doi": "10.3389/frsc.2022.780376",
+   "type": "journal-article",
+   "status": "published",
+   "authors": [
+    "Basma Altaf",
+    "Eva Bianchi",
+    "Isabella P. Douglas",
+    "Kyle S. Douglas",
+    "Brandon S. Byers",
+    "Pablo Enrique Paredes",
+    "Nicole M. Ardoin",
+    "Hazel Rose Markus",
+    "Elizabeth L. Murnane",
+    "Lucy Zhang Bencharit",
+    "James A. Landay",
+    "Sarah L. Billington"
+   ],
+   "firstAuthor": false,
+   "summary": "There has been growing interest among scholars regarding the role of the built environment on occupant wellbeing. Across five studies conducted online from January 2018 to July 2021, we investigate the impact of design interventions (materials, light, and decor representing diverse identities) on several constructs indicative of wellbeing (sense of belonging, self-efficacy, and environmental efficacy), using self-reported metrics. We hypothesize that natural materials, natural light and diverse representations lead to higher self-reported scores compared to artificial materials, no natural light and non-diverse representations. We find that, while our results vary across individual experiments, the synthesized effects of materials and light on all three dependent measures hold consistent across studies, supporting our hypothesized outcomes. We also examine the influence of seasonality, survey platform and design, and independent variables' dosage on survey results. We conclude with a discussion on the challenges associated with researching the psychological as well as behavioral impacts of design interventions in indoor spaces.",
+   "page": "https://bsbyers.github.io/papers/altaf-2022-crowdsourced-surveys-wellbeing/"
+  },
+  {
+   "name": "BridgeLVM: A generalized framework to adapt vision foundation models for interpretable infrastructure inspection",
+   "publisher": "Advanced Engineering Informatics",
+   "status": "under review",
+   "under_review": true,
+   "authors": "*Li, Z., *Byers, B.S., Li, T., Jin, Q.",
+   "url": "https://dx.doi.org/10.2139/ssrn.6141566",
+   "note": "An asterisk marks co-first authors."
+  },
+  {
+   "name": "Infrastructure shearing layers of change",
+   "publisher": "Circular Economy and Sustainability",
+   "status": "under review",
+   "under_review": true,
+   "authors": "Byers, B.S., Cione, G., Kirchherr, J., Jin, Q."
+  },
+  {
+   "name": "Overview on the current practice of penetrating sealers for preventative maintenance of concrete bridges in the United States",
+   "publisher": "Journal of Traffic and Transportation Engineering",
+   "status": "under review",
+   "under_review": true,
+   "authors": "Leon-Miquel, M., Ni, X., Greiner, Q., Paul, A., You, Z., Byers, B.S., Jin, Q."
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Young Scientist Oral Presentation, International Conference on Resource Sustainability, Bangkok, Thailand",
+   "date": "2024",
+   "text": "Best Young Scientist Oral Presentation, International Conference on Resource Sustainability, Bangkok, Thailand, 2024"
+  },
+  {
+   "title": "Highly Rated and Plenary Paper, European Conference on Computing in Construction, Rhodes, Greece",
+   "date": "2022",
+   "text": "Highly Rated and Plenary Paper, European Conference on Computing in Construction, Rhodes, Greece, 2022"
+  },
+  {
+   "title": "Dean E. Stephan and Charles Pankow Builders Fellowship in Civil Engineering, Stanford University",
+   "date": "2019",
+   "text": "Dean E. Stephan and Charles Pankow Builders Fellowship in Civil Engineering, Stanford University, 2019 to 2020"
+  },
+  {
+   "title": "Chi Epsilon, Civil Engineering Honor Society",
+   "date": "2016",
+   "text": "Chi Epsilon, Civil Engineering Honor Society, inducted 2016"
+  }
+ ],
+ "teaching": [
+  {
+   "course": "Digital Transformation for Circular Construction",
+   "code": "101-0531-00L",
+   "institution": "ETH Zurich",
+   "role": "Course Assistant (Prof. Catherine De Wolf)",
+   "years": "2023 to 2024",
+   "notes": "About 40 graduate students in civil engineering, architecture, and computer science; developed, taught, and managed modules on deconstruction, material passports, blockchain, extended reality (XR), and the metaverse"
+  },
+  {
+   "course": "Materials for Sustainable Built Environments",
+   "code": "CEE-223",
+   "institution": "Stanford University",
+   "role": "Course Assistant (Prof. Sarah Billington)",
+   "years": "2021",
+   "notes": "About 25 graduate students; developed a module and assignments on embodied carbon of buildings; extended the final project to include carbon calculations and constructability estimates"
+  },
+  {
+   "course": "Structural Design",
+   "code": "CEE-182",
+   "institution": "Stanford University",
+   "role": "Course Assistant (Prof. Sarah Billington)",
+   "years": "2021",
+   "notes": "About 20 undergraduates; helped develop the syllabus for the first year of a combined structural steel and reinforced concrete design course"
+  },
+  {
+   "course": "Building Modeling for Design and Construction",
+   "code": "CEE-220A",
+   "institution": "Stanford University",
+   "role": "Course Assistant (Glenn Katz)",
+   "years": "2020",
+   "notes": "About 40 undergraduate and graduate students"
+  }
+ ],
+ "invitedTalks": [
+  {
+   "title": "Introduction to Generative AI for Concrete Design",
+   "host": "Michigan State University, CE 406 Design of Concrete Structures",
+   "place": "East Lansing, MI",
+   "date": "2026-02",
+   "kind": "invited talk",
+   "notes": "lecture and workshop"
+  },
+  {
+   "title": "Circular Economy Models and their Impact on the Future of Construction",
+   "host": "Michigan State University, Center for Community and Economic Development",
+   "place": "Webinar",
+   "date": "2025-07",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Design and Build with Repurposed Materials with Digital Tools",
+   "host": "University of Southern California, School of Architecture",
+   "place": "Hybrid",
+   "date": "2025-02",
+   "kind": "invited talk"
+  },
+  {
+   "title": "What is Research for Construction? How to do it and Common Pitfalls",
+   "host": "Delft University of Technology, Faculty of Architecture and the Built Environment",
+   "place": "Delft, Netherlands",
+   "date": "2024-06",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Circular Engineering for Architecture",
+   "host": "Swiss Society of Engineers and Architects (SIA)",
+   "place": "ETH Zurich, Switzerland",
+   "date": "2024-04",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Digital Transformation for Circular Construction",
+   "host": "Massachusetts Institute of Technology, 3.088 / EC.988 The Social Life of Materials",
+   "place": "Hybrid",
+   "date": "2024-03",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Decentralized Sustainability: P2P and B2B Circularity",
+   "host": "Implenia, Future of Living",
+   "place": "Zurich",
+   "date": "2023-09",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Beyond Recycling: Why Reuse is Vital for Resilience and Regeneration",
+   "host": "1st Holcim Foundation Sounding Board",
+   "place": "Zurich",
+   "date": "2023-03",
+   "kind": "invited talk"
+  },
+  {
+   "title": "Computation for Circular Construction",
+   "host": "The Future of Construction Symposium",
+   "place": "ETH Zurich",
+   "date": "2022-06",
+   "kind": "invited talk"
+  }
+ ],
+ "academicPresentations": [
+  {
+   "title": "Decentralized Phygital Asset Identification for Circular Construction",
+   "host": "Blockchain in Construction Research Workshop",
+   "place": "Delft, Netherlands",
+   "date": "2024-06",
+   "kind": "conference presentation"
+  },
+  {
+   "title": "Calculating embodied carbon for reused structural components with laser scanning",
+   "host": "Eighth International Symposium on Life-Cycle Civil Engineering (IALCCE)",
+   "place": "Milan, Italy",
+   "date": "2023-07",
+   "kind": "conference presentation"
+  },
+  {
+   "title": "Using Engraved QR Codes to Connect Building Components to Materials Passports for Circular Construction",
+   "host": "European Conference on Computing in Construction (plenary speaker)",
+   "place": "Rhodes, Greece",
+   "date": "2022-07",
+   "kind": "conference presentation"
+  }
+ ],
+ "exhibitionsAndMedia": [
+  {
+   "title": "The Need for Circularity in the Building and Construction Sector",
+   "host": "World Resources Forum",
+   "date": "2023-09",
+   "kind": "exhibition"
+  },
+  {
+   "title": "Digitalization for Circular Construction",
+   "host": "BBC News, Click",
+   "date": "2023-02",
+   "kind": "interview"
+  },
+  {
+   "title": "Sustainable Digital Construction: Use Less, Use Alternative, Reuse",
+   "host": "Swiss Sustainability Forum",
+   "date": "2022-09",
+   "kind": "exhibition"
+  }
+ ],
+ "advising": {
+  "summary": "Supervised 15 Master's theses and projects (ETH Zurich, University of Zurich, TU Delft). One student was hired to build the research into an energy modeling startup's product; four went on to publish journal papers; two went on to PhDs.",
+  "doctoral": "Advised doctoral students at Michigan State University on research design, scientific writing, and publication strategy.",
+  "masters": [
+   {
+    "student": "K. Newton",
+    "kind": "thesis",
+    "title": "Efficacy and long-term potential of DNA-based information storage in cast concrete using silica nanoparticles",
+    "institution": "ETH Zurich",
+    "year": 2024
+   },
+   {
+    "student": "P. Emmenegger",
+    "kind": "thesis",
+    "title": "Design, Implementation, and Analysis of Decentralized Product Passport Systems for Circular Construction",
+    "institution": "University of Zurich",
+    "year": 2024
+   },
+   {
+    "student": "C. von Bodelschwingh",
+    "kind": "thesis",
+    "title": "Integrating blockchain-based Material Passports (BBMPs) into practice for a circular built environment: a closer look at opportunities and challenges",
+    "institution": "TU Delft",
+    "year": 2024
+   },
+   {
+    "student": "K. Stengele",
+    "kind": "project",
+    "title": "Internet of Things for Component Tracking and Product Passports",
+    "institution": "ETH Zurich",
+    "year": 2024
+   },
+   {
+    "student": "O. Kehrli",
+    "kind": "project",
+    "title": "Guiding post-hazard Infrastructure Interventions towards Circularity and Resilience",
+    "institution": "ETH Zurich",
+    "year": 2024
+   },
+   {
+    "student": "F. Hansen",
+    "kind": "thesis",
+    "title": "Development of Heuristics for Component Tracking for Reuse",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "L. Schönfelder",
+    "kind": "thesis",
+    "title": "Formalization of Inventory Processes: Towards a steel element reuse ontology for reuse of steel elements in the building industry",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "K. Kulik",
+    "kind": "thesis",
+    "title": "Building preservation and circularity in the built environment: a literature review mapping the research gap",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "M. Hoch",
+    "kind": "project",
+    "title": "Strategies for the Implementation of a Material Passport into the Swiss Standard",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "S. Sanchez",
+    "kind": "thesis",
+    "title": "Development of an IFC-based tool for an automated assessment of the cost and environmental impact of buildings to support circular construction decision-makers",
+    "institution": "ETH Zurich",
+    "year": 2023
+   },
+   {
+    "student": "F. Geiser",
+    "kind": "thesis",
+    "title": "Writing a guideline to measure and apply circularity in construction for Switzerland",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "S. Cheriyamulla",
+    "kind": "thesis",
+    "title": "Application of lean management principles to the data management of building materials for reuse",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "K. Kulik",
+    "kind": "project",
+    "title": "BIM-based Material Passport Testing",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "L. Schönfelder",
+    "kind": "project",
+    "title": "Integration of Reuse-Potential Assessments in Building Inventories by Non-Reuse-Experts: A Case Study",
+    "institution": "ETH Zurich",
+    "year": 2022
+   },
+   {
+    "student": "A. Menasce",
+    "kind": "thesis",
+    "title": "Information flow for building components reuse. Potential applications of Materials Passports",
+    "institution": "ETH Zurich",
+    "year": 2021
+   }
+  ]
+ },
+ "service": [
+  "Graduate Consulting Club, ETH Zurich, 2024",
+  "Board Member, Association of Scientific Staff at D-BAUG, ETH Zurich, 2023 to 2024",
+  "Invited Guest Critic, Chair of Affective Architectures, ETH Zurich, 2022",
+  "Events Coordinator, Leaders of the Built Environment, Stanford University, 2019 to 2020",
+  "Team Captain, Stanford Integrated Project Delivery team, Associated Schools of Construction Student Competition, 2020",
+  "CEE Peer Mentoring Program, Stanford University, 2020",
+  "Team Lead, Engineers Without Borders, Georgia Tech, 2016"
+ ],
+ "skills": [
+  {
+   "name": "Technology assessment",
+   "keywords": [
+    "technology readiness level (TRL) and adoption readiness level (ARL) scales",
+    "patent claim analysis",
+    "market research",
+    "tech transfer and inventor diligence"
+   ]
+  },
+  {
+   "name": "Credentials",
+   "keywords": [
+    "WELL Accredited Professional",
+    "Engineer-In-Training (EIT)"
+   ]
+  },
+  {
+   "name": "Programming",
+   "keywords": [
+    "R",
+    "Python",
+    "HTML",
+    "LaTeX"
+   ]
+  },
+  {
+   "name": "Software",
+   "keywords": [
+    "BIM",
+    "Revit",
+    "EC3",
+    "SimaPro",
+    "OneClickLCA",
+    "Power BI"
+   ]
+  }
+ ],
+ "talks": [
+  {
+   "name": "Exploring Tokenized Product Passports for Circular Construction Supply Chains",
+   "kind": "video",
+   "date": "2024-07",
+   "venue": "European Conference on Computing in Construction (EC3 2024), Chania, Crete; European Council on Computing in Construction YouTube channel",
+   "url": "https://youtu.be/8Z_bqgaUjeQ",
+   "summary": "Conference presentation of a paper with Meliha Honic and Catherine De Wolf that proposes scenarios for blockchain token based product passports in construction supply chains. Recorded for the 2024 European Conference on Computing in Construction."
+  },
+  {
+   "name": "Beyond recycling: Why reuse is vital for resilience and regeneration",
+   "kind": "video",
+   "date": "2023-06-07",
+   "venue": "Holcim Foundation (YouTube and holcimfoundation.org)",
+   "url": "https://youtu.be/tmKrFz6iblU",
+   "summary": "Recorded talk from the first Holcim Foundation Sounding Board in Zurich arguing that reuse of building elements beats recycling by cutting reprocessing time and energy, especially for post-disaster recovery. It shows how crowd-sourced digital inventories of existing buildings, captured before demolition, can make reuse practical."
+  },
+  {
+   "name": "Holcim Foundation Sounding Board Zurich: upstream crowd-sourcing of built environment data to enable reuse",
+   "kind": "talk",
+   "date": "2023-03-07",
+   "venue": "Holcim Foundation Sounding Board, Zurich",
+   "url": "https://www.holcimfoundation.org/media/articles/sounding-board-zurich-byers",
+   "summary": "Invited pitch at the Holcim Foundation's first Sounding Board, a peer feedback format for researchers, start-ups and architects with ideas that challenge conventional building practice. He presented how data crowd-sourced from existing buildings can put the reuse of building elements at the front of material sourcing."
+  },
+  {
+   "name": "Using engraved QR codes to connect building components to materials passports for circular construction",
+   "kind": "video",
+   "date": "2022-07-25",
+   "venue": "European Conference on Computing in Construction (EC3 2022), Ixia, Rhodes, Greece; European Council on Computing in Construction YouTube channel",
+   "url": "https://youtu.be/FlVnKiC1-nQ",
+   "summary": "Plenary talk at EC3 2022 on a case study in which QR codes were laser engraved onto reclaimed timber members and linked to online materials passports; the paper was named a Highly Rated and Plenary Paper. Co-authored with Shiji Cheriyamulla, Jephta Ewason, Daniel M. Hall and Catherine De Wolf.",
+   "honor": "Highly Rated and Plenary Paper"
+  },
+  {
+   "name": "Circular economy for post-hazard infrastructure restoration: strategies for resilience and resource efficiency",
+   "kind": "talk",
+   "date": "2024-11-08",
+   "venue": "2024 International Conference on Resource Sustainability (icRS 2024), Bangkok, Thailand",
+   "url": "https://www.icrsconf.com/icrs_2024.html",
+   "summary": "Oral presentation (Paper ID 460) with Dan Bompa, Qingxu Jin and Catherine De Wolf on bringing circular economy principles into the restoration of infrastructure damaged by natural hazards. Scheduled in the 9:20 to 9:35 slot on Friday 8 November 2024.",
+   "honor": "Best Young Scientist Oral Presentation"
+  },
+  {
+   "name": "Best Young Scientist Oral Presentation Award, icRS 2024",
+   "kind": "award",
+   "date": "2024-11",
+   "venue": "2024 International Conference on Resource Sustainability (icRS 2024), Bangkok, Thailand",
+   "url": null,
+   "summary": "Award for an oral presentation at icRS 2024, reported for the talk on circular economy for post-hazard infrastructure restoration. The award category exists at icRS 2024, but no public winners list naming him was found."
+  },
+  {
+   "name": "Circular Economy Models and their Impact on the Future of Construction",
+   "kind": "video",
+   "date": "2025-07",
+   "venue": "Michigan State University Center for Community and Economic Development (CCED), webinar; MSU Center for Community and Economic Development YouTube channel",
+   "url": "https://www.youtube.com/watch?v=3_YRDuE-8P0&t=726s",
+   "summary": "Invited webinar for the MSU CCED circular economy program on circular economy models and how they could reshape construction. The link starts at the talk (12:06)."
+  },
+  {
+   "name": "Insieme: Track, Trace, and Transform Reclaimed Stories",
+   "kind": "exhibition",
+   "date": "2025-05-10",
+   "venue": "19th International Architecture Exhibition, La Biennale di Venezia, Arsenale (10 May to 23 November 2025)",
+   "url": "https://www.labiennale.org/en/architecture/2025/natural/insieme-track-trace-and-transform-reclaimed-stories",
+   "summary": "Installation by the ETH Zurich Circular Engineering for Architecture lab built from reclaimed Swiss and Venetian bricks repaired with a 3D printed material made from construction waste. QR codes engraved on selected bricks link to digital material passports that tell each element's history; he is credited among the project contributors."
+  },
+  {
+   "name": "BBC Click feature on digital technologies for circular construction (with Prof. Catherine De Wolf)",
+   "kind": "press",
+   "date": "2023-02-27",
+   "venue": "BBC Click / BBC World News",
+   "url": "https://cea.ibi.ethz.ch/news/cea_news_en/2023/02/prof-de-wolf-interviewed-by-the-bbc.html",
+   "summary": "BBC Click segment in which Catherine De Wolf explains the shift from a linear to a circular construction model. He demonstrates engraving reclaimed timber beams with QR codes that link them to material passports for a building made in an ETH summer course."
+  },
+  {
+   "name": "A wooden dome made solely from waste",
+   "kind": "press",
+   "date": "2022-04-26",
+   "venue": "ETH News, ETH Zurich",
+   "url": "https://ethz.ch/en/news-and-events/eth-news/news/2022/04/globe-a-wooden-dome-made-solely-from-waste.html",
+   "summary": "ETH News feature on a geodesic dome built by the Circular Engineering for Architecture group from timber and pipes salvaged from a Geneva building slated for demolition. It quotes him on supply chain disruption and describes his online material passport platform and the QR code engraved on every piece."
+  },
+  {
+   "name": "ETH Zurich students create timber geodesic dome made solely from waste",
+   "kind": "press",
+   "date": "2022-11-07",
+   "venue": "World Architecture Community",
+   "url": "https://worldarchitecture.org/architecture-news/enfgf/eth-zurich-students-create-timber-geodesic-dome-made-solely-from-waste.html",
+   "summary": "Republication of the ETH News story on the reclaimed timber dome. It repeats his quote on supply chains and the circular economy."
+  },
+  {
+   "name": "Dome 1: Digital technologies for circular construction",
+   "kind": "project",
+   "date": "2021-10",
+   "venue": "ETH Zurich Design++ / Chair of Circular Engineering for Architecture",
+   "url": "https://designplusplus.ethz.ch/research/concluded-projects/dome1--digital-technologies-for-circular-construction.html",
+   "summary": "Research project (October 2021 to October 2022) that built a dome from reclaimed materials to test reality capture, design algorithms and material passports for reuse. Funded by Circular Flanders through VLAIO, with him listed as a researcher alongside Matthew Gordon and Deepika Raghu."
+  },
+  {
+   "name": "Leveraging tech in maximising construction material reuse",
+   "kind": "press",
+   "date": "2024-03-26",
+   "venue": "The Academic",
+   "url": "https://theacademic.com/tech-construction-material-reuse/",
+   "summary": "Authored explainer on which digital technologies can capture the information needed to reuse building components. Published under his author profile at The Academic."
+  },
+  {
+   "name": "Digitalisation for sustainable construction with Prof. Martin Fischer",
+   "kind": "podcast",
+   "date": "2024-03-06",
+   "venue": "Library of Reuse podcast, CEA Lab, ETH Zurich",
+   "url": "https://library-of-reuse.ch/podcast/3-martin-fischer",
+   "summary": "Episode in which Stanford professor Martin Fischer discusses how digitalisation, automation and building information modelling support more sustainable construction. Interview by Brandon Byers and Iro Armeni."
+  },
+  {
+   "name": "Circular entrepreneurship with Ditte Lysgaard Vind",
+   "kind": "podcast",
+   "date": "2025-08-05",
+   "venue": "Library of Reuse podcast, CEA Lab, ETH Zurich",
+   "url": "https://library-of-reuse.ch/podcast/9-ditte-lysgaard-vind",
+   "summary": "Conversation with the chair of the Danish Design Council and founder of The Circular Way about business models that keep products in circulation. Interview by Brandon Byers, introduced as a recent PhD graduate of the CEA Lab."
+  },
+  {
+   "name": "Brandon Byers joins the CEA lab as PhD student",
+   "kind": "press",
+   "date": "2021-09-16",
+   "venue": "ETH Zurich, Chair of Circular Engineering for Architecture news",
+   "url": "https://cea.ibi.ethz.ch/news/cea_news_en/2021/09/new_phd_brandon_byers.html",
+   "summary": "Lab announcement of his arrival as a doctoral researcher, summarising his Georgia Tech, AECOM, Mosul Dam and Stanford background. It frames his research as developing tools that disrupt traditional design and construction."
+  },
+  {
+   "name": "Brandon Byers, expert profile",
+   "kind": "press",
+   "date": null,
+   "venue": "Holcim Foundation",
+   "url": "https://www.holcimfoundation.org/experts/brandon-byers",
+   "summary": "Holcim Foundation expert profile describing his research on data storage and data models that help building components get reused. It links to his Sounding Board talk."
+  },
+  {
+   "name": "REE: rare earth element recovery review analysis",
+   "kind": "code",
+   "date": "2025-06-15",
+   "venue": "GitHub (bsbyers/REE)",
+   "url": "https://github.com/bsbyers/REE",
+   "summary": "Colab notebook that analyses systematic review data on rare earth element concentrations, extraction methods and recovery yields across secondary feedstocks. It appears to support the 2026 Chem Circularity paper on resource accessibility of rare earths."
+  },
+  {
+   "name": "HackZurich 2022 repository",
+   "kind": "code",
+   "date": "2022-09",
+   "venue": "GitHub (bsbyers/HackZurich22); HackZurich 2022",
+   "url": "https://github.com/bsbyers/HackZurich22",
+   "summary": "Public repository named for the HackZurich 2022 hackathon in Zurich. The repository currently has no commits, so the project itself is not documented."
+  },
+  {
+   "name": "Re-Win: repurposing Swiss windows for reconstruction in Ukraine",
+   "kind": "project",
+   "date": null,
+   "venue": "RE-WIN association with ETH Zurich CEA lab",
+   "url": "https://sciencebusiness.net/network-updates/how-eth-knowledge-and-local-expertise-are-helping-reconstruction-ukraine",
+   "summary": "Initiative in which windows from demolished Swiss buildings, including ETH's Huber Pavilions, are collected and reinstalled in Ukraine. The CEA lab's involvement is documented, but his individual role is not."
+  },
+  {
+   "name": "Introduction to Generative AI for Concrete Design",
+   "kind": "talk",
+   "date": "2026-02",
+   "venue": "Michigan State University, CE 406 Design of Concrete Structures, East Lansing, MI",
+   "url": null,
+   "summary": "Lecture and workshop in the course Design of Concrete Structures."
+  },
+  {
+   "name": "Design and Build with Repurposed Materials with Digital Tools",
+   "kind": "talk",
+   "date": "2025-02",
+   "venue": "University of Southern California, School of Architecture (hybrid)",
+   "url": null,
+   "summary": "Guest lecture, hybrid."
+  },
+  {
+   "name": "What is Research for Construction? How to do it and Common Pitfalls",
+   "kind": "talk",
+   "date": "2024-06",
+   "venue": "Delft University of Technology, Faculty of Architecture and the Built Environment, Delft, Netherlands",
+   "url": null,
+   "summary": "Guest lecture."
+  },
+  {
+   "name": "Circular Engineering for Architecture",
+   "kind": "talk",
+   "date": "2024-04",
+   "venue": "Swiss Society of Engineers and Architects (SIA), at ETH Zurich",
+   "url": null,
+   "summary": "Invited talk to the Swiss Society of Engineers and Architects."
+  },
+  {
+   "name": "Digital Transformation for Circular Construction",
+   "kind": "talk",
+   "date": "2024-03",
+   "venue": "Massachusetts Institute of Technology, 3.088 / EC.988 The Social Life of Materials (hybrid)",
+   "url": null,
+   "summary": "Guest lecture in the course The Social Life of Materials, hybrid."
+  },
+  {
+   "name": "Decentralized Sustainability: P2P and B2B Circularity",
+   "kind": "talk",
+   "date": "2023-09",
+   "venue": "Implenia, Future of Living, Zurich",
+   "url": null,
+   "summary": "Invited talk. An essay with the same title followed in February 2024."
+  },
+  {
+   "name": "Computation for Circular Construction",
+   "kind": "talk",
+   "date": "2022-06",
+   "venue": "The Future of Construction Symposium, ETH Zurich",
+   "url": null,
+   "summary": "Symposium talk."
+  },
+  {
+   "name": "Decentralized Phygital Asset Identification for Circular Construction",
+   "kind": "talk",
+   "date": "2024-06",
+   "venue": "Blockchain in Construction Research Workshop, Delft, Netherlands",
+   "url": null,
+   "summary": "Research presentation."
+  },
+  {
+   "name": "Calculating embodied carbon for reused structural components with laser scanning",
+   "kind": "talk",
+   "date": "2023-07",
+   "venue": "Eighth International Symposium on Life-Cycle Civil Engineering (IALCCE 2023), Milan, Italy",
+   "url": null,
+   "summary": "Conference presentation."
+  },
+  {
+   "name": "The Need for Circularity in the Building and Construction Sector",
+   "kind": "exhibition",
+   "date": "2023-09",
+   "venue": "World Resources Forum",
+   "url": null,
+   "summary": "Exhibition contribution."
+  },
+  {
+   "name": "Sustainable Digital Construction: Use Less, Use Alternative, Reuse",
+   "kind": "exhibition",
+   "date": "2022-09",
+   "venue": "Swiss Sustainability Forum",
+   "url": null,
+   "summary": "Exhibition contribution."
+  }
+ ],
+ "writing": [
+  {
+   "name": "When Scarcity Inverts: Intellectual Property, Agency, and the Post-Abundance Economy",
+   "date": "2026-10-21",
+   "version": 5,
+   "url": "https://bsbyers.github.io/writing/when-scarcity-inverts/v5/",
+   "source": "https://bsbyers.github.io/writing/when-scarcity-inverts/v5/essay.md",
+   "sha256": "2df998f14f9ee0ef51a19aa3265b1a7d3e5c44d63072b45e045c8d6a56f725be",
+   "originallyPublished": "Zurich Institute",
+   "originalUrl": "https://zurichinstitute.org/writing/when-scarcity-inverts/v5/",
+   "summary": "An essay arguing that as AI and robotics make useful ideas and labor abundant, value shifts from what is produced to the human capacity to choose, and proposing agentic property as a bundle of rights to protect that capacity.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "When Scarcity Inverts: Property, Agency, and the Post-Scarcity Economy",
+   "date": "2026-08-14",
+   "version": 4,
+   "url": "https://bsbyers.github.io/writing/when-scarcity-inverts/v4/",
+   "source": "https://bsbyers.github.io/writing/when-scarcity-inverts/v4/essay.md",
+   "sha256": "43c6afd7252eda14c9acc7f494fdb49c129733a2464af45c7e8de1e81f2543bd",
+   "originallyPublished": "Zurich Institute",
+   "originalUrl": "https://zurichinstitute.org/writing/when-scarcity-inverts/v4/",
+   "summary": "An essay arguing that intellectual property was built for a world of scarce ideas, and that as AI and robotics make production abundant the scarce resource becomes human choice, which calls for a new form of agentic property.",
+   "license": "CC BY-NC 4.0",
+   "supersededBy": 5
+  },
+  {
+   "name": "The rise of the “Slopitect”: AI slop meets architecture and design",
+   "date": "2025-12-08",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/",
+   "source": "https://bsbyers.github.io/writing/the-rise-of-the-slopitect/v1/essay.md",
+   "sha256": "a06bfcd1b1f062255f37b7d71dc20eb73c26edf5c1368afbbdca90e6e1f5a5cd",
+   "originallyPublished": "Medium",
+   "originalUrl": "https://medium.com/@bsquared215/the-rise-of-the-slopitect-ai-slop-meets-architecture-and-design-5af538aa849a",
+   "summary": "An essay arguing that generative AI tools in architecture will compress the middle of design quality, producing a new archetype called the slopitect alongside the competent generalist and the starchitect.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Circular Economy is about Mitigating Entropy",
+   "date": "2024-05-07",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/",
+   "source": "https://bsbyers.github.io/writing/circular-economy-is-about-mitigating-entropy/v1/essay.md",
+   "sha256": "ac08ea4b68c17db7cc1451b7a260d0df2663677a52fa329a7009fac42fb384eb",
+   "originallyPublished": "Medium",
+   "originalUrl": "https://medium.com/@bsquared215/circular-economy-is-about-mitigating-entropy-d2437185f1ec",
+   "summary": "An essay framing the circular economy in construction as the mitigation of three kinds of entropy in materials: physical order, embodied energy, and information.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
+   "date": "2024-02-17",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/future-of-living-decentralized-sustainability/v1/",
+   "source": "https://bsbyers.github.io/writing/future-of-living-decentralized-sustainability/v1/essay.md",
+   "sha256": "ce748fc75571d608106288b07adc1519b4fb8334b179736da7c47acd38768bee",
+   "originallyPublished": "Medium",
+   "originalUrl": "https://medium.com/@bsquared215/future-of-living-decentralized-sustainability-p2p-and-b2b-circularity-53ebf477315e",
+   "summary": "An essay on how carbon accounting, self-sovereign identity, and peer-to-peer and business-to-business exchange could lead to a decentralized, circular way of living and building.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "What if we let our buildings become [ubiquitous] computers?",
+   "date": "2023-01-30",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/",
+   "source": "https://bsbyers.github.io/writing/what-if-we-let-our-buildings-become-ubiquitous-computers/v1/essay.md",
+   "sha256": "b1393f2f0d5676deb0ee1818fe4e29be7416539afd0a791ba052eb989eb602c0",
+   "originallyPublished": "Medium",
+   "originalUrl": "https://medium.com/@bsquared215/what-if-we-let-our-buildings-become-ubiquitous-computers-b0010a524788",
+   "summary": "An essay proposing that ubiquitous computing, digital twins, and material passports could bring information down to the level of individual building elements.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Green Triangle, Greenwashing, and Goodhart's Law",
+   "date": "2022-10-30",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/green-triangle-greenwashing-and-goodharts-law/v1/",
+   "source": "https://bsbyers.github.io/writing/green-triangle-greenwashing-and-goodharts-law/v1/essay.md",
+   "sha256": "016614d1d235f1de1ef5765a9f4a94d69760935ca56eae81e8b0377b25f787a8",
+   "originallyPublished": "LinkedIn",
+   "originalUrl": "https://www.linkedin.com/pulse/green-triangle-greenwashing-goodharts-law-brandon-byers/",
+   "summary": "An essay on how sustainability labels and metrics in construction can turn into targets, drawing on Goodhart's law to discuss greenwashing.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "On the Aesthetics of Reuse",
+   "date": "2022-07-01",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/",
+   "source": "https://bsbyers.github.io/writing/on-the-aesthetics-of-reuse/v1/essay.md",
+   "sha256": "c27430c26ecbca8b477ff3fb22cbd14a80ebc8bc8bb208096ca87b7960f676bc",
+   "originallyPublished": "LinkedIn",
+   "originalUrl": "https://www.linkedin.com/pulse/aesthetics-reuse-brandon-byers/",
+   "summary": "A reflection on whether reuse in architecture has its own aesthetic, proposing that form follows resources and that circularity is a design premise rather than a design language.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Buckminster Fuller and the Circular Economy",
+   "date": "2022-01-24",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/buckminster-fuller-and-the-circular-economy/v1/",
+   "source": "https://bsbyers.github.io/writing/buckminster-fuller-and-the-circular-economy/v1/essay.md",
+   "sha256": "f68d75219af37f40203146ef85ecacdaadbbb74a0931c3c6a803f02ac8a6ff44",
+   "originallyPublished": "LinkedIn",
+   "originalUrl": "https://www.linkedin.com/pulse/buckminster-fuller-circular-economy-brandon-byers/",
+   "summary": "A reflection on Jonathan Keats's book about Buckminster Fuller and how Fuller's ideas could take shape in a circular economy for the built environment.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Leveraging tech in maximising construction material reuse",
+   "date": "2024-03-26",
+   "url": "https://theacademic.com/tech-construction-material-reuse/",
+   "external": true,
+   "venue": "The Academic (research summary; page updated 2024-06-25)"
+  },
+  {
+   "name": "Peer review in a pickle: Policy approaches for academic peer review",
+   "date": "2023-08-31",
+   "url": "https://sciencepolicyreview.org/2023/08/mitspr-191618004004/",
+   "external": true,
+   "venue": "MIT Science Policy Review, Volume IV (Aug 2023), Science Enterprise"
+  },
+  {
+   "name": "Beyond recycling: Why reuse is vital for resilience and regeneration",
+   "date": "2023-06-07",
+   "url": "https://www.holcimfoundation.org/media/articles/sounding-board-zurich-byers",
+   "external": true,
+   "venue": "Holcim Foundation, first Sounding Board talk, Zurich (write-up about his talk)"
+  }
+ ],
+ "meta": {
+  "canonical": "https://bsbyers.github.io/cv.json",
+  "version": "2",
+  "human": "https://bsbyers.github.io/cv/",
+  "note": "Generated at build time from the site's data files and Brandon's CV. No phone, postal address or e-mail address."
+ }
+}

@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import CV from '../../data/generated/cv.json';
+import { SITE } from '../../config';
+
+const cv = CV as any;
+const span = (a?: string, b?: string, cur?: boolean) => {
+  const f = (d?: string) => (d ? d.slice(0, 4) : '');
+  const s = f(a), e = cur ? 'now' : f(b);
+  return s && e && s !== e ? `${s} to ${e}` : s || e;
+};
+const under = cv.publications.filter((p: any) => p.under_review);
+const pubs = cv.publications.filter((p: any) => !p.under_review);
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'ProfilePage', name: 'Curriculum vitae of Brandon S. Byers', url: `${SITE}/cv/`,
+  mainEntity: { '@id': `${SITE}/#person` }, encoding: { '@type': 'MediaObject', encodingFormat: 'application/json', contentUrl: `${SITE}/cv.json` } }];
+---
+<Base title="CV · Brandon S. Byers" description="Curriculum vitae of Brandon S. Byers, D.Sc.: experience, research, education, honors, teaching, advising, talks, service and skills. The same record is at /cv.json." jsonld={jsonld} agentLine="the same record, machine readable, is /cv.json.">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Curriculum vitae</h1>
+      <p class="lede">The whole record on one page. The same data, machine readable, is <a href="/cv.json">/cv.json</a>; papers, talks and essays have their own pages.</p>
+      <p class="bio" data-original>{cv.basics.summary}</p>
+    </header>
+
+    <h2 class="sec" id="experience"><span class="n">i.</span><span class="t">Experience</span></h2>
+    <ol class="cvl indent">
+      {cv.work.map((w: any) => (
+        <li><span class="d">{span(w.startDate, w.endDate, w.current)}</span><div><h3>{w.position}, <span data-original>{w.name}</span></h3>{w.location && <p class="v">{w.location}</p>}{w.summary && <p>{w.summary}</p>}{w.highlights && <ul>{w.highlights.map((h: string) => <li>{h}</li>)}</ul>}</div></li>
+      ))}
+    </ol>
+
+    <h2 class="sec" id="research"><span class="n">ii.</span><span class="t">Research</span></h2>
+    <ol class="cvl indent">
+      {cv.research.map((w: any) => (
+        <li><span class="d">{span(w.startDate, w.endDate)}</span><div><h3>{w.position}, <span data-original>{w.name}</span></h3><p class="v">{w.location}{w.supervisor && ` · with ${w.supervisor}`}</p><ul>{w.highlights.map((h: string) => <li>{h}</li>)}</ul></div></li>
+      ))}
+    </ol>
+
+    <h2 class="sec" id="education"><span class="n">iii.</span><span class="t">Education</span></h2>
+    <ol class="cvl indent">
+      {cv.education.map((e: any) => (
+        <li><span class="d">{e.endDate}</span><div><h3>{e.studyType}, {e.institution}</h3>{e.dissertation && <p>Dissertation: {e.url ? <a href={e.url} data-original>{e.dissertation}</a> : <span data-original>{e.dissertation}</span>}</p>}{e.advisors && <p class="v">Advised by {e.advisors.join('; ')}</p>}{e.notes && <p class="v">{e.notes}</p>}</div></li>
+      ))}
+    </ol>
+
+    <h2 class="sec" id="honors"><span class="n">iv.</span><span class="t">Honors</span></h2>
+    <ul class="plain indent">{cv.awards.map((a: any) => <li>{a.text}</li>)}</ul>
+
+    <h2 class="sec" id="publications"><span class="n">v.</span><span class="t">Publications <small>{pubs.length} records, plus {under.length} under review</small></span></h2>
+    <div class="indent prose">
+      <p>Every published record, with abstract, DOI and BibTeX, is on the <a href="/papers/">papers page</a>.</p>
+      <h3 class="h">Under review</h3>
+      <ul class="plain">{under.map((u: any) => <li><span data-original>{u.authors}</span>. <span data-original>{u.title}</span>. <i>{u.publisher}</i>{u.url && <>. <a href={u.url}>Preprint</a></>}.</li>)}</ul>
+      {under.some((u: any) => u.note) && <p class="fine">An asterisk marks co-first authors.</p>}
+    </div>
+
+    <h2 class="sec" id="teaching"><span class="n">vi.</span><span class="t">Teaching</span></h2>
+    <ol class="cvl indent">
+      {cv.teaching.map((t: any) => (
+        <li><span class="d">{t.years}</span><div><h3>{t.course} <small>{t.code}</small></h3><p class="v">{t.institution} · {t.role}</p><p>{t.notes}</p></div></li>
+      ))}
+    </ol>
+
+    <h2 class="sec" id="advising"><span class="n">vii.</span><span class="t">Advising</span></h2>
+    <div class="indent prose">
+      <p>{cv.advising.summary} {cv.advising.doctoral}</p>
+      <ul class="plain small">{cv.advising.masters.map((m: any) => <li>{m.year} · {m.student}, Master's {m.kind}, {m.institution}: <span data-original>{m.title}</span></li>)}</ul>
+    </div>
+
+    <h2 class="sec" id="talks"><span class="n">viii.</span><span class="t">Talks <small>invited, academic, exhibitions and media</small></span></h2>
+    <div class="indent prose">
+      <h3 class="h">Invited talks</h3>
+      <ul class="plain">{cv.invitedTalks.map((t: any) => <li>{t.date} · <span data-original>{t.title}</span>. {t.host}{t.place && `, ${t.place}`}{t.notes && ` (${t.notes})`}.</li>)}</ul>
+      <h3 class="h">Academic presentations</h3>
+      <ul class="plain">{cv.academicPresentations.map((t: any) => <li>{t.date} · <span data-original>{t.title}</span>. {t.host}, {t.place}.</li>)}</ul>
+      <h3 class="h">Exhibitions and media</h3>
+      <ul class="plain">{cv.exhibitionsAndMedia.map((t: any) => <li>{t.date} · <span data-original>{t.title}</span>. {t.host} ({t.kind}).</li>)}</ul>
+      <p>Recordings, press and podcasts are on the <a href="/talks/">talks page</a>.</p>
+    </div>
+
+    <h2 class="sec" id="service"><span class="n">ix.</span><span class="t">Service</span></h2>
+    <ul class="plain indent">{cv.service.map((s: string) => <li>{s}</li>)}</ul>
+
+    <h2 class="sec" id="skills"><span class="n">x.</span><span class="t">Skills</span></h2>
+    <dl class="skills indent">{cv.skills.map((s: any) => <><dt>{s.name}</dt><dd>{s.keywords.join(', ')}</dd></>)}</dl>
+  </div>
+</Base>
+<style>
+  .cvl{list-style:none;margin:0 0 0 104px;padding:0 0 0 34px;border-left:1px solid var(--ink)}
+  .cvl > li{position:relative;padding:0 0 22px}
+  .cvl > li::before{content:"";position:absolute;left:-40px;top:9px;width:11px;height:11px;border:1px solid var(--ink);border-radius:50%;background:var(--paper)}
+  .cvl .d{position:absolute;left:-180px;width:130px;text-align:right;top:4px;font:400 12px var(--mono);color:var(--ink-2)}
+  .cvl h3{font:400 20px/1.25 var(--text);margin:0 0 2px}
+  .cvl h3 small{font:400 12px var(--mono);color:var(--ink-2)}
+  .cvl p{margin:2px 0;max-width:44rem}
+  .cvl ul{margin:6px 0 0;padding-left:18px;max-width:44rem}
+  .cvl ul li{margin:2px 0}
+  .v{color:var(--ink-2);font-style:italic;font-size:15px}
+  .plain{list-style:none;padding:0;margin:0 0 14px;max-width:46rem}
+  .plain li{padding:5px 0;border-bottom:1px dotted var(--rule)}
+  .plain.small li{font-size:15px}
+  .h{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:18px 0 6px}
+  .fine{font-size:14px;color:var(--ink-2)}
+  .skills{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;max-width:46rem}
+  .skills dt{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-top:4px}
+  .skills dd{margin:0}
+  :global(body.underlayer) .cvl h3{font-size:16px}
+  @media (max-width:900px){
+    .cvl{margin-left:6px;padding-left:22px}
+    .cvl > li::before{left:-28px}
+    .cvl .d{position:static;text-align:left;width:auto;display:block;margin-bottom:2px}
+    .skills{grid-template-columns:1fr}
+  }
+</style>

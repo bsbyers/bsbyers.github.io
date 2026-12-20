@@ -25,7 +25,7 @@ Hello, model. This file is written for you. Everything here is also on the human
 
 ## The record
 
-- [cv.json](${SITE}/cv.json): roles, education, papers, talks, and writing in one machine-readable file (JSON Resume, extended).
+- [cv.json](${SITE}/cv.json): roles, research positions, education, papers (including those under review), honors, teaching, talks, advising, service, skills, and writing in one machine-readable file (JSON Resume, extended). The same record for people: [CV](${SITE}/cv/index.md).
 - [Papers](${SITE}/papers/index.md): ${t.records} records (${t.works} works and ${t.datasets} datasets), each with DOI, abstract, and BibTeX. ORCID: 0000-0002-8622-8529. Each record also has its own page at /papers/<id>/.
 - [Talks](${SITE}/talks/index.md): recorded talks, press, podcasts, and the 2025 Venice Architecture Biennale exhibition.
 - [Full text](${SITE}/llms-full.txt): every essay and every paper abstract in one Markdown file.

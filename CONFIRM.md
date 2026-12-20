@@ -5,7 +5,14 @@ Ordered by importance. Every default below is what the site does tonight; nothin
 ## 0. Done on 18 Dec 2026
 
 - Contact email set (assembled in the browser, never plain text in the HTML).
-- All unverified items in section 2 confirmed by Brandon and now shown. Still to do: say "plenary" for EC3 2022 where the talk is listed.
+- All unverified items in section 2 confirmed by Brandon and now shown.
+
+## 0b. Done on 20 Dec 2026
+
+- EC3 2022 is shown as a plenary talk and a Highly Rated and Plenary Paper.
+- The MSU CCED webinar recording is now a video on /talks/ (starts at 12:06).
+- SIA, Future of Construction, and the MIT, USC and TU Delft guest lectures are listed with the titles and dates from the CV; the vague placeholder entries are gone.
+- New /cv/ page and a fuller /cv.json built from `data/cv.yaml`.
 
 ## 1. Before launch
 
