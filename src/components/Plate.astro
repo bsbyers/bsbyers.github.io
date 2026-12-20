@@ -1,0 +1,15 @@
+---
+// Derived graphic: ink by day, 8-bit pixels at night (scripts/build_plates.py). `thumb` for index rows.
+import plates from '../data/generated/plates.json';
+const { k, thumb = false } = Astro.props as { k: string; thumb?: boolean };
+const p = (plates as any)[k];
+---
+{p && (thumb ? (
+  <span class="pthumb" aria-hidden="true"><img class="pday" src={p.thumb} alt="" loading="lazy" decoding="async" width="160" height={Math.round(160 * p.h / p.w)}><img class="pnight" src={p.night} alt="" loading="lazy" decoding="async" width="160" height={Math.round(160 * p.h / p.w)}></span>
+) : (
+  <figure class="plate" data-x={p.kind === 'figure' ? 'traced figure · ink by day, pixels by night' : 'notebook sketch'}>
+    <img class="pday" src={p.day} alt={p.alt} width={p.w} height={p.h} decoding="async">
+    <img class="pnight" src={p.night} alt={p.alt} width={p.w} height={p.h} decoding="async" loading="lazy">
+    <figcaption>{p.credit}</figcaption>
+  </figure>
+))}

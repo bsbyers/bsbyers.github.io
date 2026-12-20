@@ -272,5 +272,66 @@
    "design",
    "books"
   ]
+ },
+ {
+  "title": "Get Your Operational Technology Off the Internet",
+  "date": "2026-08-19",
+  "updated": "2026-08-28",
+  "source": "fedtech",
+  "url": "https://www.fedtech.io/resource/get-your-operational-technology-off-the-internet",
+  "local_path": null,
+  "status": "external",
+  "slug": "get-your-operational-technology-off-the-internet",
+  "byline": "Brandon Byers",
+  "minutes": 8,
+  "word_count": null,
+  "tags": [
+   "operational-technology",
+   "cybersecurity",
+   "water",
+   "critical-infrastructure",
+   "commercialization",
+   "deep-tech"
+  ],
+  "thread": "innovation",
+  "venue": "FedTech blog",
+  "summary": "After attacks on water utilities in at least twelve states, the piece argues that fixes for internet-exposed operational technology are known and cheap, and that commercialization, not research, is the bottleneck.",
+  "table": {
+   "columns": [
+    "Level",
+    "Dimension",
+    "Threat",
+    "Technical solution"
+   ],
+   "rows": [
+    [
+     "System",
+     "Cyber",
+     "Shared integrator configurations, carrier-wide exposure, unauthenticated protocols, no mandates",
+     "Secure-by-default vendor settings, private APN as default, authenticated protocols, mandated regional MSSP"
+    ],
+    [
+     "System",
+     "Physical",
+     "Pressure loss spreading service-wide, simultaneous multi-county impact, cascading failures",
+     "Regional mutual aid, hydraulic digital twin, cross-sector dependency mapping, independent water-quality backstop"
+    ],
+    [
+     "Local",
+     "Cyber",
+     "Exposed PLCs with default passwords, compromised cellular gateways, port forwards, unlogged legacy devices",
+     "Private APN with site VPN and no inbound ports, unique credentials with a physical key switch, bump-in-the-wire cryptography, signed logic attestation"
+    ],
+    [
+     "Local",
+     "Physical",
+     "Pump station failure, plant shutdowns, operators without visibility, chemical dosing manipulation",
+     "Manual-operations training, tower storage buffers, mechanical interlocks, physics-based anomaly detection"
+    ]
+   ],
+   "caption": "Threats and technical solutions for water-sector operational technology, adapted from the figure in the FedTech article."
+  },
+  "note": "Link out only; the full text stays on FedTech unless Brandon supplies it and FedTech allows reposting. Table wording to be checked by Brandon.",
+  "verified": "Title, byline, dates (19 Aug 2026, updated 28 Aug 2026) and reading time (8 mins) read from the FedTech page on 20 Dec 2026."
  }
 ]

@@ -50,7 +50,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ProfilePage', name
     <div class="indent prose">
       <p>Every published record, with abstract, DOI and BibTeX, is on the <a href="/papers/">papers page</a>.</p>
       <h3 class="h">Under review</h3>
-      <ul class="plain">{under.map((u: any) => <li><span data-original>{u.authors}</span>. <span data-original>{u.title}</span>. <i>{u.publisher}</i>{u.url && <>. <a href={u.url}>Preprint</a></>}.</li>)}</ul>
+      <ul class="plain">{under.map((u: any) => <li><span data-original>{u.authors}</span>. <span data-original>{u.name}</span>. <i>{u.publisher}</i>{u.url && <>. <a href={u.url}>Preprint</a></>}.</li>)}</ul>
       {under.some((u: any) => u.note) && <p class="fine">An asterisk marks co-first authors.</p>}
     </div>
 

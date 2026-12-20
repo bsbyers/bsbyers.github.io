@@ -159,3 +159,13 @@ pre.code{display:block;padding:12px 14px;overflow:auto;font-size:13px;line-heigh
 .bio{max-width:44rem;font:400 18px/1.6 var(--text);color:var(--ink);margin:22px 0 0}
 .pagehead .bio{margin-top:16px}
 body.underlayer .bio{font:400 15px/1.6 var(--mono)}
+/* Derived plates (Plate.astro): ink by day, pixels at night */
+.plate{margin:18px 0 8px;max-width:520px}
+.plate img{display:block;width:100%;height:auto}
+.plate figcaption{font:400 12px/1.4 var(--mono);color:var(--ink-2);margin-top:6px}
+.pthumb{display:block;width:72px;flex:none}
+.pthumb img{display:block;width:72px;height:auto;max-height:72px;object-fit:contain;object-position:left top}
+.plate .pnight,.pthumb .pnight{display:none}
+body.underlayer .plate .pday,body.underlayer .pthumb .pday{display:none}
+body.underlayer .plate .pnight,body.underlayer .pthumb .pnight{display:block;image-rendering:pixelated}
+.title .plate{margin:22px auto 0;max-width:420px;text-align:left}

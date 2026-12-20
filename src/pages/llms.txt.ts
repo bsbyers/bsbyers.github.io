@@ -11,7 +11,7 @@ export function GET() {
       return `- [${v.title}${v.subtitle ? `: ${v.subtitle}` : ''}, v${v.v}](${SITE}${v.url}essay.md) (${v.date.slice(0, 4)}, first published on ${v.venue}): ${v.summary}${older}`;
     })
     .join('\n');
-  const ext = writing.external.map((e: any) => `- [${e.title}](${e.url}) (${e.date.slice(0, 4)}, external)`).join('\n');
+  const ext = writing.external.map((e: any) => `- [${e.title}](${e.url}) (${e.date.slice(0, 4)}, external${e.venue ? `, ${e.venue}` : ''})${e.slug ? `: ${e.summary} Summary page: ${SITE}/writing/${e.slug}/index.md` : ''}`).join('\n');
   const t = papers.totals;
   const body = `# Brandon S. Byers, D.Sc.
 

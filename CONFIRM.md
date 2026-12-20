@@ -63,3 +63,8 @@ The sandbox homepage said "Past rooms: EC3 plenary, Holcim Foundation, SIA, MIT,
 8. **Exports for the full archive.** Run `scripts/import_linkedin.py` on a LinkedIn data export and `scripts/import_medium.py` on a Medium export (both tested on synthetic samples; output goes to `imports/`, which is git-ignored and never published).
 9. **Holcim write-up.** Listed on `/writing/` as an external piece "by the Holcim Foundation"; its URL now redirects to their news listing. Confirm or remove.
 10. **Spotify playlist names** are shown as you wrote them, minus emoji (the site uses none). The listening atlas places each travel playlist at an approximate centre of the place it names.
+
+## 5. Added 20 Dec 2026, please check
+
+1. **FedTech table wording.** `/writing/get-your-operational-technology-off-the-internet/` renders the article's figure as a table (Level, Dimension, Threat, Technical solution). Check the wording against your figure; it lives in `data/writing_index.json`.
+2. **Derived plates.** Each essay's lead image is traced into an ink drawing (day) and an 8-bit pixel plate (night); papers and the FedTech piece get a small notebook sketch by topic instead, because their figures belong to the publishers. Two lead images are third-party (the 10 Rs diagram credited to zenbird.media in *Future of Living*, the Sarony photograph of Wilde, which is public domain). Replace any plate by editing `scripts/build_plates.py`.

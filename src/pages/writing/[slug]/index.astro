@@ -2,16 +2,20 @@
 // /writing/<slug>/ always shows the latest version.
 import { getCollection } from 'astro:content';
 import EssayPage from '../../../components/EssayPage.astro';
+import ExternalItem from '../../../components/ExternalItem.astro';
 import writing from '../../../data/generated/writing.json';
 
 export async function getStaticPaths() {
   const entries = await getCollection('writing');
-  return (writing.series as any[]).map((series) => {
+  const essays = (writing.series as any[]).map((series) => {
     const version = series.versions[series.versions.length - 1];
     const entry = entries.find((e) => e.id === version.stem || e.filePath?.endsWith(`${version.stem}.md`));
     return { params: { slug: series.slug }, props: { entry, series, version } };
   });
+  // Pieces published elsewhere that have their own summary page here.
+  const external = (writing.external as any[]).filter((e) => e.slug).map((item) => ({ params: { slug: item.slug }, props: { item } }));
+  return [...essays, ...external];
 }
-const { entry, series, version } = Astro.props;
+const { entry, series, version, item } = Astro.props as any;
 ---
-<EssayPage entry={entry} series={series} version={version} isLatestRoute={true} />
+{item ? <ExternalItem item={item} /> : <EssayPage entry={entry} series={series} version={version} isLatestRoute={true} />}

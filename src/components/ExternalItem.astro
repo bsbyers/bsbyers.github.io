@@ -1,0 +1,54 @@
+---
+// Item page for a piece published elsewhere: summary, link out, and any figure we can render as text.
+import Base from '../layouts/Base.astro';
+import { SITE, PERSON } from '../config';
+import { longDate } from '../lib';
+import Plate from './Plate.astro';
+
+const { item } = Astro.props as { item: any };
+const url = `${SITE}/writing/${item.slug}/`;
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: item.title, url: item.url, mainEntityOfPage: url,
+  author: { '@type': 'Person', '@id': `${SITE}/#person`, name: PERSON.name }, datePublished: item.date,
+  ...(item.updated ? { dateModified: item.updated } : {}), publisher: { '@type': 'Organization', name: 'FedTech', url: 'https://www.fedtech.io/' },
+  abstract: item.summary, keywords: item.tags, ...(item.minutes ? { timeRequired: `PT${item.minutes}M` } : {}),
+}];
+---
+<Base title={`${item.title} · Brandon S. Byers`} description={item.summary} jsonld={jsonld} agentLine={`published on ${item.venue}; this page summarizes it and links out. The full text is not reproduced here.`}>
+  <div class="wrap">
+    <header class="pagehead">
+      <p class="kick">An article · published on {item.venue}</p>
+      <h1 data-original>{item.title}</h1>
+      <p class="meta">{item.byline ?? 'Brandon S. Byers'} · {longDate(item.date)}{item.updated && ` (updated ${longDate(item.updated)})`}{item.minutes && ` · ${item.minutes} min read`}</p>
+      <Plate k={item.slug} />
+      <p class="lede">{item.summary}</p>
+      <p><a class="btn" href={item.url}>Read it on {item.venue} ↗</a></p>
+    </header>
+    {item.table && (
+      <figure class="tbl indent">
+        <table>
+          <caption>{item.table.caption}</caption>
+          <thead><tr>{item.table.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {item.table.rows.map((r: string[]) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c, i) => (i === 0 ? <td class="dim">{c}</td> : <td>{c}</td>))}</tr>)}
+          </tbody>
+        </table>
+      </figure>
+    )}
+    <p class="indent fine">The text of the article stays on {item.venue}; this page is a summary and a link. <a href="/writing/">All writing</a>.</p>
+  </div>
+</Base>
+<style>
+  .kick{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+  .meta{font:400 13px var(--mono);color:var(--ink-2);margin:6px 0 18px}
+  .btn{margin-top:6px}
+  .tbl{margin-top:34px;max-width:1040px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+  caption{caption-side:bottom;text-align:left;font-style:italic;color:var(--ink-2);font-size:15px;padding-top:10px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+  thead th{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--ink)}
+  tbody th{font:italic 400 18px var(--display);white-space:nowrap}
+  .dim{font:400 13px var(--mono);white-space:nowrap}
+  .fine{font-size:14px;color:var(--ink-2);margin-top:24px}
+  :global(body.underlayer) tbody th{font:400 15px var(--mono)}
+</style>

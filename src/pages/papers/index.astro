@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
+import Plate from '../../components/Plate.astro';
 import data from '../../data/generated/papers.json';
 import { SITE, SCHOLAR } from '../../config';
 import { paperLd } from '../../components/paperld';
@@ -31,7 +32,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       <h2 class="yh" id="ur-h">Under review</h2>
       <ul class="ur">
         {under.map((u: any) => (
-          <li><span class="tt"><span data-original>{u.title}</span><em>{u.publisher}</em></span><span class="au" data-original>{u.authors}</span>{u.url && <a href={u.url}>preprint</a>}</li>
+          <li><span class="tt"><span data-original>{u.name}</span><em>{u.publisher}</em></span><span class="au" data-original>{u.authors}</span>{u.url && <a href={u.url}>preprint</a>}</li>
         ))}
       </ul>
       <p class="fine">Submitted, not yet accepted; listed from my CV. An asterisk marks co-first authors.</p>
@@ -44,6 +45,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
           {papers.filter((p) => p.year === y).map((p) => (
             <details class="paper" id={p.id} data-type={p.type} data-first={p.first_author ? '1' : '0'} data-topic={p.topics.join(' ')}>
               <summary>
+                <Plate k={`paper:${p.id}`} thumb />
                 <span class="tt">{p.title}<em>{p.venue}</em></span>
                 <span class="badges">{p.first_author && <span class="src md">first author</span>}<span class="src">{p.type_label}</span></span>
               </summary>
@@ -80,9 +82,10 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .ur a{font:400 12px var(--mono);align-self:flex-start}
   .review .fine{font-size:14px;color:var(--ink-2)}
   .paper{border-bottom:1px solid var(--rule)}
-  .paper summary{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;cursor:pointer;list-style:none;align-items:baseline}
+  .paper summary{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:10px 0;cursor:pointer;list-style:none;align-items:baseline}
   .paper summary::-webkit-details-marker{display:none}
   .paper summary .tt{font-size:19px}
+  .paper summary :global(.pthumb),.paper summary :global(.pthumb img){width:56px}
   .paper summary .tt::before{content:"+ ";font:400 13px var(--mono);color:var(--ink-2)}
   .paper[open] summary .tt::before{content:"− "}
   .paper summary em{display:block;font-size:15px;color:var(--ink-2);padding-left:1.4em}

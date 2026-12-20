@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Authors from '../../../components/Authors.astro';
+import Plate from '../../../components/Plate.astro';
 import data from '../../../data/generated/papers.json';
 import { paperLd } from '../../../components/paperld';
 import { longDate } from '../../../lib';
@@ -19,6 +20,7 @@ const citation = `${authorsPlain} (${p.year}). ${p.title}. ${p.venue}.${p.doi ? 
       <h1 class="ptitle">{p.title}</h1>
       {p.title_en && <p class="lede">{p.title_en}</p>}
       <p class="lede">{p.venue}{p.date && p.date.length > 4 ? `, ${longDate(p.date)}` : ''}</p>
+      <Plate k={`paper:${p.id}`} />
     </header>
     <div class="prose indent">
       <p class="au"><Authors authors={p.authors} truncated={p.authors_truncated} /></p>

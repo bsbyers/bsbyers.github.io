@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import writing from '../../data/generated/writing.json';
 import { SITE } from '../../config';
 import { dotDate } from '../../lib';
+import Plate from '../../components/Plate.astro';
 
 const VENUE: Record<string, string> = {
   'the-academic': 'The Academic', 'mit-science-policy-review': 'MIT SPR', 'holcim-foundation': 'Holcim Foundation',
@@ -14,8 +15,9 @@ const items = [
       summary: v.summary, versions: s.versions, slug: s.slug, cross: v.cross_posts, external: false };
   }),
   ...(writing.external as any[]).map((e) => {
-    const venue = e.url.includes('sciencepolicyreview') ? 'MIT SPR' : e.url.includes('theacademic') ? 'The Academic' : e.url.includes('holcim') ? 'Holcim Foundation' : 'External';
-    return { date: e.date, title: e.title, href: e.url, venue, external: true, note: venue === 'Holcim Foundation' ? 'A write-up of my talk, by the Holcim Foundation.' : '' };
+    const venue = e.url.includes('sciencepolicyreview') ? 'MIT SPR' : e.url.includes('theacademic') ? 'The Academic' : e.url.includes('holcim') ? 'Holcim Foundation' : e.url.includes('fedtech') ? 'FedTech' : 'External';
+    return { date: e.date, title: e.title, href: e.slug ? `/writing/${e.slug}/` : e.url, out: e.url, slug: e.slug, venue, external: true, summary: e.slug ? e.summary : '',
+      note: venue === 'Holcim Foundation' ? 'A write-up of my talk, by the Holcim Foundation.' : '' };
   }),
 ].sort((a, b) => b.date.localeCompare(a.date));
 const jsonld = [{
@@ -33,14 +35,15 @@ const jsonld = [{
       {items.map((i: any) => (
         <div class="row">
           <span class="y">{dotDate(i.date)}</span>
+          {i.slug ? <Plate k={i.slug} thumb /> : <span class="pthumb" aria-hidden="true"></span>}
           <span class="tt">
-            <a href={i.href} data-original>{i.title}</a>{i.external && <span class="sr-only"> (external)</span>}
+            <a href={i.href} data-original>{i.title}</a>{i.external && !i.slug && <span class="sr-only"> (external)</span>}
             <em>{i.subtitle ? <span data-original>{i.subtitle}</span> : i.summary ? i.summary : i.note}</em>
             {i.versions?.length > 1 && <small class="vers">versions: {i.versions.map((v: any, k: number) => <>{k > 0 && ' · '}<a href={`/writing/${i.slug}/v${v.v}/`}>v{v.v}</a></>)}</small>}
           </span>
           <span class="chips-r">
             <span class="src">{i.venue}</span>
-            {i.external ? <a class="src" href={i.href} aria-label={`${i.title} on ${i.venue}`}>↗</a> : <a class="src md" href={i.md} aria-label={`.md: Markdown source of ${i.title}`}>.md</a>}
+            {i.external ? <a class="src" href={i.out} aria-label={`${i.title} on ${i.venue}`}>↗</a> : <a class="src md" href={i.md} aria-label={`.md: Markdown source of ${i.title}`}>.md</a>}
           </span>
         </div>
       ))}
@@ -50,10 +53,10 @@ const jsonld = [{
 </Base>
 <style>
   .list{border-top:1px solid var(--ink);margin-top:30px}
-  .list .row{grid-template-columns:72px 1fr auto}
+  .list .row{grid-template-columns:72px 72px 1fr auto;gap:16px;align-items:start}
   .list .tt em{font-style:italic}
   .vers{display:block;font:400 12px var(--mono);color:var(--ink-2);margin-top:4px}
   .chips-r{display:flex;gap:6px;align-items:baseline}
   .fine{font-size:15px;color:var(--ink-2);margin-top:20px}
-  @media (max-width:700px){.list .row{grid-template-columns:1fr}.chips-r{justify-content:flex-start}}
+  @media (max-width:700px){.list .row{grid-template-columns:1fr}.list .row :global(.pthumb){display:none}.chips-r{justify-content:flex-start}}
 </style>

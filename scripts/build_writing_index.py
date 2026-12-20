@@ -216,7 +216,8 @@ def main():
         if e.get("status") != "external" or not e.get("url"):
             continue
         external.append({"title": e["title"], "date": e["date"], "url": e["url"], "venue": e.get("venue") or e.get("source") or "",
-                         "note": e.get("note") or "", "kind": e.get("kind") or ""})
+                         "note": e.get("note") or "", "kind": e.get("kind") or "",
+                         **{k: e[k] for k in ("slug", "summary", "updated", "minutes", "byline", "table", "thread", "tags") if e.get(k)}})
     GEN.mkdir(parents=True, exist_ok=True)
     (GEN / "writing.json").write_text(json.dumps({"series": out_series, "external": external}, ensure_ascii=False, indent=1))
     (GEN / "hashes.json").write_text(json.dumps(hashes, indent=1))

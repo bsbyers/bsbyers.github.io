@@ -11,6 +11,7 @@ STEPS = [
     ["python3", "build_music.py"],
     ["python3", "build_constellation.py"],
     ["python3", "build_cv.py"],
+    ["python3", "build_plates.py"],
 ]
 for cmd in STEPS:
     if not (HERE / cmd[-1]).exists():
