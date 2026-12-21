@@ -11,7 +11,7 @@ const m = mailParts(CONTACT_EMAIL);
 const doors = [
   { id: 'co-author', title: 'Co-author', type: 'Research co-authorship', cta: 'propose a paper',
     subject: 'Co-authoring: a proposal',
-    text: 'Papers, reviews, and long-form essays on circular construction, product passports, and decentralized data. I bring the information side of reuse: data carriers, passports, identifiers, and the workflow that ties them to real buildings.',
+    text: 'Papers, reviews, and long-form essays on circular construction, product passports, and decentralized data.',
     proof: [
       { t: `${t.records} research records, first author on ${t.first_author}`, href: '/papers/' },
       { t: `Google Scholar: ${SCHOLAR.citations} citations, h-index ${SCHOLAR.hIndex} (as of ${SCHOLAR.asOf})`, href: 'https://scholar.google.com/citations?user=7ksucksAAAAJ' },
@@ -27,7 +27,7 @@ const doors = [
     ] },
   { id: 'advisor', title: 'Advisor', type: 'Technology and venture advisory', cta: 'start a conversation',
     subject: 'Advisory: a first conversation',
-    text: 'Technology and venture diligence where materials, data, and policy meet. Short sprints or standing counsel, for founders, funds, and institutions.',
+    text: 'Technology scouting, diligence and commercialization of deep tech, for founders, funds and public programs.',
     proof: [
       { t: 'Technology & Venture Consultant at FedTech: technology scouting and commercialization' },
       { t: "Supervised 15 Master's theses and projects; one student was hired to build the research into an energy modeling startup's product; four went on to publish journal papers; two went on to PhDs", href: '/cv/#advising' },
@@ -36,7 +36,7 @@ const doors = [
     ] },
   { id: 'collaborator', title: 'Collaborator', type: 'Research and project collaboration', cta: 'write a letter',
     subject: 'Collaboration',
-    text: 'Workshops, grant consortia, standards bodies, exhibitions, and the occasional strange project. Ask anyway.',
+    text: 'Workshops, grant consortia, standards bodies and exhibitions.',
     proof: [
       { t: 'Lecture and workshop, Introduction to Generative AI for Concrete Design, Michigan State University, CE 406 Design of Concrete Structures, February 2026', href: '/talks/#talks' },
       { t: 'Contributor to Insieme, Venice Architecture Biennale 2025', href: '/talks/#exhibition' },
@@ -55,7 +55,7 @@ const jsonld = doors.map((d) => ({
     <header class="pagehead wwm-head">
       <Photo name="headshot-portrait" w={320} h={479} cls="portrait" eager alt="Portrait of Brandon S. Byers in a grey suit and white shirt with a bolo tie, against a grey backdrop." />
       <h1>Work with me</h1>
-      <p class="lede">Four doors, deliberately open. If what you have in mind fits none of them, write anyway; the best projects rarely arrive pre-sorted.</p>
+      <p class="lede">Four ways to work together.</p>
       <p class="bio" data-original>{BIO}</p>
     </header>
     <div class="doors indent" data-x="schema:Service × 4">
@@ -79,7 +79,7 @@ const jsonld = doors.map((d) => ({
     </section>
     <section class="contact indent" id="contact">
       <h2 class="h">How to reach me</h2>
-      <p>Every door above opens an e-mail with a subject line already filled in. Say who you are, what you have in mind, and when. I answer every real letter, eventually.</p>
+      <p>Each button opens an email with the subject filled in.</p>
       <p class="hand">Or send a letter on paper, and I will answer it on paper.</p>
     </section>
   </div>

@@ -44,7 +44,7 @@ const when = (d: string | null) => (d ? longDate(d) : 'undated');
   <div class="wrap">
     <header class="pagehead">
       <h1>Talks</h1>
-      <p class="lede">Recorded talks first, then the rest of the record: invited talks and lectures, conference presentations, exhibitions, podcasts I hosted, and press. Every item here comes from a public source or from my CV.</p>
+      <p class="lede">Recordings first, then talks, conference presentations, exhibitions, podcasts and press.</p>
     </header>
 
     <h2 class="sec" id="video"><span class="n">i.</span><span class="t">Recorded <small>click to play</small></span></h2>
@@ -68,7 +68,7 @@ const when = (d: string | null) => (d ? longDate(d) : 'undated');
         </figure>
       ))}
     </div>
-    <p class="indent fine">The player loads from youtube-nocookie.com only after you press play.</p>
+    
 
     {groups.map((g, gi) => (
       <>
@@ -81,8 +81,8 @@ const when = (d: string | null) => (d ? longDate(d) : 'undated');
                 <h3>{t.url ? <a href={t.url}>{t.title}</a> : t.title}</h3>
                 <p class="v">{t.venue}</p>
                 <p class="desc">{t.description}</p>
-                {t.kind === 'podcast' && <p class="note">I am the interviewer on this episode, not the guest.</p>}
-                {t.kind === 'exhibition' && /Biennale/.test(t.venue) && <p class="note">The Biennale lists me as a contributor to the CEA lab's installation.</p>}
+                {t.kind === 'podcast' && <p class="note">I host this episode.</p>}
+                {t.kind === 'exhibition' && /Biennale/.test(t.venue) && <p class="note">Contributor to the CEA lab's installation.</p>}
                 {t.honor && <p class="honor">{t.honor}</p>}
                 {t.id === 'talk-icrs-2024-post-hazard' && <Photo name="icrs-2024-award" w={380} h={285} cls="award" caption="Best Young Scientist Oral Presentation, icRS 2024, Bangkok, with co-author Ana Bendiek-Laranjo" alt="Brandon and Ana Bendiek-Laranjo holding award certificates in front of the icRS 2024 conference backdrop." />}
               </div>

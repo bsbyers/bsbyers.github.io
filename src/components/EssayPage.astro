@@ -149,11 +149,10 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
         <dt>sha256</dt><dd>{v.sha256}</dd>
         <dt>timestamp</dt>
         {stamp.timestamp === 'complete' && <dd class="ok">OpenTimestamps proof, anchored to Bitcoin</dd>}
-        {stamp.timestamp === 'submitted' && <dd class="ok">OpenTimestamps proof submitted to the public calendars; the Bitcoin attestation is added by a later upgrade</dd>}
-        {stamp.timestamp === 'pending' && <dd class="pend">pending: the timestamp calendars could not be reached at build time</dd>}
-        <dt>signature</dt><dd class="pend">not yet signed · ed25519 · did:web:bsbyers.github.io (key to be published)</dd>
+        {stamp.timestamp === 'submitted' && <dd class="ok">OpenTimestamps proof, awaiting Bitcoin</dd>}
+        {stamp.timestamp === 'pending' && <dd class="pend">pending</dd>}
         <dt>canonical</dt><dd>this page. Copies: {copies.map((c, i) => <>{i > 0 && ', '}<a href={c.url} rel="noopener">{c.venue}</a>{c.first && ' (first published)'}</>)}.</dd>
-        <dt>verify</dt><dd><code>sha256sum essay.md{proofExists && ' && ots verify proof.ots -f essay.md'}</code></dd>
+        <dt>verify</dt><dd><a href="/colophon/#verify">how to check this file</a></dd>
         <dt>license</dt><dd>© Brandon S. Byers · <a href={LICENSE.url} rel="license">{LICENSE.name}</a>. {LICENSE.note}</dd>
       </dl>
 
@@ -165,7 +164,7 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
               <li><a href={`/constellation/#g-${m.canon.split(':')[1]}`}>{canonMeta[m.canon].author.split(' ').slice(-1)[0]}, <em>{canonMeta[m.canon].title}</em></a> <i>{m.shared_terms.slice(0, 3).join(' · ')}</i></li>
             ))}
           </ul>
-          <p class="fine">Shared distinctive vocabulary with public-domain texts, computed at build time. <a href="/colophon/#concordance">How</a>.</p>
+          <p class="fine"><a href="/colophon/#concordance">How this is computed</a></p>
         </>
       )}
 

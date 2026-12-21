@@ -8,12 +8,10 @@ import erdos from '../../../data/erdos.json';
   <div class="wrap">
     <header class="pagehead">
       <h1>Margins</h1>
-      <p class="lede">The notes in the margin: a few facts, one belief, a habit, and a cookie.</p>
     </header>
     <div class="margins indent" data-facts={FACTS_SHOWN}>
       {FACTS.map((f: any, i) => <div class="card" style={`--r:${f.r}`} hidden={i >= FACTS_SHOWN}>{f.href ? <a href={f.href}>{f.text}</a> : f.text}<small>{f.tag}</small></div>)}
     </div>
-    <p class="indent fine">Six of {FACTS.length} notes, a different six on each visit.</p>
     <div class="polaroids indent" role="group" aria-label="Three photographs">
       <Photo name="summit-selfie" w={240} h={320} cls="pol" caption="on a summit" alt="Brandon smiling in a green jacket and a dark beanie on a mountain summit, peaks behind him." />
       <Photo name="ridge-view" w={240} h={180} cls="pol" caption="the view from the ridge" alt="A figure in dark clothes seen from behind on a snowy ridge, looking over mountains under a cloudy sky." />
@@ -24,7 +22,7 @@ import erdos from '../../../data/erdos.json';
       <ol class="chain">
         {erdos.hops.map((h) => <li><b>{h.from}</b> and <b>{h.to}</b>: <a href={`https://doi.org/${h.doi}`} data-original>{h.work}</a>, <i>{h.venue}</i>, {h.year}.</li>)}
       </ol>
-      <p class="fine">{erdos.method} {erdos.verification} {erdos.caveat} Computed {erdos.computed}.</p>
+      <p class="fine">From OpenAlex; each link checked against the publisher's record.</p>
     </div>
 
     <h2 class="sec" id="letters"><span class="n">ii.</span><span class="t">Letter writing music <small>a playlist</small></span></h2>

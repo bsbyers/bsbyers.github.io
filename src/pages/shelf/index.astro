@@ -24,7 +24,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
   <div class="wrap">
     <header class="pagehead">
       <h1>Shelf</h1>
-      <p class="lede">The shelves are reclaimed timber. The books are the ones I kept or received, perhaps a bit of tsundoku. <a href="/assets/shelf.jpg">The whole alcove</a> holds postcards and pens too. Choose a spine; only the ones legible in the photograph are marked.</p>
+      <p class="lede">The shelves are reclaimed timber. The books are the ones I kept or received, perhaps a bit of tsundoku. <a href="/assets/shelf.jpg">The whole alcove</a>.</p>
     </header>
     <div class="shelf indent">
       <div class="photo" data-x={`${B.length} hotspots · marked by hand`}>
@@ -35,7 +35,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
         ))}
       </div>
       <div class="side">
-        <div class="panel" id="panel" aria-live="polite"><p class="hint">Hover or tap a spine in the photograph, or choose a title from the list.</p></div>
+        <div class="panel" id="panel" aria-live="polite"><p class="hint">Hover or tap a spine.</p></div>
         <h2 class="h">On the shelf</h2>
         <ol class="books">
           {B.map((b) => (
@@ -53,7 +53,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
       {current.map((b) => <li><a href={gr(b.goodreads_id)} data-original>{clean(b.title)}</a><span data-original>{b.author}</span></li>)}
     </ul>
 
-    <h2 class="sec" id="recommended"><span class="n">ii.</span><span class="t">Recommended reading <small>five stars, and one short essay</small></span></h2>
+    <h2 class="sec" id="recommended"><span class="n">ii.</span><span class="t">Recommended reading <small>five stars</small></span></h2>
     <ol class="rec indent">
       {recommended.map((b, i) => (
         <li class:list={[{ lead: i < LEAD.length }]}>
@@ -62,7 +62,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
         </li>
       ))}
     </ol>
-    <p class="indent fine">From my Goodreads export; each title links to its Goodreads page.</p>
+    
     <script type="application/json" id="books" set:html={JSON.stringify(B)} />
   </div>
 </Base>

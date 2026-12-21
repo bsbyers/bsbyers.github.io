@@ -18,7 +18,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   <div class="wrap">
     <header class="pagehead">
       <h1>Papers</h1>
-      <p class="lede">{data.totals.records} records, newest first: {data.totals.works} papers and other written works, and {data.totals.datasets} datasets. First author on {data.totals.first_author}. Google Scholar counts {SCHOLAR.citations} citations and an h-index of {SCHOLAR.hIndex}, as of {SCHOLAR.asOf}.</p>
+      <p class="lede">{data.totals.records} records, newest first. First author on {data.totals.first_author}. Google Scholar: {SCHOLAR.citations} citations, h-index {SCHOLAR.hIndex} ({SCHOLAR.asOf}).</p>
     </header>
 
     <div class="filters indent" role="group" aria-label="Filter papers">
@@ -35,7 +35,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
           <li><span class="tt"><span data-original>{u.name}</span><em>{u.publisher}</em></span><span class="au" data-original>{u.authors}</span>{u.url && <a href={u.url}>preprint</a>}</li>
         ))}
       </ul>
-      <p class="fine">Submitted, not yet accepted; listed from my CV. An asterisk marks co-first authors.</p>
+      <p class="fine">Submitted, not yet accepted. An asterisk marks co-first authors.</p>
     </section>
 
     <div class="indent" id="plist">

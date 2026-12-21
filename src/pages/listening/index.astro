@@ -76,7 +76,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
         {A.map((a, i) => <g class="art" tabindex="0" role="button" data-i={i} aria-label={`${a.name}: ${C[a.cluster].label}, ${a.tracks} tracks`}><circle cx={a.x} cy={a.y} r={(2 + Math.sqrt(a.tracks) * 0.9).toFixed(1)} class={`c-${a.cluster}`} /><circle class="hit" cx={a.x} cy={a.y} r={Math.max(9, 4 + Math.sqrt(a.tracks) * 0.9).toFixed(1)} /></g>)}
         {A.filter((a) => labelled.has(a.name)).map((a) => <text x={a.x} y={a.y - 6 - Math.sqrt(a.tracks) * 0.9} text-anchor="middle">{a.name}</text>)}
       </svg>
-      <div class="tpanel" id="tpanel" aria-live="polite"><p class="hint">Hover, tap or focus an artist to see their cluster, track count and the playlists they turn up in most.</p></div>
+      <div class="tpanel" id="tpanel" aria-live="polite"><p class="hint">Hover or tap an artist.</p></div>
       <ul class="key">{order.map((k) => <li><span class={`sw c-${k}`}></span>{C[k].label} <small>{C[k].pct}%</small> <button type="button" class="play-k" data-k={k} aria-label={`Play something from ${C[k].label}`}>play something</button></li>)}</ul>
       <div class="kplayer" id="kplayer" aria-live="polite"></div>
       <script type="application/json" id="taste-data" set:html={JSON.stringify({ artists: A.map((a) => ({ name: a.name, cluster: a.cluster, tracks: a.tracks, playlists: a.playlists })), labels: Object.fromEntries(order.map((k) => [k, C[k].long])), picks: M.picks, edges: M.edges })} />
@@ -102,14 +102,14 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
             <li><button type="button" class="place" data-id={t.id} data-name={t.place}><b>{t.place}</b> <span data-original>{t.name}</span> <small>{t.tracks} track{t.tracks === 1 ? '' : 's'}</small></button></li>
           ))}
         </ol>
-        <div class="player" id="player" aria-live="polite"><p class="fine">Choose a place to load its playlist from Spotify. Nothing loads until you do.</p></div>
+        <div class="player" id="player" aria-live="polite"><p class="fine">Choose a place.</p></div>
       </div>
     </div>
 
     <h2 class="sec" id="now"><span class="n">iv.</span><span class="t">Now in rotation <small>as of {M.profile.fetched}</small></span></h2>
     <div class="indent">
       <ul class="now">{M.now.map((n: string, i: number) => <li style={`--r:${[-1.5, 1, -0.5, 1.8, -1.2][i]}deg`}>{n}</li>)}</ul>
-      <p class="fine">Mostly from the underlayer's side of the shelf.</p>
+      
     </div>
 
     <h2 class="sec" id="golden"><span class="n">v.</span><span class="t">Two tracks from the golden record <small>Voyager, 1977</small></span></h2>
@@ -202,7 +202,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
     document.querySelectorAll<HTMLButtonElement>('.play-k').forEach((b) => b.addEventListener('click', () => {
       const list = T.picks[b.dataset.k!];
       const t = list[Math.floor(Math.random() * list.length)];
-      kp.innerHTML = `<p class="fine">From ${esc(T.labels[b.dataset.k!])}: ${esc(t.title)}, ${esc(t.artist)}. Press again for another.</p>`;
+      kp.innerHTML = `<p class="fine">From ${esc(T.labels[b.dataset.k!])}: ${esc(t.title)}, ${esc(t.artist)}.</p>`;
       const f = document.createElement('iframe');
       f.src = `https://open.spotify.com/embed/track/${t.id}?theme=0`;
       f.title = `Spotify: ${t.title}, ${t.artist}`;

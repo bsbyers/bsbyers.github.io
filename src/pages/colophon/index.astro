@@ -13,7 +13,7 @@ const exv = ex.versions[ex.versions.length - 1];
       <p class="lede">How the site is made, and how to check that a file is the one I published.</p>
     </header>
     <div class="prose indent">
-      <h2 id="principle">One record, rendered twice</h2>
+      <h2 id="principle">For people and machines</h2>
       <p>Every page is generated from data files and Markdown. People get the typeset page; machines get the same facts as plain text: a Markdown twin of every page (add <code>index.md</code> to any address that ends in a slash), <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a>, <a href="/cv.json">/cv.json</a>, an <a href="/feed.xml">RSS feed</a>, and schema.org data in every page.</p>
 
       <h2 id="type">Type</h2>
@@ -26,7 +26,6 @@ const exv = ex.versions[ex.versions.length - 1];
       <h2 id="provenance">Provenance</h2>
       <p>Each version of each essay is a Markdown file with front matter: author, ORCID, date, version, where it first appeared, license, and the SHA-256 of the body. The build computes the SHA-256 of the whole file exactly as served and prints it on the essay page, in its JSON-LD, and in <code>cv.json</code>.</p>
       <p>The build also submits each file's hash to the public <a href="https://opentimestamps.org/">OpenTimestamps</a> calendars. The resulting <code>proof.ots</code> shows that the file existed no later than the moment it was stamped; once the calendars commit to Bitcoin, an upgraded proof anchors that moment in the Bitcoin chain. Older versions stay online with their own hashes, so a citation to version 4 still resolves to version 4. The git history of the site is a second, public timestamp trail.</p>
-      <p>Signatures are prepared but not yet active: an Ed25519 key will be published as <code>did:web:bsbyers.github.io</code>, with a detached signature beside each file.</p>
 
       <h2 id="license">License</h2>
       <p>Essays and slide decks are © Brandon S. Byers and licensed <a href={LICENSE.url} rel="license">Creative Commons Attribution-NonCommercial 4.0</a> (CC BY-NC 4.0): you may share and adapt them for noncommercial purposes, with attribution. Each essay file carries the license in its front matter, its JSON-LD and its <code>cite.bib</code>. Published papers keep the license of their journal.</p>
@@ -41,10 +40,13 @@ pip install opentimestamps-client
 ots verify proof.ots -f essay.md</pre>
       <p>If the hash matches the one on the page, you have the exact file I published. If <code>ots verify</code> reports a Bitcoin block, the file existed by that block's time.</p>
 
+      <h2 id="constellation">The constellation</h2>
+      <p>Each essay, paper and talk becomes a vector of its words (TF-IDF). Seven clusters start from a few of my own terms and are refined by k-means, so the names are mine and the membership comes from the texts. Lines join works that share weighted terms, a talk and the paper it presented, and a book and the essay that cites it or the cluster its subjects match. The layout is a seeded 3D force simulation computed at build time.</p>
+
       <h2 id="concordance">The concordance</h2>
-      <p>The "shares words with" chips on each essay, and the outer ring of the <a href="/constellation/">constellation</a>, come from a deliberately simple method that can show its work:</p>
+      <p>The "shares words with" list on each essay comes from a simple method:</p>
       <p class="method">{(conc as any).method}</p>
-      <p>The fifteen texts come from Project Gutenberg. Shared vocabulary is a hint of kinship, not a claim of influence.</p>
+      <p>The fifteen texts come from Project Gutenberg.</p>
 
       <h2 id="ai">A note on AI assistance</h2>
       <p>This site was built with Claude, an AI model made by Anthropic, working from my data, my published writing, and design decisions I made and approved in a sandbox first. Claude wrote the code and the short interface text; it checked every claim about me against verified sources, and left out what it could not verify. The essays and papers are my own, published here exactly as they first appeared. Where an essay used AI assistance, the essay says so itself.</p>

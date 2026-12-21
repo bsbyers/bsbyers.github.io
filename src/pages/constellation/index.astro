@@ -27,7 +27,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   <div class="wrap">
     <header class="pagehead">
       <h1>Constellation</h1>
-      <p class="lede">My own work and what I read, as thought clusters. {c.works} essays, papers and talks, and {c.books + c.canon} books, linked where they share vocabulary, cite each other, or present the same work. The seven clusters are computed from the texts; the names are mine.</p>
+      <p class="lede">My essays, papers and talks, and some of the books I read, in seven clusters.</p>
     </header>
     <div class="cg-root" data-cg-root>
       <div class="cg-stage" data-cg-stage>
@@ -40,16 +40,16 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
           <p class="when" data-cg-when aria-live="polite"></p>
           <p class="btns"><button type="button" class="btn" data-cg-play>grow it</button> <button type="button" class="btn" data-cg-spin hidden>pause rotation</button></p>
         </div>
-        <div class="panel" data-cg-panel aria-live="polite"><p class="hint">Hover, tap or focus a node to see what it is and why each line exists. Drag to turn the figure; click a node to open it.</p></div>
+        <div class="panel" data-cg-panel aria-live="polite"><p class="hint">Hover or tap a node. Drag to turn.</p></div>
         <ul class="keys">
           {G.clusters.map((x: any) => <li><button type="button" class={`k-${x.id}`} data-cg-cluster={x.id}><span class="dot" aria-hidden="true"></span>{x.label} <small>{x.works} + {x.books}</small></button></li>)}
         </ul>
-        <p class="fine">Filled dots are my works, sized by length or citations; rings are books, a heavier ring for five stars. Solid lines are shared vocabulary or the same work; dotted lines are citations and shared subjects.</p>
+        <p class="fine">Dots are my work, rings are books.</p>
       </aside>
       <script type="application/json" data-cg-data set:html={JSON.stringify(payload)} />
     </div>
 
-    <h2 class="sec" id="lists"><span class="n">i.</span><span class="t">The same, as tables <small>every node, every edge, and why</small></span></h2>
+    <h2 class="sec" id="lists"><span class="n">i.</span><span class="t">As tables</span></h2>
     <div class="indent lists">
       {G.clusters.map((x: any) => (
         <section id={`cluster-${x.id}`}>
@@ -69,7 +69,6 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
           </table>
         </section>
       ))}
-      <p class="fine">{c.books_unlinked} of the {c.books_total} books in the reading export share no subject or citation with the work and are not drawn; they are on <a href="/shelf/">the shelf</a>. The export carries no reading dates, so each book appears on the timeline with the first piece of mine it connects to.</p>
 
       <section id="canon">
         <h3>Public-domain texts that share words with the essays</h3>
@@ -80,9 +79,8 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
             {x.essays[0]?.sentence && <blockquote data-original>“{x.essays[0].sentence}”</blockquote>}
           </div>
         ))}
-        <p class="fine">Concordance method: {(conc as any).method}</p>
       </section>
-      <p class="fine">Constellation method: {G.method}</p>
+      <p class="fine"><a href="/colophon/#constellation">How this is computed</a></p>
     </div>
   </div>
 </Base>
