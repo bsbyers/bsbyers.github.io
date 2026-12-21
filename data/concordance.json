@@ -1,65 +1,36 @@
 {
- "method": "Method (deliberately simple and explainable, so the site can show its work):\n  1. Tokenize essays and public-domain texts (Project Gutenberg), lowercase, drop stopwords, crude stemming.\n  2. TF-IDF over the combined corpus, where each essay and each canon text is one document.\n  3. For every essay x canon pair: cosine similarity, plus the shared terms that carry the most weight\n     in BOTH documents (product of their TF-IDF weights). Those shared terms are what the page displays.\n  4. Also, for each essay, the sentence in the canon text that best matches the essay (for a pull quote).",
+ "method": "Method (deliberately simple and explainable, so the site can show its work):\n  1. Tokenize essays and the Project Gutenberg texts Brandon has read: lowercase, drop stopwords, crude stemming.\n     Proper nouns and names are dropped (words capitalized mid-sentence most of the time, plus a stoplist).\n     Gutenberg front matter and editors' introductions are skipped (text starts at the first CHAPTER or BOOK heading).\n  2. TF-IDF over the combined corpus; each essay and each canon text is one document.\n  3. For every essay and canon pair: cosine similarity over shared terms, where a shared term must occur\n     at least 3 times in both documents. The terms that carry the most weight in both are what the page shows.\n  4. For each of the top 3 pairs, the canon sentence that best matches those terms (a pull quote).",
+ "min_count": 3,
  "canon": {
-  "gutenberg:1228": {
-   "title": "On the Origin of Species By Means of Natural Selection",
-   "author": "Charles Darwin"
+  "gutenberg:7370": {
+   "title": "Second Treatise of Government",
+   "author": "John Locke",
+   "gutenberg": 7370
   },
-  "gutenberg:1232": {
-   "title": "The Prince",
-   "author": "Niccolò Machiavelli"
-  },
-  "gutenberg:147": {
-   "title": "Common Sense",
-   "author": "Thomas Paine"
+  "gutenberg:205": {
+   "title": "Walden",
+   "author": "Henry David Thoreau",
+   "gutenberg": 205
   },
   "gutenberg:1497": {
    "title": "The Republic",
-   "author": "Plato"
+   "author": "Plato",
+   "gutenberg": 1497
   },
-  "gutenberg:20203": {
-   "title": "Autobiography of Benjamin Franklin",
-   "author": "Benjamin Franklin"
+  "gutenberg:1232": {
+   "title": "The Prince",
+   "author": "Niccolò Machiavelli",
+   "gutenberg": 1232
   },
-  "gutenberg:20239": {
-   "title": "The Ten Books on Architecture",
-   "author": "Vitruvius Pollio"
-  },
-  "gutenberg:205": {
-   "title": "Walden, and On The Duty Of Civil Disobedience",
-   "author": "Henry David Thoreau"
+  "gutenberg:3296": {
+   "title": "Confessions",
+   "author": "Augustine",
+   "gutenberg": 3296
   },
   "gutenberg:2680": {
    "title": "Meditations",
-   "author": "Emperor of Rome Marcus Aurelius"
-  },
-  "gutenberg:3296": {
-   "title": "The Confessions of St. Augustine",
-   "author": "Saint of Hippo Augustine"
-  },
-  "gutenberg:3300": {
-   "title": "An Inquiry into the Nature and Causes of the Wealth of Nations",
-   "author": "Adam Smith"
-  },
-  "gutenberg:34901": {
-   "title": "On Liberty",
-   "author": "John Stuart Mill"
-  },
-  "gutenberg:4363": {
-   "title": "Beyond Good and Evil",
-   "author": "Friedrich Wilhelm Nietzsche"
-  },
-  "gutenberg:46333": {
-   "title": "The social contract & discourses",
-   "author": "Jean-Jacques Rousseau"
-  },
-  "gutenberg:5827": {
-   "title": "The Problems of Philosophy",
-   "author": "Bertrand Russell"
-  },
-  "gutenberg:7370": {
-   "title": "Second Treatise of Government",
-   "author": "John Locke"
+   "author": "Marcus Aurelius",
+   "gutenberg": 2680
   }
  },
  "essays": {
@@ -67,217 +38,79 @@
    "title": "Buckminster Fuller and the Circular Economy",
    "matches": [
     {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0325,
-     "shared_terms": [
-      "thinker",
-      "fuller",
-      "comprehensive",
-      "society",
-      "develop",
-      "control",
-      "human",
-      "eccentric"
-     ],
-     "canon_sentence": "Nowadays this view of Society and of its development, which we largely owe to the _Philosophie Positive_ of M."
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.0295,
-     "shared_terms": [
-      "thinker",
-      "society",
-      "view",
-      "geneva",
-      "state",
-      "resourc",
-      "economy",
-      "resource"
-     ],
-     "canon_sentence": "He does not wish, he says, that modern corrupt society should return to a state of nature: corruption has gone too far for that; he only desires now that men should palliate, by wiser use of the fatal arts, the mistake of their introduction."
-    },
-    {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0289,
-     "shared_terms": [
-      "thinker",
-      "comprehensive",
-      "recogniz",
-      "problem",
-      "anticipatory",
-      "profound",
-      "eventually",
-      "philosophy"
-     ],
-     "canon_sentence": "That is to say, as a thinker who regards morality as questionable, as worthy of interrogation, in short, as a problem?"
-    },
-    {
      "canon": "gutenberg:1497",
-     "cosine": 0.0269,
-     "shared_terms": [
-      "thinker",
+     "cosine": 0.0209,
+     "shared_stems": [
       "view",
-      "image",
+      "human",
       "idea",
-      "philosophy",
-      "educ",
-      "state",
-      "earth"
-     ]
-    },
-    {
-     "canon": "gutenberg:20239",
-     "cosine": 0.0215,
+      "learn",
+      "think",
+      "science",
+      "thinker",
+      "study"
+     ],
      "shared_terms": [
-      "circular",
-      "projection",
-      "wall",
-      "earth",
-      "rainwater",
-      "dome",
-      "construct",
-      "arch"
-     ]
+      "view",
+      "human",
+      "ideas",
+      "learn",
+      "thinking",
+      "science",
+      "thinker",
+      "studies"
+     ],
+     "canon_sentence": "The great science of dialectic or the organisation of ideas has no real content; but is only a type of the method or spirit in which the higher knowledge is to be pursued by the spectator of all time and all existence."
     },
     {
      "canon": "gutenberg:205",
-     "cosine": 0.0215,
-     "shared_terms": [
-      "earth",
-      "shelter",
-      "week",
-      "explore",
-      "summer",
-      "house",
-      "universe",
-      "circular"
-     ]
-    },
-    {
-     "canon": "gutenberg:5827",
-     "cosine": 0.0205,
-     "shared_terms": [
-      "data",
-      "universe",
-      "belief",
-      "physical",
-      "view",
-      "circular",
-      "philosophy",
-      "visual"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.0191,
-     "shared_terms": [
-      "group",
-      "area",
-      "climate",
-      "view",
-      "continuou",
-      "fuller",
-      "structure",
-      "develop"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0175,
-     "shared_terms": [
-      "fuller",
-      "library",
-      "electrical",
-      "week",
-      "electric",
-      "moon",
-      "scientist",
-      "money"
-     ]
-    },
-    {
-     "canon": "gutenberg:3300",
-     "cosine": 0.0172,
-     "shared_terms": [
-      "stock",
-      "surplu",
-      "fuller",
-      "land",
-      "enhance",
-      "coin",
-      "money",
-      "society"
-     ]
-    },
-    {
-     "canon": "gutenberg:3296",
-     "cosine": 0.0149,
-     "shared_terms": [
-      "earth",
-      "image",
-      "fuller",
+     "cosine": 0.013,
+     "shared_stems": [
       "learn",
-      "fountain",
-      "noth",
-      "universe",
-      "moon"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0134,
-     "shared_terms": [
-      "navy",
-      "espouse",
-      "resource",
-      "earth",
-      "popul",
       "view",
-      "addres",
-      "peace"
-     ]
+      "think",
+      "society",
+      "study",
+      "human",
+      "universe",
+      "interest"
+     ],
+     "shared_terms": [
+      "learn",
+      "view",
+      "thinking",
+      "society",
+      "studies",
+      "human",
+      "universe",
+      "interested"
+     ],
+     "canon_sentence": "Yet not the less, in my case, did I think it worth my while to weave them, and instead of studying how to make it worth men’s while to buy my baskets, I studied rather how to avoid the necessity of selling them."
     },
     {
      "canon": "gutenberg:7370",
-     "cosine": 0.0132,
+     "cosine": 0.0102,
+     "shared_stems": [
+      "society",
+      "think",
+      "interest",
+      "human",
+      "extend",
+      "waste",
+      "world",
+      "life"
+     ],
      "shared_terms": [
       "society",
-      "earth",
-      "power",
-      "nature",
-      "laws",
-      "state",
-      "commun",
-      "land"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0125,
-     "shared_terms": [
-      "universe",
-      "nature",
-      "earth",
-      "rational",
-      "noth",
+      "thinking",
+      "interested",
+      "human",
+      "extended",
+      "waste",
       "world",
-      "think",
-      "philosophy"
-     ]
-    },
-    {
-     "canon": "gutenberg:1232",
-     "cosine": 0.0078,
-     "shared_terms": [
-      "recogniz",
-      "resource",
-      "resourc",
-      "focus",
-      "enlist",
-      "city",
-      "state",
-      "discuss"
-     ]
+      "life"
+     ],
+     "canon_sentence": "But, on the contrary, the inhabitants think themselves beholden to him, who, by his industry on neglected, and consequently waste land, has increased the stock of corn, which they wanted."
     }
    ]
   },
@@ -285,217 +118,79 @@
    "title": "On the Aesthetics of Reuse",
    "matches": [
     {
-     "canon": "gutenberg:205",
-     "cosine": 0.0272,
-     "shared_terms": [
-      "color",
-      "water",
-      "student",
-      "ever",
-      "summer",
-      "form",
-      "circular",
-      "green"
-     ],
-     "canon_sentence": "The ice in the pond was not yet dissolved, though there were some open spaces, and it was all dark colored and saturated with water."
-    },
-    {
-     "canon": "gutenberg:20239",
-     "cosine": 0.0228,
-     "shared_terms": [
-      "circular",
-      "water",
-      "architect",
-      "digit",
-      "architecture",
-      "form",
-      "finish",
-      "wooden"
-     ],
-     "canon_sentence": "The architect should also have a knowledge of the study of medicine on account of the questions of climates (in Greek [Greek: klimata]), air, the healthiness and unhealthiness of sites, and the use of different waters."
-    },
-    {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0207,
-     "shared_terms": [
-      "form",
-      "feel",
-      "locally",
-      "ever",
-      "divers",
-      "available",
-      "color",
-      "member"
-     ],
-     "canon_sentence": "He must know them in their most plausible and persuasive form; he must feel the whole force of the difficulty which the true view of the subject has to encounter and dispose of; else he will never really possess himself of the portion of truth which meets and removes that difficulty."
-    },
-    {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0202,
-     "shared_terms": [
-      "spirit",
-      "role",
-      "contrast",
-      "form",
-      "lack",
-      "expression",
-      "label",
-      "predetermin"
-     ]
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.0201,
-     "shared_terms": [
-      "form",
-      "member",
-      "resourc",
-      "ever",
-      "nature",
-      "contrast",
-      "unify",
-      "spirit"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.0173,
-     "shared_terms": [
-      "form",
-      "structure",
-      "reversion",
-      "largely",
-      "layer",
-      "locally",
-      "natural",
-      "creation"
-     ]
-    },
-    {
      "canon": "gutenberg:1497",
-     "cosine": 0.0168,
+     "cosine": 0.0098,
+     "shared_stems": [
+      "form",
+      "expression",
+      "language",
+      "follow",
+      "become",
+      "architecture",
+      "resourc",
+      "economy"
+     ],
      "shared_terms": [
       "form",
-      "spirit",
-      "contrast",
-      "ever",
-      "conception",
-      "image",
-      "nature",
-      "student"
-     ]
+      "expression",
+      "language",
+      "follows",
+      "become",
+      "architecture",
+      "resources",
+      "economy"
+     ],
+     "canon_sentence": "It would be well, if when meditating on the higher truths either of philosophy or religion, we sometimes substituted one form of expression for another, lest through the necessities of language we should become the slaves of mere words."
     },
     {
      "canon": "gutenberg:3296",
-     "cosine": 0.0113,
+     "cosine": 0.0083,
+     "shared_stems": [
+      "form",
+      "follow",
+      "language",
+      "expression",
+      "become",
+      "communicate",
+      "material",
+      "build"
+     ],
      "shared_terms": [
       "form",
-      "spirit",
-      "water",
-      "ever",
-      "image",
-      "creation",
-      "follow",
-      "pleas"
-     ]
+      "follows",
+      "language",
+      "expression",
+      "become",
+      "communicate",
+      "materials",
+      "building"
+     ],
+     "canon_sentence": "But it is first in original, because a tune receives not form to become a sound, but a sound receives a form to become a tune."
     },
     {
-     "canon": "gutenberg:5827",
-     "cosine": 0.0113,
-     "shared_terms": [
+     "canon": "gutenberg:205",
+     "cosine": 0.0062,
+     "shared_stems": [
+      "form",
+      "expression",
+      "language",
+      "follow",
       "circular",
-      "obviously",
-      "form",
-      "student",
-      "cannot",
-      "principle",
-      "primarily",
-      "largely"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0106,
-     "shared_terms": [
-      "form",
-      "ever",
-      "member",
-      "follow",
-      "regardles",
-      "spirit",
-      "lavish",
-      "positively"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0098,
-     "shared_terms": [
-      "member",
-      "form",
-      "ever",
-      "water",
-      "follow",
-      "encourag",
-      "gave",
-      "driver"
-     ]
-    },
-    {
-     "canon": "gutenberg:7370",
-     "cosine": 0.0081,
-     "shared_terms": [
-      "member",
-      "nature",
-      "form",
-      "cannot",
-      "ever",
-      "hand",
-      "pleas",
-      "available"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0078,
-     "shared_terms": [
-      "ever",
-      "nature",
-      "spirit",
-      "course",
-      "natural",
-      "circular",
-      "follow",
-      "cannot"
-     ]
-    },
-    {
-     "canon": "gutenberg:3300",
-     "cosine": 0.0072,
-     "shared_terms": [
-      "tenant",
-      "ever",
-      "encourag",
-      "standard",
-      "member",
-      "soap",
-      "course",
-      "owner"
-     ]
-    },
-    {
-     "canon": "gutenberg:1232",
-     "cosine": 0.0047,
-     "shared_terms": [
-      "follow",
-      "cannot",
-      "resourc",
-      "form",
-      "ever",
-      "course",
+      "architecture",
       "available",
-      "unify"
-     ]
+      "economy"
+     ],
+     "shared_terms": [
+      "form",
+      "expression",
+      "language",
+      "follows",
+      "circular",
+      "architecture",
+      "available",
+      "economy"
+     ],
+     "canon_sentence": "Probably this is the only house in the town where verses are composed, which are afterward printed in a circular form, but not published."
     }
    ]
   },
@@ -503,217 +198,79 @@
    "title": "Green Triangle, Greenwashing, and Goodhart's Law",
    "matches": [
     {
-     "canon": "gutenberg:3300",
-     "cosine": 0.0259,
-     "shared_terms": [
-      "market",
-      "bounty",
-      "quant",
-      "country",
-      "coin",
-      "industry",
-      "british",
-      "average"
-     ],
-     "canon_sentence": "The whole quantity of industry annually employed in order to bring any commodity to market, naturally suits itself in this manner to the effectual demand."
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.025,
-     "shared_terms": [
-      "social",
-      "develop",
-      "triangle",
-      "govern",
-      "corporate",
-      "good",
-      "nation",
-      "important"
-     ],
-     "canon_sentence": "Thus, the general will is always the weakest, the corporate will second, and the individual will strongest of all: so that, in the government, each member is first of all himself, then a magistrate, and then a citizen --in an order exactly the reverse of what the social system requires."
-    },
-    {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0243,
-     "shared_terms": [
-      "develop",
-      "claim",
-      "social",
-      "embody",
-      "energy",
-      "important",
-      "responsibil",
-      "country"
-     ],
-     "canon_sentence": "In other words, such rights as every single personality possesses in a modern world do not belong to him by an original ordinance of Nature, but are slowly acquired in the growth and development of the social state."
-    },
-    {
-     "canon": "gutenberg:205",
-     "cosine": 0.0231,
-     "shared_terms": [
-      "green",
-      "snow",
-      "wood",
-      "bottom",
-      "fuel",
-      "behavior",
-      "winter",
-      "track"
-     ]
-    },
-    {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0208,
-     "shared_terms": [
-      "develop",
-      "goal",
-      "imperative",
-      "good",
-      "claim",
-      "exploit",
-      "average",
-      "embody"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0199,
-     "shared_terms": [
-      "defense",
-      "delivery",
-      "account",
-      "washington",
-      "good",
-      "project",
-      "busi",
-      "proposal"
-     ]
-    },
-    {
      "canon": "gutenberg:1497",
-     "cosine": 0.0189,
-     "shared_terms": [
-      "triangle",
-      "good",
-      "narrative",
-      "order",
+     "cosine": 0.0086,
+     "shared_stems": [
       "lower",
-      "goal",
-      "image",
-      "city"
-     ]
-    },
-    {
-     "canon": "gutenberg:20239",
-     "cosine": 0.0189,
-     "shared_terms": [
-      "triangle",
-      "project",
-      "bottom",
-      "forum",
-      "architecture",
-      "framework",
-      "green",
-      "lower"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0184,
-     "shared_terms": [
-      "continent",
-      "challenge",
-      "british",
+      "measure",
+      "order",
+      "account",
       "claim",
-      "nation",
-      "govern",
-      "defense",
-      "ensure"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.0155,
-     "shared_terms": [
-      "fossil",
-      "organ",
-      "breed",
-      "develop",
-      "climate",
+      "aris",
       "important",
-      "nearly",
-      "average"
-     ]
-    },
-    {
-     "canon": "gutenberg:5827",
-     "cosine": 0.0139,
+      "develop"
+     ],
      "shared_terms": [
-      "triangle",
-      "definition",
-      "description",
-      "complex",
+      "lower",
+      "measure",
+      "order",
+      "accounting",
+      "claims",
+      "arising",
       "important",
-      "scope",
-      "green",
-      "account"
-     ]
-    },
-    {
-     "canon": "gutenberg:7370",
-     "cosine": 0.0115,
-     "shared_terms": [
-      "govern",
-      "good",
-      "people",
-      "claim",
-      "delivery",
-      "incorporat",
-      "industry",
-      "common"
-     ]
+      "development"
+     ],
+     "canon_sentence": "Ideas of measure, equality, order, unity, proportion, still linger in the writings of moralists; and the true spirit of the fine arts is better conveyed by such terms than by superlatives."
     },
     {
      "canon": "gutenberg:3296",
-     "cosine": 0.0102,
-     "shared_terms": [
-      "good",
+     "cosine": 0.0073,
+     "shared_stems": [
       "measure",
-      "image",
-      "present",
-      "hidden",
-      "creation",
+      "account",
+      "lower",
+      "measur",
       "report",
-      "seeing"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0082,
-     "shared_terms": [
-      "good",
-      "oper",
-      "present",
-      "green",
-      "challenge",
-      "done",
-      "common",
-      "international"
-     ]
-    },
-    {
-     "canon": "gutenberg:1232",
-     "cosine": 0.0074,
-     "shared_terms": [
       "order",
-      "good",
-      "country",
-      "people",
-      "energy",
-      "kill",
-      "governance",
-      "city"
-     ]
+      "effort",
+      "move"
+     ],
+     "shared_terms": [
+      "measure",
+      "accounting",
+      "lower",
+      "measures",
+      "report",
+      "order",
+      "efforts",
+      "movement"
+     ],
+     "canon_sentence": "I said then even now, we measure times as they pass, in order to be able to say, this time is twice so much as that one; or, this is just so much as that; and so of any other parts of time, which be measurable."
+    },
+    {
+     "canon": "gutenberg:205",
+     "cosine": 0.006,
+     "shared_stems": [
+      "account",
+      "lower",
+      "important",
+      "measure",
+      "develop",
+      "measur",
+      "effort",
+      "order"
+     ],
+     "shared_terms": [
+      "accounting",
+      "lower",
+      "important",
+      "measure",
+      "development",
+      "measures",
+      "efforts",
+      "order"
+     ],
+     "canon_sentence": "A lake like this is never smoother than at such a time; and the clear portion of the air above it being shallow and darkened by clouds, the water, full of light and reflections, becomes a lower heaven itself so much the more important."
     }
    ]
   },
@@ -721,435 +278,159 @@
    "title": "What if we let our buildings become [ubiquitous] computers?",
    "matches": [
     {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0331,
-     "shared_terms": [
-      "smart",
-      "perhap",
-      "perspectiv",
-      "know",
-      "music",
-      "everyday",
-      "everyth",
-      "around"
+     "canon": "gutenberg:1497",
+     "cosine": 0.0105,
+     "shared_stems": [
+      "object",
+      "element",
+      "bring",
+      "condition",
+      "work",
+      "example",
+      "inform",
+      "produc"
      ],
-     "canon_sentence": "He, the old school-teacher of Samos, who sat concealed in his little garden at Athens, and wrote three hundred books, perhaps out of rage and ambitious envy of Plato, who knows!"
-    },
-    {
-     "canon": "gutenberg:5827",
-     "cosine": 0.0301,
      "shared_terms": [
       "object",
-      "data",
-      "know",
-      "entity",
-      "truth",
-      "physical",
-      "concept",
-      "complex"
+      "element",
+      "bring",
+      "conditioning",
+      "work",
+      "example",
+      "information",
+      "produced"
      ],
-     "canon_sentence": "In order to know anything at all about the table, we must know truths connecting it with things with which we have acquaintance: we must know that 'such-and-such sense-data are caused by a physical object'."
+     "canon_sentence": "Again, every science has a distinct character, which is defined by an object; medicine, for example, is the science of health, although not to be confounded with health."
     },
     {
      "canon": "gutenberg:205",
-     "cosine": 0.0285,
-     "shared_terms": [
-      "cars",
-      "know",
-      "wood",
-      "forest",
-      "track",
-      "around",
-      "grocery",
-      "warm"
-     ],
-     "canon_sentence": "Old people did not know enough once, perchance, to fetch fresh fuel to keep the fire a-going; new people put a little dry wood under a pot, and are whirled round the globe with the speed of birds, in a way to kill old people, as the phrase is."
-    },
-    {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0267,
-     "shared_terms": [
-      "smart",
+     "cosine": 0.0053,
+     "shared_stems": [
       "object",
-      "truth",
-      "individual",
-      "develop",
-      "know",
-      "competitive",
-      "element"
-     ]
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.0267,
-     "shared_terms": [
-      "object",
-      "finance",
-      "concept",
-      "know",
-      "people",
-      "industry",
-      "individual",
-      "everyth"
-     ]
-    },
-    {
-     "canon": "gutenberg:3300",
-     "cosine": 0.0248,
-     "shared_terms": [
-      "manufacturer",
-      "industry",
-      "comput",
-      "company",
-      "perhap",
-      "produce",
-      "exchange",
-      "manufactur"
-     ]
-    },
-    {
-     "canon": "gutenberg:1497",
-     "cosine": 0.024,
-     "shared_terms": [
-      "know",
-      "object",
-      "truth",
-      "music",
       "element",
-      "good",
-      "answer",
-      "individual"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0225,
-     "shared_terms": [
-      "proprietary",
-      "company",
-      "industry",
-      "know",
-      "perhap",
-      "manager",
-      "comput",
-      "sometim"
-     ]
-    },
-    {
-     "canon": "gutenberg:20239",
-     "cosine": 0.0206,
-     "shared_terms": [
-      "wall",
-      "architecture",
-      "tower",
-      "twin",
-      "architect",
-      "everyday",
-      "adjust",
-      "ceil"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.0165,
-     "shared_terms": [
-      "embedd",
-      "structure",
-      "specifically",
-      "adaptive",
+      "work",
       "condition",
-      "develop",
-      "multiple",
-      "proces"
-     ]
-    },
-    {
-     "canon": "gutenberg:3296",
-     "cosine": 0.0148,
+      "industry",
+      "produc",
+      "bring",
+      "architecture"
+     ],
      "shared_terms": [
-      "know",
-      "whereby",
-      "truth",
-      "smart",
-      "hidden",
-      "away",
-      "good",
-      "object"
-     ]
+      "object",
+      "element",
+      "work",
+      "conditioning",
+      "industry",
+      "produced",
+      "bring",
+      "architecture"
+     ],
+     "canon_sentence": "The best works of art are the expression of man’s struggle to free himself from this condition, but the effect of our art is merely to make this low state comfortable and that higher state to be forgotten."
     },
     {
      "canon": "gutenberg:7370",
-     "cosine": 0.0141,
-     "shared_terms": [
-      "amongst",
+     "cosine": 0.0039,
+     "shared_stems": [
       "industry",
-      "whereby",
-      "people",
-      "comput",
-      "know",
-      "away",
-      "condition"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0113,
-     "shared_terms": [
+      "condition",
+      "bring",
       "object",
-      "know",
-      "europe",
-      "version",
-      "dissolve",
-      "people",
-      "center",
-      "perhap"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0111,
+      "product",
+      "produc",
+      "inform",
+      "example"
+     ],
      "shared_terms": [
+      "industry",
+      "conditioning",
+      "bring",
       "object",
-      "know",
-      "whereby",
-      "element",
-      "good",
-      "everyth",
-      "truth",
-      "oper"
-     ]
-    },
-    {
-     "canon": "gutenberg:1232",
-     "cosine": 0.0093,
-     "shared_terms": [
-      "fidel",
-      "opportun",
-      "know",
-      "citi",
-      "around",
-      "people",
-      "amongst",
-      "maintain"
-     ]
+      "product",
+      "produced",
+      "information",
+      "example"
+     ],
+     "canon_sentence": "It will perhaps be objected to this, that if gathering the acorns, or other fruits of the earth, &c."
     }
    ]
   },
   "2024-02-17-future-of-living-decentralized-sustainability": {
-   "title": "'Future of Living — Decentralized Sustainability: P2P and B2B Circularity'",
+   "title": "Future of Living — Decentralized Sustainability: P2P and B2B Circularity",
    "matches": [
     {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0294,
-     "shared_terms": [
+     "canon": "gutenberg:1497",
+     "cosine": 0.0105,
+     "shared_stems": [
       "individual",
-      "discussion",
-      "responsibil",
-      "develop",
-      "energy",
-      "collective",
-      "responsible",
-      "practic"
-     ],
-     "canon_sentence": "There is a limit to the legitimate interference of collective opinion with individual independence: and to find that limit, and maintain it against encroachment, is as indispensable to a good condition of human affairs, as protection against political despotism."
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.0244,
-     "shared_terms": [
-      "corporate",
-      "individual",
-      "implic",
-      "people",
-      "social",
+      "allow",
+      "account",
       "ident",
-      "economy",
-      "account"
+      "better",
+      "includ",
+      "waste",
+      "life"
      ],
-     "canon_sentence": "Thus, the general will is always the weakest, the corporate will second, and the individual will strongest of all: so that, in the government, each member is first of all himself, then a magistrate, and then a citizen --in an order exactly the reverse of what the social system requires."
+     "shared_terms": [
+      "individual",
+      "allows",
+      "accounting",
+      "identity",
+      "better",
+      "including",
+      "waste",
+      "life"
+     ],
+     "canon_sentence": "The final reconcilement of justice and happiness and the identity of the individual and the State are also intimated."
     },
     {
      "canon": "gutenberg:205",
-     "cosine": 0.0232,
-     "shared_terms": [
-      "neighbor",
-      "track",
-      "shoe",
-      "circular",
-      "roof",
+     "cosine": 0.0077,
+     "shared_stems": [
       "account",
       "waste",
-      "wind"
-     ],
-     "canon_sentence": "The twelve labors of Hercules were trifling in comparison with those which my neighbors have undertaken; for they were only twelve, and had an end; but I could never see that these men slew or captured any monster or finished any labor."
-    },
-    {
-     "canon": "gutenberg:3300",
-     "cosine": 0.0207,
-     "shared_terms": [
-      "consumer",
-      "market",
-      "account",
-      "payment",
-      "manage",
-      "trad",
-      "consumption",
-      "trade"
-     ]
-    },
-    {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0199,
-     "shared_terms": [
-      "perspective",
-      "responsibil",
-      "operat",
-      "develop",
-      "account",
-      "european",
-      "type",
-      "individual"
-     ]
-    },
-    {
-     "canon": "gutenberg:20239",
-     "cosine": 0.0187,
-     "shared_terms": [
-      "circular",
-      "machin",
-      "panel",
-      "roof",
-      "account",
-      "wind",
-      "perspective",
-      "ethiopia"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0177,
-     "shared_terms": [
-      "print",
-      "paper",
-      "account",
-      "electric",
-      "neighbor",
-      "busi",
-      "company",
-      "manage"
-     ]
-    },
-    {
-     "canon": "gutenberg:5827",
-     "cosine": 0.0164,
-     "shared_terms": [
-      "physical",
-      "data",
-      "circular",
-      "futur",
-      "know",
-      "account",
-      "spac",
-      "explor"
-     ]
-    },
-    {
-     "canon": "gutenberg:1497",
-     "cosine": 0.016,
-     "shared_terms": [
-      "individual",
-      "cycle",
-      "discussion",
-      "ident",
-      "know",
-      "true",
-      "health",
-      "model"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.0103,
-     "shared_terms": [
-      "individual",
-      "develop",
-      "ident",
-      "importance",
-      "transition",
-      "physical",
       "living",
-      "enabl"
-     ]
+      "track",
+      "individual",
+      "circular",
+      "look",
+      "better"
+     ],
+     "shared_terms": [
+      "accounting",
+      "waste",
+      "living",
+      "tracking",
+      "individual",
+      "circular",
+      "look",
+      "better"
+     ],
+     "canon_sentence": "When we consider what, to use the words of the catechism, is the chief end of man, and what are the true necessaries and means of life, it appears as if men had deliberately chosen the common mode of living because they preferred it to any other."
     },
     {
      "canon": "gutenberg:7370",
-     "cosine": 0.0097,
-     "shared_terms": [
-      "power",
-      "people",
+     "cosine": 0.0047,
+     "shared_stems": [
       "waste",
-      "author",
-      "incorporat",
-      "product",
-      "preserv",
-      "manage"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0089,
-     "shared_terms": [
+      "allow",
+      "individual",
       "account",
-      "empower",
-      "power",
-      "scale",
-      "people",
-      "busi",
-      "author",
-      "connection"
-     ]
-    },
-    {
-     "canon": "gutenberg:1232",
-     "cosine": 0.007,
-     "shared_terms": [
-      "someone",
-      "signal",
-      "people",
-      "energy",
-      "manage",
-      "governance",
-      "account",
-      "discussion"
-     ]
-    },
-    {
-     "canon": "gutenberg:3296",
-     "cosine": 0.007,
-     "shared_terms": [
-      "spac",
-      "know",
-      "seeing",
-      "account",
-      "creat",
       "living",
-      "oftentim",
-      "begun"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0064,
-     "shared_terms": [
-      "oftentim",
-      "suite",
-      "circular",
+      "product",
       "action",
-      "account",
-      "life",
-      "buri",
-      "know"
-     ]
+      "life"
+     ],
+     "shared_terms": [
+      "waste",
+      "allows",
+      "individual",
+      "accounting",
+      "living",
+      "product",
+      "actions",
+      "life"
+     ],
+     "canon_sentence": "I wish, where they have done the truth and the public wrong, they would be as ready to redress it, and allow its just weight to this reflection, viz."
     }
    ]
   },
@@ -1157,435 +438,239 @@
    "title": "Circular Economy is about Mitigating Entropy",
    "matches": [
     {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0165,
-     "shared_terms": [
-      "concrete",
-      "energy",
-      "theory",
-      "embody",
-      "liberty",
-      "necessary",
-      "amount",
-      "time"
-     ],
-     "canon_sentence": "Just as it is an absurd and exploded theory that all men are originally equal, so it is an ancient and false doctrine to protest that a man has an individual liberty to live and think as he chooses in any spirit of antagonism to that larger body of which he forms an insignificant part."
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.015,
-     "shared_terms": [
-      "theory",
-      "necessary",
-      "state",
-      "time",
-      "order",
-      "economy",
-      "liberty",
-      "concept"
-     ],
-     "canon_sentence": "The point in Rousseau's theory of Sovereignty that offers most difficulty is his view (Book II, chap, vii) that, for every State, a _Legislator_ is necessary."
-    },
-    {
-     "canon": "gutenberg:205",
-     "cosine": 0.0145,
-     "shared_terms": [
-      "neighborhood",
-      "chip",
-      "time",
-      "wood",
-      "winter",
-      "track",
-      "board",
-      "energy"
-     ],
-     "canon_sentence": "Sometimes a rambler in the wood was attracted by the sound of my axe, and we chatted pleasantly over the chips which I had made."
-    },
-    {
-     "canon": "gutenberg:20239",
-     "cosine": 0.014,
-     "shared_terms": [
-      "circular",
-      "tile",
-      "brick",
-      "concrete",
-      "timber",
-      "digit",
-      "heat",
-      "load"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.013,
-     "shared_terms": [
-      "modific",
-      "modify",
-      "theory",
-      "structure",
-      "plant",
-      "form",
-      "complex",
-      "embedd"
-     ]
-    },
-    {
      "canon": "gutenberg:1497",
-     "cosine": 0.0125,
-     "shared_terms": [
+     "cosine": 0.0077,
+     "shared_stems": [
       "time",
-      "state",
-      "mind",
+      "necessary",
       "order",
       "idea",
-      "energy",
-      "beauty",
-      "opposite"
-     ]
-    },
-    {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0122,
+      "human",
+      "second",
+      "chang",
+      "probabil"
+     ],
      "shared_terms": [
       "time",
-      "today",
-      "refine",
-      "necessary",
-      "intuition",
-      "order",
-      "embody",
-      "energy"
-     ]
-    },
-    {
-     "canon": "gutenberg:5827",
-     "cosine": 0.0119,
-     "shared_terms": [
-      "physical",
-      "complex",
-      "probabil",
-      "concrete",
-      "data",
-      "theory",
-      "mind",
-      "circular"
-     ]
-    },
-    {
-     "canon": "gutenberg:3300",
-     "cosine": 0.0112,
-     "shared_terms": [
-      "coin",
-      "time",
-      "necessary",
-      "produce",
-      "industry",
-      "money",
-      "amount",
-      "borrow"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0103,
-     "shared_terms": [
-      "paper",
-      "time",
-      "messag",
-      "message",
-      "order",
-      "letter",
-      "necessary",
-      "board"
-     ]
-    },
-    {
-     "canon": "gutenberg:3296",
-     "cosine": 0.0072,
-     "shared_terms": [
-      "time",
-      "mind",
-      "toss",
-      "word",
-      "form",
-      "convey",
-      "high",
-      "measure"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0071,
-     "shared_terms": [
-      "time",
-      "event",
-      "timber",
       "necessary",
       "order",
-      "repair",
-      "component",
-      "decrease"
-     ]
-    },
-    {
-     "canon": "gutenberg:7370",
-     "cosine": 0.0068,
-     "shared_terms": [
-      "property",
-      "necessary",
-      "time",
-      "liberty",
-      "state",
-      "father",
-      "devolv",
-      "industry"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0064,
-     "shared_terms": [
-      "time",
-      "mind",
-      "context",
-      "content",
-      "atom",
-      "necessary",
-      "affect",
-      "chang"
-     ]
+      "idea",
+      "human",
+      "second",
+      "changes",
+      "probability"
+     ],
+     "canon_sentence": "Both might be equally described by the terms ‘law,’ ‘order,’ ‘harmony;’ but while the idea of good embraces ‘all time and all existence,’ the conception of justice is not extended beyond man."
     },
     {
      "canon": "gutenberg:1232",
-     "cosine": 0.005,
+     "cosine": 0.0071,
+     "shared_stems": [
+      "necessary",
+      "time",
+      "order",
+      "event",
+      "chang",
+      "second",
+      "energy",
+      "high"
+     ],
+     "shared_terms": [
+      "necessary",
+      "time",
+      "order",
+      "event",
+      "changes",
+      "second",
+      "energy",
+      "high"
+     ],
+     "canon_sentence": "Here we are on firm ground when dealing with the events of Machiavelli’s life, for during this time he took a leading part in the affairs of the Republic, and we have its decrees, records, and dispatches to guide us, as well as his own writings."
+    },
+    {
+     "canon": "gutenberg:205",
+     "cosine": 0.0059,
+     "shared_stems": [
+      "time",
+      "necessary",
+      "high",
+      "amount",
+      "decay",
+      "event",
+      "human",
+      "chang"
+     ],
      "shared_terms": [
       "time",
-      "energy",
       "necessary",
-      "order",
-      "mitigate",
-      "fight",
-      "state",
-      "discuss"
-     ]
+      "high",
+      "amount",
+      "decay",
+      "event",
+      "human",
+      "changes"
+     ],
+     "canon_sentence": "$ 8.71½, beside produce consumed and on hand at the time this estimate was made of the value of $4.50,—the amount on hand much more than balancing a little grass which I did not raise."
     }
    ]
   },
   "2025-12-08-the-rise-of-the-slopitect": {
-   "title": "'The rise of the “Slopitect”: AI slop meets architecture and design'",
+   "title": "The rise of the “Slopitect”: AI slop meets architecture and design",
    "matches": [
     {
-     "canon": "gutenberg:20239",
-     "cosine": 0.0354,
-     "shared_terms": [
-      "architecture",
-      "slop",
-      "floor",
-      "compress",
-      "plac",
-      "bath",
-      "tail",
-      "dimension"
-     ],
-     "canon_sentence": "The accommodations within the city walls being thus multiplied as a result of the many floors high in the air, the Roman people easily find excellent places in which to live."
-    },
-    {
-     "canon": "gutenberg:3300",
-     "cosine": 0.032,
-     "shared_terms": [
-      "revenue",
-      "commod",
-      "wage",
-      "commercial",
-      "augment",
-      "premium",
-      "market",
-      "circulat"
-     ],
-     "canon_sentence": "In the price of commodities, therefore, the profits of stock constitute a component part altogether different from the wages of labour, and regulated by quite different principles."
-    },
-    {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0277,
-     "shared_terms": [
-      "eccentric",
-      "conduct",
-      "subject",
-      "tacit",
-      "work",
-      "social",
-      "think",
-      "minimum"
-     ],
-     "canon_sentence": "But his published work on the subject owed nothing to her, he tells us, in its doctrines."
-    },
-    {
      "canon": "gutenberg:205",
-     "cosine": 0.027,
-     "shared_terms": [
-      "boom",
-      "architecture",
-      "slop",
-      "architectural",
-      "hollow",
-      "tail",
-      "floor",
-      "work"
-     ]
-    },
-    {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0256,
-     "shared_terms": [
-      "worker",
-      "genuine",
-      "emphasiz",
-      "higher",
-      "century",
-      "knowledge",
-      "perhap",
-      "critical"
-     ]
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.0244,
-     "shared_terms": [
+     "cosine": 0.0114,
+     "shared_stems": [
+      "think",
       "work",
-      "social",
-      "state",
-      "tacit",
-      "subject",
-      "result",
-      "distribution",
-      "integr"
-     ]
+      "slop",
+      "plac",
+      "tail",
+      "middle",
+      "architectural",
+      "architecture"
+     ],
+     "shared_terms": [
+      "thinking",
+      "work",
+      "slop",
+      "placed",
+      "tails",
+      "middle",
+      "architectural",
+      "architecture"
+     ],
+     "canon_sentence": "By the middle of April, for I made no haste in my work, but rather made the most of it, my house was framed and ready for the raising."
     },
     {
      "canon": "gutenberg:1497",
-     "cosine": 0.0242,
-     "shared_terms": [
+     "cosine": 0.0105,
+     "shared_stems": [
       "knowledge",
-      "imag",
-      "artisan",
-      "work",
-      "higher",
       "think",
-      "shadow",
-      "analysi"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.0176,
-     "shared_terms": [
-      "distribution",
-      "tail",
-      "worker",
-      "generic",
-      "distinct",
-      "production",
-      "gener",
-      "museum"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0172,
-     "shared_terms": [
+      "qual",
       "work",
-      "company",
-      "american",
-      "plan",
-      "accordingly",
-      "took",
-      "wage",
-      "integr"
-     ]
-    },
-    {
-     "canon": "gutenberg:5827",
-     "cosine": 0.0163,
+      "plac",
+      "gener",
+      "likely",
+      "middle"
+     ],
      "shared_terms": [
       "knowledge",
-      "triangle",
-      "analysi",
-      "result",
-      "critical",
-      "context",
-      "hallucin",
-      "actual"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0157,
-     "shared_terms": [
-      "continent",
-      "premium",
-      "plan",
-      "plac",
-      "american",
-      "prompt",
-      "number",
-      "ensu"
-     ]
-    },
-    {
-     "canon": "gutenberg:7370",
-     "cosine": 0.0147,
-     "shared_terms": [
-      "tacit",
-      "whereby",
-      "appeal",
-      "plac",
-      "subject",
-      "scarce",
-      "command",
-      "think"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0129,
-     "shared_terms": [
-      "anyth",
-      "slop",
-      "context",
-      "generative",
-      "speed",
-      "content",
-      "whereby",
-      "think"
-     ]
+      "thinking",
+      "quality",
+      "work",
+      "placed",
+      "generation",
+      "likely",
+      "middle"
+     ],
+     "canon_sentence": "By another?—but the best works of nature and art and the noblest qualities of mind are least liable to be changed by any external force."
     },
     {
      "canon": "gutenberg:3296",
-     "cosine": 0.0128,
-     "shared_terms": [
-      "whereby",
+     "cosine": 0.0053,
+     "shared_stems": [
       "creat",
-      "imag",
+      "plac",
       "work",
       "knowledge",
-      "plac",
-      "command",
-      "find"
-     ]
+      "think",
+      "review",
+      "middle",
+      "found"
+     ],
+     "shared_terms": [
+      "creating",
+      "placed",
+      "work",
+      "knowledge",
+      "thinking",
+      "review",
+      "middle",
+      "found"
+     ],
+     "canon_sentence": "But Thou, my soul's Love, in looking for whom I fail, that I may become strong, art neither those bodies which we see, though in heaven; nor those which we see not there; for Thou hast created them, nor dost Thou account them among the chiefest of Thy works."
+    }
+   ]
+  },
+  "2026-08-14-when-scarcity-inverts-v4": {
+   "title": "When Scarcity Inverts",
+   "matches": [
+    {
+     "canon": "gutenberg:7370",
+     "cosine": 0.1408,
+     "shared_stems": [
+      "property",
+      "right",
+      "power",
+      "cannot",
+      "nature",
+      "society",
+      "author",
+      "liberty"
+     ],
+     "shared_terms": [
+      "property",
+      "right",
+      "power",
+      "cannot",
+      "nature",
+      "society",
+      "author",
+      "liberty"
+     ],
+     "canon_sentence": "This shews the reason how it comes to pass, that parents in societies, where they themselves are subjects, retain a power over their children, and have as much right to their subjection, as those who are in the state of nature."
     },
     {
-     "canon": "gutenberg:1232",
-     "cosine": 0.0084,
+     "canon": "gutenberg:1497",
+     "cosine": 0.0964,
+     "shared_stems": [
+      "right",
+      "property",
+      "human",
+      "cannot",
+      "intellectual",
+      "idea",
+      "nature",
+      "argu"
+     ],
      "shared_terms": [
-      "work",
-      "able",
-      "consider",
-      "subject",
-      "concern",
-      "plac",
-      "promis",
-      "thousand"
-     ]
+      "right",
+      "property",
+      "human",
+      "cannot",
+      "intellectual",
+      "ideas",
+      "nature",
+      "argument"
+     ],
+     "canon_sentence": "Nothing is concluded; but the tendency of the dialectical process, here as always, is to enlarge our conception of ideas, and to widen their application to human life."
+    },
+    {
+     "canon": "gutenberg:205",
+     "cosine": 0.0632,
+     "shared_stems": [
+      "labor",
+      "right",
+      "property",
+      "cannot",
+      "human",
+      "merely",
+      "intellectual",
+      "stand"
+     ],
+     "shared_terms": [
+      "labor",
+      "right",
+      "property",
+      "cannot",
+      "human",
+      "merely",
+      "intellectual",
+      "standing"
+     ],
+     "canon_sentence": "Most men, even in this comparatively free country, through mere ignorance and mistake, are so occupied with the factitious cares and superfluously coarse labors of life that its finer fruits cannot be plucked by them."
     }
    ]
   },
@@ -1593,217 +678,79 @@
    "title": "When Scarcity Inverts",
    "matches": [
     {
-     "canon": "gutenberg:34901",
-     "cosine": 0.0803,
-     "shared_terms": [
-      "right",
-      "liberty",
-      "intellectual",
-      "person'",
-      "human",
-      "legal",
-      "moral",
-      "other"
-     ],
-     "canon_sentence": "The great writers to whom the world owes what religious liberty it possesses, have mostly asserted freedom of conscience as an indefeasible right, and denied absolutely that a human being is accountable to others for his religious belief."
-    },
-    {
-     "canon": "gutenberg:46333",
-     "cosine": 0.0786,
-     "shared_terms": [
-      "right",
-      "property",
-      "liberty",
-      "inalienable",
-      "human",
-      "idea",
-      "scarc",
-      "moral"
-     ],
-     "canon_sentence": "In such cases, appeal may be made either to the terms of the Social Contract, or, putting the same idea another way, to the \"natural right\" of human freedom."
-    },
-    {
      "canon": "gutenberg:7370",
-     "cosine": 0.0677,
-     "shared_terms": [
+     "cosine": 0.1107,
+     "shared_stems": [
       "right",
       "property",
-      "liberty",
       "power",
-      "scarce",
       "society",
       "author",
-      "nature"
+      "liberty",
+      "person",
+      "scarce"
      ],
-     "canon_sentence": "The liberty of man, in society, is to be under no other legislative power, but that established, by consent, in the commonwealth; nor under the dominion of any will, or restraint of any law, but what that legislative shall enact, according to the trust put in it."
-    },
-    {
-     "canon": "gutenberg:4363",
-     "cosine": 0.0655,
      "shared_terms": [
-      "one'",
-      "right",
-      "intellectual",
-      "moral",
-      "kant",
-      "skepticism",
-      "domain",
-      "german"
-     ]
-    },
-    {
-     "canon": "gutenberg:205",
-     "cosine": 0.0619,
-     "shared_terms": [
-      "labor",
       "right",
       "property",
-      "intellectual",
-      "never",
-      "shallow",
-      "blue",
-      "bottom"
-     ]
-    },
-    {
-     "canon": "gutenberg:3300",
-     "cosine": 0.0538,
-     "shared_terms": [
-      "scarc",
-      "scarce",
-      "consumption",
-      "market",
-      "capital",
-      "consumer",
-      "merchant",
-      "property"
-     ]
+      "power",
+      "society",
+      "author",
+      "liberty",
+      "person",
+      "scarce"
+     ],
+     "canon_sentence": "THE natural liberty of man is to be free from any superior power on earth, and not to be under the will or legislative authority of man, but to have only the law of nature for his rule."
     },
     {
      "canon": "gutenberg:1497",
-     "cosine": 0.0535,
+     "cosine": 0.0584,
+     "shared_stems": [
+      "right",
+      "property",
+      "idea",
+      "intellectual",
+      "human",
+      "maker",
+      "science",
+      "other"
+     ],
      "shared_terms": [
       "right",
-      "idea",
+      "property",
+      "ideas",
+      "intellectual",
+      "human",
+      "makers",
+      "science",
+      "others"
+     ],
+     "canon_sentence": "Nothing is concluded; but the tendency of the dialectical process, here as always, is to enlarge our conception of ideas, and to widen their application to human life."
+    },
+    {
+     "canon": "gutenberg:205",
+     "cosine": 0.0384,
+     "shared_stems": [
+      "labor",
+      "right",
       "property",
       "intellectual",
-      "maker",
       "human",
-      "educ",
-      "train"
-     ]
-    },
-    {
-     "canon": "gutenberg:147",
-     "cosine": 0.0453,
-     "shared_terms": [
-      "right",
-      "congres",
-      "property",
-      "england",
-      "continental",
-      "protect",
-      "constitution",
-      "author'"
-     ]
-    },
-    {
-     "canon": "gutenberg:20203",
-     "cosine": 0.0421,
+      "time",
+      "society",
+      "line"
+     ],
      "shared_terms": [
       "labor",
       "right",
-      "scarce",
-      "england",
-      "patent",
-      "wrote",
-      "paper",
-      "sold"
-     ]
-    },
-    {
-     "canon": "gutenberg:5827",
-     "cosine": 0.032,
-     "shared_terms": [
-      "data",
       "property",
-      "kant",
-      "idea",
-      "knowledge",
-      "physical",
-      "right",
-      "science"
-     ]
-    },
-    {
-     "canon": "gutenberg:20239",
-     "cosine": 0.0295,
-     "shared_terms": [
-      "right",
-      "property",
-      "construct",
-      "bottom",
-      "capital",
-      "intelligence",
-      "axis",
-      "inside"
-     ]
-    },
-    {
-     "canon": "gutenberg:1228",
-     "cosine": 0.0288,
-     "shared_terms": [
-      "selection",
-      "agency",
-      "diagram",
-      "affin",
-      "production",
-      "progenitor",
-      "structure",
-      "summary"
-     ]
-    },
-    {
-     "canon": "gutenberg:3296",
-     "cosine": 0.0258,
-     "shared_terms": [
-      "enlighten",
-      "right",
-      "scarce",
       "intellectual",
-      "mine",
-      "cleav",
+      "human",
       "time",
-      "imag"
-     ]
-    },
-    {
-     "canon": "gutenberg:2680",
-     "cosine": 0.0219,
-     "shared_terms": [
-      "right",
-      "nature",
-      "scarce",
-      "property",
-      "intellectual",
-      "other",
-      "never",
-      "good"
-     ]
-    },
-    {
-     "canon": "gutenberg:1232",
-     "cosine": 0.0154,
-     "shared_terms": [
-      "property",
-      "other",
-      "never",
-      "scarc",
-      "someone",
-      "energy",
-      "right",
-      "time"
-     ]
+      "society",
+      "line"
+     ],
+     "canon_sentence": "For a long time I was reporter to a journal, of no very wide circulation, whose editor has never yet seen fit to print the bulk of my contributions, and, as is too common with writers, I got only my labor for my pains."
     }
    ]
   }

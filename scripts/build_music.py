@@ -8,7 +8,7 @@ from itertools import combinations
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEN = ROOT / "src" / "data" / "generated"
-ORDER = ["classical", "jazz", "folk", "indie", "soul", "hiphop", "electronic", "dark", "world"]
+ORDER = ["classical", "jazz", "electronic", "indie", "dark", "folk", "soul", "hiphop", "world"]  # stacking order, chosen with the palette so neighbours stay distinct
 SHORT = {"hiphop": "hip-hop", "soul": "soul & R&B", "jazz": "jazz", "electronic": "electronic", "dark": "dark electronic",
          "indie": "indie & rock", "folk": "folk & blues", "classical": "classical", "world": "world"}
 # The fifteen travel and heritage playlists, placed by hand (approximate centre of the place named).

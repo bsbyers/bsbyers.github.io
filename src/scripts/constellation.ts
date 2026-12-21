@@ -89,7 +89,7 @@ if (root) {
     let W = 0, H = 0, dpr = 1;
     const size = () => {
       dpr = Math.min(2, devicePixelRatio || 1);
-      W = stage.clientWidth; H = Math.round(Math.min(760, Math.max(420, W * 0.62)));
+      W = stage.clientWidth; H = Math.round(Math.min(900, Math.max(440, innerHeight * 0.8, W < 700 ? W * 0.9 : 0)));
       canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
       dirty = true;
     };
@@ -109,7 +109,7 @@ if (root) {
       const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
       const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
       const s = 2.6 / (2.6 + z2);
-      const R = Math.min(W, H * 1.45) * 0.56;
+      const R = Math.min(W * 0.46, H * 0.54);
       return { x: W / 2 + x1 * s * R, y: H / 2 + y1 * s * R * 0.92, z: z2, s };
     };
     const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);

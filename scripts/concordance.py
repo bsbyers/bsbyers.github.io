@@ -1,7 +1,7 @@
 """Concordance: which public-domain texts share distinctive vocabulary with each essay.
 
 Method (deliberately simple and explainable, so the site can show its work):
-  1. Tokenize essays and fifteen Project Gutenberg texts: lowercase, drop stopwords, crude stemming.
+  1. Tokenize essays and the Project Gutenberg texts Brandon has read: lowercase, drop stopwords, crude stemming.
      Proper nouns and names are dropped (words capitalized mid-sentence most of the time, plus a stoplist).
      Gutenberg front matter and editors' introductions are skipped (text starts at the first CHAPTER or BOOK heading).
   2. TF-IDF over the combined corpus; each essay and each canon text is one document.
@@ -37,6 +37,19 @@ CANON = {
     20203: ("Benjamin Franklin", "Autobiography"),
 }
 MIN_COUNT = 3
+
+
+def read_by_brandon():
+    """Only texts Brandon has read: on his Goodreads export or on the shelf photo."""
+    import re as _re
+    titles = [_re.sub(r"\s*\(.*$", "", b["title"]).lower() for b in json.loads((ROOT / "data" / "goodreads.json").read_text())["books"]]
+    shelf = {b.get("gutenberg") for b in json.loads((ROOT / "src" / "data" / "shelf.json").read_text())}
+    keep = {}
+    for gid, (author, title) in CANON.items():
+        t = title.lower()
+        if gid in shelf or any(g.startswith(t) or t.removeprefix("the ") in g for g in titles):
+            keep[gid] = (author, title)
+    return keep
 
 STOP = set("""a about above after again against all also am an and any are as at be because been before being below between both but by can
 could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is
@@ -135,7 +148,7 @@ def best_sentence(text, terms):
 def main():
     try:
         canon = {}
-        for gid, (author, title) in CANON.items():
+        for gid, (author, title) in read_by_brandon().items():
             raw = fetch(gid)
             canon[f"gutenberg:{gid}"] = {"title": title, "author": author, "text": strip_gutenberg(raw)}
     except Exception as e:

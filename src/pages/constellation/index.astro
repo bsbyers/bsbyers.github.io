@@ -88,12 +88,16 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   import '../../scripts/constellation.ts';
 </script>
 <style>
-  .cg-root{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin:24px -40px 0 0;align-items:start}
-  .cg-stage{position:relative;min-height:420px}
+  /* the figure runs full-bleed; controls sit in a row beneath it */
+  .cg-root{margin:20px 0 0}
+  .cg-stage{position:relative;min-height:420px;width:100vw;margin-left:calc(50% - 50vw);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .cg-stage :global(.cg){max-width:1400px;margin:0 auto}
   .cg-stage.live :global(.cg){display:none}
   .cg-stage :global(canvas){display:block;cursor:grab;touch-action:none}
   .cg-stage :global(canvas:focus-visible){outline:2px solid var(--pen);outline-offset:4px}
-  .cg-side{font-size:16px;position:sticky;top:20px}
+  .cg-side{font-size:16px;display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:32px;align-items:start;margin-top:18px}
+  .cg-side .panel{margin-top:0;border-top:0;padding-top:0;border-left:1px solid var(--rule);padding-left:20px}
+  .cg-side .keys{margin-top:0}
   .k{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
   .cg-time input{width:100%;accent-color:var(--pen)}
   .when{font:400 13px var(--mono);margin:4px 0}
@@ -127,5 +131,5 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .canon ul{margin:0;padding-left:1.1em;font-size:16px}
   .canon blockquote{margin:8px 0 0;font:italic 400 17px var(--display);color:var(--ink-2)}
   .canon:target{background:var(--paper-2)}
-  @media (max-width:1000px){.cg-root{grid-template-columns:1fr;margin-right:0}.cg-side{position:static}.twin tbody th{width:auto}}
+  @media (max-width:1000px){.cg-side{grid-template-columns:1fr}.cg-side .panel{border-left:0;padding-left:0}.twin tbody th{width:auto}}
 </style>

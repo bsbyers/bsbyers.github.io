@@ -130,20 +130,26 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   .taste text{fill:var(--ink);font:400 11px var(--text);font-variant-caps:normal;letter-spacing:0;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
   .taste line{stroke:var(--ink-2)}
   .taste circle{stroke:var(--paper);stroke-width:1}
-  path.c-classical,circle.c-classical,.sw.c-classical{fill:#24386b;background:#24386b}
-  path.c-jazz,circle.c-jazz,.sw.c-jazz{fill:#7a5c12;background:#7a5c12}
-  path.c-folk,circle.c-folk,.sw.c-folk{fill:#4f6b3c;background:#4f6b3c}
-  path.c-indie,circle.c-indie,.sw.c-indie{fill:#8a5a3c;background:#8a5a3c}
-  path.c-soul,circle.c-soul,.sw.c-soul{fill:#b23a2a;background:#b23a2a}
-  path.c-hiphop,circle.c-hiphop,.sw.c-hiphop{fill:#3d3a35;background:#3d3a35}
-  path.c-electronic,circle.c-electronic,.sw.c-electronic{fill:#3f6f7a;background:#3f6f7a}
-  path.c-dark,circle.c-dark,.sw.c-dark{fill:#5e466e;background:#5e466e}
-  path.c-world,circle.c-world,.sw.c-world{fill:#a8841f;background:#a8841f}
-  :global(body.underlayer) path.c-classical,:global(body.underlayer) circle.c-classical,:global(body.underlayer) .sw.c-classical{fill:#6d8fd6;background:#6d8fd6}
-  :global(body.underlayer) path.c-hiphop,:global(body.underlayer) circle.c-hiphop,:global(body.underlayer) .sw.c-hiphop{fill:#b9b2a0;background:#b9b2a0}
-  :global(body.underlayer) path.c-electronic,:global(body.underlayer) circle.c-electronic,:global(body.underlayer) .sw.c-electronic{fill:#5ad1e6;background:#5ad1e6}
-  :global(body.underlayer) path.c-dark,:global(body.underlayer) circle.c-dark,:global(body.underlayer) .sw.c-dark{fill:#ff3d7f;background:#ff3d7f}
-  :global(body.underlayer) path.c-world,:global(body.underlayer) circle.c-world,:global(body.underlayer) .sw.c-world{fill:#f2b84b;background:#f2b84b}
+  /* categorical palette, validated for colour-blind separation on paper and on the underlayer (dataviz validator) */
+  path.c-classical,circle.c-classical,.sw.c-classical{fill:#2f5d9e;background:#2f5d9e}
+  path.c-jazz,circle.c-jazz,.sw.c-jazz{fill:#d9822b;background:#d9822b}
+  path.c-electronic,circle.c-electronic,.sw.c-electronic{fill:#009e8f;background:#009e8f}
+  path.c-indie,circle.c-indie,.sw.c-indie{fill:#c9a227;background:#c9a227}
+  path.c-dark,circle.c-dark,.sw.c-dark{fill:#6b4fa0;background:#6b4fa0}
+  path.c-folk,circle.c-folk,.sw.c-folk{fill:#3f8f5a;background:#3f8f5a}
+  path.c-soul,circle.c-soul,.sw.c-soul{fill:#c76b98;background:#c76b98}
+  path.c-hiphop,circle.c-hiphop,.sw.c-hiphop{fill:#9a4f12;background:#9a4f12}
+  path.c-world,circle.c-world,.sw.c-world{fill:#5aa3d8;background:#5aa3d8}
+  :global(body.underlayer) path.c-classical,:global(body.underlayer) circle.c-classical,:global(body.underlayer) .sw.c-classical{fill:#4d7fd0;background:#4d7fd0}
+  :global(body.underlayer) path.c-jazz,:global(body.underlayer) circle.c-jazz,:global(body.underlayer) .sw.c-jazz{fill:#d4762a;background:#d4762a}
+  :global(body.underlayer) path.c-electronic,:global(body.underlayer) circle.c-electronic,:global(body.underlayer) .sw.c-electronic{fill:#0fa392;background:#0fa392}
+  :global(body.underlayer) path.c-indie,:global(body.underlayer) circle.c-indie,:global(body.underlayer) .sw.c-indie{fill:#b98c14;background:#b98c14}
+  :global(body.underlayer) path.c-dark,:global(body.underlayer) circle.c-dark,:global(body.underlayer) .sw.c-dark{fill:#8a6fe0;background:#8a6fe0}
+  :global(body.underlayer) path.c-folk,:global(body.underlayer) circle.c-folk,:global(body.underlayer) .sw.c-folk{fill:#3a9a52;background:#3a9a52}
+  :global(body.underlayer) path.c-soul,:global(body.underlayer) circle.c-soul,:global(body.underlayer) .sw.c-soul{fill:#d86aa8;background:#d86aa8}
+  :global(body.underlayer) path.c-hiphop,:global(body.underlayer) circle.c-hiphop,:global(body.underlayer) .sw.c-hiphop{fill:#b0632f;background:#b0632f}
+  :global(body.underlayer) path.c-world,:global(body.underlayer) circle.c-world,:global(body.underlayer) .sw.c-world{fill:#3d9ad6;background:#3d9ad6}
+  svg path[class^="c-"]{stroke:var(--paper);stroke-width:1.5}
   :global(body.underlayer) .fig text{fill:#0e0f0d}
   :global(body.underlayer) .taste text{fill:var(--ink);stroke:var(--paper)}
   .key{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:10px 0 0;font-size:15px}

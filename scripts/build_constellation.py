@@ -13,7 +13,8 @@ Edges, each with a reason that the page shows:
   cited        a book whose author or title appears in an essay
   concordance  a public-domain text that shares distinctive vocabulary with an essay (scripts/concordance.py)
   subjects     a book whose Open Library subjects share terms with a work (data/book_subjects.json)
-Books that connect to nothing stay on the shelf page and are not drawn.
+Books are drawn only where the link is strong: cited in an essay, sharing words with one (concordance),
+or a five-star book whose subjects match a cluster twice. The rest stay on the shelf page.
 
 Layout: a seeded 3D force simulation (numpy) with uneven cluster anchors, so the result is organic and asymmetric.
 Writes src/data/generated/constellation.json.
@@ -205,7 +206,8 @@ def main():
                         hits[key] += 1
                         if s_ not in named[key]:
                             named[key].append(s_)
-            if hits:
+            # only the strong matches: five-star books whose subjects hit a cluster at least twice
+            if hits and b.get("rating") == 5.0 and hits.most_common(1)[0][1] >= 2:
                 key, _ = hits.most_common(1)[0]
                 tf, _ = vec_text(" ".join(named[key]) + " " + title)
                 v = np.zeros(len(vocab))
