@@ -44,8 +44,8 @@ The sandbox homepage said "Past rooms: EC3 plenary, Holcim Foundation, SIA, MIT,
 | License for essays and decks | CC BY-NC 4.0 (decided 20 Dec 2026) |
 | *When Scarcity Inverts* v4 public? | Yes, at `/writing/when-scarcity-inverts/v4/`, marked "superseded" with a notice pointing to v5 |
 | Unverified items | Hidden |
-| Handwriting font | Cedarville Cursive. To swap in your own: add `BrandonHand.woff2` (an `@font-face` in `src/styles/tokens.css`) and change the one `--hand:` line there |
-| Signature | Mrs Saint Delafield until a scanned SVG signature exists (replace the text in the footer `#sig` button with the SVG) |
+| Handwriting font | Brandon Hand, built 20 Dec 2026 from your Calligraphr sheets (`scripts/build_handwriting.py`); Cedarville Cursive covers characters not on the sheets |
+| Signature | Your signature, traced from the second sheet into an SVG path in the footer |
 | ORCID | Lists 13 of 35 works. Please update it: agents, OpenAlex and Semantic Scholar read ORCID. Missing items are listed in `website/data/publications_report.md`, section 6 |
 | "Aesthetics of Reuse" | The LinkedIn original of 1 July 2022 is canonical; the Medium copy (2024) is listed as a cross-post |
 | Shelf "why it matters" notes | Empty `why` fields in `src/data/shelf.json`; anything you write there appears on the page |

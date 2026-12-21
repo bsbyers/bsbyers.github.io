@@ -4,6 +4,7 @@
 @font-face{font-family:"EB Garamond Fallback";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif");size-adjust:88%;ascent-override:104%;descent-override:30%}
 @font-face{font-family:"IM Fell Fallback";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif");size-adjust:92%;ascent-override:96%;descent-override:30%}
 @font-face{font-family:"Plex Mono Fallback";src:local("Courier New"),local("Liberation Mono"),local("DejaVu Sans Mono");size-adjust:100%;ascent-override:102%;descent-override:27%}
+@font-face{font-family:"BrandonHand";src:url("/fonts/BrandonHand.woff2") format("woff2");font-display:swap;size-adjust:125%}
 @font-face{font-family:"Hand Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:85%;font-style:italic}
 
 :root{
@@ -13,15 +14,15 @@
   --display:"IM Fell English","IM Fell Fallback",serif;
   --display-sc:"IM Fell English SC","IM Fell Fallback",serif;
   --text:"EB Garamond","EB Garamond Fallback",serif;
-  /* Swap Brandon's own hand in here, one line: --hand:"BrandonHand",cursive; (see CONFIRM.md) */
-  --hand:"Cedarville Cursive","Hand Fallback",cursive;
+  /* Brandon's own hand (scripts/build_handwriting.py); Cedarville fills in characters the sheets do not cover */
+  --hand:"BrandonHand","Cedarville Cursive","Hand Fallback",cursive;
   --mono:"IBM Plex Mono","Plex Mono Fallback",monospace;
   --sig:"Mrs Saint Delafield","Hand Fallback",cursive;
   --beat:490ms;
   --t:.6s cubic-bezier(.2,.7,.2,1);
   --reveal:900ms cubic-bezier(.2,.7,.2,1);
   /* parchment: long pulp fibres, slow mottling, and the old dot grain. Static; contrast unchanged (opacity under 10%). */
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='.012 .55' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)' opacity='.05'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='.0035' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .2 0 0 0 1.2 -.45'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23m)' opacity='.16'/%3E%3C/svg%3E"),radial-gradient(rgba(60,40,10,.035) 1px,transparent 1px);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='.012 .55' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)' opacity='.05'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='.004' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .2 0 0 0 1.2 -.45'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23m)' opacity='.16'/%3E%3C/svg%3E"),radial-gradient(rgba(60,40,10,.035) 1px,transparent 1px);
   --grain-size:420px 420px,900px 900px,3px 3px;
 }
 body.underlayer{

@@ -89,6 +89,8 @@ body.underlayer .card{background:#171915;box-shadow:0 0 0 1px #2c2e29;font-size:
 footer.foot{margin-top:110px;border-top:1px solid var(--ink);padding:16px 0 60px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
 footer.foot .links{font:400 13px var(--mono);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none}
 footer.foot .links a{text-decoration:none} footer.foot .links a:hover{color:var(--ink);text-decoration:underline}
+footer.foot .sig svg{display:block;width:240px;height:auto}
+body.underlayer footer.foot .sig svg{filter:drop-shadow(0 0 4px rgba(57,255,136,.45))}
 footer.foot .sig{font:400 46px var(--sig);color:var(--pen);cursor:pointer;user-select:none;background:none;border:0;padding:0 4px;line-height:1.2}
 footer.foot .ceci{grid-column:1/-1;font:italic 400 14px var(--display);color:var(--ink-2);margin:0}
 footer.foot .lic{grid-column:1/-1;font:400 12px var(--mono);color:var(--ink-2);margin:0}

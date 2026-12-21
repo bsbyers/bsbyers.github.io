@@ -15,6 +15,7 @@ import '@fontsource/vt323/latin-400.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import { SITE, PERSON, LINKS, NAV, PERSON_JSONLD, LICENSE } from '../config';
+import SIG from '../data/generated/signature.json';
 import GoldenRecord from '../components/GoldenRecord.astro';
 import Letter from '../components/Letter.astro';
 
@@ -130,7 +131,7 @@ const graph = [PERSON_JSONLD, ...jsonld];
       <li><a href="/feed.xml">rss</a></li>
       <li><a href="/colophon/">colophon</a></li>
     </ul>
-    <button class="sig" id="sig" type="button" title="sign here" aria-label="Signature: Brandon S. Byers">Brandon S. Byers</button>
+    <button class="sig" id="sig" type="button" title="sign here" aria-label="Signature: Brandon S. Byers"><svg viewBox={`0 0 ${SIG.w} ${SIG.h}`} width="240" height={Math.round(240 * SIG.h / SIG.w)} aria-hidden="true" focusable="false"><path d={SIG.d} fill="currentColor" /></svg></button>
     <p class="lic">Essays and slides © Brandon S. Byers, <a href={LICENSE.url} rel="license">{LICENSE.name}</a>.</p>
     <p class="ceci">Ceci n'est pas un site web.</p>
   </footer>

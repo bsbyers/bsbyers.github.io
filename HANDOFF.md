@@ -1,5 +1,7 @@
 # Handoff: queued work for bsbyers.github.io
 
+**Status, 21 Dec 2026: done.** Sections A to G are built and live, plus Brandon's handwriting font and signature from his Calligraphr sheets. Open items are in `CONFIRM.md` (section 5) and under "Still waiting on Brandon" below, minus the font sheet and signature, which have arrived.
+
 Written 20 Dec 2026. Everything Brandon approved and is waiting to be built. This file replaces the scheduled reminders in the earlier chat. Read it with `README.md`, `REPORT.md`, `CONFIRM.md` and `DECISIONS.md`; the original brief is `website/BUILD_SPEC.md` on branch `claude/awesome-ptolemy-s3vka7` of `bsbyers/claude-playground`.
 
 ## Ground rules
