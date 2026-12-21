@@ -1,10 +1,11 @@
 ---
-// Signature clicked three times opens this letter. Copy from the approved sandbox.
+// Signature clicked three times opens this letter, set in Brandon's own hand and signed with his signature.
+import SIG from '../data/generated/signature.json';
 ---
 <div class="letter" id="letter" role="dialog" aria-modal="true" aria-label="A letter" hidden>
   <div class="sheet">
     <button class="closer" type="button" data-close>close</button>
-    Dear reader,<br><br>You found the letter. I still write these by hand, so if you would like one, send me yours first and I will answer it on paper.<br><br>With warm regards,<div class="lsig">B. S. Byers</div>
+    Dear reader,<br><br>You found the letter. I still write these by hand, so if you would like one, send me yours first and I will answer it on paper.<br><br>With warm regards,<div class="lsig"><svg viewBox={`0 0 ${SIG.w} ${SIG.h}`} width="220" height={Math.round(220 * SIG.h / SIG.w)} role="img" aria-label="Brandon S. Byers"><path d={SIG.d} fill="currentColor" /></svg></div>
     <p class="ps">P.S. <a href="https://open.spotify.com/playlist/4XDS4eSmpQaD4z5tHTJfet">Letter writing music</a>, for the reply.</p>
   </div>
 </div>

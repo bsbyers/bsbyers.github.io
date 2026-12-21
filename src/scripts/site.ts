@@ -206,34 +206,44 @@ document.querySelectorAll<HTMLElement>('[data-facts]').forEach((box) => {
   cards.forEach((c, i) => { c.hidden = !keep.has(i); });
 });
 
-// underlayer: slow falling binary at low opacity; paused under reduced motion, off the screen and in paper mode
+// underlayer: a few faint signal traces drifting sideways, like an oscilloscope left running;
+// paused under reduced motion, when the tab is hidden, and in paper mode
 {
   const cv = document.getElementById('rain') as HTMLCanvasElement | null;
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
   if (cv) {
     const ctx = cv.getContext('2d')!;
-    const S = 16;
-    let cols: number[] = [], w = 0, h = 0, raf = 0, last = 0;
+    let w = 0, h = 0, raf = 0, last = 0, t0 = 0;
+    const traces = Array.from({ length: 6 }, (_, i) => ({
+      y: 0.12 + i * 0.16 + (Math.random() - 0.5) * 0.05,
+      a: 6 + Math.random() * 16, f1: 0.004 + Math.random() * 0.006, f2: 0.011 + Math.random() * 0.01,
+      v: (i % 2 ? -1 : 1) * (0.012 + Math.random() * 0.02), red: i === 3,
+    }));
     const size = () => {
       const d = Math.min(2, devicePixelRatio || 1);
       w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      cols = Array.from({ length: Math.ceil(w / S) }, () => Math.random() * -h / S);
     };
     const frame = (t: number) => {
       raf = requestAnimationFrame(frame);
-      if (t - last < 90 || document.hidden) return;
+      if (t - last < 33 || document.hidden) return;
       last = t;
-      ctx.fillStyle = 'rgba(14,15,13,.22)';
-      ctx.fillRect(0, 0, w, h);
-      ctx.font = `13px "IBM Plex Mono", monospace`;
-      cols.forEach((y, i) => {
-        if (y > 0) { ctx.fillStyle = i % 9 === 0 ? 'rgba(255,77,106,.16)' : 'rgba(57,255,136,.12)'; ctx.fillText(Math.random() < 0.5 ? '0' : '1', i * S, y * S); }
-        cols[i] = y * S > h && Math.random() > 0.975 ? 0 : y + 0.35;
-      });
+      const s = (t - t0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      for (const tr of traces) {
+        ctx.strokeStyle = tr.red ? 'rgba(255,77,106,.10)' : 'rgba(57,255,136,.08)';
+        ctx.beginPath();
+        const off = s * tr.v;
+        for (let x = 0; x <= w; x += 6) {
+          const y = tr.y * h + Math.sin((x + off) * tr.f1) * tr.a + Math.sin((x - off * 0.6) * tr.f2) * tr.a * 0.35;
+          x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
     };
     const sync = () => {
       const on = body.classList.contains('underlayer') && !rm.matches;
-      if (on && !raf) { size(); raf = requestAnimationFrame(frame); }
+      if (on && !raf) { size(); t0 = performance.now(); raf = requestAnimationFrame(frame); }
       if (!on && raf) { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, w, h); }
     };
     addEventListener('resize', () => { if (raf) size(); });

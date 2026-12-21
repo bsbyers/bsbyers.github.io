@@ -54,7 +54,7 @@ test('typing voyager opens the golden record and loads Spotify only then', async
   await page.keyboard.type('voyager');
   await expect(page.locator('#voyager')).toHaveClass(/open/);
   await expect(page.locator('#voyager iframe').first()).toHaveAttribute('src', /12EazBCuka2FhDM9E6xuF6/);
-  await expect(page.locator('#voyager')).toContainText('track 26');
+  await expect(page.locator('#voyager')).toContainText('Tracks 1 and 26');
   await page.keyboard.press('Escape');
   await expect(page.locator('#voyager')).not.toHaveClass(/open/);
   await page.keyboard.type('voyager');

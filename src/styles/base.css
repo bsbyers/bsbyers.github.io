@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--paper)}
 body{margin:0;background-color:var(--paper);color:var(--ink);font:400 19px/1.58 var(--text);font-variant-numeric:oldstyle-nums;
-  transition:background-color var(--t),color var(--t);background-image:var(--grain);background-size:var(--grain-size)}
+  transition:background-color var(--t),color var(--t);background-image:var(--grain);background-size:var(--grain-size);background-repeat:var(--grain-repeat,repeat);background-position:var(--grain-pos,0 0)}
 body.underlayer{font-size:15.5px;font-variant-numeric:normal}
 a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--pen)}
@@ -104,9 +104,10 @@ body.underlayer footer.foot .sig{font-family:var(--sig)}
 /* letter easter egg */
 .letter{position:fixed;inset:0;display:grid;place-items:center;background:rgba(14,15,13,.45);opacity:0;pointer-events:none;transition:opacity .4s;z-index:50;visibility:hidden}
 .letter.open{opacity:1;pointer-events:auto;visibility:visible}
-.letter .sheet{position:relative;width:min(560px,90vw);background:#fbf7ee;color:#24386b;padding:40px 44px;font:400 25px/1.35 "Cedarville Cursive","Hand Fallback",cursive;transform:rotate(-1deg);
+.letter .sheet{position:relative;width:min(560px,90vw);background:#fbf7ee;color:#24386b;padding:40px 44px;font:400 25px/1.35 "BrandonHand","Cedarville Cursive","Hand Fallback",cursive;transform:rotate(-1deg);
   box-shadow:0 30px 60px -20px rgba(0,0,0,.5);background-image:repeating-linear-gradient(transparent 0 33px,rgba(36,56,107,.13) 33px 34px)}
-.letter .sheet .lsig{font:400 44px "Mrs Saint Delafield",cursive;text-align:right;margin-top:10px}
+.letter .sheet .lsig{text-align:right;margin-top:10px}
+.letter .sheet .lsig svg{width:220px;height:auto}
 .letter .sheet .ps{font:400 13px "IBM Plex Mono",monospace;color:#4a4f66;margin-top:14px}
 .letter .sheet .ps a{color:#24386b}
 .closer{position:absolute;top:10px;right:12px;font:400 12px "IBM Plex Mono",monospace;background:none;border:1px solid currentColor;color:inherit;padding:2px 8px;border-radius:2px;cursor:pointer}
@@ -190,7 +191,7 @@ body.underlayer .ph .pnight{display:block}
 .konami.on{opacity:1;transform:none}
 .konami img{display:block;width:100%;height:auto;filter:contrast(1.1) saturate(.6) hue-rotate(60deg)}
 @media (prefers-reduced-motion: reduce){.konami{transition:none;transform:none}}
-/* Underlayer code rain: a fixed canvas behind the page, drawn only in the underlayer and never under reduced motion */
+/* Underlayer signal traces: a fixed canvas behind the page, drawn only in the underlayer and never under reduced motion */
 .rain{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:none}
 body.underlayer .rain{display:block}
 html:has(body.underlayer){background:#0e0f0d}

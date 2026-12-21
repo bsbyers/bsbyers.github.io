@@ -149,19 +149,21 @@ def main():
     k = 700 / caps          # cap height 700 units
     print(f"baseline {base:.0f}px from cell top, x-height {xh:.0f}px, cap height {caps:.0f}px, scale {k:.3f} units/px", file=sys.stderr)
     SB = 14
+    LOWER_SB = -22
     fb = FontBuilder(UPM, isTTF=False)
     order = [".notdef", "space"]
     cmap, charstrings, metrics = {32: "space"}, {}, {}
     pen = T2CharStringPen(260, None); charstrings[".notdef"] = pen.getCharString(); metrics[".notdef"] = (260, 0)
-    pen = T2CharStringPen(300, None); charstrings["space"] = pen.getCharString(); metrics["space"] = (300, 0)
-    def build(name, mask, extra_dy=0.0):
+    pen = T2CharStringPen(250, None); charstrings["space"] = pen.getCharString(); metrics["space"] = (250, 0)
+    def build(name, mask, extra_dy=0.0, sb=None):
+        sb = SB if sb is None else sb
         xs = np.where(mask.any(0))[0]
         x0, x1 = xs[0], xs[-1]
-        adv = int(round((x1 - x0 + 1) * k)) + 2 * SB
+        adv = int(round((x1 - x0 + 1) * k)) + 2 * sb
         pen = T2CharStringPen(adv, None)
         for curve in trace(mask):
             def pt(p):
-                return (round((p.x - x0) * k + SB), round((base - p.y) * k + extra_dy))
+                return (round((p.x - x0) * k + sb), round((base - p.y) * k + extra_dy))
             pen.moveTo(pt(curve.start_point))
             for seg in curve.segments:
                 if seg.is_corner:
@@ -170,11 +172,12 @@ def main():
                     pen.curveTo(pt(seg.c1), pt(seg.c2), pt(seg.end_point))
             pen.closePath()
         charstrings[name] = pen.getCharString()
-        metrics[name] = (adv, SB)
+        metrics[name] = (adv, sb)
         order.append(name)
     for ch, (mask, _) in sorted(glyphs.items()):
         name = f"uni{ord(ch):04X}"
-        build(name, mask)
+        # lowercase letters overlap their neighbours slightly, so the strokes nearly join as in his hand
+        build(name, mask, sb=LOWER_SB if ch.islower() else 0 if ch.isupper() else SB)
         cmap[ord(ch)] = name
     # derived: '.' is the lower dot of ':'; '-' is a short stroke at x-height/2 with the pen's width
     colon = glyphs[":"][0]
