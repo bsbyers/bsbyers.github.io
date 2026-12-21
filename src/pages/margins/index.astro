@@ -13,9 +13,9 @@ import erdos from '../../../data/erdos.json';
       {FACTS.map((f: any, i) => <div class="card" style={`--r:${f.r}`} hidden={i >= FACTS_SHOWN}>{f.href ? <a href={f.href}>{f.text}</a> : f.text}<small>{f.tag}</small></div>)}
     </div>
     <div class="polaroids indent" role="group" aria-label="Three photographs">
-      <Photo name="summit-selfie" w={240} h={320} cls="pol" caption="on a summit" alt="Brandon smiling in a green jacket and a dark beanie on a mountain summit, peaks behind him." />
-      <Photo name="ridge-view" w={240} h={180} cls="pol" caption="the view from the ridge" alt="A figure in dark clothes seen from behind on a snowy ridge, looking over mountains under a cloudy sky." />
-      <Photo name="ball-pit" w={240} h={160} cls="pol" caption="research, of a kind" alt="Brandon peeking out of a ball pit full of green, blue and yellow balls." />
+      <Photo name="summit-selfie" w={240} h={320} cls="pol" caption="Mt. Whitney, the end of the John Muir Trail" alt="Brandon smiling in a green jacket and a dark beanie on the summit of Mt. Whitney, at the end of the John Muir Trail." />
+      <Photo name="ridge-view" w={240} h={180} cls="pol" caption="Liathach, Torridon" alt="Brandon seen from behind on the snowy ridge of Liathach, a Munro in the Torridon hills of the Scottish Highlands, looking over the mountains." />
+      <Photo name="ball-pit" w={240} h={160} cls="pol" caption="HackZurich" alt="Brandon with a laptop in a ball pit of green, blue and yellow balls at HackZurich." />
     </div>
     <h2 class="sec" id="erdos"><span class="n">i.</span><span class="t">Erdős number {erdos.number} <small>the chain</small></span></h2>
     <div class="indent prose">

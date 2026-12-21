@@ -10,6 +10,6 @@ const p = (plates as any)[k];
   <figure class="plate" data-x={p.kind === 'figure' ? 'traced figure · ink by day, pixels by night' : 'notebook sketch'}>
     <img class="pday" src={p.day} alt={p.alt} width={p.w} height={p.h} decoding="async">
     <img class="pnight" src={p.night} alt={p.alt} width={p.w} height={p.h} decoding="async" loading="lazy">
-    <figcaption>{p.credit}</figcaption>
+    {p.credit && <figcaption>{p.credit}</figcaption>}
   </figure>
 ))}

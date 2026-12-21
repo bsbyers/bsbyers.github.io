@@ -16,7 +16,7 @@ const items = [
   }),
   ...(writing.external as any[]).map((e) => {
     const venue = e.url.includes('sciencepolicyreview') ? 'MIT SPR' : e.url.includes('theacademic') ? 'The Academic' : e.url.includes('holcim') ? 'Holcim Foundation' : e.url.includes('fedtech') ? 'FedTech' : 'External';
-    return { date: e.date, title: e.title, href: e.slug ? `/writing/${e.slug}/` : e.url, out: e.url, slug: e.slug, venue, external: true, summary: e.slug ? e.summary : '',
+    return { date: e.date, title: e.title, href: e.slug ? `/writing/${e.slug}/` : e.url, out: e.url, slug: e.slug, pk: e.key, venue, external: true, summary: e.slug ? e.summary : '',
       note: venue === 'Holcim Foundation' ? 'A write-up of my talk, by the Holcim Foundation.' : '' };
   }),
 ].sort((a, b) => b.date.localeCompare(a.date));
@@ -35,7 +35,7 @@ const jsonld = [{
       {items.map((i: any) => (
         <div class="row">
           <span class="y">{dotDate(i.date)}</span>
-          {i.slug ? <Plate k={i.slug} thumb /> : <span class="pthumb" aria-hidden="true"></span>}
+          <Plate k={i.pk ?? i.slug} thumb />
           <span class="tt">
             <a href={i.href} data-original>{i.title}</a>{i.external && !i.slug && <span class="sr-only"> (external)</span>}
             <em>{i.subtitle ? <span data-original>{i.subtitle}</span> : i.summary ? i.summary : i.note}</em>

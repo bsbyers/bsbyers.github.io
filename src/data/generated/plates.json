@@ -1,442 +1,472 @@
 {
  "when-scarcity-inverts": {
-  "kind": "figure",
-  "day": "/assets/plates/when-scarcity-inverts-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/when-scarcity-inverts.svg",
+  "thumb": "/assets/plates/when-scarcity-inverts.svg",
   "night": "/assets/plates/when-scarcity-inverts-night.png",
-  "thumb": "/assets/plates/when-scarcity-inverts-thumb.webp",
-  "w": 640,
-  "h": 1074,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on the Zurich Institute; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: an hourglass turned over: ideas and goods pour freely, and the scarce thing is the choosing.",
+  "credit": ""
  },
  "the-rise-of-the-slopitect": {
-  "kind": "figure",
-  "day": "/assets/plates/the-rise-of-the-slopitect-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/the-rise-of-the-slopitect.svg",
+  "thumb": "/assets/plates/the-rise-of-the-slopitect.svg",
   "night": "/assets/plates/the-rise-of-the-slopitect-night.png",
-  "thumb": "/assets/plates/the-rise-of-the-slopitect-thumb.webp",
-  "w": 640,
-  "h": 754,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on Medium; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: a drafting triangle beside a row of identical houses, the last one melting.",
+  "credit": ""
  },
  "circular-economy-is-about-mitigating-entropy": {
-  "kind": "figure",
-  "day": "/assets/plates/circular-economy-is-about-mitigating-entropy-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/circular-economy-is-about-mitigating-entropy.svg",
+  "thumb": "/assets/plates/circular-economy-is-about-mitigating-entropy.svg",
   "night": "/assets/plates/circular-economy-is-about-mitigating-entropy-night.png",
-  "thumb": "/assets/plates/circular-economy-is-about-mitigating-entropy-thumb.webp",
-  "w": 640,
-  "h": 219,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on Medium; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: an ordered stack of blocks, the same blocks scattered, and an arrow that brings them back.",
+  "credit": ""
  },
  "future-of-living-decentralized-sustainability": {
-  "kind": "figure",
-  "day": "/assets/plates/future-of-living-decentralized-sustainability-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/future-of-living-decentralized-sustainability.svg",
+  "thumb": "/assets/plates/future-of-living-decentralized-sustainability.svg",
   "night": "/assets/plates/future-of-living-decentralized-sustainability-night.png",
-  "thumb": "/assets/plates/future-of-living-decentralized-sustainability-thumb.webp",
-  "w": 640,
-  "h": 640,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on Medium; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: houses in a ring, trading with each other directly, a leaf at the centre.",
+  "credit": ""
  },
  "what-if-we-let-our-buildings-become-ubiquitous-computers": {
-  "kind": "figure",
-  "day": "/assets/plates/what-if-we-let-our-buildings-become-ubiquitous-computers-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/what-if-we-let-our-buildings-become-ubiquitous-computers.svg",
+  "thumb": "/assets/plates/what-if-we-let-our-buildings-become-ubiquitous-computers.svg",
   "night": "/assets/plates/what-if-we-let-our-buildings-become-ubiquitous-computers-night.png",
-  "thumb": "/assets/plates/what-if-we-let-our-buildings-become-ubiquitous-computers-thumb.webp",
-  "w": 640,
-  "h": 640,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on Medium; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: an office block drawn as a microchip, its windows as cells and its edges as pins.",
+  "credit": ""
  },
  "green-triangle-greenwashing-and-goodharts-law": {
-  "kind": "figure",
-  "day": "/assets/plates/green-triangle-greenwashing-and-goodharts-law-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/green-triangle-greenwashing-and-goodharts-law.svg",
+  "thumb": "/assets/plates/green-triangle-greenwashing-and-goodharts-law.svg",
   "night": "/assets/plates/green-triangle-greenwashing-and-goodharts-law-night.png",
-  "thumb": "/assets/plates/green-triangle-greenwashing-and-goodharts-law-thumb.webp",
-  "w": 640,
-  "h": 238,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on LinkedIn; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: a triangle of carbon, time and cost, and a gauge whose needle is being pushed by hand.",
+  "credit": ""
  },
  "on-the-aesthetics-of-reuse": {
-  "kind": "figure",
-  "day": "/assets/plates/on-the-aesthetics-of-reuse-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/on-the-aesthetics-of-reuse.svg",
+  "thumb": "/assets/plates/on-the-aesthetics-of-reuse.svg",
   "night": "/assets/plates/on-the-aesthetics-of-reuse-night.png",
-  "thumb": "/assets/plates/on-the-aesthetics-of-reuse-thumb.webp",
-  "w": 640,
-  "h": 480,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on LinkedIn; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: a dome built from reclaimed timber, every strut a different length and colour.",
+  "credit": ""
  },
  "buckminster-fuller-and-the-circular-economy": {
-  "kind": "figure",
-  "day": "/assets/plates/buckminster-fuller-and-the-circular-economy-day.webp",
+  "kind": "sketch",
+  "day": "/assets/plates/buckminster-fuller-and-the-circular-economy.svg",
+  "thumb": "/assets/plates/buckminster-fuller-and-the-circular-economy.svg",
   "night": "/assets/plates/buckminster-fuller-and-the-circular-economy-night.png",
-  "thumb": "/assets/plates/buckminster-fuller-and-the-circular-economy-thumb.webp",
-  "w": 640,
-  "h": 231,
-  "alt": "Ink drawing traced from the essay's lead image.",
-  "credit": "Traced from the essay's lead image, as first published on LinkedIn; see the essay for its source."
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: a geodesic globe: Spaceship Earth, a closed system with nothing thrown away.",
+  "credit": ""
+ },
+ "x:academic": {
+  "kind": "sketch",
+  "day": "/assets/plates/x-academic.svg",
+  "thumb": "/assets/plates/x-academic.svg",
+  "night": "/assets/plates/x-academic-night.png",
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: a reclaimed beam with a code on it, read by a phone.",
+  "credit": ""
+ },
+ "x:mitspr": {
+  "kind": "sketch",
+  "day": "/assets/plates/x-mitspr.svg",
+  "thumb": "/assets/plates/x-mitspr.svg",
+  "night": "/assets/plates/x-mitspr-night.png",
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: a manuscript in a pickle jar.",
+  "credit": ""
+ },
+ "x:holcim": {
+  "kind": "sketch",
+  "day": "/assets/plates/x-holcim.svg",
+  "thumb": "/assets/plates/x-holcim.svg",
+  "night": "/assets/plates/x-holcim-night.png",
+  "w": 400,
+  "h": 260,
+  "alt": "Sketch: a building taken apart, its parts carried to a new one instead of the crusher.",
+  "credit": ""
  },
  "get-your-operational-technology-off-the-internet": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-innovation.svg",
-  "thumb": "/assets/plates/sketch-innovation.svg",
-  "night": "/assets/plates/sketch-innovation-night.png",
+  "day": "/assets/plates/get-your-operational-technology-off-the-internet.svg",
+  "thumb": "/assets/plates/get-your-operational-technology-off-the-internet.svg",
+  "night": "/assets/plates/get-your-operational-technology-off-the-internet-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a pump station with its cable to the open internet cut.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a water tower and pump house with a locked control box, its cable to the internet cut.",
+  "credit": ""
  },
  "paper:granito-2026-construction-memory-dna-passports": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-passports.svg",
-  "thumb": "/assets/plates/sketch-passports.svg",
-  "night": "/assets/plates/sketch-passports-night.png",
+  "day": "/assets/plates/passports.svg",
+  "thumb": "/assets/plates/passports.svg",
+  "night": "/assets/plates/passports-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a reclaimed beam carries an engraved code that points to its passport.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a reclaimed beam with an engraved code that points to its digital passport.",
+  "credit": ""
  },
  "paper:melo-2026-desert-sands-cement": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-materials.svg",
-  "thumb": "/assets/plates/sketch-materials.svg",
-  "night": "/assets/plates/sketch-materials-night.png",
+  "day": "/assets/plates/materials.svg",
+  "thumb": "/assets/plates/materials.svg",
+  "night": "/assets/plates/materials-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: rare earths recovered from secondary feedstocks.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: rare earths recovered from scrap: a magnet, a crucible, and the element tile.",
+  "credit": ""
  },
  "paper:leon-miquel-2026-regolith-cementitious-reactivity": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-materials.svg",
-  "thumb": "/assets/plates/sketch-materials.svg",
-  "night": "/assets/plates/sketch-materials-night.png",
+  "day": "/assets/plates/materials.svg",
+  "thumb": "/assets/plates/materials.svg",
+  "night": "/assets/plates/materials-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: rare earths recovered from secondary feedstocks.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: rare earths recovered from scrap: a magnet, a crucible, and the element tile.",
+  "credit": ""
  },
  "paper:byers-2026-rare-earths-secondary-feedstocks": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-materials.svg",
-  "thumb": "/assets/plates/sketch-materials.svg",
-  "night": "/assets/plates/sketch-materials-night.png",
+  "day": "/assets/plates/materials.svg",
+  "thumb": "/assets/plates/materials.svg",
+  "night": "/assets/plates/materials-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: rare earths recovered from secondary feedstocks.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: rare earths recovered from scrap: a magnet, a crucible, and the element tile.",
+  "credit": ""
  },
  "paper:li-2026-ai-aided-carbonated-well-cement": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-materials.svg",
-  "thumb": "/assets/plates/sketch-materials.svg",
-  "night": "/assets/plates/sketch-materials-night.png",
+  "day": "/assets/plates/materials.svg",
+  "thumb": "/assets/plates/materials.svg",
+  "night": "/assets/plates/materials-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: rare earths recovered from secondary feedstocks.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: rare earths recovered from scrap: a magnet, a crucible, and the element tile.",
+  "credit": ""
  },
  "paper:byers-2026-rare-earths-dataset": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-materials.svg",
-  "thumb": "/assets/plates/sketch-materials.svg",
-  "night": "/assets/plates/sketch-materials-night.png",
+  "day": "/assets/plates/materials.svg",
+  "thumb": "/assets/plates/materials.svg",
+  "night": "/assets/plates/materials-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: rare earths recovered from secondary feedstocks.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: rare earths recovered from scrap: a magnet, a crucible, and the element tile.",
+  "credit": ""
  },
  "paper:li-2026-bridgelvm": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-ai.svg",
-  "thumb": "/assets/plates/sketch-ai.svg",
-  "night": "/assets/plates/sketch-ai-night.png",
+  "day": "/assets/plates/ai.svg",
+  "thumb": "/assets/plates/ai.svg",
+  "night": "/assets/plates/ai-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a model looking for cracks in a bridge.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a model looking for cracks in a bridge.",
+  "credit": ""
  },
  "paper:byers-2025-ssiot-self-sovereign-identity-of-things": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-decentral.svg",
-  "thumb": "/assets/plates/sketch-decentral.svg",
-  "night": "/assets/plates/sketch-decentral-night.png",
+  "day": "/assets/plates/decentral.svg",
+  "thumb": "/assets/plates/decentral.svg",
+  "night": "/assets/plates/decentral-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a mesh with no centre; one node is a thing with its own identifier.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a mesh with no centre; one node is a building component with its own identifier.",
+  "credit": ""
  },
  "paper:earle-2025-gamified-vr-material-reuse": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-education.svg",
-  "thumb": "/assets/plates/sketch-education.svg",
-  "night": "/assets/plates/sketch-education-night.png",
+  "day": "/assets/plates/education.svg",
+  "thumb": "/assets/plates/education.svg",
+  "night": "/assets/plates/education-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building explored through a headset.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: students taking a building component apart through a headset.",
+  "credit": ""
  },
  "paper:byers-2025-decentralized-phygital-identifiers": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-decentral.svg",
-  "thumb": "/assets/plates/sketch-decentral.svg",
-  "night": "/assets/plates/sketch-decentral-night.png",
+  "day": "/assets/plates/decentral.svg",
+  "thumb": "/assets/plates/decentral.svg",
+  "night": "/assets/plates/decentral-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a mesh with no centre; one node is a thing with its own identifier.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a mesh with no centre; one node is a building component with its own identifier.",
+  "credit": ""
  },
  "paper:byers-2025-xr-devices-disassembly-classroom": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-education.svg",
-  "thumb": "/assets/plates/sketch-education.svg",
-  "night": "/assets/plates/sketch-education-night.png",
+  "day": "/assets/plates/education.svg",
+  "thumb": "/assets/plates/education.svg",
+  "night": "/assets/plates/education-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building explored through a headset.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: students taking a building component apart through a headset.",
+  "credit": ""
  },
  "paper:byers-2025-crc-circular-economy-decarbonizing-construction": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:blum-2025-data-carrier-performance-realistic-experiments": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-passports.svg",
-  "thumb": "/assets/plates/sketch-passports.svg",
-  "night": "/assets/plates/sketch-passports-night.png",
+  "day": "/assets/plates/passports.svg",
+  "thumb": "/assets/plates/passports.svg",
+  "night": "/assets/plates/passports-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a reclaimed beam carries an engraved code that points to its passport.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a reclaimed beam with an engraved code that points to its digital passport.",
+  "credit": ""
  },
  "paper:bucher-2025-decentralized-data-networks": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-decentral.svg",
-  "thumb": "/assets/plates/sketch-decentral.svg",
-  "night": "/assets/plates/sketch-decentral-night.png",
+  "day": "/assets/plates/decentral.svg",
+  "thumb": "/assets/plates/decentral.svg",
+  "night": "/assets/plates/decentral-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a mesh with no centre; one node is a thing with its own identifier.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a mesh with no centre; one node is a building component with its own identifier.",
+  "credit": ""
  },
  "paper:byers-2025-post-hazard-infrastructure-restoration": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:byers-2025-post-hazard-survey-dataset": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:schonfelder-2025-steel-element-reuse-ontology": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:byers-2025-data-carriers-circular-construction": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-passports.svg",
-  "thumb": "/assets/plates/sketch-passports.svg",
-  "night": "/assets/plates/sketch-passports-night.png",
+  "day": "/assets/plates/passports.svg",
+  "thumb": "/assets/plates/passports.svg",
+  "night": "/assets/plates/passports-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a reclaimed beam carries an engraved code that points to its passport.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a reclaimed beam with an engraved code that points to its digital passport.",
+  "credit": ""
  },
  "paper:de-wolf-2024-d5-digital-circular-workflow": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:byers-2024-tokenized-product-passports-ec3": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-decentral.svg",
-  "thumb": "/assets/plates/sketch-decentral.svg",
-  "night": "/assets/plates/sketch-decentral-night.png",
+  "day": "/assets/plates/decentral.svg",
+  "thumb": "/assets/plates/decentral.svg",
+  "night": "/assets/plates/decentral-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a mesh with no centre; one node is a thing with its own identifier.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a mesh with no centre; one node is a building component with its own identifier.",
+  "credit": ""
  },
  "paper:rodionova-2024-ril-277-timber-lifecycle-design": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:byers-2024-data-carrier-analysis-dataset": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-passports.svg",
-  "thumb": "/assets/plates/sketch-passports.svg",
-  "night": "/assets/plates/sketch-passports-night.png",
+  "day": "/assets/plates/passports.svg",
+  "thumb": "/assets/plates/passports.svg",
+  "night": "/assets/plates/passports-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a reclaimed beam carries an engraved code that points to its passport.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a reclaimed beam with an engraved code that points to its digital passport.",
+  "credit": ""
  },
  "paper:byers-2024-the-academic-construction-material-reuse": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:byers-2024-tokenized-passports-survey-dataset": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-decentral.svg",
-  "thumb": "/assets/plates/sketch-decentral.svg",
-  "night": "/assets/plates/sketch-decentral-night.png",
+  "day": "/assets/plates/decentral.svg",
+  "thumb": "/assets/plates/decentral.svg",
+  "night": "/assets/plates/decentral-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a mesh with no centre; one node is a thing with its own identifier.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a mesh with no centre; one node is a building component with its own identifier.",
+  "credit": ""
  },
  "paper:byers-2024-phd-thesis-circular-construction-supply-chains": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-passports.svg",
-  "thumb": "/assets/plates/sketch-passports.svg",
-  "night": "/assets/plates/sketch-passports-night.png",
+  "day": "/assets/plates/passports.svg",
+  "thumb": "/assets/plates/passports.svg",
+  "night": "/assets/plates/passports-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a reclaimed beam carries an engraved code that points to its passport.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a reclaimed beam with an engraved code that points to its digital passport.",
+  "credit": ""
  },
  "paper:byers-2024-spc-review-information-gap-material-reuse": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:mollaei-2023-global-building-material-recovery": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:byers-2023-peer-review-in-a-pickle": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-policy.svg",
-  "thumb": "/assets/plates/sketch-policy.svg",
-  "night": "/assets/plates/sketch-policy-night.png",
+  "day": "/assets/plates/policy.svg",
+  "thumb": "/assets/plates/policy.svg",
+  "night": "/assets/plates/policy-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: rules weighed against what they are meant to protect.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: rules weighed against what they are meant to protect.",
+  "credit": ""
  },
  "paper:dounas-2023-blockchain-oracles-aec": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-decentral.svg",
-  "thumb": "/assets/plates/sketch-decentral.svg",
-  "night": "/assets/plates/sketch-decentral-night.png",
+  "day": "/assets/plates/decentral.svg",
+  "thumb": "/assets/plates/decentral.svg",
+  "night": "/assets/plates/decentral-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a mesh with no centre; one node is a thing with its own identifier.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a mesh with no centre; one node is a building component with its own identifier.",
+  "credit": ""
  },
  "paper:byers-2023-qr-code-material-passports": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-passports.svg",
-  "thumb": "/assets/plates/sketch-passports.svg",
-  "night": "/assets/plates/sketch-passports-night.png",
+  "day": "/assets/plates/passports.svg",
+  "thumb": "/assets/plates/passports.svg",
+  "night": "/assets/plates/passports-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a reclaimed beam carries an engraved code that points to its passport.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a reclaimed beam with an engraved code that points to its digital passport.",
+  "credit": ""
  },
  "paper:byers-2023-embodied-carbon-laser-scanning-ialcce": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:de-wolf-2023-whole-life-cycle-eu-levels": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:xiong-2022-reality-capture-site-scanning-iass": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-reuse.svg",
-  "thumb": "/assets/plates/sketch-reuse.svg",
-  "night": "/assets/plates/sketch-reuse-night.png",
+  "day": "/assets/plates/reuse.svg",
+  "thumb": "/assets/plates/reuse.svg",
+  "night": "/assets/plates/reuse-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a building component loops back into a new building instead of out as waste.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: an old building taken apart and its parts built into a new one.",
+  "credit": ""
  },
  "paper:byers-2022-engraved-qr-codes-ec3": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-passports.svg",
-  "thumb": "/assets/plates/sketch-passports.svg",
-  "night": "/assets/plates/sketch-passports-night.png",
+  "day": "/assets/plates/passports.svg",
+  "thumb": "/assets/plates/passports.svg",
+  "night": "/assets/plates/passports-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: a reclaimed beam carries an engraved code that points to its passport.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a reclaimed beam with an engraved code that points to its digital passport.",
+  "credit": ""
  },
  "paper:altaf-2022-crowdsourced-surveys-wellbeing": {
   "kind": "sketch",
-  "day": "/assets/plates/sketch-wellbeing.svg",
-  "thumb": "/assets/plates/sketch-wellbeing.svg",
-  "night": "/assets/plates/sketch-wellbeing-night.png",
+  "day": "/assets/plates/wellbeing.svg",
+  "thumb": "/assets/plates/wellbeing.svg",
+  "night": "/assets/plates/wellbeing-night.png",
   "w": 400,
   "h": 260,
-  "alt": "Notebook sketch: the room shapes the people in it.",
-  "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."
+  "alt": "Sketch: a room with a window and a person in it; the room shapes the person.",
+  "credit": ""
  }
 }

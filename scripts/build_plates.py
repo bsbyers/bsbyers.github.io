@@ -1,245 +1,268 @@
-"""Derived graphics for writing and papers: a day plate (ink sketch) and a night plate (8-bit pixels).
+"""Plates for writing and papers: a drawn sketch of each piece's idea, in two renderings.
 
-Essays with images: the lead image of the essay (already self-hosted under public/assets/writing/<slug>/) is
-  - day:   edge-traced into a slightly rough black-and-white ink drawing with a transparent ground (WebP),
-  - night: downsampled to 128 px wide and dithered (4x4 Bayer) into the underlayer palette (PNG, shown pixelated).
-Pieces without a usable figure (papers, external articles): a small notebook sketch of the central idea, drawn from
-a few primitives per topic, written as SVG for the day and rasterized without anti-aliasing for the night.
+Day:   ink on paper, as SVG: jittered double strokes, hatching for solid parts, a few handwritten labels.
+Night: 8-bit pixel art, as PNG: the same shapes filled from a 16-colour palette at 128 x 83 pixels with
+       dark outlines, shown pixelated.
 
-Writes public/assets/plates/* and src/data/generated/plates.json. Deterministic: same inputs, same bytes.
+Each essay and article has its own sketch; papers share one per topic. No photographs are traced and no
+image from a post is reused, so nothing here is a copy of someone else's figure or of an AI-generated image.
+Writes public/assets/plates/* and src/data/generated/plates.json. Deterministic.
 """
 import json, math, pathlib, random
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEN = ROOT / "src" / "data" / "generated"
 OUT = ROOT / "public" / "assets" / "plates"
-INK = (31, 28, 24)
-# Underlayer palette (cyberpunk greens and reds), darkest to brightest, then the red accents.
-GREENS = [(11, 14, 12), (18, 48, 32), (30, 107, 69), (57, 255, 136), (185, 255, 214)]
-REDS = [(122, 26, 44), (255, 59, 92)]
-BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
+W, H = 400, 260
+INK = "#1f1c18"
+# a 16-colour 8-bit palette
+PAL = {"night": "#1d2b53", "plum": "#7e2553", "forest": "#008751", "wood": "#ab5236", "stone": "#5f574f", "metal": "#c2c3c7",
+       "paper": "#fff1e8", "red": "#ff004d", "orange": "#ffa300", "yellow": "#ffec27", "green": "#00e436", "sky": "#29adff",
+       "lav": "#83769c", "pink": "#ff77a8", "peach": "#ffccaa", "black": "#000000"}
+HATCH = {"wood", "stone", "metal", "plum", "forest", "night", "black", "lav"}   # solid parts are hatched by day
+WASH = {"red": "#b23a2a", "orange": "#b8742a", "yellow": "#b39a2a", "green": "#2f6b3c", "sky": "#24386b", "pink": "#9a4f6f"}
 
 
-def ink_sketch(src: Image.Image, width=640):
-    im = ImageOps.exif_transpose(src).convert("RGB")
-    h = round(im.height * width / im.width)
-    im = im.resize((width, h), Image.LANCZOS)
-    g = np.asarray(ImageOps.autocontrast(im.convert("L"), cutoff=1), dtype=np.float32) / 255.0
-    if g.mean() < 0.4:  # dark ground: trace it as a light one, or the dodge turns the ground into grey noise
-        g = 1 - g
-    # pencil: colour-dodge of the grey by its blurred inverse
-    inv_blur = np.asarray(Image.fromarray(((1 - g) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), dtype=np.float32) / 255.0
-    dodge = np.clip(g / np.maximum(1e-3, 1 - inv_blur), 0, 1)
-    pencil = 1 - dodge
-    # contour lines from a lightly blurred grey
-    gb = Image.fromarray((g * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
-    a = np.asarray(gb, dtype=np.float32) / 255.0
-    gx = np.zeros_like(a); gy = np.zeros_like(a)
-    gx[:, 1:-1] = a[:, 2:] - a[:, :-2]
-    gy[1:-1, :] = a[2:, :] - a[:-2, :]
-    edges = np.hypot(gx, gy)
-    edges = np.clip(edges / (np.percentile(edges, 97) + 1e-6), 0, 1)
-    dark = np.maximum(pencil * 1.4, edges * 0.95)
-    # roughness: a fixed fibre noise breaks up the strokes, and a one-pixel wobble shifts rows
-    rng = np.random.default_rng(7)
-    noise = np.asarray(Image.fromarray((rng.random(dark.shape) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), dtype=np.float32) / 255.0
-    dark = np.clip((dark - 0.2) * 1.7, 0, 1) * (0.75 + 0.5 * noise)
-    wob = np.round(np.sin(np.arange(dark.shape[0]) / 9.0) * 0.8).astype(int)
-    dark = np.stack([np.roll(r, s) for r, s in zip(dark, wob)])
-    dark[dark < 0.12] = 0  # clean ground; small specks cost bytes and read as dirt
-    alpha = (np.round(np.clip(dark, 0, 1) * 5) / 5 * 235).astype(np.uint8)  # six ink densities, like a pen, not a photo
-    rgba = np.zeros((*alpha.shape, 4), dtype=np.uint8)
-    rgba[..., :3] = INK
-    rgba[..., 3] = alpha
-    return Image.fromarray(rgba, "RGBA")
+# ---- shapes ------------------------------------------------------------------------------------------------
+def R(x, y, w, h, fill=None): return ("poly", [(x, y), (x + w, y), (x + w, y + h), (x, y + h)], fill)
+def P(pts, fill=None): return ("poly", pts, fill)
+def C(cx, cy, r, fill=None): return ("circle", (cx, cy, r), fill)
+def E(cx, cy, rx, ry, fill=None): return ("ellipse", (cx, cy, rx, ry), fill)
+def L(pts, col="black", w=2): return ("line", pts, col, w)
+def A(cx, cy, r, a0, a1, col="black", w=2): return ("line", [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / 24)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / 24))) for i in range(25)], col, w)
+def T(x, y, s): return ("text", (x, y), s)
+def arrow(x1, y1, x2, y2, col="black"):
+    a = math.atan2(y2 - y1, x2 - x1)
+    return [L([(x1, y1), (x2, y2)], col), L([(x2 - 10 * math.cos(a - 0.5), y2 - 10 * math.sin(a - 0.5)), (x2, y2), (x2 - 10 * math.cos(a + 0.5), y2 - 10 * math.sin(a + 0.5))], col)]
+def qr(x, y, s, fill="black"):
+    out = [R(x, y, s, s, "paper")]
+    for cx, cy in [(0, 0), (2, 0), (1, 1), (3, 1), (0, 2), (2, 2), (3, 3), (1, 3), (3, 0)]:
+        out.append(R(x + 2 + cx * (s - 4) / 4, y + 2 + cy * (s - 4) / 4, (s - 4) / 4, (s - 4) / 4, fill))
+    return out
+def house(x, y, w, h, wall="paper", roof="red"):
+    return [R(x, y, w, h, wall), P([(x - 6, y), (x + w / 2, y - h * 0.55), (x + w + 6, y)], roof), R(x + w * 0.4, y + h * 0.45, w * 0.22, h * 0.55, "wood")]
 
 
-def pixel_plate(src: Image.Image, width=128):
-    im = ImageOps.exif_transpose(src).convert("RGB")
-    h = max(1, round(im.height * width / im.width))
-    im = ImageOps.autocontrast(im.resize((width, h), Image.BOX), cutoff=2)
-    rgb = np.asarray(im, dtype=np.float32)
-    lum = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]) / 255.0
-    red = (rgb[..., 0] > rgb[..., 1] + 45) & (rgb[..., 0] > rgb[..., 2] + 45)
-    th = np.tile(BAYER, (h // 4 + 1, width // 4 + 1))[:h, :width]
-    out = np.zeros((h, width, 3), dtype=np.uint8)
-    lv = lum * (len(GREENS) - 1)
-    idx = np.clip(np.floor(lv + th), 0, len(GREENS) - 1).astype(int)
-    pal = np.array(GREENS, dtype=np.uint8)
-    out[:] = pal[idx]
-    ridx = np.clip(np.floor(lum * (len(REDS) - 1) + th), 0, len(REDS) - 1).astype(int)
-    if red.mean() < 0.25:  # red is an accent; a mostly red image stays green
-        out[red] = np.array(REDS, dtype=np.uint8)[ridx][red]
-    return Image.fromarray(out, "RGB")
+SK = {}
+# --- essays and articles: one sketch each --------------------------------------------------------------------
+SK["when-scarcity-inverts"] = ("sky", "an hourglass turned over: ideas and goods pour freely, and the scarce thing is the choosing", [
+    R(0, 220, 400, 40, "stone"),
+    P([(130, 30), (270, 30), (210, 130), (270, 230), (130, 230), (190, 130)], "paper"), R(120, 22, 160, 10, "wood"), R(120, 228, 160, 10, "wood"),
+    P([(150, 222), (250, 222), (200, 160)], "yellow"), P([(160, 40), (240, 40), (204, 98), (196, 98)], "yellow"),
+    L([(200, 130), (200, 160)], "orange", 2),
+    C(318, 70, 16, "yellow"), L([(312, 86), (324, 86)], "metal", 3), L([(314, 92), (322, 92)], "metal", 3),
+    C(78, 120, 14, "peach"), L([(78, 134), (78, 180)], "black"), L([(78, 150), (104, 136)], "black"), L([(78, 150), (56, 160)], "black"),
+    T(286, 120, "ideas"), T(32, 206, "choice")])
+SK["the-rise-of-the-slopitect"] = ("night", "a drafting triangle beside a row of identical houses, the last one melting", [
+    R(0, 220, 400, 40, "stone"),
+    *house(40, 150, 60, 70), *house(130, 150, 60, 70), *house(220, 150, 60, 70, roof="pink"),
+    P([(305, 150), (365, 150), (368, 190), (352, 186), (350, 214), (336, 196), (322, 220), (318, 190), (302, 196)], "paper"),
+    P([(300, 150), (335, 112), (370, 150)], "pink"),
+    P([(40, 40), (40, 110), (110, 110)], "metal"), L([(52, 62), (52, 98), (88, 98), (52, 62)], "black", 1),
+    T(240, 60, "generate, generate")])
+SK["circular-economy-is-about-mitigating-entropy"] = ("sky", "an ordered stack of blocks, the same blocks scattered, and an arrow that brings them back", [
+    R(0, 222, 400, 38, "stone"),
+    *[R(30 + c * 26, 196 - r * 26, 24, 24, ["wood", "orange", "yellow"][(r + c) % 3]) for r in range(4) for c in range(3)],
+    *[R(x, y, 22, 22, f) for (x, y), f in zip([(250, 200), (282, 190), (318, 204), (350, 196), (266, 172), (330, 170), (300, 160)], ["wood", "orange", "yellow", "wood", "orange", "yellow", "wood"])],
+    *arrow(120, 120, 240, 150), A(200, 150, 120, 200, 340, "green", 3),
+    L([(310, 72), (318, 90), (300, 86)], "green", 3),
+    T(36, 70, "order"), T(270, 248, "entropy")])
+SK["future-of-living-decentralized-sustainability"] = ("sky", "houses in a ring, trading with each other directly, a leaf at the centre", [
+    *[x for a in range(6) for x in house(200 + 130 * math.cos(math.radians(a * 60 + 30)) - 20, 130 + 85 * math.sin(math.radians(a * 60 + 30)) - 10, 40, 36, roof=["red", "orange", "green"][a % 3])],
+    *[L([(200 + 115 * math.cos(math.radians(a * 60 + 30)), 135 + 75 * math.sin(math.radians(a * 60 + 30))), (200 + 115 * math.cos(math.radians(a * 60 + 90)), 135 + 75 * math.sin(math.radians(a * 60 + 90)))], "yellow", 2) for a in range(6)],
+    E(200, 132, 26, 16, "green"), L([(178, 140), (222, 124)], "forest", 2),
+    T(160, 250, "peer to peer")])
+SK["what-if-we-let-our-buildings-become-ubiquitous-computers"] = ("night", "an office block drawn as a microchip, its windows as cells and its edges as pins", [
+    R(110, 40, 180, 190, "stone"), R(126, 56, 148, 158, "lav"),
+    *[R(138 + c * 34, 68 + r * 34, 24, 22, "sky" if (r * 4 + c) % 3 else "yellow") for r in range(4) for c in range(4)],
+    *[L([(110, 60 + i * 24), (88, 60 + i * 24)], "metal", 3) for i in range(7)],
+    *[L([(290, 60 + i * 24), (312, 60 + i * 24)], "metal", 3) for i in range(7)],
+    R(186, 196, 28, 34, "wood"), T(316, 40, "sense"), T(20, 40, "compute")])
+SK["green-triangle-greenwashing-and-goodharts-law"] = ("paper", "a triangle of carbon, time and cost, and a gauge whose needle is being pushed by hand", [
+    P([(90, 210), (190, 40), (290, 210)], "green"), P([(140, 180), (190, 96), (240, 180)], "paper"),
+    T(166, 34, "carbon"), T(40, 232, "time"), T(288, 232, "cost"),
+    A(330, 110, 44, 180, 360, "black", 3), L([(330, 110), (356, 80)], "red", 3), C(330, 110, 5, "black"),
+    C(364, 72, 8, "peach"), T(296, 136, "the measure")])
+SK["on-the-aesthetics-of-reuse"] = ("sky", "a dome built from reclaimed timber, every strut a different length and colour", [
+    R(0, 220, 400, 40, "forest"),
+    A(200, 220, 130, 180, 360, "wood", 5), A(200, 220, 90, 180, 360, "wood", 4), A(200, 220, 50, 180, 360, "wood", 4),
+    *[L([(200 + 130 * math.cos(math.radians(a)), 220 + 130 * math.sin(math.radians(a))), (200 + 50 * math.cos(math.radians(a + 18)), 220 + 50 * math.sin(math.radians(a + 18)))], ["wood", "orange", "stone"][i % 3], 4) for i, a in enumerate(range(180, 361, 30))],
+    E(200, 222, 120, 8, "stone"), T(20, 40, "nothing new")])
+SK["buckminster-fuller-and-the-circular-economy"] = ("night", "a geodesic globe: Spaceship Earth, a closed system with nothing thrown away", [
+    C(200, 130, 100, "sky"), *[E(200, 130, 100 * k, 100, None) for k in (0.35, 0.7)], *[L([(100 + 4, 130 + d), (300 - 4, 130 + d)], "paper", 1) for d in (-60, 0, 60)],
+    P([(150, 90), (190, 70), (220, 100), (180, 120)], "green"), P([(220, 150), (260, 140), (250, 190), (226, 180)], "green"),
+    *[L([(200 + 100 * math.cos(math.radians(a)), 130 + 100 * math.sin(math.radians(a))), (200 + 100 * math.cos(math.radians(a + 72)), 130 + 100 * math.sin(math.radians(a + 72)))], "metal", 2) for a in range(-90, 270, 72)],
+    T(300, 40, "spaceship earth")])
+SK["get-your-operational-technology-off-the-internet"] = ("sky", "a water tower and pump house with a locked control box, its cable to the internet cut", [
+    R(0, 222, 400, 38, "stone"),
+    R(40, 60, 70, 60, "metal"), L([(50, 120), (44, 222)], "black", 3), L([(100, 120), (106, 222)], "black", 3), L([(48, 170), (102, 170)], "black", 2),
+    *house(140, 160, 70, 62, roof="stone"), L([(110, 200), (140, 200)], "sky", 5),
+    R(230, 150, 40, 50, "night"), R(238, 160, 24, 10, "green"), P([(240, 136), (260, 136), (260, 150), (240, 150)], "yellow"), A(250, 136, 8, 180, 360, "metal", 3),
+    L([(270, 170), (300, 150)], "black", 2), L([(316, 138), (340, 120)], "black", 2), L([(298, 132), (318, 156)], "red", 3), L([(298, 156), (318, 132)], "red", 3),
+    E(352, 92, 36, 22, "paper"), E(332, 100, 22, 16, "paper"), T(318, 60, "internet")])
+SK["x:academic"] = ("paper", "a reclaimed beam with a code on it, read by a phone", [
+    R(30, 150, 250, 40, "wood"), L([(30, 170), (280, 170)], "stone", 1), *qr(200, 154, 32),
+    R(300, 60, 60, 110, "night"), R(306, 70, 48, 84, "sky"), *qr(314, 92, 30), L([(300, 120), (232, 160)], "red", 1),
+    T(40, 224, "the information gap")])
+SK["x:mitspr"] = ("paper", "a manuscript in a pickle jar", [
+    R(130, 40, 140, 26, "metal"), P([(124, 66), (276, 66), (286, 100), (286, 220), (114, 220), (114, 100)], "sky"),
+    R(150, 100, 70, 96, "paper"), *[L([(158, 112 + 12 * i), (210, 112 + 12 * i)], "stone", 1) for i in range(7)],
+    E(240, 170, 16, 34, "green"), E(176, 196, 34, 10, "green"), T(296, 120, "review")])
+SK["x:holcim"] = ("sky", "a building taken apart, its parts carried to a new one instead of the crusher", [
+    R(0, 222, 400, 38, "stone"),
+    R(30, 120, 80, 102, "paper"), *[R(40 + c * 34, 132 + r * 30, 24, 20, "sky") for r in range(3) for c in range(2)],
+    *arrow(120, 150, 270, 150, "green"), R(160, 128, 40, 14, "wood"), R(206, 160, 28, 14, "sky"),
+    R(290, 120, 80, 102, "paper"), *[R(300 + c * 34, 132 + r * 30, 24, 20, "sky") for r in range(3) for c in range(2)],
+    P([(150, 222), (190, 190), (230, 222)], "stone"), L([(170, 186), (210, 214)], "red", 3), L([(170, 214), (210, 186)], "red", 3),
+    T(140, 112, "reuse")])
+# --- papers: one sketch per topic --------------------------------------------------------------------------
+SK["passports"] = ("paper", "a reclaimed beam with an engraved code that points to its digital passport", [
+    R(30, 160, 230, 36, "wood"), *qr(186, 162, 30), L([(216, 166), (282, 110)], "red", 1),
+    R(282, 40, 88, 116, "sky"), R(292, 52, 68, 30, "paper"), *[L([(294, 96 + 12 * i), (356, 96 + 12 * i)], "paper", 1) for i in range(4)],
+    T(286, 180, "passport")])
+SK["decentral"] = ("night", "a mesh with no centre; one node is a building component with its own identifier", [
+    *[C(x, y, 12, f) for x, y, f in [(70, 60, "sky"), (200, 36, "pink"), (330, 70, "sky"), (90, 200, "yellow"), (310, 200, "sky")]],
+    *[L([a, b], "metal", 2) for a, b in [((70, 60), (200, 36)), ((200, 36), (330, 70)), ((330, 70), (310, 200)), ((310, 200), (90, 200)), ((90, 200), (70, 60)), ((70, 60), (176, 120)), ((330, 70), (224, 120)), ((90, 200), (176, 150)), ((310, 200), (224, 150))]],
+    R(176, 108, 48, 48, "wood"), *qr(186, 118, 28), T(156, 244, "did:thing")])
+SK["reuse"] = ("sky", "an old building taken apart and its parts built into a new one", SK["x:holcim"][2])
+SK["materials"] = ("night", "rare earths recovered from scrap: a magnet, a crucible, and the element tile", [
+    R(30, 40, 90, 100, "paper"), T(44, 100, "Nd"), T(40, 130, "60"),
+    P([(170, 80), (260, 80), (250, 180), (180, 180)], "metal"), E(215, 84, 45, 10, "orange"),
+    P([(290, 110), (370, 110), (370, 140), (290, 140)], "red"), P([(290, 140), (370, 140), (370, 170), (290, 170)], "sky"),
+    *arrow(130, 140, 166, 140, "yellow"), *arrow(264, 140, 286, 140, "yellow"), R(0, 210, 400, 50, "stone"),
+    *[R(x, 196, 16, 14, "metal") for x in (40, 70, 100)], T(30, 250, "from scrap, not mines")])
+SK["education"] = ("lav", "students taking a building component apart through a headset", [
+    R(110, 60, 180, 70, "night"), C(160, 95, 24, "sky"), C(240, 95, 24, "sky"), L([(110, 90), (70, 80)], "black", 3), L([(290, 90), (330, 80)], "black", 3),
+    R(150, 170, 100, 30, "wood"), L([(190, 170), (190, 200)], "black", 1), *arrow(255, 185, 300, 185, "yellow"), R(304, 172, 40, 26, "wood"), T(140, 240, "take it apart")])
+SK["policy"] = ("paper", "rules weighed against what they are meant to protect", [
+    L([(200, 40), (200, 220)], "black", 3), L([(110, 70), (290, 70)], "black", 3), R(150, 220, 100, 12, "wood"),
+    P([(80, 140), (140, 140), (110, 70)], "sky"), P([(260, 140), (320, 140), (290, 70)], "sky"),
+    R(92, 116, 36, 22, "paper"), C(290, 126, 12, "yellow"), T(70, 170, "review"), T(266, 170, "trust")])
+SK["wellbeing"] = ("sky", "a room with a window and a person in it; the room shapes the person", [
+    R(60, 110, 280, 120, "paper"), P([(50, 110), (200, 40), (350, 110)], "red"), R(90, 140, 70, 56, "sky"), L([(125, 140), (125, 196)], "paper", 2),
+    C(250, 160, 10, "peach"), L([(250, 170), (250, 200)], "black", 3), L([(250, 200), (240, 226)], "black", 3), L([(250, 200), (260, 226)], "black", 3),
+    C(350, 46, 18, "yellow")])
+SK["ai"] = ("sky", "a model looking for cracks in a bridge", [
+    R(0, 200, 400, 60, "sky"), R(20, 150, 360, 16, "stone"), A(200, 260, 150, 205, 335, "stone", 5),
+    R(80, 166, 12, 50, "stone"), R(308, 166, 12, 50, "stone"), L([(230, 152), (238, 160), (234, 166)], "red", 2),
+    R(200, 120, 60, 42, None), L([(200, 120), (220, 120)], "yellow", 3), L([(260, 162), (240, 162)], "yellow", 3), C(290, 60, 18, "night"), C(290, 60, 8, "sky"),
+    L([(276, 72), (240, 120)], "yellow", 1)])
+SK["innovation"] = SK["get-your-operational-technology-off-the-internet"]
 
 
-# ---- notebook sketches -------------------------------------------------------------------------------------
-# Each sketch is a list of primitives in a 400 x 260 box: ("line", [(x, y), ...]), ("circle", cx, cy, r),
-# ("rect", x, y, w, h), ("text", x, y, "label"). Day: jittered SVG strokes. Night: the same shapes, no anti-aliasing.
-
-def qr(x, y, s):
-    cells = [(0, 0), (2, 0), (1, 1), (3, 1), (0, 2), (2, 2), (3, 3), (1, 3)]
-    return [("rect", x, y, s, s)] + [("fill", x + 3 + cx * (s - 6) / 4, y + 3 + cy * (s - 6) / 4, (s - 6) / 4) for cx, cy in cells]
-
-
-SKETCHES = {
-    "passports": {"idea": "a reclaimed beam carries an engraved code that points to its passport",
-                  "p": [("rect", 30, 150, 210, 34), ("line", [(30, 167), (240, 167)]), *qr(170, 154, 26),
-                        ("line", [(196, 160), (250, 110), (290, 80)]), ("rect", 290, 40, 82, 104),
-                        ("line", [(302, 62), (360, 62)]), ("line", [(302, 80), (352, 80)]), ("line", [(302, 98), (360, 98)]),
-                        ("line", [(302, 116), (340, 116)]), ("text", 296, 160, "passport"), ("text", 40, 210, "reused beam")]},
-    "decentral": {"idea": "a mesh with no centre; one node is a thing with its own identifier",
-                  "p": [("circle", 80, 70, 12), ("circle", 200, 40, 12), ("circle", 320, 80, 12), ("circle", 110, 190, 12),
-                        ("circle", 250, 200, 12), ("rect", 176, 108, 46, 46),
-                        ("line", [(80, 70), (200, 40), (320, 80), (250, 200), (110, 190), (80, 70)]),
-                        ("line", [(80, 70), (176, 130)]), ("line", [(320, 80), (222, 130)]), ("line", [(200, 40), (199, 108)]),
-                        ("line", [(110, 190), (176, 150)]), ("line", [(250, 200), (210, 154)]), ("text", 160, 245, "did:thing")]},
-    "reuse": {"idea": "a building component loops back into a new building instead of out as waste",
-              "p": [("rect", 175, 95, 50, 70), ("line", [(150, 60), (200, 30), (250, 60)]),
-                    ("arc", 200, 128, 100, 200, 520), ("line", [(298, 118), (302, 134), (314, 122)]),
-                    ("text", 120, 254, "take apart, keep, use again")]},
-    "materials": {"idea": "rare earths recovered from secondary feedstocks",
-                  "p": [("rect", 40, 60, 90, 100), ("text", 62, 118, "REE"), ("line", [(130, 110), (210, 110)]),
-                        ("line", [(200, 100), (212, 110), (200, 120)]),
-                        ("line", [(230, 170), (260, 70), (300, 50), (340, 90), (330, 170), (230, 170)]),
-                        ("line", [(260, 70), (290, 110), (300, 50)]), ("line", [(290, 110), (330, 170)]),
-                        ("text", 230, 215, "from scrap, not mines")]},
-    "education": {"idea": "a building explored through a headset",
-                  "p": [("rect", 120, 70, 160, 80), ("circle", 165, 110, 22), ("circle", 235, 110, 22),
-                        ("line", [(120, 100), (70, 90)]), ("line", [(280, 100), (330, 90)]),
-                        ("line", [(170, 210), (200, 180), (230, 210), (230, 240), (170, 240), (170, 210)]),
-                        ("text", 120, 40, "see the building")]},
-    "policy": {"idea": "rules weighed against what they are meant to protect",
-               "p": [("line", [(200, 40), (200, 220)]), ("line", [(110, 70), (290, 70)]), ("line", [(150, 230), (250, 230)]),
-                     ("line", [(110, 70), (85, 140), (135, 140), (110, 70)]), ("line", [(290, 70), (265, 140), (315, 140), (290, 70)]),
-                     ("text", 60, 170, "review"), ("text", 255, 170, "trust")]},
-    "wellbeing": {"idea": "the room shapes the people in it",
-                  "p": [("line", [(80, 120), (200, 50), (320, 120)]), ("rect", 100, 120, 200, 110), ("rect", 140, 150, 50, 40),
-                        ("circle", 250, 165, 10), ("line", [(250, 175), (250, 205)]), ("line", [(250, 205), (240, 225)]),
-                        ("line", [(250, 205), (260, 225)]), ("circle", 340, 50, 18)]},
-    "ai": {"idea": "a model looking for cracks in a bridge",
-           "p": [("line", [(30, 180), (370, 180)]), ("arc", 200, 260, 140, 200, 340), ("line", [(90, 180), (90, 230)]),
-                 ("line", [(310, 180), (310, 230)]), ("circle", 250, 90, 40), ("line", [(278, 118), (330, 160)]),
-                 ("line", [(240, 80), (248, 92), (244, 100), (256, 110)])]},
-    "innovation": {"idea": "a pump station with its cable to the open internet cut",
-                   "p": [("circle", 90, 140, 40), ("line", [(130, 140), (190, 140)]), ("rect", 60, 190, 60, 30),
-                         ("line", [(90, 100), (90, 70), (150, 70)]), ("circle", 320, 90, 42),
-                         ("line", [(278, 90), (362, 90)]), ("arc", 320, 90, 42, 260, 280), ("line", [(320, 48), (320, 132)]),
-                         ("line", [(190, 140), (230, 120)]), ("line", [(248, 110), (278, 95)]),
-                         ("line", [(226, 104), (252, 128)]), ("line", [(232, 128), (248, 102)]),
-                         ("text", 40, 248, "local control, no inbound ports")]},
-}
-
-
-def jitter(points, rng, amp=1.6, step=14):
+# ---- day: ink SVG -------------------------------------------------------------------------------------------
+def jitter(pts, rng, amp=1.3, step=12):
     out = []
-    for (x1, y1), (x2, y2) in zip(points, points[1:]):
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
         n = max(1, int(math.hypot(x2 - x1, y2 - y1) / step))
         for i in range(n):
             t = i / n
             out.append((x1 + (x2 - x1) * t + rng.uniform(-amp, amp), y1 + (y2 - y1) * t + rng.uniform(-amp, amp)))
-    out.append((points[-1][0] + rng.uniform(-amp, amp), points[-1][1] + rng.uniform(-amp, amp)))
+    out.append((pts[-1][0] + rng.uniform(-amp, amp), pts[-1][1] + rng.uniform(-amp, amp)))
     return out
 
 
-def shape_points(p):
-    k = p[0]
-    if k == "line":
-        return p[1]
-    if k == "rect":
-        _, x, y, w, h = p
-        return [(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)]
+def outline(shape):
+    k, g = shape[0], shape[1]
+    if k == "poly":
+        return list(g) + [g[0]]
     if k == "circle":
-        _, cx, cy, r = p
-        return [(cx + r * math.cos(a / 16 * math.pi), cy + r * math.sin(a / 16 * math.pi)) for a in range(33)]
-    if k == "arc":
-        _, cx, cy, r, a0, a1 = p
-        n = max(8, int((a1 - a0) / 8))
-        return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
-    return None
+        cx, cy, r = g
+        return [(cx + r * math.cos(a / 20 * math.pi), cy + r * math.sin(a / 20 * math.pi)) for a in range(41)]
+    if k == "ellipse":
+        cx, cy, rx, ry = g
+        return [(cx + rx * math.cos(a / 20 * math.pi), cy + ry * math.sin(a / 20 * math.pi)) for a in range(41)]
+    return list(g)
 
 
-def sketch_svg(key):
+def svg(key, bg, shapes):
     rng = random.Random(key)
+    d = lambda pts: "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
     parts = []
-    for p in SKETCHES[key]["p"]:
-        if p[0] == "text":
-            parts.append(f'<text x="{p[1]}" y="{p[2]}">{p[3]}</text>')
+    for s in shapes:
+        if s[0] == "text":
+            parts.append(f'<text x="{s[1][0]}" y="{s[1][1]}">{s[2]}</text>')
             continue
-        if p[0] == "fill":
-            _, x, y, s = p
-            parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{s:.1f}" height="{s:.1f}" class="f"/>')
-            continue
-        pts = shape_points(p)
-        for pass_ in range(2):  # two passes, like a pen going over a line twice
-            d = jitter(pts, rng, amp=1.4 + pass_ * 0.6)
-            parts.append('<path d="M' + " L".join(f"{x:.1f} {y:.1f}" for x, y in d) + f'" class="s{pass_}"/>')
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">'
-            '<style>path{fill:none;stroke:#1f1c18;stroke-linecap:round;stroke-linejoin:round}.s0{stroke-width:1.6}'
-            '.s1{stroke-width:.8;opacity:.55}.f{fill:#1f1c18}text{font:italic 15px Georgia,serif;fill:#1f1c18}</style>'
+        pts = outline(s)
+        if s[0] != "line":
+            fill = s[2]
+            if fill in HATCH:
+                parts.append(f'<path d="{d(pts)}Z" fill="url(#h)"/>')
+            elif fill in WASH:
+                parts.append(f'<path d="{d(pts)}Z" fill="{WASH[fill]}" fill-opacity=".16"/>')
+            elif fill:
+                parts.append(f'<path d="{d(pts)}Z" fill="#fffaf0" fill-opacity=".5"/>')
+            for p in range(2):
+                parts.append(f'<path d="{d(jitter(pts, rng, 1.1 + 0.6 * p))}" class="s{p}"/>')
+        else:
+            w = s[3]
+            col = WASH.get(s[2], INK)
+            parts.append(f'<path d="{d(jitter(pts, rng, 0.9))}" class="s0" stroke="{col}" stroke-width="{max(1.2, w * 0.8):.1f}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+            '<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<line x1="0" y1="0" x2="0" y2="6" stroke="{INK}" stroke-width="1" stroke-opacity=".55"/></pattern></defs>'
+            f'<style>path.s0,path.s1{{fill:none;stroke:{INK};stroke-linecap:round;stroke-linejoin:round}}path.s0{{stroke-width:1.6}}'
+            f'path.s1{{stroke-width:.8;opacity:.5}}text{{font:italic 16px Georgia,serif;fill:{INK}}}</style>'
             + "".join(parts) + "</svg>\n")
 
 
-def sketch_night(key, scale=0.32):
-    w, h = round(400 * scale), round(260 * scale)
-    im = Image.new("RGB", (w, h), GREENS[0])
+# ---- night: 8-bit pixels --------------------------------------------------------------------------------------
+def pixels(bg, shapes, s=0.32):
+    w, h = round(W * s), round(H * s)
+    im = Image.new("RGB", (w, h), PAL.get(bg, PAL["night"]) if bg != "paper" else PAL["night"])
     dr = ImageDraw.Draw(im)
-    for p in SKETCHES[key]["p"]:
-        if p[0] == "text":
+    # a horizon band of dark blue gives every scene the same night sky
+    for s_ in shapes:
+        k = s_[0]
+        if k == "text":
             continue
-        if p[0] == "fill":
-            _, x, y, s = p
-            dr.rectangle([x * scale, y * scale, (x + s) * scale, (y + s) * scale], fill=GREENS[3])
+        if k == "line":
+            pts = [(x * s, y * s) for x, y in s_[1]]
+            dr.line(pts, fill=PAL.get(s_[2], PAL["black"]) if s_[2] != "black" else PAL["paper"], width=max(1, round(s_[3] * s)))
             continue
-        pts = [(x * scale, y * scale) for x, y in shape_points(p)]
-        dr.line(pts, fill=GREENS[3], width=1)
-    # a dim echo one pixel down and right, like phosphor bleed
-    arr = np.asarray(im).copy()
-    lit = (arr == np.array(GREENS[3], dtype=np.uint8)).all(-1)
-    echo = np.roll(np.roll(lit, 1, 0), 1, 1) & ~lit
-    arr[echo] = GREENS[1]
-    return Image.fromarray(arr)
+        fill = PAL.get(s_[2]) if s_[2] else None
+        if k == "poly":
+            dr.polygon([(x * s, y * s) for x, y in s_[1]], fill=fill, outline=PAL["black"])
+        elif k == "circle":
+            cx, cy, r = s_[1]
+            dr.ellipse([(cx - r) * s, (cy - r) * s, (cx + r) * s, (cy + r) * s], fill=fill, outline=PAL["black"])
+        elif k == "ellipse":
+            cx, cy, rx, ry = s_[1]
+            dr.ellipse([(cx - rx) * s, (cy - ry) * s, (cx + rx) * s, (cy + ry) * s], fill=fill, outline=PAL["black"] if fill else PAL["metal"])
+    # snap every pixel to the palette (no stray anti-aliased shades)
+    pal = np.array([tuple(int(c[i : i + 2], 16) for i in (1, 3, 5)) for c in PAL.values()], np.int32)
+    a = np.asarray(im, np.int32)
+    idx = ((a[:, :, None, :] - pal[None, None]) ** 2).sum(-1).argmin(-1)
+    return Image.fromarray(pal[idx].astype(np.uint8), "RGB")
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    for f in OUT.glob("*"):
+        f.unlink()
+    for key, (bg, idea, shapes) in SK.items():
+        name = key.replace(":", "-")
+        (OUT / f"{name}.svg").write_text(svg(key, bg, shapes))
+        pixels(bg, shapes).save(OUT / f"{name}-night.png", optimize=True)
     writing = json.loads((GEN / "writing.json").read_text())
     papers = json.loads((GEN / "papers.json").read_text())["papers"]
+    def entry(key):
+        bg, idea, _ = SK[key]
+        name = key.replace(":", "-")
+        return {"kind": "sketch", "day": f"/assets/plates/{name}.svg", "thumb": f"/assets/plates/{name}.svg", "night": f"/assets/plates/{name}-night.png",
+                "w": W, "h": H, "alt": f"Sketch: {idea}.", "credit": ""}
     plates = {}
     for s in writing["series"]:
-        imgs = list((s.get("images") or {}).items())
-        if not imgs:
-            continue
-        orig, local = imgs[0]
-        src = Image.open(ROOT / "public" / local.lstrip("/"))
-        day = ink_sketch(src)
-        night = pixel_plate(src)
-        day.save(OUT / f"{s['slug']}-day.webp", "WEBP", quality=60, method=6)
-        day.resize((160, round(day.height * 160 / day.width)), Image.LANCZOS).save(OUT / f"{s['slug']}-thumb.webp", "WEBP", quality=70, method=6)
-        night.save(OUT / f"{s['slug']}-night.png", optimize=True)
-        host = orig.split("/")[2].replace("cdn-images-1.medium.com", "Medium").replace("media.licdn.com", "LinkedIn").replace("zurichinstitute.org", "the Zurich Institute")
-        plates[s["slug"]] = {"kind": "figure", "day": f"/assets/plates/{s['slug']}-day.webp", "night": f"/assets/plates/{s['slug']}-night.png",
-                             "thumb": f"/assets/plates/{s['slug']}-thumb.webp", "w": day.width, "h": day.height,
-                             "alt": "Ink drawing traced from the essay's lead image.",
-                             "credit": f"Traced from the essay's lead image, as first published on {host}; see the essay for its source."}
-    for key in SKETCHES:
-        (OUT / f"sketch-{key}.svg").write_text(sketch_svg(key))
-        sketch_night(key).save(OUT / f"sketch-{key}-night.png", optimize=True)
-    def sketch_entry(key):
-        return {"kind": "sketch", "day": f"/assets/plates/sketch-{key}.svg", "thumb": f"/assets/plates/sketch-{key}.svg", "night": f"/assets/plates/sketch-{key}-night.png",
-                "w": 400, "h": 260, "alt": f"Notebook sketch: {SKETCHES[key]['idea']}.",
-                "credit": "A notebook sketch of the central idea, drawn for this site; not a figure from the publication."}
+        plates[s["slug"]] = entry(s["slug"])
     for e in writing["external"]:
-        if e.get("slug"):
-            plates[e["slug"]] = sketch_entry(e.get("thread") or "innovation")
+        plates[e["key"]] = entry(e["key"])
     for p in papers:
-        plates[f"paper:{p['id']}"] = sketch_entry(p["topics"][0] if p["topics"] else "reuse")
+        plates[f"paper:{p['id']}"] = entry(p["topics"][0] if p["topics"] else "reuse")
     (GEN / "plates.json").write_text(json.dumps(plates, ensure_ascii=False, indent=1))
-    print(f"plates: {sum(1 for v in plates.values() if v['kind'] == 'figure')} traced figures, {len(SKETCHES)} sketches for "
-          f"{sum(1 for v in plates.values() if v['kind'] == 'sketch')} items")
+    print(f"plates: {len(SK)} sketches for {len(plates)} items")
 
 
 if __name__ == "__main__":

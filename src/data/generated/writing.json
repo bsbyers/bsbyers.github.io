@@ -433,6 +433,7 @@
    "venue": "The Academic (research summary; page updated 2024-06-25)",
    "note": "",
    "kind": "",
+   "key": "x:academic",
    "summary": "A plain-language summary of his review of technologies that close the information gap for reusing building materials. It explains why reuse beats energy-intensive recycling and why non-standard materials, logistics and liability make reuse hard. It describes what material information is needed and which digital tools can capture it.",
    "tags": [
     "circulareconomy",
@@ -448,6 +449,7 @@
    "venue": "MIT Science Policy Review, Volume IV (Aug 2023), Science Enterprise",
    "note": "",
    "kind": "",
+   "key": "x:mitspr",
    "summary": "A review of the history of academic peer review, the pressures that modern science places on it, and policy and market responses such as paid review, open review, standardization, and tooling. The authors note that academics typically have no formal mandate to review and often cite lack of time. They argue that changing incentives could improve review quality and reduce bottlenecks.",
    "tags": [
     "peer-review",
@@ -462,6 +464,7 @@
    "venue": "Holcim Foundation, first Sounding Board talk, Zurich (write-up about his talk)",
    "note": "As of 2026-12-17 the URL redirects to the Holcim news listing; a Wayback Machine snapshot exists (2026-08-10) but this environment could not fetch it. Date from search index; confirm.",
    "kind": "",
+   "key": "x:holcim",
    "summary": "A Holcim Foundation write-up of his Sounding Board talk in Zurich on reuse over recycling. He shows how a digital inventory of existing buildings before demolition, built partly by crowdsourcing data, can enable reuse of building elements. He also presents reuse as a strategy for post-disaster resilience supported by local participation and open data.",
    "tags": [
     "reuse",
@@ -477,6 +480,7 @@
    "venue": "FedTech blog",
    "note": "Link out only; the full text stays on FedTech unless Brandon supplies it and FedTech allows reposting. Table wording to be checked by Brandon.",
    "kind": "",
+   "key": "get-your-operational-technology-off-the-internet",
    "slug": "get-your-operational-technology-off-the-internet",
    "summary": "After attacks on water utilities in at least twelve states, the piece argues that fixes for internet-exposed operational technology are known and cheap, and that commercialization, not research, is the bottleneck.",
    "updated": "2026-08-28",

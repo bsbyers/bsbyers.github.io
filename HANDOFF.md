@@ -91,7 +91,7 @@ Calligraphr font sheet and signature photo; decks (Zenodo links or PDFs); full F
 
 When done: what changed, the live URL, the Erdős chain, and the open items above.
 
-## Queued, 21 Dec 2026 (on hold until Brandon says go)
+## Queued, 21 Dec 2026 (done 21 Dec 2026)
 
 Brandon's feedback on the live site. Build in this order when released.
 
