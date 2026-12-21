@@ -90,3 +90,30 @@ Calligraphr font sheet and signature photo; decks (Zenodo links or PDFs); full F
 ## Report back
 
 When done: what changed, the live URL, the Erdős chain, and the open items above.
+
+## Queued, 21 Dec 2026 (on hold until Brandon says go)
+
+Brandon's feedback on the live site. Build in this order when released.
+
+1. **Copy: less, and no AI-speak.** Too much text overall. Cut interface copy to the facts; move method and provenance notes to the colophon or drop them. Example to rewrite: the Writing lede ("Essays, newest first. This site is their canonical home: ..."). Sweep every page lede, note and caption for the same tone.
+2. **Erdős:** keep the chain, drop the long method, verification and caveat paragraph on Margins (one short line at most).
+3. **Constellation:** bigger figure (full-bleed or near it, taller) so the whole network is visible. Do not link every book read: books only where they genuinely connect (citation or a strong match). Do not list public-domain texts he has not read (for example Darwin) at the bottom; the canon list shows only books on his Goodreads or shelf, while keeping the `#g-` anchors used by essays and the shelf working, or retargeting those links.
+4. **Listening:** better colours for the yearbook river (streamgraph).
+5. **Night mode background:** remove the falling-numbers rain (reads as a copy of The Matrix). Replace with something with lateral movement, still mild, still paused under reduced motion.
+6. **Day background:** real parchment: visible pulp, fibres, and a coffee-mug ring stain or two, still static and AA contrast.
+7. **Handwriting font:** letters closer together, almost joined: tighter sidebearings and kerning for lowercase pairs (consider contextual joins).
+8. **Letter easter egg** (signature clicked three times, "Dear reader..."): set in his handwriting font.
+9. **Plates (writing and paper icons):**
+   - Several traced images are blurry, garbled versions of the originals. Redo or replace them.
+   - Never show the AI-generated image at the top of a full post (the Slopitect lead image, and any other AI image). No plate on those, or a sketch instead.
+   - Sketches are too basic or abstract (for example the FedTech OT piece). Make them more specific to each piece's idea.
+   - Some items still have no plate (the external pieces without slugs on /writing/). Fill them.
+   - Night versions must be real 8-bit pixel art: a limited multi-colour palette and chunky pixels, not a green duotone with red accents.
+10. **Photo captions** (Margins polaroids):
+    - summit-selfie: Mt. Whitney, at the end of the John Muir Trail.
+    - ridge-view: Liathach, a ridge-lined Munro in the Torridon hills of the Scottish Highlands.
+    - ball-pit: in a ball pit with a laptop at HackZurich.
+    Update alt text to match.
+11. **Exhibition photo:** settled. `exhibition-conversation.jpg` (Brandon talking with an unidentified person at an exhibition) stays off the site; remove it from the open items.
+
+Brandon's to-do, not code: in `bsbyers/bsbyers.github.io`, Settings → Pages → Build and deployment → Source → choose "GitHub Actions". That stops the failing "pages build and deployment" (Jekyll) job; the site already deploys through `.github/workflows/deploy.yml`.
