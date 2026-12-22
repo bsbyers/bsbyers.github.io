@@ -125,3 +125,4 @@ Brandon's to-do, not code: in `bsbyers/bsbyers.github.io`, Settings â†’ Pages â†
    - Night: 8-bit **mono-colour**: one hue on black (phosphor green), low resolution, ordered dithering. No multi-colour palette.
    Show Brandon two or three test icons before doing the full set.
 2. **Opsec pass** (if Brandon wants it after reading the notes in chat on 22 Dec): review what the site and cv.json reveal, especially the FedTech government-program figures, the travel-place atlas, and facts that could answer security questions.
+3. **No professional headshot as the site's icon.** Stop using `headshot-square.jpg` as the og:image (the preview picture when a page or post is shared), the Person JSON-LD image and `cv.json` basics.image. Replace it with a cartoon or artistic rendering of Brandon on a blank background (for example an ink line portrait in the site's style), shown to Brandon before it goes live. The portrait on /work-with-me/ is a separate question; ask.
