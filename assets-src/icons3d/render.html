@@ -1,0 +1,33 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#fff}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { SCENES } from './scenes.js';
+const q = new URLSearchParams(location.search);
+const W = 1200, H = 780;
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const { meshes, camera: cam } = SCENES[q.get('scene')](THREE);
+const camera = new THREE.PerspectiveCamera(cam.fov || 30, W / H, 0.1, 100);
+camera.position.set(...cam.pos); camera.lookAt(...cam.at);
+const pass = q.get('pass');
+scene.background = new THREE.Color(pass === 'normal' ? 0x8080ff : pass === 'depth' ? 0x000000 : pass === 'id' || pass === 'glass' ? 0x000000 : 0xffffff);
+meshes.forEach((m, i) => {
+  if (pass === 'glass') { m.visible = !!m.userData.glass; m.material = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }); scene.add(m); return; }
+  if (m.userData.glass) m.visible = false;
+  if (pass === 'shade') m.material = new THREE.MeshLambertMaterial({ color: m.userData.tone ?? 0xdddddd, side: THREE.DoubleSide });
+  if (pass === 'normal') m.material = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
+  if (pass === 'depth') m.material = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
+  if (pass === 'id') { const id = i + 1; m.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(((id * 37) % 256) / 255, ((id * 91) % 256) / 255, ((id * 151) % 256) / 255 + 0) , side: THREE.DoubleSide }); }
+  scene.add(m);
+});
+if (pass === 'shade') {
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.2));
+  const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(-4, 7, 5); scene.add(d);
+}
+if (pass === 'depth') { camera.near = cam.near || 4; camera.far = cam.far || 20; camera.updateProjectionMatrix(); }
+renderer.render(scene, camera);
+window.done = true;
+</script></body></html>
