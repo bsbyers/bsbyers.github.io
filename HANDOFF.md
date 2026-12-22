@@ -117,3 +117,11 @@ Brandon's feedback on the live site. Build in this order when released.
 11. **Exhibition photo:** settled. `exhibition-conversation.jpg` (Brandon talking with an unidentified person at an exhibition) stays off the site; remove it from the open items.
 
 Brandon's to-do, not code: in `bsbyers/bsbyers.github.io`, Settings → Pages → Build and deployment → Source → choose "GitHub Actions". That stops the failing "pages build and deployment" (Jekyll) job; the site already deploys through `.github/workflows/deploy.yml`.
+
+## Queued, 22 Dec 2026 (on hold until Brandon says go)
+
+1. **Writing and paper icons: start over.** The hand-placed sketches from 21 Dec read as childish; no stick figures. New approach: build a real 3D scene per piece first (proper geometry, lighting and camera; for example three.js rendered headless with Playwright, or Blender if available, or CC0 models such as Kenney or Poly Haven where an object needs detail), then simplify the render:
+   - Day: an ink rendering derived from the 3D render (edge lines from depth and normals, light hatching from shading).
+   - Night: 8-bit **mono-colour**: one hue on black (phosphor green), low resolution, ordered dithering. No multi-colour palette.
+   Show Brandon two or three test icons before doing the full set.
+2. **Opsec pass** (if Brandon wants it after reading the notes in chat on 22 Dec): review what the site and cv.json reveal, especially the FedTech government-program figures, the travel-place atlas, and facts that could answer security questions.
