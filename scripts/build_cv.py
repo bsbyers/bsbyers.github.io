@@ -56,7 +56,6 @@ def main():
             "name": "Brandon S. Byers",
             "honorificSuffix": "D.Sc.",
             "label": src["headline"],
-            "image": SITE + "/assets/photos/headshot-square.jpg",
             "url": SITE + "/",
             "summary": src["bio"],
             "workWithMe": SITE + "/work-with-me/",

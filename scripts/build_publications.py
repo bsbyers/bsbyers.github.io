@@ -154,7 +154,7 @@ def main():
         "records": len(out),
         "works": len(non_data),
         "datasets": len(out) - len(non_data),
-        "first_author": sum(1 for x in non_data if x["first_author"]),
+        "first_author": sum(1 for x in out if x["first_author"]),
         "journal_articles": sum(1 for x in out if x["type"] == "journal-article"),
         "conference_papers": sum(1 for x in out if x["type"] == "conference-paper"),
         "open_access": sum(1 for x in out if x["oa_pdf_url"]),

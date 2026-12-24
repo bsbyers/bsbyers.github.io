@@ -1,15 +1,14 @@
 ---
-// Derived graphic: ink by day, 8-bit pixels at night (scripts/build_plates.py). `thumb` for index rows.
+// A piece's icon: ink by day, one-colour pixels at night (scripts/build_plates.py, assets-src/icons3d). `thumb` for index rows.
 import plates from '../data/generated/plates.json';
 const { k, thumb = false } = Astro.props as { k: string; thumb?: boolean };
 const p = (plates as any)[k];
 ---
 {p && (thumb ? (
-  <span class="pthumb" aria-hidden="true"><img class="pday" src={p.thumb} alt="" loading="lazy" decoding="async" width="160" height={Math.round(160 * p.h / p.w)}><img class="pnight" src={p.night} alt="" loading="lazy" decoding="async" width="160" height={Math.round(160 * p.h / p.w)}></span>
+  <span class="pthumb" aria-hidden="true"><img class="pday" src={p.thumb} alt="" loading="lazy" decoding="async" width="120" height="80"><img class="pnight" src={p.nightThumb} alt="" loading="lazy" decoding="async" width="120" height="80"></span>
 ) : (
-  <figure class="plate" data-x={p.kind === 'figure' ? 'traced figure · ink by day, pixels by night' : 'notebook sketch'}>
-    <img class="pday" src={p.day} alt={p.alt} width={p.w} height={p.h} decoding="async">
-    <img class="pnight" src={p.night} alt={p.alt} width={p.w} height={p.h} decoding="async" loading="lazy">
-    {p.credit && <figcaption>{p.credit}</figcaption>}
+  <figure class="plate">
+    <img class="pday" src={p.day} alt={p.alt} width="900" height="600" decoding="async">
+    <img class="pnight" src={p.night} alt={p.alt} width="504" height="336" decoding="async" loading="lazy">
   </figure>
 ))}

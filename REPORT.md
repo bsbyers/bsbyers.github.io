@@ -84,7 +84,7 @@ The one SEO deduction on *When Scarcity Inverts* is Lighthouse's "links do not h
 ## 5. For you to confirm (full list in `CONFIRM.md`)
 
 1. Set the public contact email (placeholder `hello@example.com` today).
-2. Scrub or privatize `github.com/bsbyers/website`: it holds your phone number, emails and date of birth.
+2. Retire the old site. Done.
 3. Set Pages to "GitHub Actions" in the new repository and merge.
 4. Confirm or supply evidence for the nine hidden items (icRS award, HackZurich, SIA, Future of Construction, guest lectures, Re-Win, EC3 plenary, MSU recording, your *Insieme* role).
 5. Update ORCID (13 of 35 works).

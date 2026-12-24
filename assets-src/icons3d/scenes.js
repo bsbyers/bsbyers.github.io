@@ -1,101 +1,299 @@
-// Three test scenes, built from real geometry; each mesh carries a tone (its grey value in the lit pass).
-const tone = (m, t) => { m.userData.tone = t; return m; };
+// One function per icon: b is the Builder of lib.js. Tones run 0 (black) to 1 (white); `a: 1` marks the one accent.
+const { cos, sin, PI } = Math;
+const WOOD = 0.62, PALE = 0.92, MID = 0.7, DARK = 0.3;
+const beam = (b, L, x, y, z, o = {}) => b.box(L, 0.42, 0.62, x, y, z, { t: WOOD, ...o });
+const ibeam = (b, L, x, y, z, o = {}) => { const h = 0.5, w = 0.42, t = 0.08;
+  b.ext([[-w / 2, 0], [w / 2, 0], [w / 2, t], [t / 2, t], [t / 2, h - t], [w / 2, h - t], [w / 2, h], [-w / 2, h], [-w / 2, h - t], [-t / 2, h - t], [-t / 2, t], [-w / 2, t]], L, x, y, z, { t: MID, ...o }); };
+const seeded = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
 export const SCENES = {
-  // When Scarcity Inverts: an hourglass turned over, the top bulb still full, sand running out
-  hourglass(T) {
-    const meshes = [];
-    const wood = 0xb58b5a, glass = 0xf2f2f2, sand = 0xe8c37a;
-    const pts = [];
-    for (let i = 0; i <= 40; i++) {
-      const y = -1.15 + (2.3 * i) / 40;
-      const r = 0.08 + 0.62 * Math.pow(Math.abs(Math.sin((y / 1.15) * Math.PI / 2)), 0.6);
-      pts.push(new T.Vector2(r, y));
-    }
-    { const g = tone(new T.Mesh(new T.LatheGeometry(pts, 64)), glass); g.userData.glass = true; meshes.push(g); }
-    for (const y of [-1.25, 1.25]) meshes.push(tone(new T.Mesh(new T.CylinderGeometry(0.95, 0.95, 0.16, 64), null), wood).translateY(y));
-    for (let k = 0; k < 3; k++) {
-      const a = (k / 3) * Math.PI * 2 + 0.4;
-      const post = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 2.4, 16));
-      post.position.set(Math.cos(a) * 0.82, 0, Math.sin(a) * 0.82);
-      meshes.push(tone(post, wood));
-    }
-    // sand: most of it in the top bulb (turned over), a thin stream, a small cone below
-    const top = new T.Mesh(new T.SphereGeometry(0.6, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2.1));
-    top.scale.set(1, 0.9, 1); top.rotation.x = Math.PI; top.position.y = 0.95;
-    meshes.push(tone(top, sand));
-    meshes.push(tone(new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.9, 8)), sand).translateY(-0.45));
-    meshes.push(tone(new T.Mesh(new T.ConeGeometry(0.42, 0.32, 48)), sand).translateY(-1.0));
-    return { meshes, camera: { pos: [3.4, 2.0, 5.6], at: [0, -0.05, 0], fov: 30, near: 4, far: 9 } };
+  // ---------------------------------------------------------------- essays and articles
+  hourglass(b) {
+    const pts = []; for (let i = 0; i <= 48; i++) { const y = -1.12 + (2.24 * i) / 48; pts.push([0.07 + 0.66 * Math.pow(Math.abs(sin((y / 1.12) * PI / 2)), 0.62) * (Math.abs(y) > 0.95 ? 1 - (Math.abs(y) - 0.95) * 0.9 : 1), y]); }
+    b.lathe(pts, 0, 0, 0, { g: 1 });
+    for (const s of [-1, 1]) { b.cyl(0.98, 0.14, 0, s * 1.27, 0, { t: 0.55 }); b.cyl(0.86, 0.08, 0, s * 1.16, 0, { t: 0.7 }); }
+    for (let k = 0; k < 4; k++) { const a = k * PI / 2 + 0.55, x = cos(a) * 0.84, z = sin(a) * 0.84; b.cyl(0.055, 2.3, x, 0, z, { t: 0.55 }); for (const y of [-0.75, 0, 0.75]) b.sph(0.095, x, y, z, { t: 0.55 }); }
+    b.lathe([[0, 0.02], ...pts.filter((p) => p[1] > 0.02 && p[1] < 0.72).map((p) => [p[0] * 0.93, p[1]]), [0, 0.7]], 0, 0, 0, { t: 0.75, a: 1 });
+    b.cyl(0.022, 1.1, 0, -0.42, 0, { t: 0.75, a: 1 });
+    b.lathe([[0.56, -1.1], [0.4, -0.98], [0, -0.74]], 0, 0, 0, { t: 0.75, a: 1 });
+    return { dir: [1, 0.42, 1.3] };
   },
-  // Get Your OT Off the Internet: water tower, pump house, a locked control cabinet, its cable to the internet cut
-  ot(T) {
-    const meshes = [];
-    const ground = tone(new T.Mesh(new T.BoxGeometry(7.5, 0.12, 3.6)), 0xc9c4b8); ground.position.y = -0.06; meshes.push(ground);
-    // water tower
-    const tank = tone(new T.Mesh(new T.CylinderGeometry(0.75, 0.75, 0.9, 48)), 0xd8d8d8); tank.position.set(-2.4, 2.35, 0); meshes.push(tank);
-    const roof = tone(new T.Mesh(new T.ConeGeometry(0.82, 0.4, 48)), 0xbdbdbd); roof.position.set(-2.4, 3.0, 0); meshes.push(roof);
-    for (let k = 0; k < 4; k++) {
-      const a = (k / 4) * Math.PI * 2 + Math.PI / 4;
-      const leg = tone(new T.Mesh(new T.CylinderGeometry(0.05, 0.07, 1.95, 12)), 0x9a9a9a);
-      leg.position.set(-2.4 + Math.cos(a) * 0.6, 0.95, Math.sin(a) * 0.6); meshes.push(leg);
-    }
-    for (const y of [0.6, 1.3]) { const ring = tone(new T.Mesh(new T.TorusGeometry(0.6, 0.025, 8, 48)), 0x9a9a9a); ring.rotation.x = Math.PI / 2; ring.position.set(-2.4, y, 0); meshes.push(ring); }
-    const pipe = tone(new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 1.9, 12)), 0x9a9a9a); pipe.position.set(-2.4, 0.95, 0); meshes.push(pipe);
-    // pump house
-    const house = tone(new T.Mesh(new T.BoxGeometry(1.5, 1.0, 1.2)), 0xeae4d6); house.position.set(-0.4, 0.5, 0); meshes.push(house);
-    const tri = new T.Shape([new T.Vector2(-0.85, 0), new T.Vector2(0.85, 0), new T.Vector2(0, 0.6)]);
-    const gable = tone(new T.Mesh(new T.ExtrudeGeometry(tri, { depth: 1.35, bevelEnabled: false })), 0x8f8a80); gable.position.set(-0.4, 1.0, -0.675); meshes.push(gable);
-    const door = tone(new T.Mesh(new T.BoxGeometry(0.34, 0.6, 0.04)), 0x9b7b56); door.position.set(-0.4, 0.3, 0.61); meshes.push(door);
-    const inlet = tone(new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1.3, 12)), 0x9a9a9a); inlet.rotation.z = Math.PI / 2; inlet.position.set(-1.6, 0.25, 0); meshes.push(inlet);
-    // control cabinet with a padlock
-    const cab = tone(new T.Mesh(new T.BoxGeometry(0.6, 0.9, 0.4)), 0x6f6f6f); cab.position.set(1.15, 0.45, 0.3); meshes.push(cab);
-    const panel = tone(new T.Mesh(new T.BoxGeometry(0.36, 0.14, 0.02)), 0xdadada); panel.position.set(1.15, 0.65, 0.51); meshes.push(panel);
-    const lockB = tone(new T.Mesh(new T.BoxGeometry(0.14, 0.12, 0.06)), 0xd9b44a); lockB.position.set(1.3, 0.35, 0.53); meshes.push(lockB);
-    const shackle = tone(new T.Mesh(new T.TorusGeometry(0.05, 0.015, 8, 24, Math.PI)), 0xbdbdbd); shackle.position.set(1.3, 0.41, 0.53); meshes.push(shackle);
-    // cable from the cabinet toward the internet, cut in the middle
-    const c1 = new T.CatmullRomCurve3([new T.Vector3(1.45, 0.75, 0.3), new T.Vector3(1.9, 1.1, 0.3), new T.Vector3(2.25, 1.35, 0.3)]);
-    meshes.push(tone(new T.Mesh(new T.TubeGeometry(c1, 32, 0.04, 8)), 0x3a3a3a));
-    const c2 = new T.CatmullRomCurve3([new T.Vector3(2.55, 1.55, 0.3), new T.Vector3(2.85, 1.85, 0.25), new T.Vector3(3.0, 2.25, 0.1)]);
-    meshes.push(tone(new T.Mesh(new T.TubeGeometry(c2, 32, 0.04, 8)), 0x3a3a3a));
-    // the internet: a cloud of spheres
-    for (const [x, y, z, r] of [[3.0, 2.55, 0, 0.32], [2.7, 2.45, 0.05, 0.24], [3.3, 2.45, 0, 0.26], [3.05, 2.75, -0.05, 0.24]]) {
-      const s = tone(new T.Mesh(new T.SphereGeometry(r, 32, 16)), 0xf4f4f4); s.position.set(x, y, z); meshes.push(s);
-    }
-    return { meshes, camera: { pos: [1.2, 3.2, 9.5], at: [0.2, 1.2, 0], fov: 34, near: 6, far: 14 } };
+  // identical houses leave a press on a belt; each one sags more than the last
+  slop(b, T) {
+    b.slab(7.4, 0.22, 1.7, 0.6, 0, 0, { t: 0.45 });
+    for (let i = 0; i < 9; i++) b.cyl(0.17, 1.72, -2.75 + i * 0.84, -0.16, 0, { r: [PI / 2, 0, 0], t: 0.6 });
+    b.slab(1.9, 2.3, 2.1, -2.5, 0.22, 0, { t: 0.72 }); b.slab(2.1, 0.22, 2.3, -2.5, 2.52, 0, { t: 0.4 });
+    b.slab(0.02, 1.35, 1.35, -1.54, 0.22, 0, { t: 0.06 });
+    b.box(1.2, 0.8, 0.06, -2.5, 1.65, 1.07, { t: 0.2 }); b.box(1.0, 0.6, 0.02, -2.5, 1.65, 1.11, { t: 0.97 }); for (const [w, y] of [[0.7, 1.82], [0.5, 1.66], [0.62, 1.5]]) b.box(w, 0.06, 0.02, -2.88 + w / 2, y, 1.13, { t: 0.3 }); for (let i = 0; i < 3; i++) b.box(0.22, 0.14, 0.08, -2.88 + i * 0.38, 0.95, 1.08, { t: 0.4 });
+    [0, 0.5, 1.25].forEach((k, n) => {
+      const x = -0.35 + n * 1.75, warp = (g) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { let X = p.getX(i), Y = p.getY(i), Z = p.getZ(i); const u = Y / 1.6; X += k * (0.34 * u * u + 0.07 * sin(Y * 7 + Z * 3)); Y *= 1 - k * (0.2 + 0.16 * (X + 0.5)); const s = 1 + k * 0.3 * (1 - u) * (1 - u); p.setXYZ(i, X * s, Math.max(0, Y), Z * s); } g.computeVertexNormals(); return g; };
+      const at = (w, h, d, cx, cy, cz, o) => { const g = new T.BoxGeometry(w, h, d, 14, 14, 14); g.translate(cx, cy, cz); b.add(warp(g), x, 0.22, 0, o, k > 0); };
+      at(1, 0.92, 1, 0, 0.46, 0, { t: 0.95, a: 0 });
+      const s = new T.Shape([[-0.62, 0.92], [0.62, 0.92], [0, 1.55]].map((p) => new T.Vector2(...p))); let g = new T.ExtrudeGeometry(s, { depth: 1.2, bevelEnabled: false, steps: 12 }); g.translate(0, 0, -0.6);
+      b.add(warp(g), x, 0.22, 0, { t: 0.55, a: n === 2 }, false);
+      at(0.24, 0.5, 0.05, -0.18, 0.25, 0.51, { t: 0.25 }); at(0.22, 0.24, 0.05, 0.22, 0.55, 0.51, { t: 0.25 });
+    });
+    return { dir: [0.75, 0.6, 1.5] };
   },
-  // On the Aesthetics of Reuse: a geodesic dome of reclaimed struts, no two alike
-  dome(T) {
-    const meshes = [];
-    const ground = tone(new T.Mesh(new T.CylinderGeometry(2.3, 2.3, 0.08, 64)), 0xcfc8b6); ground.position.y = -0.04; meshes.push(ground);
-    const ico = new T.IcosahedronGeometry(1.7, 2);
-    const pos = ico.attributes.position;
-    const verts = new Map(), edges = new Set();
-    const key = (v) => v.toArray().map((n) => n.toFixed(3)).join(',');
-    for (let i = 0; i < pos.count; i += 3) {
-      const tri = [0, 1, 2].map((k) => new T.Vector3().fromBufferAttribute(pos, i + k));
-      tri.forEach((v) => verts.set(key(v), v));
-      for (let k = 0; k < 3; k++) {
-        const a = tri[k], b = tri[(k + 1) % 3];
-        if (a.y < -0.05 || b.y < -0.05) continue;
-        const e = [key(a), key(b)].sort().join('|');
-        if (!edges.has(e)) { edges.add(e); }
-      }
-    }
-    let n = 0;
-    for (const e of edges) {
-      const [a, b] = e.split('|').map((s) => new T.Vector3(...s.split(',').map(Number)));
-      const len = a.distanceTo(b);
-      const r = 0.035 + ((n * 7) % 5) * 0.006;
-      const strut = new T.Mesh(new T.CylinderGeometry(r, r, len, 6));
-      strut.position.copy(a).add(b).multiplyScalar(0.5);
-      strut.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-      meshes.push(tone(strut, [0xb58b5a, 0x8f6a44, 0xcaa27a, 0x9e8e72, 0xa0703e][n % 5]));
-      n++;
-    }
-    for (const v of verts.values()) {
-      if (v.y < -0.05) continue;
-      const hub = tone(new T.Mesh(new T.SphereGeometry(0.07, 12, 8)), 0x707070); hub.position.copy(v); meshes.push(hub);
-    }
-    return { meshes, camera: { pos: [3.6, 2.6, 5.6], at: [0, 0.6, 0], fov: 32, near: 4, far: 10 } };
+  // order and disorder: a neat stack beside the same blocks thrown down
+  entropy(b) {
+    const s = 0.62; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++) if (!(x === 2 && y === 2 && z === 2)) b.box(s - 0.03, s - 0.03, s - 0.03, -2.6 + x * s, s / 2 + y * s, (z - 1) * s, { t: [0.95, 0.75, 0.55][(x + y + z) % 3] });
+    const R = seeded(77); const put = [[0.6, 0.9], [1.4, -0.7], [1.7, 0.5], [2.6, -0.2], [2.4, 1.2], [3.4, 0.7], [3.3, -0.9], [0.5, -0.5], [4.2, 0.1]];
+    put.forEach(([x, z], i) => b.box(s, s, s, x, 0.36 + (i % 3 === 0 ? 0.05 : 0), z, { t: [0.95, 0.75, 0.55][i % 3], r: [R() * 0.5, R() * 3, R() * 0.45], a: i === 3 }));
+    b.box(s, s, s, 2.0, 0.98, 0.1, { t: 0.95, r: [0.7, 0.5, 0.6] });
+    return { dir: [0.7, 0.75, 1.5] };
+  },
+  // houses on hexagonal plots that trade directly, in arcs
+  neighborhood(b) {
+    const hex = [...Array(6)].map((_, i) => [cos(i * PI / 3 + PI / 6) * 1.08, sin(i * PI / 3 + PI / 6) * 1.08]);
+    const at = [...Array(6)].map((_, i) => [cos(i * PI / 3) * 2.05, sin(i * PI / 3) * 2.05]);
+    [[0, 0], ...at].forEach(([x, z], i) => { b.ext(hex, 0.2, x, -0.1, z, { r: [-PI / 2, 0, 0], t: 0.9 }); if (i) b.house(0.85, 0.62, 0.95, x, z, { r: [0, [0.3, -0.5, 0.9, 0, 0.5, -0.3][i - 1], 0] }); });
+    b.cyl(0.1, 0.5, 0, 0.3, 0, { t: 0.4 }); for (const [r, y] of [[0.62, 0.85], [0.48, 1.25], [0.32, 1.62]]) b.cyl(r, 0.62, 0, y, 0, { r2: 0.02, t: 0.6 });
+    for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]]) { const p = at[i], q = at[j]; b.tube([[p[0], 0.95, p[1]], [(p[0] + q[0]) / 1.8, 1.85, (p[1] + q[1]) / 1.8], [q[0], 0.95, q[1]]], 0.045, { t: 0.5, a: 1 }); }
+    return { dir: [0.5, 0.95, 1.3] };
+  },
+  // a tower standing in a chip socket
+  chip(b) {
+    b.slab(5.2, 0.14, 5.2, 0, 0, 0, { t: 0.95 }); b.slab(3, 0.3, 3, 0, 0.14, 0, { t: 0.25 }); b.slab(1.9, 0.1, 1.9, 0, 0.44, 0, { t: 0.7 });
+    for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const u = -1.2 + i * 0.4; for (const f of [0, 1]) b.group(() => { b.box(0.17, 0.07, 0.4, u, 0.33, s * 1.68, { t: 0.85 }); b.box(0.17, 0.2, 0.07, u, 0.24, s * 1.88, { t: 0.85 }); b.box(0.06, 0.02, 0.62, u, 0.15, s * 2.25, { t: 0.4, a: 1 }); }, { r: [0, f * PI / 2, 0] }); }
+    b.slab(1.3, 3.1, 1.3, 0, 0.54, 0, { t: 0.95 }); b.slab(0.8, 0.45, 0.8, 0, 3.64, 0, { t: 0.7 }); b.cyl(0.03, 0.9, 0.2, 4.5, 0.2, { t: 0.4 });
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) { const u = -0.4 + c * 0.4, y = 0.92 + r * 0.47, lit = (r * 3 + c * 5) % 7 === 1; b.box(0.27, 0.3, 0.02, u, y, 0.66, { t: 0.15, a: lit }); b.box(0.02, 0.3, 0.27, 0.66, y, u, { t: 0.1, a: (r + c * 2) % 6 === 2 }); }
+  },
+  // the measure becomes the target: an archery butt seen through a triangle
+  target(b) {
+    b.group(() => {
+      [[1.6, 0.95], [1.28, 0.35], [0.96, 0.95], [0.64, 0.35]].forEach(([r, t], i) => b.cyl(r, 0.2 + i * 0.03, 0, 0, 0, { r: [PI / 2, 0, 0], t })); b.cyl(0.32, 0.36, 0, 0, 0, { r: [PI / 2, 0, 0], t: 0.6, a: 1 });
+      b.rod([0.05, 0.03, 0.1], [1.05, 0.62, 2.3], 0.035, { t: 0.4 }); for (const k of [0, 1, 2]) b.group(() => b.ext([[0, 0], [0.5, 0], [0.4, 0.2], [0, 0.2]], 0.02, 0, 0, 0, { t: 0.75 }), { p: [0.85, 0.5, 1.85], r: [k * 2.1, -1.13, 0.27] });
+    }, { p: [0, 2.0, 0] });
+    b.rod([-1.1, 0, 0.5], [-0.1, 3.9, -0.25], 0.08, { t: WOOD }); b.rod([1.1, 0, 0.5], [0.1, 3.9, -0.25], 0.08, { t: WOOD }); b.rod([0, 0, -1.7], [0, 3.8, -0.3], 0.08, { t: WOOD });
+    const R = 3.0, tri = (r) => [90, 210, 330].map((a) => [cos(a * PI / 180) * r, sin(a * PI / 180) * r]);
+    b.ext(tri(R), 0.4, -4.1, 1.5, 0, { t: 0.72, holes: [tri(R * 0.5)] });
+    return { dir: [0.55, 0.35, 1.5] };
+  },
+  // geodesic dome of salvaged timber
+  dome(b, T) {
+    const g = new T.IcosahedronGeometry(2, 2).attributes.position, seen = new Set(), hubs = new Map(); let n = 0;
+    const k = (v) => v.map((q) => q.toFixed(2)).join(); const P = (i) => { const v = [g.getX(i), g.getY(i), g.getZ(i)]; if (Math.abs(v[1]) < 0.25) v[1] = 0; return v; };
+    for (let i = 0; i < g.count; i += 3) for (const [p, q] of [[0, 1], [1, 2], [2, 0]]) { const A = P(i + p), B = P(i + q); if (A[1] < -0.01 || B[1] < -0.01) continue; const e = [k(A), k(B)].sort().join('|'); if (seen.has(e)) continue; seen.add(e); hubs.set(k(A), A); hubs.set(k(B), B); const w = [0.06, 0.09, 0.05, 0.075][n % 4]; b.rod(A, B, w, { sq: 1, t: [0.9, 0.55, 0.72, 0.4, 0.8][(n * 3) % 5], a: n % 11 === 4 }); n++; }
+    hubs.forEach((v) => b.sph(0.13, ...v, { t: 0.25 }));
+    return { dir: [1, 0.45, 1.3] };
+  },
+  // a geodesic globe on a desk stand
+  globe(b, T) {
+    const g = new T.IcosahedronGeometry(1.5, 3); const s = b.sph(1.46, 0, 2.2, 0, { t: 0.95 }); s.userData.curved = true;
+    const p = g.attributes.position, seen = new Set(), k = (v) => v.map((q) => q.toFixed(2)).join();
+    b.group(() => { for (let i = 0; i < p.count; i += 3) { const v = [0, 1, 2].map((j) => [p.getX(i + j), p.getY(i + j), p.getZ(i + j)]); const c = [0, 1, 2].map((j) => (v[0][j] + v[1][j] + v[2][j]) / 3); const land = sin(c[0] * 2.3 + 1) + cos(c[1] * 2.7 - c[2] * 1.9) > 0.75; if (land) { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(v.flat().map((q) => q * 1.012), 3)); geo.computeVertexNormals(); b.add(geo, 0, 0, 0, { t: 0.5, a: 1 }); } for (const [x, y] of [[0, 1], [1, 2], [2, 0]]) { const e = [k(v[x]), k(v[y])].sort().join('|'); if (!seen.has(e)) { seen.add(e); b.rod(v[x], v[y], 0.018, { t: 0.2, id: 9001 }); } } } }, { p: [0, 2.2, 0], r: [0.3, 0.6, 0.41] });
+    b.tor(1.72, 0.06, 0, 2.2, 0, { t: 0.5, arc: PI * 1.12, r: [0, -0.5, -2.05] }); b.cyl(0.1, 0.5, 0, 0.35, 0, { t: 0.5 }); b.lathe([[0.95, 0], [0.95, 0.1], [0.5, 0.18], [0.16, 0.36], [0, 0.4]], 0, 0, 0, { t: 0.55 });
+    return { dir: [0.6, 0.35, 1.4] };
+  },
+  // water works with its network cable pulled
+  ot(b) {
+    b.cyl(0.95, 1.15, -2.6, 2.75, -0.6, { t: 0.92 }); b.cyl(1.05, 0.5, -2.6, 3.57, -0.6, { r2: 0.05, t: 0.5 }); b.cyl(1.0, 0.1, -2.6, 2.15, -0.6, { t: 0.5 });
+    const L = [...Array(4)].map((_, k) => { const a = k * PI / 2 + PI / 4; return [[-2.6 + cos(a) * 1.05, 0, -0.6 + sin(a) * 1.05], [-2.6 + cos(a) * 0.75, 2.1, -0.6 + sin(a) * 0.75]]; });
+    L.forEach(([p, q], i) => { b.rod(p, q, 0.07, { t: 0.45 }); const [r, s] = L[(i + 1) % 4], m = (u, v, f) => u.map((c, j) => c + (v[j] - c) * f); b.rod(m(p, q, 0.5), m(r, s, 0.5), 0.035, { t: 0.45 }); });
+    b.cyl(0.13, 2.1, -2.6, 1.05, -0.6, { t: 0.7 });
+    b.house(1.7, 1.15, 1.5, 0.1, -0.6, { roof: 0.42 }); b.rod([-2.6, 0.22, -0.6], [-0.7, 0.22, -0.6], 0.13, { t: 0.7 });
+    b.slab(0.95, 1.55, 0.6, 2.25, 0, -0.5, { t: 0.55 }); b.box(0.75, 1.3, 0.03, 2.25, 0.8, -0.19, { t: 0.8 }); for (const y of [1.2, 1.08, 0.96]) b.box(0.42, 0.05, 0.03, 2.25, y, -0.16, { t: 0.15 });
+    b.box(0.24, 0.2, 0.1, 2.46, 0.55, -0.12, { t: 0.3 }); b.tor(0.075, 0.025, 2.46, 0.66, -0.12, { t: 0.3, arc: PI });
+    b.tube([[2.75, 0.25, -0.5], [3.3, 0.08, -0.2], [3.2, 0.07, 0.9], [2.0, 0.07, 1.2], [1.35, 0.07, 1.75]], 0.07, { t: 0.4, a: 1 });
+    b.group(() => { b.slab(0.5, 0.3, 0.36, 0, 0, 0, { t: 0.95, a: 1 }); b.slab(0.36, 0.05, 0.12, -0.02, 0.3, 0, { t: 0.95, a: 1 }); for (let i = 0; i < 5; i++) b.slab(0.16, 0.02, 0.035, -0.18, 0.3, -0.14 + i * 0.07, { t: 0.2 }); }, { p: [1.05, 0, 1.98], r: [0, 0.65, 0], s: 1.25 });
+    return { dir: [0.45, 0.6, 1.5] };
+  },
+  // a phone reads the code on a salvaged beam
+  phone(b) {
+    beam(b, 4.6, 0, 0.31, -0.3, { t: WOOD }); b.box(4.6, 0.02, 0.62, 0, 0.53, -0.3, { t: 0.8 });
+    b.group(() => { b.qr(0.55, 0, 0, 0); }, { p: [-0.9, 0.55, -0.3], r: [-PI / 2, 0, 0] });
+    b.group(() => { b.box(1.15, 2.2, 0.14, 0, 0, 0, { t: 0.2 }); b.box(1.02, 1.9, 0.02, 0, 0.02, 0.08, { t: 0.98 }); b.qr(0.66, 0, 0.18, 0.1); for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { b.box(0.16, 0.035, 0.03, x * 0.38, 0.18 + y * 0.44, 0.1, { t: 0.4, a: 1 }); b.box(0.035, 0.16, 0.03, x * 0.44, 0.18 + y * 0.38, 0.1, { t: 0.4, a: 1 }); } b.box(0.7, 0.05, 0.02, 0, -0.52, 0.1, { t: 0.4 }); b.box(0.5, 0.05, 0.02, -0.1, -0.64, 0.1, { t: 0.4 }); }, { p: [1.0, 1.55, 0.75], r: [-0.42, -0.12, 0.06] });
+    return { dir: [0.35, 0.8, 1.5] };
+  },
+  // peer review, pickled
+  jar(b, T) {
+    b.lathe([[0, 0], [1.15, 0], [1.25, 0.1], [1.25, 2.3], [1.05, 2.6], [0.95, 2.68], [0.95, 2.95]], 0, 0, 0, { g: 1 }); b.cyl(1.06, 0.36, 0, 3.02, 0, { t: 0.55, a: 1 }); b.tor(1.06, 0.04, 0, 2.88, 0, { r: [PI / 2, 0, 0], t: 0.55, a: 1 });
+    const pickle = (x, y, z, r, s) => b.group(() => { const g = new T.CapsuleGeometry(0.24, 0.72, 16, 40), q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setX(i, q.getX(i) + 0.16 * q.getY(i) ** 2); g.computeVertexNormals(); b.add(g, 0, 0, 0, { t: 0.55 }, true); for (let i = 0; i < 12; i++) { const y = -0.4 + i * 0.073; b.sph(0.032, 0.235 * cos(i * 2.4) + 0.16 * y * y, y, 0.235 * sin(i * 2.4), { t: 0.55 }); } }, { p: [x, y, z], r, s });
+    pickle(-0.62, 0.72, 0.5, [0, 0, 0.12], 1); pickle(0.7, 0.75, 0.45, [0.1, 1, -0.16], 1.05); pickle(-0.75, 0.8, -0.4, [0.1, 0, 0.05], 1); pickle(0.55, 1.9, -0.55, [0, 0, -0.5], 0.8);
+    b.group(() => { for (const [r, z, t] of [[0.09, -0.06, 0.85], [-0.05, 0, 0.98]]) b.group(() => { b.box(1.05, 1.55, 0.035, 0, 0, 0, { t }); if (t > 0.9) { b.box(0.7, 0.07, 0.01, 0, 0.6, 0.025, { t: 0.2 }); for (let i = 0; i < 7; i++) b.box(i % 3 === 2 ? 0.5 : 0.78, 0.03, 0.01, i % 3 === 2 ? -0.14 : 0, 0.42 - i * 0.14, 0.025, { t: 0.45 }); } }, { p: [0, 0, z], r: [0, 0, r] }); }, { p: [0.02, 1.45, 0.12], r: [-0.08, 0.5, 0] });
+    return { dir: [0.65, 0.32, 1.4] };
+  },
+  // a crane lifts a part out of one building, to be used in the next
+  crane(b) {
+    b.group(() => { for (let k = 0; k < 3; k++) { b.slab(2.4, 0.14, 2, 0, k * 1.05, 0, { t: 0.9 }); if (k < 2 || 1) for (const [x, z] of [[-1.08, -0.88], [1.08, -0.88], [-1.08, 0.88], [1.08, 0.88], [0, 0.88], [0, -0.88]]) if (k < 2) b.slab(0.16, 0.91, 0.16, x, 0.14 + k * 1.05, z, { t: 0.65 }); } for (const [x, y] of [[-0.54, 0], [0.54, 0], [-0.54, 1]]) { b.slab(0.86, 0.85, 0.06, x, 0.16 + y * 1.05, 0.88, { t: 0.98 }); b.box(0.42, 0.42, 0.02, x, 0.62 + y * 1.05, 0.92, { t: 0.2 }); } b.slab(0.06, 0.85, 0.8, 1.08, 0.16, 0, { t: 0.98 }); }, { p: [0.9, 0, 0] });
+    const M = 4.3; for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) b.slab(0.07, M, 0.07, -1.7 + x * 0.2, 0, -0.2 + z * 0.2, { t: 0.35 });
+    for (let i = 0; i < 9; i++) { const y = i * 0.47 + 0.05, s = i % 2 ? 1 : -1; for (const z of [0, -0.4]) b.rod([-1.7 - s * 0.2, y, z], [-1.7 + s * 0.2, y + 0.45, z], 0.022, { t: 0.35 }); for (const x of [-1.5, -1.9]) b.rod([x, y, -0.2 - s * 0.2], [x, y + 0.45, -0.2 + s * 0.2], 0.022, { t: 0.35 }); }
+    b.slab(0.9, 0.2, 0.9, -1.7, 0, -0.2, { t: 0.6 }); b.slab(0.5, 0.45, 0.5, -1.7, M, -0.2, { t: 0.8 });
+    for (const [y, z] of [[M + 0.45, -0.36], [M + 0.45, -0.04], [M + 0.8, -0.2]]) b.rod([-3.1, y, z], [2.6, y, z], 0.035, { t: 0.35 });
+    for (let i = 0; i < 14; i++) { const x = -3.05 + i * 0.4; b.rod([x, M + 0.45, -0.04], [x + 0.2, M + 0.8, -0.2], 0.02, { t: 0.35 }); b.rod([x + 0.2, M + 0.8, -0.2], [x + 0.4, M + 0.45, -0.04], 0.02, { t: 0.35 }); }
+    b.slab(0.7, 0.5, 0.5, -2.85, M - 0.1, -0.2, { t: 0.4 });
+    b.rod([1.45, M + 0.45, -0.2], [1.45, 3.75, -0.2], 0.018, { t: 0.2 }); b.rod([1.45, 3.75, -0.2], [1.05, 3.4, -0.2], 0.014, { t: 0.2 }); b.rod([1.45, 3.75, -0.2], [1.85, 3.4, -0.2], 0.014, { t: 0.2 });
+    b.group(() => { b.box(0.95, 0.85, 0.09, 0, 0, 0, { t: 0.9, a: 1 }); b.box(0.45, 0.42, 0.11, 0, 0.02, 0, { t: 0.15 }); }, { p: [1.45, 2.97, -0.2], r: [0, 0.25, 0.05] });
+    return { dir: [0.5, 0.45, 1.5] };
+  },
+
+  // ---------------------------------------------------------------- papers
+  beamqr(b) { const B = (L, x, y, z, o) => b.box(L, 0.7, 0.8, x, y, z, { t: WOOD, ...o }); B(3.8, 0, 0.35, 0.1, {}); B(3.3, -0.25, 0.35, -0.95, { t: 0.8, r: [0, 0.08, 0] }); B(2.9, 0.1, 1.05, -0.5, { t: 0.75, r: [0, -0.14, 0] }); b.qr(0.6, 0.7, 0.35, 0.52); for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) b.cyl(0.035, 0.03, 0.7 + x * 0.36, 0.35 + y * 0.28, 0.51, { r: [PI / 2, 0, 0], t: 0.1 }); b.box(0.3, 0.72, 0.82, -1.2, 0.35, 0.1, { t: 0.6, a: 1 }); return { dir: [0.4, 0.55, 1.5] }; },
+  // several kinds of data carrier hung on parts
+  tags(b) {
+    beam(b, 4.2, 0, 1.75, 0, { t: WOOD }); for (const x of [-1.6, 1.6]) { b.slab(0.4, 1.5, 0.5, x, 0.04, 0, { t: 0.72 }); b.slab(0.9, 0.12, 0.9, x, 0, 0, { t: 0.5 }); }
+    const tag = (x, h, fn) => { b.rod([x, 1.95, 0.33], [x, 1.35, 0.4], 0.018, { t: 0.2 }); b.group(() => { b.ext([[-0.33, -0.95], [0.33, -0.95], [0.33, -0.15], [0.16, 0.05], [-0.16, 0.05], [-0.33, -0.15]], 0.05, 0, 0, 0, { t: 0.97 }); b.tor(0.06, 0.018, 0, -0.07, 0.03, { t: 0.3 }); fn(); }, { p: [x, 1.35, 0.42], r: [0, 0, h] }); };
+    tag(-0.85, 0.06, () => b.qr(0.5, 0, -0.6, 0.03)); tag(0, -0.03, () => { for (const r of [0.22, 0.16, 0.1]) b.group(() => b.tor(r, 0.016, 0, 0, 0, { t: 0.4, a: 1, id: 777 }), { p: [0, -0.58, 0.035] }); b.box(0.08, 0.08, 0.03, 0, -0.58, 0.035, { t: 0.1 }); }); tag(0.85, -0.08, () => { [0.05, 0.02, 0.06, 0.03, 0.02, 0.05, 0.02, 0.04].forEach((w, i) => b.box(w, 0.42, 0.02, -0.23 + i * 0.066, -0.58, 0.035, { t: 0.1, id: 778 })); });
+    return { dir: [0.35, 0.35, 1.5] };
+  },
+  // a strand of DNA cast in concrete
+  dna(b) {
+    b.slab(1.9, 1.35, 1.9, 0, 0, 0, { t: 0.78 }); const R = seeded(5); for (let i = 0; i < 26; i++) { const f = i % 2, u = -0.8 + R() * 1.6, y = 0.12 + R() * 1.1; b.sph(0.03 + R() * 0.055, f ? u : 0.94, y, f ? 0.94 : u, { t: 0.45 }); }
+    const N = 30, H = 2.7, p = (i, s) => { const a = i * 0.42 + (s ? PI : 0); return [cos(a) * 0.55, 1.25 + (i / N) * H, sin(a) * 0.55]; };
+    b.tube([...Array(N + 1)].map((_, i) => p(i, 0)), 0.085, { t: 0.9 }); b.tube([...Array(N + 1)].map((_, i) => p(i, 1)), 0.085, { t: 0.5, a: 1 }); for (let i = 1; i < N; i += 1.5) b.rod(p(i, 0), p(i, 1), 0.04, { t: 0.6 });
+    return { dir: [1, 0.45, 1.2] };
+  },
+  // dunes and a test cylinder
+  dunes(b, T) {
+    const g = new T.PlaneGeometry(6, 4, 160, 110); g.rotateX(-PI / 2); const p = g.attributes.position; const f = (x, z) => { const u = x * 0.8 + z * 0.35 + 0.35 * sin(z * 1.1), s = ((u / 2.1) % 1 + 1) % 1; return 0.25 + 0.75 * (s < 0.72 ? s / 0.72 : (1 - s) / 0.28) * (0.75 + 0.25 * sin(z * 0.9 + x * 0.4)); };
+    for (let i = 0; i < p.count; i++) p.setY(i, f(p.getX(i), p.getZ(i))); g.computeVertexNormals(); b.add(g, 0, 0, 0, { t: 0.97 }, true);
+    const side = (pts, z, r) => b.ext(pts, 0.02, 0, 0, z, { t: 0.7, ...r }); const row = []; for (let i = 0; i <= 80; i++) { const x = -3 + i * 6 / 80; row.push([x, f(x, 2)]); } side([[-3, 0], [3, 0], ...row.reverse()], 2); const c = []; for (let i = 0; i <= 60; i++) { const z = -2 + i * 4 / 60; c.push([-z, f(3, z)]); } b.ext([[2, 0], [-2, 0], ...c.slice().reverse()].reverse(), 0.02, 3, 0, 0, { t: 0.7, r: [0, PI / 2, 0] });
+    b.group(() => { b.cyl(0.5, 2.0, 0, 0.7, 0, { t: 0.72, a: 1 }); b.cyl(0.56, 0.1, 0, 1.7, 0, { t: 0.4 }); }, { p: [0.75, 0.55, 0.2], r: [0.06, 0, -0.1] });
+    return { dir: [0.6, 0.55, 1.4] };
+  },
+  // printed shelter and craters on the Moon
+  moon(b, T) {
+    const cr = [[-1.9, 0.9, 0.62], [1.5, 1.35, 0.42], [0.1, 1.7, 0.27], [2.3, -0.6, 0.5], [-0.9, 2.0, 0.22], [-2.6, -0.6, 0.35]]; const g = new T.CircleGeometry(3.3, 128, 0, PI * 2); const gg = new T.RingGeometry(0.001, 3.3, 160, 90); gg.rotateX(-PI / 2); const p = gg.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); let y = 0.45 + 0.05 * sin(x * 2) * cos(z * 1.7); for (const [cx, cz, r] of cr) { const d = Math.hypot(x - cx, z - cz) / r; if (d < 1.5) y += d < 1 ? r * 0.55 * (d * d - 1) + r * 0.2 * d ** 6 : r * 0.2 * (1.5 - d) * 2 * 1; } p.setY(i, y); } gg.computeVertexNormals(); b.add(gg, 0, 0, 0, { t: 0.92 }, true); b.cyl(3.3, 0.45, 0, 0.21, 0, { t: 0.6 }); g.dispose();
+    for (let k = 0; k < 9; k++) { const y = 0.5 + k * 0.17, R = 1.25 * Math.sqrt(1 - ((k) / 9.4) ** 2); b.tor(R, 0.1, 0.2, y, -0.7, { r: [PI / 2, 0, 0], t: 0.8 }); } b.sph(0.45, 0.2, 1.72, -0.7, { t: 0.8 });
+    b.group(() => { b.tor(0.4, 0.09, 0, 0, 0, { arc: PI, t: 0.5, a: 1 }); b.cyl(0.38, 0.35, 0, 0, -0.1, { r: [PI / 2, 0, 0], t: 0.08 }); }, { p: [0.2, 0.5, 0.56] });
+    b.sph(0.6, -2.0, 3.35, -2.2, { t: 0.98 });
+    return { dir: [0.35, 0.55, 1.5], ground: false };
+  },
+  // ore and a magnet
+  magnet(b, T) {
+    b.group(() => { const s = []; const N = 28, R = 1.25, r = 0.62; for (let i = 0; i <= N; i++) { const a = PI * i / N; s.push([cos(a) * R, sin(a) * R]); } for (let i = N; i >= 0; i--) { const a = PI * i / N; s.push([cos(a) * r, sin(a) * r]); } b.ext(s, 0.62, 0, 0, 0, { t: 0.6, a: 1, curved: 1 }); for (const x of [-0.935, 0.935]) { b.box(0.63, 0.62, 0.62, x, -0.31, 0, { t: 0.6, a: 1 }); b.box(0.63, 0.48, 0.62, x, -0.86, 0, { t: 0.95 }); } }, { p: [0, 2.35, 0], r: [0, 0, 0.12] });
+    const R = seeded(31); const rock = (x, y, z, r, t) => { const g = new T.IcosahedronGeometry(r, 1), p = g.attributes.position; const m = {}; for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map((v) => v.toFixed(2)).join(); m[k] ??= 0.72 + R() * 0.5; p.setXYZ(i, p.getX(i) * m[k], p.getY(i) * m[k], p.getZ(i) * m[k]); } g.computeVertexNormals(); b.add(g, x, y, z, { t, r: [R() * 3, R() * 3, 0] }); };
+    [[-1.1, 0.32, 0.2, 0.42, 0.6], [-0.3, 0.3, 0.5, 0.36, 0.85], [0.55, 0.36, 0.15, 0.46, 0.5], [1.35, 0.28, 0.4, 0.34, 0.75], [0.1, 0.34, -0.4, 0.42, 0.7], [-0.75, 0.28, -0.5, 0.34, 0.9], [1.1, 0.3, -0.5, 0.36, 0.6], [-0.85, 1.0, 0.05, 0.27, 0.7], [1.05, 1.12, 0, 0.24, 0.6], [-1.75, 0.2, 0.7, 0.22, 0.8], [1.95, 0.2, -0.1, 0.22, 0.8]].forEach((q) => rock(...q));
+    return { dir: [0.5, 0.45, 1.5] };
+  },
+  // a cased well, cut open, under its derrick
+  well(b) {
+    const top = 2.2, q = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; b.slab(3.4, 1.9, 2.4, 0, 0, -0.3, { t: 0.9 }); for (const [y, t] of [[0.5, 0.45], [1.05, 0.65], [1.5, 0.35]]) { b.box(3.42, 0.03, 0.02, 0, y, 0.9, { t: 0.2 }); b.box(0.02, 0.03, 2.4, 1.71, y, -0.3, { t: 0.2 }); }
+    b.group(() => { b.cyl(0.42, 1.88, 0, 0.95, 0, { t: 0.35 }); b.cyl(0.3, 1.9, 0, 0.95, 0.15, { t: 0.7, a: 1 }); b.cyl(0.13, 1.92, 0, 0.96, 0.36, { t: 0.95 }); }, { p: [0, 0, 0.72] });
+    const P = (k, f) => { const [x, z] = q[k % 4], w = 0.85 * (1 - f) + 0.16 * f; return [x * w, 1.9 + f * 3.2, 0.1 + z * w * 0.8]; }; for (let k = 0; k < 4; k++) { b.rod(P(k, 0), P(k, 1), 0.05, { t: 0.4 }); for (const [f, h] of [[0, 0.34], [0.34, 0.62], [0.62, 0.84]]) { b.rod(P(k, h), P(k + 1, h), 0.03, { t: 0.4 }); b.rod(P(k, f), P(k + 1, h), 0.022, { t: 0.4 }); b.rod(P(k + 1, f), P(k, h), 0.022, { t: 0.4 }); } } b.box(0.42, 0.16, 0.4, 0, 5.15, 0.1, { t: 0.5 }); b.rod([0, 1.9, 0.1], [0, 5.1, 0.1], 0.03, { t: 0.2 });
+    return { dir: [0.5, 0.38, 1.5] };
+  },
+  // a drone inspects an arch bridge and marks a crack
+  bridge(b) {
+    const s = []; for (let i = 0; i <= 40; i++) { const a = PI * i / 40; s.push([cos(a) * 1.85, sin(a) * 1.35]); } b.ext([[-3.2, 0], [-1.85, 0], ...s.slice().reverse(), [3.2, 0], [3.2, 1.85], [-3.2, 1.85]], 1.3, 0, 0, 0, { t: 0.88, curved: 0 }); b.slab(6.8, 0.16, 1.6, 0, 1.85, 0, { t: 0.6 }); for (const z of [-0.74, 0.74]) { for (let i = 0; i < 12; i++) b.slab(0.07, 0.36, 0.07, -3.2 + i * 0.58, 2.01, z, { t: 0.5 }); b.box(6.6, 0.07, 0.09, 0, 2.38, z, { t: 0.5 }); }
+    const c = [[-2.6, 1.42], [-2.42, 1.2], [-2.6, 1.02], [-2.38, 0.82], [-2.52, 0.6]]; for (let i = 0; i < 4; i++) b.rod([...c[i], 0.66], [...c[i + 1], 0.66], 0.03, { t: 0.05, id: 501 }); for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { b.box(0.24, 0.08, 0.03, -2.5 + x * 0.38, 1.01 + y * 0.58, 0.68, { t: 0.4, a: 1 }); b.box(0.08, 0.24, 0.03, -2.5 + x * 0.46, 1.01 + y * 0.5, 0.68, { t: 0.4, a: 1 }); }
+    b.group(() => { b.box(0.55, 0.2, 0.4, 0, 0, 0, { t: 0.3 }); b.sph(0.12, 0, -0.14, 0.1, { t: 0.1 }); for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { b.rod([x * 0.2, 0.03, z * 0.15], [x * 0.62, 0.12, z * 0.5], 0.04, { t: 0.4 }); b.cyl(0.36, 0.025, x * 0.62, 0.24, z * 0.5, { t: 0.85 }); b.cyl(0.05, 0.16, x * 0.62, 0.17, z * 0.5, { t: 0.3 }); } }, { p: [-1.3, 3.2, 1.9], r: [0.1, 0.4, 0], s: 1.2 });
+    return { dir: [0.4, 0.4, 1.5] };
+  },
+  // an identity you hold yourself: a key cut from a code
+  key(b) {
+    b.group(() => { b.box(1.5, 1.5, 0.3, -1.3, 0, 0, { t: 0.6 }); b.qr(1.25, -1.3, 0, 0.17); b.cyl(0.2, 2.9, 0.9, 0, 0, { r: [0, 0, PI / 2], t: 0.6 }); b.tor(0.24, 0.07, -0.42, 0, 0, { r: [0, PI / 2, 0], t: 0.5 }); for (const [x, h] of [[1.35, 0.75], [1.72, 0.5], [2.08, 0.85]]) b.box(0.26, h, 0.22, x, -h / 2, 0, { t: 0.6, a: 1 }); }, { p: [0, 1.7, 0.6], r: [-0.3, -0.25, 0.2] });
+    b.slab(4.4, 0.6, 1.2, 0.2, 0, -1.1, { t: WOOD }); b.slab(4.4, 0.02, 1.2, 0.2, 0.6, -1.1, { t: 0.8 });
+    return { dir: [0.2, 0.45, 1.5] };
+  },
+  // half object, half data
+  phygital(b) {
+    const s = 1.5, n = 4, c = (2 * s) / n; b.slab(s, 2 * s, 2 * s, -s / 2, 0, 0, { t: WOOD }); for (let i = 0; i < 6; i++) b.box(s + 0.01, 0.02, 0.02, -s / 2, 0.3 + i * 0.47, s, { t: 0.25 });
+    for (let i = 0; i <= n / 2; i++) for (let j = 0; j <= n; j++) for (let k = 0; k <= n; k++) { const p = [i * c, j * c, -s + k * c]; const edge = (i === n / 2) || j === 0 || j === n || k === 0 || k === n; if (!edge) continue; b.sph(0.085, ...p, { t: 0.4, a: 1 }); if (i < n / 2) b.rod(p, [p[0] + c, p[1], p[2]], 0.026, { t: 0.3 }); if (j < n && (i === n / 2 || k === 0 || k === n)) b.rod(p, [p[0], p[1] + c, p[2]], 0.026, { t: 0.3 }); if (k < n && (i === n / 2 || j === 0 || j === n)) b.rod(p, [p[0], p[1], p[2] + c], 0.026, { t: 0.3 }); }
+    return { dir: [0.9, 0.6, 1.3] };
+  },
+  // a headset over the model it shows
+  vr(b, T) {
+    b.group(() => { const g = new T.CylinderGeometry(1.35, 1.35, 1.15, 64, 1, false, -1.15, 2.3); b.ext([[-1.25, -0.6], [-0.35, -0.6], [-0.18, -0.35], [0.18, -0.35], [0.35, -0.6], [1.25, -0.6], [1.35, -0.45], [1.35, 0.45], [1.2, 0.62], [-1.2, 0.62], [-1.35, 0.45], [-1.35, -0.45]], 0.85, 0, 0, 0, { t: 0.92 }); g.dispose(); b.ext([[-1.12, -0.42], [-0.3, -0.42], [-0.15, -0.2], [0.15, -0.2], [0.3, -0.42], [1.12, -0.42], [1.16, 0.4], [-1.16, 0.4]], 0.08, 0, 0, 0.45, { t: 0.12 }); const st = []; for (let i = 0; i <= 24; i++) { const a = PI * i / 24; st.push([cos(a) * 1.36, 0.05, -0.3 - sin(a) * 1.5]); } b.tube(st, 0.12, { t: 0.45 }); }, { p: [0, 2.6, 0.2], r: [0.14, 0.12, 0], s: 1.1 });
+    b.group(() => { b.slab(2.3, 0.08, 1.5, 0, 0, 0, { t: 0.7 }); for (const x of [-0.95, 0, 0.95]) { for (const z of [-0.55, 0.55]) b.slab(0.12, 0.75, 0.12, x, 0.08, z, { t: 0.5, a: 1 }); b.rod([x, 0.83, -0.55], [x, 1.25, 0], 0.05, { sq: 1, t: 0.5, a: 1 }); b.rod([x, 0.83, 0.55], [x, 1.25, 0], 0.05, { sq: 1, t: 0.5, a: 1 }); } for (const [y, z] of [[0.83, -0.55], [0.83, 0.55], [1.25, 0]]) b.box(2.1, 0.1, 0.1, 0, y, z, { t: 0.5, a: 1 }); }, { p: [0, 0, 0.7] });
+    return { dir: [0.5, 0.4, 1.4] };
+  },
+  // a timber joint coming apart
+  joint(b) {
+    b.slab(0.9, 2.0, 0.9, 0, 0, 0, { t: WOOD }); for (const s of [-1, 1]) b.slab(0.28, 0.7, 0.9, s * 0.31, 2.0, 0, { t: WOOD }); b.group(() => { b.box(1.5, 0.7, 0.9, -1.06, 0, 0, { t: 0.82 }); b.box(1.5, 0.7, 0.9, 1.06, 0, 0, { t: 0.82 }); b.box(0.64, 0.7, 0.3, 0, 0, 0, { t: 0.82 }); }, { p: [0, 3.55, 0], r: [0, 0, 0.0] });
+    b.group(() => { b.cyl(0.13, 1.5, 0, 0, 0, { r: [PI / 2, 0, 0], t: 0.6, a: 1 }); }, { p: [0, 2.35, 1.7] }); b.cyl(0.14, 0.02, 0, 1.5, 0.46, { r: [PI / 2, 0, 0], t: 0.05 }); for (const x of [-0.31, 0.31]) b.rod([x, 2.85, 0.3], [x, 3.1, 0.3], 0.018, { t: 0.4 });
+    return { dir: [0.8, 0.45, 1.3] };
+  },
+  // a book with a building standing on it
+  book(b) {
+    for (const s of [-1, 1]) { b.group(() => { b.box(2, 0.07, 2.7, s * 1.0, 0, 0, { t: 0.4 }); const p = []; for (let i = 0; i <= 20; i++) { const u = i / 20; p.push([s * u * 1.88, 0.06 + 0.42 * sin(PI * Math.pow(1 - u, 0.6)) * (0.35 + 0.65 * (1 - u)) + 0.16]); } const q = [[s * 1.88, 0.04], [0, 0.04]]; b.ext(s > 0 ? [...p.slice().reverse(), ...q.slice().reverse()].reverse() : [...p, ...q], 2.5, 0, 0, 0, { t: 0.97, curved: 1 }); }); }
+    const H = (u) => 0.06 + 0.42 * sin(PI * Math.pow(1 - u, 0.6)) * (0.35 + 0.65 * (1 - u)) + 0.16; for (let i = 0; i < 7; i++) { const e = i % 3 === 2 ? 0.6 : 0.84, c = []; for (let k = 0; k <= 10; k++) { const u = 0.16 + (e - 0.16) * k / 10; c.push([-(1 - u + 0.0) * 1.88 * 1, H(1 - u) + 0.01, -0.95 + i * 0.31]); } b.tube(c, 0.022, { t: 0.3, f: 1 }); }
+    b.group(() => { b.slab(0.95, 1.7, 0.95, 0, 0, 0, { t: 0.92 }); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { b.box(0.17, 0.24, 0.02, -0.29 + c * 0.29, 0.3 + r * 0.38, 0.48, { t: 0.15 }); b.box(0.02, 0.24, 0.17, 0.48, 0.3 + r * 0.38, -0.29 + c * 0.29, { t: 0.15 }); } b.slab(1.05, 0.08, 1.05, 0, 1.7, 0, { t: 0.5 }); b.sph(0.2, -0.2, 1.9, -0.15, { t: 0.5, a: 1 }); b.sph(0.24, 0.2, 1.92, 0.1, { t: 0.5, a: 1 }); }, { p: [1.0, 0.36, 0], r: [0, 0, -0.07] });
+    return { dir: [0.35, 0.8, 1.4] };
+  },
+  // salvaged parts on the road
+  truck(b) {
+    b.slab(4.4, 0.16, 1.5, 0.55, 0.72, 0, { t: 0.45 }); b.slab(1.15, 1.35, 1.5, -2.35, 0.72, 0, { t: 0.92 }); b.slab(1.35, 0.22, 1.35, -2.4, 0.5, 0, { t: 0.4 }); b.ext([[-0.02, 0], [0.62, 0], [0.62, 0.6], [0.16, 0.6]], 1.52, -2.9, 1.38, 0, { t: 0.15 }); b.box(0.02, 0.5, 1.2, -2.94, 1.68, 0, { t: 0.1 });
+    for (const x of [-2.3, 1.2, 2.1]) for (const z of [-0.68, 0.68]) { b.cyl(0.42, 0.28, x, 0.42, z, { r: [PI / 2, 0, 0], t: 0.18 }); b.cyl(0.2, 0.3, x, 0.42, z, { r: [PI / 2, 0, 0], t: 0.9 }); }
+    b.slab(0.12, 0.95, 1.5, -1.6, 0.88, 0, { t: 0.45 }); for (let r = 0; r < 3; r++) for (let c = 0; c < 4 - r; c++) b.slab(3.7 - r * 0.2, 0.28, 0.3, 0.55 + (c % 2) * 0.08, 0.88 + r * 0.29, -0.5 + c * 0.33 + r * 0.17, { t: [0.62, 0.8, 0.5][(r + c) % 3], a: r === 0 && c === 3 }); for (const x of [-0.6, 1.7]) { b.box(0.06, 1.0, 0.02, x, 1.3, 0.67, { t: 0.2 }); }
+    return { dir: [-0.5, 0.5, 1.5] };
+  },
+  // peers, no centre
+  mesh(b) {
+    const P = [[-2.3, 0.4, 0.3], [-0.9, 2.0, -0.9], [0.9, 0.5, 1.5], [2.3, 1.7, 0.1], [0.4, 3.0, 0.7], [-1.0, 0.7, 1.9], [1.5, 0.4, -1.6]]; for (const [i, j] of [[0, 1], [0, 5], [1, 4], [1, 5], [2, 5], [2, 3], [3, 4], [2, 4], [3, 6], [1, 6], [2, 6]]) b.rod(P[i], P[j], 0.05, { t: 0.35 });
+    P.forEach((p, i) => b.box(0.78, 0.78, 0.78, ...p, { t: [0.95, 0.7, 0.9, 0.6, 0.85, 0.65, 0.8][i], a: i === 2, r: [0, 0.2 * i, 0] })); return { dir: [0.6, 0.5, 1.4] };
+  },
+  // a bridge with its middle span down, and the span being lifted back
+  broken(b) {
+    for (const s of [-1, 1]) { b.slab(0.7, 1.7, 1.2, s * 1.9, 0, 0, { t: 0.85 }); b.slab(1.0, 0.18, 1.5, s * 1.9, 1.7, 0, { t: 0.7 }); b.ext([[0, 0], [1.75, 0], [1.75, 0.38], [0.15, 0.38], [0.05, 0.26], [0.18, 0.16]], 1.5, s * 1.45, 1.88, 0, { t: 0.9, r: [0, s < 0 ? PI : 0, 0] }); for (const [y, z] of [[2.0, 0.4], [2.12, 0.1], [2.0, -0.3]]) b.rod([s * 1.55, y, z], [s * 1.2, y - 0.07, z + 0.05], 0.025, { t: 0.2 }); }
+    b.group(() => { b.box(2.2, 0.38, 1.5, 0, 0, 0, { t: 0.7, a: 1 }); }, { p: [0, 3.1, 0], r: [0, 0, 0.08] }); for (const [x, z] of [[-0.95, 0.65], [0.95, 0.65], [-0.95, -0.65], [0.95, -0.65]]) b.rod([x, 3.3 + x * 0.08, z], [0, 4.6, 0], 0.022, { t: 0.2 }); b.tor(0.14, 0.04, 0, 4.72, 0, { t: 0.3 });
+    const R = seeded(9); for (let i = 0; i < 8; i++) { const s = 0.2 + R() * 0.28; b.box(s * 1.4, s, s, -0.95 + R() * 1.9, s * 0.42, -0.6 + R() * 1.5, { t: 0.6 + R() * 0.3, r: [R() * 0.5, R() * 3, R() * 0.4] }); }
+    return { dir: [0.45, 0.42, 1.5] };
+  },
+  ibeams(b) { for (let r = 0; r < 3; r++) for (let c = 0; c < 3 - r; c++) ibeam(b, 3.6 - r * 0.25, -0.62 + c * 0.62 + r * 0.31, 0.16 + r * 0.52, 0, { t: [0.75, 0.6, 0.85][(r + c) % 3], a: r === 1 && c === 0 }); for (const z of [-1.1, 1.1]) b.slab(2.1, 0.16, 0.24, 0, 0, z, { t: WOOD }); return { dir: [0.9, 0.5, 1.3] }; },
+  // a house taken apart in layers
+  exploded(b) {
+    b.slab(3, 0.25, 2.4, 0, 0, 0, { t: 0.6 }); b.slab(2.8, 0.14, 2.2, 0, 0.62, 0, { t: WOOD }); const y = 1.25; b.slab(2.6, 1.15, 0.12, 0, y, -0.95, { t: 0.95 }); b.slab(0.12, 1.15, 1.8, -1.24, y, 0, { t: 0.95 }); b.slab(0.12, 1.15, 0.65, 1.24, y, -0.58, { t: 0.95 }); b.slab(0.12, 1.15, 0.5, 1.24, y, 0.65, { t: 0.95 }); b.slab(0.8, 1.15, 0.12, -0.9, y, 0.95, { t: 0.95 }); b.slab(0.9, 1.15, 0.12, 0.85, y, 0.95, { t: 0.95 }); b.slab(0.1, 0.9, 0.62, 2.05, y, 0.05, { t: 0.5, a: 1 }); b.slab(0.75, 0.62, 0.08, -0.05, y + 0.2, 1.75, { t: 0.2 });
+    const Y = 3.0; for (let i = 0; i < 5; i++) { const x = -1.3 + i * 0.65; b.rod([x, Y, -1.2], [x, Y + 0.85, 0], 0.05, { sq: 1, t: WOOD }); b.rod([x, Y, 1.2], [x, Y + 0.85, 0], 0.05, { sq: 1, t: WOOD }); b.rod([x, Y, -1.2], [x, Y, 1.2], 0.045, { sq: 1, t: WOOD }); } b.box(2.8, 0.1, 0.1, 0, Y + 0.87, 0, { t: WOOD });
+    for (const s of [-1, 1]) b.group(() => b.box(3.1, 0.09, 1.62, 0, 0, 0, { t: 0.5 }), { p: [0, 4.75, s * 0.68], r: [s * 0.616, 0, 0] }); for (const [x, z] of [[-1.4, 1.1], [1.4, 1.1], [1.4, -1.1]]) b.rod([x, 0.25, z], [x, 4.3, z], 0.014, { t: 0.4, f: 1 });
+    return { dir: [0.9, 0.5, 1.3] };
+  },
+  // building parts as tokens
+  coins(b) {
+    const R = seeded(3); const st = (x, z, n) => { for (let i = 0; i < n; i++) { const dx = (R() - 0.5) * 0.1, dz = (R() - 0.5) * 0.1; b.cyl(0.72, 0.17, x + dx, 0.09 + i * 0.185, z + dz, { t: i % 2 ? 0.7 : 0.88 }); } return n * 0.185; }; st(-1.7, 0, 5); const h = st(0, 0.2, 8); st(1.65, -0.1, 3);
+    b.group(() => { b.cyl(0.95, 0.2, 0, 0, 0, { r: [PI / 2, 0, 0], t: 0.9, a: 1 }); b.tor(0.8, 0.035, 0, 0, 0.1, { t: 0.4 }); b.ext([[-0.34, -0.42], [0.34, -0.42], [0.34, 0.12], [0.46, 0.12], [0, 0.52], [-0.46, 0.12], [-0.34, 0.12]], 0.1, 0, 0, 0.11, { t: 0.3 }); b.box(0.2, 0.32, 0.03, 0, -0.26, 0.17, { t: 0.95 }); }, { p: [0, h + 0.98, 0.2], r: [0, 0.35, 0] });
+    return { dir: [0.4, 0.5, 1.5] };
+  },
+  // a multi-storey timber frame
+  timberhouse(b) {
+    b.slab(3.6, 0.25, 2.8, 0, 0, 0, { t: 0.75 }); for (let k = 0; k < 3; k++) { const y = 0.25 + k * 1.15; for (const x of [-1.5, 0, 1.5]) for (const z of [-1.1, 1.1]) b.slab(0.2, 1.0, 0.2, x, y, z, { t: WOOD }); for (const z of [-1.1, 1.1]) b.slab(3.3, 0.18, 0.2, 0, y + 0.97, z, { t: WOOD }); for (const x of [-1.5, 0, 1.5]) b.slab(0.2, 0.18, 2.3, x, y + 0.97, 0, { t: WOOD }); if (k < 2) b.slab(3.1, 0.07, 2.1, 0, y + 1.09, 0, { t: 0.92 }); }
+    b.rod([1.5, 0.35, 1.05], [1.5, 1.2, -1.05], 0.05, { sq: 1, t: 0.5 }); b.rod([1.5, 1.5, -1.05], [1.5, 2.35, 1.05], 0.05, { sq: 1, t: 0.5 }); b.slab(1.3, 0.97, 0.08, -0.75, 0.25, 1.1, { t: 0.9 }); b.slab(1.3, 0.97, 0.08, 0.75, 1.4, 1.1, { t: 0.9, a: 1 });
+    for (const x of [-1.5, -0.75, 0, 0.75, 1.5]) for (const s of [-1, 1]) b.rod([x, 3.85, s * 1.35], [x, 4.85, 0], 0.06, { sq: 1, t: WOOD }); b.box(3.3, 0.14, 0.14, 0, 4.88, 0, { t: WOOD });
+    return { dir: [0.9, 0.45, 1.3] };
+  },
+  // supply chains
+  chain(b, T) {
+    const link = (x, y, r, o) => { const c = []; for (let i = 0; i < 40; i++) { const a = 2 * PI * i / 40; c.push([cos(a) * 0.45 + Math.sign(cos(a)) * 0.42, sin(a) * 0.52, 0]); } b.group(() => b.tube(c, 0.16, { ...o, closed: 1 }), { p: [x, y, 0], r }); }; for (let i = 0; i < 5; i++) link(-2.6 + i * 1.3, 1 + 0.0 * i, [i % 2 ? PI / 2 : 0.25, 0, 0], { t: i === 2 ? 0.75 : 0.5, a: i === 2 });
+    return { dir: [0.35, 0.55, 1.5] };
+  },
+  // looking for the missing information
+  magnifier(b) {
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3 - (r > 1 ? 1 : 0); c++) b.group(() => { const holes = [-0.3, 0, 0.3].map((x) => [[x - 0.1, 0.12], [x + 0.1, 0.12], [x + 0.1, 0.4], [x - 0.1, 0.4]]); b.ext([[-0.5, 0], [0.5, 0], [0.5, 0.52], [-0.5, 0.52]], 0.55, 0, 0, 0, { t: [0.8, 0.62, 0.9][(r + c) % 3], holes }); }, { p: [-1.1 + c * 1.08 + (r % 2) * 0.35, r * 0.54, -0.4] });
+    b.group(() => { b.tor(0.95, 0.1, 0, 0, 0, { t: 0.25 }); b.cyl(0.88, 0.04, 0, 0, 0, { r: [PI / 2, 0, 0], g: 1 }); b.rod([0.72, -0.72, 0], [1.75, -1.75, 0], 0.15, { t: 0.5, a: 1 }); b.rod([0.62, -0.62, 0], [0.85, -0.85, 0], 0.11, { t: 0.25 }); }, { p: [0.35, 1.45, 1.1], r: [-0.15, 0.15, 0] });
+    return { dir: [0.3, 0.42, 1.5] };
+  },
+  // bricks reclaimed and stacked for shipping
+  pallet(b) {
+    for (const x of [-1.2, 0, 1.2]) b.slab(0.24, 0.24, 2, x, 0.08, 0, { t: 0.5 }); for (let i = 0; i < 6; i++) { b.slab(2.8, 0.07, 0.26, 0, 0.32, -0.87 + i * 0.35, { t: WOOD }); if (i % 2 === 0) b.slab(2.8, 0.07, 0.26, 0, 0.0, -0.87 + i * 0.43, { t: WOOD }); }
+    const R = seeded(21); for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) for (let d = 0; d < 4; d++) { if (r === 5 && (c > 2 || d === 3) || (r === 4 && c === 3 && d > 2)) continue; b.slab(0.6, 0.25, 0.42, -0.96 + c * 0.64, 0.39 + r * 0.265, -0.66 + d * 0.44, { t: 0.5 + R() * 0.45, r: [0, (R() - 0.5) * 0.06, 0], a: r === 3 && c === 2 && d === 3 }); }
+    b.slab(0.6, 0.25, 0.42, 2.1, 0, 0.9, { t: 0.7, r: [0, 0.6, 0] }); return { dir: [0.75, 0.6, 1.4] };
+  },
+  // the oracle that tells the blockchain what happened on site
+  oracle(b) {
+    b.lathe([[1.0, 0], [1.0, 0.14], [0.7, 0.24], [0.5, 0.5], [0.62, 0.72], [0.9, 0.86], [0.9, 0.95], [0, 0.95]], 0, 0, 0, { t: 0.45 }); b.sph(1.35, 0, 2.15, 0, { g: 1 }); b.group(() => b.house(0.85, 0.62, 0.8, 0, 0, { a: 1 }), { p: [0, 1.65, 0], r: [0, 0.4, 0] }); b.cyl(0.8, 0.05, 0, 1.6, 0, { t: 0.7 });
+    for (const [i, s] of [[0, -1], [1, -1], [0, 1], [1, 1]]) { const x = s * (2.05 + i * 1.15); b.slab(0.8, 0.8, 0.8, x, 0, 0, { t: i ? 0.7 : 0.9 }); if (!i) b.rod([x + s * 0.4, 0.4, 0], [x + s * 0.76, 0.4, 0], 0.08, { t: 0.3 }); else 0; b.rod([s * 0.95, 0.4, 0], [s * 1.66, 0.4, 0], 0.08, { t: 0.3 }); }
+    return { dir: [0.3, 0.38, 1.5] };
+  },
+  // a laser scanner measuring a column
+  scanner(b) {
+    b.group(() => { for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.5; b.rod([cos(a) * 0.95, 0, sin(a) * 0.95], [cos(a) * 0.12, 1.75, sin(a) * 0.12], 0.06, { t: 0.5 }); } b.cyl(0.28, 0.14, 0, 1.8, 0, { t: 0.3 }); b.slab(0.78, 0.2, 0.5, 0, 1.87, 0, { t: 0.92 }); for (const x of [-0.3, 0.3]) b.slab(0.18, 0.8, 0.5, x, 2.07, 0, { t: 0.92 }); b.cyl(0.2, 0.42, 0, 2.5, 0, { r: [0, 0, PI / 2], t: 0.15 }); }, { p: [-1.9, 0, 0.5] });
+    b.group(() => { ibeam(b, 3.4, 0, 0, 0, { t: 0.75 }); }, { p: [1.65, 1.7, 0.05], r: [PI / 2, 0, 0.5], s: 1 }); b.slab(1.3, 0.14, 1.3, 1.6, -0.02, 0, { t: 0.55 }); for (let i = 0; i < 7; i++) b.rod([-1.6, 2.5, 0.45], [1.42, 0.5 + i * 0.42, 0.2], 0.016, { t: 0.4, a: 1, f: 1 });
+    return { dir: [0.35, 0.4, 1.5] };
+  },
+  // weighing a building
+  balance(b) {
+    b.lathe([[1.05, 0], [1.05, 0.12], [0.4, 0.26], [0.12, 0.5], [0.09, 2.9], [0.15, 3.0], [0, 3.15]], 0, 0, 0, { t: 0.5 }); b.group(() => { b.box(4.2, 0.13, 0.16, 0, 0, 0, { t: 0.5 }); b.sph(0.16, 0, 0, 0, { t: 0.4 }); }, { p: [0, 2.85, 0], r: [0, 0, 0.1] });
+    const pan = (x, y, fn) => { for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.4; b.rod([x, y + 1.75, 0], [x + cos(a) * 0.88, y + 0.1, sin(a) * 0.88], 0.018, { t: 0.2, f: 1 }); } b.lathe([[0, 0], [0.55, 0.02], [0.92, 0.14], [0.92, 0.18], [0, 0.1]], x, y, 0, { t: 0.7 }); b.group(fn, { p: [x, y + 0.1, 0] }); };
+    pan(-2.05, 0.88, () => { b.slab(0.6, 1.0, 0.6, 0, 0, 0, { t: 0.95 }); for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) { b.box(0.16, 0.18, 0.02, -0.14 + c * 0.28, 0.2 + r * 0.29, 0.31, { t: 0.15 }); b.box(0.02, 0.18, 0.16, 0.31, 0.2 + r * 0.29, -0.14 + c * 0.28, { t: 0.15 }); } }); pan(2.05, 1.3, () => { b.cyl(0.3, 0.55, 0, 0.28, 0, { t: 0.55, a: 1 }); b.cyl(0.12, 0.14, 0, 0.62, 0, { t: 0.55, a: 1 }); });
+    return { dir: [0.3, 0.35, 1.5] };
+  },
+  // a room and the person's place in it
+  room(b) {
+    b.slab(3.4, 0.14, 3, 0, 0, 0, { t: WOOD }); b.slab(0.12, 2.4, 3, -1.64, 0.14, 0, { t: 0.92 }); b.ext([[-1.7, 0], [1.7, 0], [1.7, 2.4], [-1.7, 2.4]], 0.12, 0, 0.14, -1.44, { t: 0.97, holes: [[[-0.7, 0.8], [1.1, 0.8], [1.1, 2.0], [-0.7, 2.0]]] }); b.box(0.06, 1.2, 0.08, 0.2, 1.54, -1.44, { t: 0.4 }); b.box(1.8, 0.06, 0.08, 0.2, 1.54, -1.44, { t: 0.4 });
+    b.group(() => { b.slab(0.85, 0.14, 0.8, 0, 0.42, 0, { t: 0.6, a: 1 }); b.group(() => b.slab(0.85, 0.95, 0.14, 0, 0, 0, { t: 0.6, a: 1 }), { p: [0, 0.52, -0.38], r: [-0.2, 0, 0] }); for (const [x, z] of [[-0.36, -0.34], [0.36, -0.34], [-0.36, 0.34], [0.36, 0.34]]) b.slab(0.07, 0.42, 0.07, x, 0, z, { t: 0.35 }); }, { p: [0.1, 0.14, 0.15], r: [0, 0.6, 0] });
+    b.group(() => { b.cyl(0.24, 0.42, 0, 0.21, 0, { r2: 0.3, t: 0.8 }); for (let k = 0; k < 9; k++) { const a = k * 0.7, h = 0.9 + (k % 3) * 0.25; b.tube([[0, 0.4, 0], [cos(a) * 0.15, h, sin(a) * 0.15], [cos(a) * 0.5, h - 0.05, sin(a) * 0.5]], 0.045, { t: 0.4 }); } }, { p: [-1.05, 0.14, -0.85] }); b.slab(0.06, 1.7, 0.06, 1.35, 0.14, -0.95, { t: 0.4 }); b.cyl(0.36, 0.36, 1.35, 1.95, -0.95, { r2: 0.2, t: 0.9 });
+    return { dir: [0.9, 0.7, 1.2] };
   },
 };

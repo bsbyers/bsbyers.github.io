@@ -70,7 +70,6 @@ export const PERSON_JSONLD = {
   url: `${SITE}/`,
   description: PERSON.description,
   jobTitle: PERSON.title,
-  image: `${SITE}/assets/photos/headshot-square.jpg`,
   alumniOf: (CV.education as any[]).map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
   hasCredential: [
     ...(CV.education as any[]).map((e) => ({

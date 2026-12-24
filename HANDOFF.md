@@ -13,9 +13,9 @@ Written 20 Dec 2026. Everything Brandon approved and is waiting to be built. Thi
 - Truth: only verified facts. Sources of truth in `data/`: `cv.yaml` (full CV, sanitized), `publications.json`, `talks_press.json`, `goodreads.json`, `spotify.json`, `coauthors.json` (use only for the Erdős search).
 - Privacy: never publish phone, postal address, a plain-text email, drafts, or Google Drive material. Contact is `CONTACT_EMAIL` in `src/config.ts`, assembled in the browser.
 
-## A. Purge (repo `bsbyers/claude-playground`, public)
+## A. Housekeeping
 
-Remove `website/content/drafts/2026-10-16-the-espionage-paradox-outline.md` from every commit on branches `claude/awesome-ptolemy-s3vka7` and `claude/bsbyers-site-build` (commits f0ba54f to 971a704). Replace earlier versions of `website/data/writing_index.json`, `website/data/writing_report.md` and `website/sandbox/assets/when-scarcity-inverts.v5.md` with their clean versions from the current tip. Use `git filter-repo` in a scratch clone, verify with `git log -S`, force-push with lease. Tell Brandon GitHub may still serve old commits by SHA until GitHub Support purges cached views.
+Done 20 Dec 2026.
 
 ## B. Copy and settings
 
@@ -118,11 +118,8 @@ Brandon's feedback on the live site. Build in this order when released.
 
 Brandon's to-do, not code: in `bsbyers/bsbyers.github.io`, Settings → Pages → Build and deployment → Source → choose "GitHub Actions". That stops the failing "pages build and deployment" (Jekyll) job; the site already deploys through `.github/workflows/deploy.yml`.
 
-## Queued, 22 Dec 2026 (on hold until Brandon says go)
+## Queued, 22 Dec 2026 (built 24 Dec 2026)
 
-1. **Writing and paper icons: start over.** The hand-placed sketches from 21 Dec read as childish; no stick figures. New approach: build a real 3D scene per piece first (proper geometry, lighting and camera; for example three.js rendered headless with Playwright, or Blender if available, or CC0 models such as Kenney or Poly Haven where an object needs detail), then simplify the render:
-   - Day: an ink rendering derived from the 3D render (edge lines from depth and normals, light hatching from shading).
-   - Night: 8-bit **mono-colour**: one hue on black (phosphor green), low resolution, ordered dithering. No multi-colour palette.
-   Show Brandon two or three test icons before doing the full set.
-2. **Opsec pass** (if Brandon wants it after reading the notes in chat on 22 Dec): review what the site and cv.json reveal, especially the FedTech government-program figures, the travel-place atlas, and facts that could answer security questions.
-3. **No professional headshot as the site's icon.** Stop using `headshot-square.jpg` as the og:image (the preview picture when a page or post is shared), the Person JSON-LD image and `cv.json` basics.image. Replace it with a cartoon or artistic rendering of Brandon on a blank background (for example an ink line portrait in the site's style), shown to Brandon before it goes live. The portrait on /work-with-me/ is a separate question; ask.
+1. Icons rebuilt as 3D scenes, simplified to ink by day and one-colour 8-bit at night (`assets-src/icons3d/README.md`).
+2. Privacy review done.
+3. The headshot is no longer the share image or the profile image. Pieces share their own icon, other pages the signature. A drawn portrait waits for Brandon's choice (engraving, cartoon, or none).

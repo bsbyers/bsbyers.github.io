@@ -2,7 +2,7 @@
 
 For each photo: WebP at 1x and 2x, metadata stripped (the source files carry none either), and a night version:
 a small dithered duotone (4x4 Bayer, two underlayer colours) shown pixelated in the underlayer. The day tone (warm
-paper) is a CSS filter. headshot-square.jpg is also written as a 1200 px JPEG for the Person JSON-LD and og:image.
+paper) is a CSS filter.
 Only the photos listed here are published; see HANDOFF.md section F4.
 """
 import pathlib
@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets-src" / "photos"
 OUT = ROOT / "public" / "assets" / "photos"
 # name: width at 1x in CSS pixels
-PHOTOS = {"headshot-portrait": 320, "headshot-square": 320, "icrs-2024-award": 380, "summit-selfie": 240,
+PHOTOS = {"headshot-portrait": 320, "icrs-2024-award": 380, "summit-selfie": 240,
           "ridge-view": 240, "ball-pit": 240, "suit-sunglasses": 220}
 DARK, LIGHT = (11, 14, 12), (57, 255, 136)
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
@@ -43,8 +43,6 @@ def main():
             ww = min(im.width, w * scale)
             im.resize((ww, round(im.height * ww / im.width)), Image.LANCZOS).save(OUT / f"{name}-{scale}x.webp", "WEBP", quality=74, method=6)
         night(im, w).save(OUT / f"{name}-night.png", optimize=True)
-    sq = clean(Image.open(SRC / "headshot-square.jpg"))
-    sq.resize((1200, 1200), Image.LANCZOS).save(OUT / "headshot-square.jpg", "JPEG", quality=82, optimize=True, progressive=True)
     print(f"photos: {len(PHOTOS)} published, WebP 1x/2x and a night plate each")
 
 

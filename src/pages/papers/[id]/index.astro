@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Authors from '../../../components/Authors.astro';
 import Plate from '../../../components/Plate.astro';
+import plates from '../../../data/generated/plates.json';
 import data from '../../../data/generated/papers.json';
 import { paperLd } from '../../../components/paperld';
 import { longDate } from '../../../lib';
@@ -10,10 +11,11 @@ export function getStaticPaths() {
   return (data.papers as any[]).map((p) => ({ params: { id: p.id }, props: { p } }));
 }
 const { p } = Astro.props;
+const icon = (plates as any)[`paper:${p.id}`];
 const authorsPlain = p.authors.map((a: any) => a.name).join(', ') + (p.authors_truncated ? ', et al.' : '');
 const citation = `${authorsPlain} (${p.year}). ${p.title}. ${p.venue}.${p.doi ? ` https://doi.org/${p.doi}` : ''}`;
 ---
-<Base title={`${p.title} · Brandon S. Byers`} description={(p.abstract || `${p.type_label} in ${p.venue}, ${p.year}.`).slice(0, 300)} jsonld={[paperLd(p)]} ogType="article" agentLine={`a ${p.type_label} record. BibTeX is below the abstract.`}>
+<Base title={`${p.title} · Brandon S. Byers`} description={(p.abstract || `${p.type_label} in ${p.venue}, ${p.year}.`).slice(0, 300)} jsonld={[paperLd(p)]} ogType="article" image={{ src: icon.og, alt: icon.alt }} agentLine={`a ${p.type_label} record. BibTeX is below the abstract.`}>
   <div class="wrap">
     <header class="pagehead">
       <p class="kick"><a href="/papers/">papers</a> · {p.type_label} · {p.year}{p.first_author ? ' · first author' : ''}</p>

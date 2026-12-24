@@ -17,7 +17,7 @@ Ordered by importance. Every default below is what the site does tonight; nothin
 ## 1. Before launch
 
 1. **Public contact email.** `CONTACT_EMAIL` in `src/config.ts` is the placeholder `hello@example.com`. The four "work with me" buttons open a mail to it, assembled in the browser so the address never appears in the HTML. Replace it with the address you want public.
-2. **Old site with private data.** `github.com/bsbyers/website` (2021 template, still public) contains your phone number, two email addresses and date of birth in `index.html`. Make it private or scrub it before this site launches; it will be one click away. Consider retiring or redirecting `bsbyers.github.io/website`.
+2. **Old site.** Done.
 3. **Pages setting.** In `bsbyers.github.io`: Settings → Pages → Source = "GitHub Actions", then merge to `main` (see `REPORT.md`).
 
 ## 2. Unverified items (hidden until you confirm)
@@ -67,7 +67,7 @@ The sandbox homepage said "Past rooms: EC3 plenary, Holcim Foundation, SIA, MIT,
 ## 5. Added 20 Dec 2026, please check
 
 1. **FedTech table wording.** `/writing/get-your-operational-technology-off-the-internet/` renders the article's figure as a table (Level, Dimension, Threat, Technical solution). Check the wording against your figure; it lives in `data/writing_index.json`.
-2. **Plates.** Every essay, article and paper topic has a drawn sketch of its idea (ink by day, 8-bit pixel art at night, `scripts/build_plates.py`). No images from posts are traced or reused, so the AI image no longer heads the Slopitect post. Tell me any sketch that misses the point.
+2. **Icons.** Every essay and article, and nearly every paper, has its own 3D-rendered icon. Tell me any that misses the point; the mapping is in `scripts/build_plates.py`.
 3. **Shelf additions (20 Dec 2026).** Ten more legible spines were marked: Wizard of the Crow, Cradle to Cradle, Dune, The Only One Left, Bicycle/Race, The Immortal Class, My First Summer in the Sierra, The California Field Atlas, The Well-Tempered City, The Art of Connecting (author not legible, left blank). Authors and years are from general knowledge; please glance over them.
 4. **Constellation.** Clusters are computed from your texts (seeded k-means over TF-IDF); books attach by citation in an essay or by Open Library subjects (`data/book_subjects.json`). 63 of 97 Goodreads books connect to nothing and are not drawn. Seed terms and subject keywords are at the top of `scripts/build_constellation.py`.
 5. **Photos.** Originals live in `assets-src/photos/` (not served); `scripts/build_photos.py` writes WebP 1x/2x and a night plate for the seven photos in use. Captions: Mt. Whitney at the end of the John Muir Trail, Liathach in Torridon, HackZurich. The exhibition photo stays off the site (decided 21 Dec 2026).

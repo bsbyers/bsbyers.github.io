@@ -4,9 +4,11 @@ import Base from '../layouts/Base.astro';
 import { SITE, PERSON } from '../config';
 import { longDate } from '../lib';
 import Plate from './Plate.astro';
+import plates from '../data/generated/plates.json';
 
 const { item } = Astro.props as { item: any };
 const url = `${SITE}/writing/${item.slug}/`;
+const icon = (plates as any)[item.slug];
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: item.title, url: item.url, mainEntityOfPage: url,
   author: { '@type': 'Person', '@id': `${SITE}/#person`, name: PERSON.name }, datePublished: item.date,
@@ -14,7 +16,7 @@ const jsonld = [{
   abstract: item.summary, keywords: item.tags, ...(item.minutes ? { timeRequired: `PT${item.minutes}M` } : {}),
 }];
 ---
-<Base title={`${item.title} · Brandon S. Byers`} description={item.summary} jsonld={jsonld} agentLine={`published on ${item.venue}; this page summarizes it and links out. The full text is not reproduced here.`}>
+<Base title={`${item.title} · Brandon S. Byers`} description={item.summary} jsonld={jsonld} image={{ src: icon.og, alt: icon.alt }} agentLine={`published on ${item.venue}; this page summarizes it and links out. The full text is not reproduced here.`}>
   <div class="wrap">
     <header class="pagehead">
       <p class="kick">An article · published on {item.venue}</p>

@@ -4,7 +4,6 @@
   "name": "Brandon S. Byers",
   "honorificSuffix": "D.Sc.",
   "label": "Deep Tech Commercialization | Technology & Venture Consultant",
-  "image": "https://bsbyers.github.io/assets/photos/headshot-square.jpg",
   "url": "https://bsbyers.github.io/",
   "summary": "Dr. Brandon Byers drives progress in upscaling deep tech across the future of heavy industries. As a Technology & Venture Consultant at FedTech he is involved in technology scouting and commercialization across governmental, academic, and private sectors. His technical background spans field engineering with AECOM, including onsite work at Mosul Dam in Iraq, through doctoral research at ETH Zurich, equipping him as a comprehensive anticipatory design scientist (a nod to Buckminster Fuller) with field and academic experience across critical materials, infrastructure, and emerging digital technologies. He holds a BS from Georgia Tech, an MS from Stanford, and a DSc from ETH Zurich, all in civil engineering. Brandon also enjoys writing in the third-person.",
   "workWithMe": "https://bsbyers.github.io/work-with-me/",
@@ -49,11 +48,10 @@
    "startDate": "2026-06",
    "current": true,
    "highlights": [
-    "Led sourcing and diligence for a Department of War dual-use startup studio: sourced 247 lab technologies, diligenced 39, and selected 12",
-    "Led technology sourcing for a DHS startup studio: screened 744 technologies from 48 tech transfer offices, diligenced 33, and selected 10",
-    "Led company sourcing for a DOE pilot to license national lab technology: profiled 748 companies for 27 technologies, contacted 199, and recommended 14",
-    "Led NSF-funded research on what drives university spinouts, using data from 310 institutions over 21 years (about 2,500 institution-years) and 73,742 financing rounds",
-    "Led a technology scouting pilot for a U.S. electric equipment manufacturer (client unnamed under NDA): 186 leads, 11 recommended"
+    "Lead technology sourcing and diligence for government startup studios",
+    "Source companies to license national laboratory technology",
+    "Led NSF-funded research on what drives university spinouts",
+    "Run technology scouting for industry clients"
    ]
   },
   {

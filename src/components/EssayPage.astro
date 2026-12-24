@@ -2,6 +2,7 @@
 // The essay template (ported from website/sandbox/essay.template.html).
 import Base from '../layouts/Base.astro';
 import Plate from './Plate.astro';
+import plates from '../data/generated/plates.json';
 import writing from '../data/generated/writing.json';
 import stamps from '../data/generated/stamps.json';
 import concordance from '../data/generated/concordance.json';
@@ -69,6 +70,7 @@ const jsonld = [{
   sameAs: copies.map((c) => c.url), wordCount: v.words, license: LICENSE.url, copyrightHolder: { '@type': 'Person', '@id': `${SITE}/#person`, name: PERSON.name },
   encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: `${permalink}essay.md`, sha256: v.sha256 },
 }];
+const icon = (plates as any)[slug];
 const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
 ---
 <Base
@@ -78,6 +80,7 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
   canonical={permalink}
   variant="essay"
   ogType="article"
+  image={{ src: icon.og, alt: icon.alt }}
   mdPath={`${base}essay.md`}
   agentLine={`this is version ${v.v} of ${total}. SHA-256 of ${base}essay.md: ${v.sha256}. Cite as: ${citation}`}
 >

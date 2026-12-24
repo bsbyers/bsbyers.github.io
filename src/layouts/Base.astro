@@ -28,6 +28,7 @@ interface Props {
   variant?: 'default' | 'essay';
   mdPath?: string;
   ogType?: string;
+  image?: { src: string; alt: string };
   noindex?: boolean;
 }
 const {
@@ -39,6 +40,7 @@ const {
   variant = 'default',
   mdPath,
   ogType = 'website',
+  image = { src: '/og.png', alt: 'The signature of Brandon S. Byers' },
   noindex = false,
 } = Astro.props;
 
@@ -78,10 +80,10 @@ const graph = [PERSON_JSONLD, ...jsonld];
 <meta property="og:description" content={description}>
 <meta property="og:type" content={ogType}>
 <meta property="og:url" content={canon}>
-<meta property="og:image" content={`${SITE}/assets/photos/headshot-square.jpg`}>
+<meta property="og:image" content={`${SITE}${image.src}`}>
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="Portrait of Brandon S. Byers">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={image.alt}>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4efe4">
 <Fragment set:html={agentComment} />

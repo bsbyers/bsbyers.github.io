@@ -1,7 +1,13 @@
-# 3D icon prototype (22 Dec 2026, not live)
+# Icons
 
-Each icon is a real 3D scene (three.js, `scenes.js`), rendered headless in Chromium in five passes (lit shade, normals, depth, object id, glass mask) by `shoot.cjs`, then simplified by `stylize.py`:
-day = ink edges from normals, depth and object boundaries, with hatching from the shading; night = 160 px pixel art in one hue (flat dither bands, clean silhouette).
+Each icon is a 3D scene (`scenes.js`, three.js), rendered headless in Chromium in several passes (`lib.js`, `shoot.mjs`) and simplified by `stylize.py`:
 
-To run: `npm install three@0.170.0` here, serve this folder on port 8765 (`python3 -m http.server 8765`), `mkdir out final`, `node shoot.cjs`, `python3 stylize.py`.
-`test-icons.png` is what Brandon reviewed. Not wired into the site yet.
+- day: ink. Line weight follows importance, hatching follows each face, real cast shadows, one accent colour. A bolder drawing without hatching for list thumbnails.
+- night: 1-bit pixel art, phosphor green or nothing, rendered directly at pixel size with ordered dither.
+
+Run by hand from the repository root; outputs are committed, so the site build needs none of this:
+
+    node assets-src/icons3d/shoot.mjs [names]         # passes into .cache/icons3d
+    python3 assets-src/icons3d/stylize.py [names]     # public/assets/plates (numpy, pillow)
+    node scripts/make_og.mjs                          # share images
+    python3 scripts/build_plates.py                   # which piece shows which icon

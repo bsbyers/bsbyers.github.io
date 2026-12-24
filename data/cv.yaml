@@ -38,11 +38,11 @@ experience:
     start: 2026-06
     end: present
     highlights:
-      - "Led sourcing and diligence for a Department of War dual-use startup studio: sourced 247 lab technologies, diligenced 39, and selected 12"
-      - "Led technology sourcing for a DHS startup studio: screened 744 technologies from 48 tech transfer offices, diligenced 33, and selected 10"
-      - "Led company sourcing for a DOE pilot to license national lab technology: profiled 748 companies for 27 technologies, contacted 199, and recommended 14"
-      - "Led NSF-funded research on what drives university spinouts, using data from 310 institutions over 21 years (about 2,500 institution-years) and 73,742 financing rounds"
-      - "Led a technology scouting pilot for a U.S. electric equipment manufacturer (client unnamed under NDA): 186 leads, 11 recommended"
+      # Program names, client hints and figures were taken out on 24 Dec 2026; restore them only once cleared with FedTech.
+      - "Lead technology sourcing and diligence for government startup studios"
+      - "Source companies to license national laboratory technology"
+      - "Led NSF-funded research on what drives university spinouts"
+      - "Run technology scouting for industry clients"
   - {org: Clark Construction, location: "BART Union City, CA", title: Summer Associate, start: 2020-06, end: 2020-07,
      highlights: ["Built a Power BI dashboard for subcontractor performance", "Developed construction site plans with SketchUp and CAD"]}
   - org: AECOM
