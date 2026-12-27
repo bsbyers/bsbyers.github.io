@@ -1,6 +1,6 @@
 /* Base styles, ported from website/sandbox/index.html and essay.template.html. */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--paper)}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--paper)}
 body{margin:0;background-color:var(--paper);color:var(--ink);font:400 19px/1.58 var(--text);font-variant-numeric:oldstyle-nums;
   transition:background-color var(--t),color var(--t);background-image:var(--grain);background-size:var(--grain-size);background-repeat:var(--grain-repeat,repeat);background-position:var(--grain-pos,0 0)}
 body.underlayer{font-size:15.5px;font-variant-numeric:normal}
@@ -19,7 +19,8 @@ img{max-width:100%;height:auto}
 button{font-family:inherit}
 
 /* masthead */
-.mast{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:22px 0 12px;border-bottom:1px solid var(--ink)}
+.topbar{position:sticky;top:0;z-index:40;background-color:var(--paper);background-image:var(--grain);background-size:var(--grain-size);background-repeat:var(--grain-repeat,repeat)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:14px 0 11px;border-bottom:1px solid var(--ink)}
 .mast .wm{font:400 17px var(--display-sc);letter-spacing:.1em;text-decoration:none;white-space:nowrap}
 .mast nav{display:flex;flex-wrap:wrap;gap:4px 20px;font:400 16px var(--text);font-variant-caps:all-small-caps;letter-spacing:.09em}
 .mast nav a{text-decoration:none;color:var(--ink-2)} .mast nav a:hover,.mast nav a[aria-current="page"]{color:var(--ink)}
@@ -151,7 +152,7 @@ pre.code{display:block;padding:12px 14px;overflow:auto;font-size:13px;line-heigh
   .mast{flex-wrap:wrap}
   .menu-btn{display:inline-block}
   .mast nav{display:none;order:3;width:100%;padding:8px 0 4px}
-  .mast.open nav{display:flex}
+  .mast.open nav{display:flex;max-height:calc(100vh - 70px);overflow:auto}
   .indent{margin-left:0}
   h2.sec{grid-template-columns:44px 1fr;margin-top:64px}
   h2.sec .t{font-size:32px}

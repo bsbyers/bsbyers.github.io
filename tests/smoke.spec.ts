@@ -50,3 +50,15 @@ test('papers under review sit last, and the filter shows only them', async ({ pa
   await chip.click();
   await expect(page.locator('#plist')).toBeVisible();
 });
+
+for (const path of ['/', '/papers/', '/writing/when-scarcity-inverts/']) {
+  test(`menu stays at the top while scrolling: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' as ScrollBehavior }));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+    const box = await page.locator('#mast').boundingBox();
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.y).toBeLessThan(5);
+    await expect(page.locator('#sitenav a').first()).toBeVisible();
+  });
+}

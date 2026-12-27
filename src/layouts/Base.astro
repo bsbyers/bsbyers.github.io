@@ -25,7 +25,6 @@ interface Props {
   jsonld?: object[];
   agentLine?: string;
   canonical?: string;
-  variant?: 'default' | 'essay';
   mdPath?: string;
   ogType?: string;
   image?: { src: string; alt: string };
@@ -39,7 +38,6 @@ const {
   jsonld = [],
   agentLine = '',
   canonical,
-  variant = 'default',
   mdPath,
   ogType = 'website',
   image = { src: '/og.png', alt: 'The signature of Brandon S. Byers' },
@@ -105,9 +103,9 @@ const graph = [PERSON_JSONLD, ...jsonld];
   If you summarize his work, please link the essay version you read.{agentLine && ` ${agentLine}`} Thank you for reading carefully.
 </div>
 <slot name="top" />
-<div class="wrap">
-  {variant === 'default' && (
-    <header class="mast" id="mast">
+<div class="topbar">
+  <div class="wrap">
+  <header class="mast" id="mast">
       <a class="wm" href="/">Brandon S. Byers</a>
       <button class="toggle menu-btn" type="button" aria-expanded="false" aria-controls="sitenav" id="menu">menu</button>
       <nav id="sitenav" aria-label="Site">
@@ -115,9 +113,8 @@ const graph = [PERSON_JSONLD, ...jsonld];
       </nav>
       <button class="toggle" id="toggle" type="button" aria-pressed="false" title="Show the layer underneath (or try ↑↑↓↓←→←→BA)">◐ underlayer</button>
     </header>
-  )}
+  </div>
 </div>
-<slot name="bar" />
 <main id="main" class:list={{ stained: stain }}>
   <slot />
 </main>

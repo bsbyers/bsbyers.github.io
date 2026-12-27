@@ -78,7 +78,6 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
   description={v.summary}
   jsonld={jsonld}
   canonical={permalink}
-  variant="essay"
   ogType="article"
   image={{ src: icon.og, alt: icon.alt }}
   mdPath={`${base}essay.md`}
@@ -86,13 +85,8 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
 >
   <meta slot="head" name="md-source" content={`${base}essay.md`}>
   <Fragment slot="top"><div class="progress" id="prog" aria-hidden="true"></div></Fragment>
-  <div slot="bar" class="bar">
-    <a class="wm" href="/">Brandon S. Byers</a>
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/writing/">writing</a> / <a href={`/writing/${slug}/`}>{slug}</a> / <b>v{v.v}</b></nav>
-    <span class="acts"><a class="btn-s" href={`${base}essay.md`} download="essay.md">↓ .md</a><button class="btn-s" id="toggle" type="button" aria-pressed="false" aria-label="Toggle the underlayer">◐</button></span>
-  </div>
-
   <div class="page">
+    <nav class="crumb" aria-label="Breadcrumb"><span><a href="/writing/">writing</a> / <a href={`/writing/${slug}/`}>{slug}</a> / <b>v{v.v}</b></span><a class="btn-s" href={`${base}essay.md`} download="essay.md">↓ .md</a></nav>
     <header class="title">
       <div class="kicker">{kicker}{!isCurrent && ' · superseded'}</div>
       <h1 data-original>{v.title}</h1>
@@ -181,11 +175,9 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
 </Base>
 
 <style>
-  .progress{position:fixed;top:0;left:0;height:2px;background:var(--pen);width:0;z-index:6}
-  .bar{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 40px;border-bottom:1px solid var(--rule);font:400 12px var(--mono);color:var(--ink-2)}
-  .bar .wm{font:400 16px var(--display-sc);letter-spacing:.1em;color:var(--ink);text-decoration:none;white-space:nowrap}
-  .bar .crumb a{text-decoration:none} .bar .crumb b{color:var(--ink);font-weight:500}
-  .bar .acts{display:flex;gap:10px}
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--pen);width:0;z-index:41}
+  .crumb{grid-column:1/-1;width:100%;max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;font:400 12px var(--mono);color:var(--ink-2)}
+  .crumb span a{text-decoration:none} .crumb b{color:var(--ink);font-weight:500}
   .btn-s{font:400 12px var(--mono);background:none;border:1px solid var(--rule);color:var(--ink-2);padding:4px 9px;border-radius:2px;cursor:pointer;text-decoration:none}
   .btn-s:hover{border-color:var(--ink);color:var(--ink)}
 
@@ -263,8 +255,6 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
   }
   @media (max-width:700px){
     .page{padding:0 16px}
-    .bar{padding:10px 16px}
-    .bar .crumb{display:none}
     .title{padding-top:40px}
     .title h1{font-size:46px}
     :global(body.underlayer) .title h1{font-size:52px}
