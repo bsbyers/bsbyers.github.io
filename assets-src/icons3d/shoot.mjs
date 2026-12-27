@@ -10,7 +10,7 @@ const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-un
 const p = await b.newPage(); p.on('pageerror', (e) => console.error('page:', e.message)); p.on('console', (m) => m.type() === 'error' && !/favicon|404/.test(m.text()) && console.error(m.text()));
 await p.goto(`http://127.0.0.1:${srv.address().port}/assets-src/icons3d/render.html`); await p.waitForFunction(() => window.ready, null, { timeout: 60000 });
 const all = await p.evaluate(() => window.SCENE_NAMES), want = process.argv.slice(2);
-for (const s of want.length ? want : all) for (const [tag, W, H] of [['day', 1800, 1200], ['night', 168, 112], ['nthumb', 120, 80]]) {
+for (const s of want.length ? want : all) for (const [tag, W, H] of [['day', 1800, 1200]]) {
   try { const o = await p.evaluate(([s, W, H]) => window.renderScene(s, W, H, W < 200 ? 0.94 : 0.9), [s, W, H]); fs.rmSync(path.join(OUT, `${s}-${tag}-glass.png`), { force: true }); for (const [k, v] of Object.entries(o)) fs.writeFileSync(path.join(OUT, `${s}-${tag}-${k}.png`), Buffer.from(v.split(',')[1], 'base64')); } catch (e) { console.error(s, e.message.split('\n')[0]); break; }
 }
 await b.close(); srv.close(); console.log('rendered', (want.length ? want : all).length, 'scenes');

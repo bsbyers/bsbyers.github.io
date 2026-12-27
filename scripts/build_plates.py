@@ -78,7 +78,7 @@ FALLBACK = {"passports": "beamqr", "decentral": "mesh", "reuse": "crane", "mater
 
 
 def entry(s):
-    files = {"day": f"{s}-day.webp", "thumb": f"{s}-thumb.webp", "night": f"{s}-night.png", "nightThumb": f"{s}-night-thumb.png"}
+    files = {"day": f"{s}-day.webp", "thumb": f"{s}-thumb.webp", "night": f"{s}-night.png"}
     for f in files.values():
         if not (DIR / f).exists():
             raise SystemExit(f"missing icon file {f}: run assets-src/icons3d (see README there)")

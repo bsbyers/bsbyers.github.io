@@ -1,8 +1,8 @@
-"""Render passes (.cache/icons3d) -> public/assets/plates: ink by day, one-colour pixel art at night.
+"""Render passes (.cache/icons3d) -> public/assets/plates: ink.
 
 Day:   line weight by importance (silhouette > object > crease), hatching whose direction follows each face,
        cast shadows, one accent colour. WebP with alpha, plus a simplified drawing for list thumbnails.
-Night: rendered directly at pixel size (no downscaling), 1-bit: phosphor green or nothing, ordered dither.
+The night icons are separate hand-drawn sprites: sprites.py.
 Run by hand after shoot.mjs:  python3 assets-src/icons3d/stylize.py [names]
 """
 import pathlib, sys
@@ -14,8 +14,6 @@ from PIL import Image, ImageFilter
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC, OUT = ROOT / ".cache" / "icons3d", ROOT / "public" / "assets" / "plates"
 INK, ACC, PAPER = np.array([31, 28, 24.]), np.array([178, 58, 42.]), np.array([253, 250, 243.])
-GREEN = (57, 255, 136)
-BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
 
 
 def load(s, tag, k, mode="RGB"):
@@ -88,24 +86,9 @@ def day(s, size, p, ls, thumb=False):
     im.save(OUT / (f"{s}-thumb.webp" if thumb else f"{s}-day.webp"), quality=82, method=6)
 
 
-def night(s, tag, name):
-    p = passes(s, tag); H, W = p["id"].shape
-    sil, obj, cre = lines(p, 0.035)
-    body = p["id"] > 0
-    v = np.clip((p["shade"] - 0.14) * 1.25, 0, 1); v = np.where(p["acc"], np.maximum(v, 0.9), v)
-    v = np.round(v * 4) / 4                                               # few, flat levels: a pattern per face, not noise
-    on = body & (v > np.tile(BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W])
-    mean = np.asarray(Image.fromarray((v * body * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(1)), np.float32) / 255
-    ln = (obj | cre) & body
-    on = np.where(ln, mean < 0.42, on)                                    # a dark line on a lit face, a lit line on a dark one
-    on |= sil
-    px = np.zeros((H, W, 4), np.uint8); px[on] = (*GREEN, 255)
-    Image.fromarray(px, "RGBA").save(OUT / f"{s}-{name}.png", optimize=True)
-
-
 def one(s):
     p = passes(s, "day"); ls = lines(p, 0.02)
-    day(s, (900, 600), p, ls); day(s, (288, 192), p, ls, True); night(s, "night", "night"); night(s, "nthumb", "night-thumb")
+    day(s, (900, 600), p, ls); day(s, (288, 192), p, ls, True);
 
 
 if __name__ == "__main__":

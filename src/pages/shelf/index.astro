@@ -8,8 +8,10 @@ import reads from '../../../data/goodreads.json';
 const GR = (reads as any).books as any[];
 const clean = (t: string) => t.replace(/\s*\([^)]*#[^)]*\)\s*$/, '');
 const LEAD = ['10483171', '30659', '20518872', '6771658'];
-const recommended = [...LEAD.map((id) => GR.find((b) => b.goodreads_id === id)).filter(Boolean),
-  ...GR.filter((b) => b.rating === 5 && !LEAD.includes(b.goodreads_id)).sort((a, b) => clean(a.title).localeCompare(clean(b.title)))];
+// the rest: five stars, and either on the shelf in the photograph or cited in an essay
+const KEPT = ['629', '27037', '19351', '16902', '44767458', '51893', '4069', '11468377', '92303', '5297'];
+const lead = LEAD.map((id) => GR.find((b) => b.goodreads_id === id)).filter(Boolean);
+const kept = KEPT.map((id) => GR.find((b) => b.goodreads_id === id)).filter(Boolean).sort((a, b) => clean(a.title).localeCompare(clean(b.title)));
 const current = GR.filter((b) => b.shelf === 'currently-reading');
 const gr = (id: string) => `https://www.goodreads.com/book/show/${id}`;
 
@@ -53,16 +55,16 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
       {current.map((b) => <li><a href={gr(b.goodreads_id)} data-original>{clean(b.title)}</a><span data-original>{b.author}</span></li>)}
     </ul>
 
-    <h2 class="sec" id="recommended"><span class="n">ii.</span><span class="t">Recommended reading <small>five stars</small></span></h2>
-    <ol class="rec indent">
-      {recommended.map((b, i) => (
-        <li class:list={[{ lead: i < LEAD.length }]}>
-          <a href={gr(b.goodreads_id)} data-original>{clean(b.title)}</a> {b.author !== "Unknown" && <span class="ba" data-original>{b.author}</span>}
-          {b.review && <p class="rv">“<span data-original>{b.review}</span>”</p>}
-        </li>
+    <h2 class="sec" id="recommended"><span class="n">ii.</span><span class="t">Recommended reading</span></h2>
+    <ul class="lead4 indent">
+      {lead.map((b) => (
+        <li><a href={gr(b.goodreads_id)} data-original>{clean(b.title).split(':')[0] === 'An Answer to the Question' ? 'What Is Enlightenment?' : clean(b.title).split(':')[0]}</a><span data-original>{b.author}</span>{b.review && <p class="rv">“<span data-original>{b.review}</span>”</p>}</li>
       ))}
-    </ol>
-    
+    </ul>
+    <details class="indent more5">
+      <summary>{kept.length} more five-star books I keep or cite</summary>
+      <ul class="rec">{kept.map((b) => <li><a href={gr(b.goodreads_id)} data-original>{clean(b.title).split(':')[0]}</a> {b.author !== 'Unknown' && <span class="ba" data-original>{b.author}</span>}</li>)}</ul>
+    </details>
     <script type="application/json" id="books" set:html={JSON.stringify(B)} />
   </div>
 </Base>
@@ -92,13 +94,19 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: "
   .strip li{display:flex;flex-direction:column;gap:4px;border-left:2px solid var(--pen);padding-left:12px}
   .strip a{font:italic 400 19px/1.25 var(--display);text-decoration:none}
   .strip span{color:var(--ink-2);font-size:15px}
-  .rec{columns:2;column-gap:40px;padding-left:1.4em;margin:0;border-top:1px solid var(--ink);padding-top:16px}
+  .lead4{list-style:none;padding:20px 0 0;margin:0;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+  .lead4 li{display:flex;flex-direction:column;gap:4px}
+  .lead4 a{font:italic 400 25px/1.15 var(--display);text-decoration:none}
+  .lead4 span{color:var(--ink-2);font-size:15px}
+  .lead4 .rv{margin:8px 0 0;font:400 19px/1.2 var(--hand);color:var(--pen)}
+  .lead4 .rv span{font:inherit;color:inherit}
+  .more5{margin-top:26px}
+  .more5 summary{cursor:pointer;font:400 13px var(--mono);color:var(--ink-2)}
+  .rec{columns:2;column-gap:40px;padding:0;list-style:none;margin:12px 0 0}
   .rec li{break-inside:avoid;padding:3px 0;font-size:17px}
-  .rec li.lead a{font-weight:500}
-  .rec .rv{margin:2px 0 6px;font:400 19px var(--hand);color:var(--pen)}
   .rec .ba{color:var(--ink-2);font-size:15px}
   .fine{font-size:14px;color:var(--ink-2)}
-  @media (max-width:900px){.strip{grid-template-columns:1fr 1fr}.rec{columns:1}}
+  @media (max-width:900px){.strip,.lead4{grid-template-columns:1fr 1fr}.rec{columns:1}}
   @media (max-width:900px){.shelf{grid-template-columns:1fr}.side{position:static}.books{max-height:none}}
 </style>
 <script>

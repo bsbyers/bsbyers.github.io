@@ -1,7 +1,7 @@
-"""Paper-mode background: a seamless pulp tile and two coffee-ring stains (run by hand; outputs are committed).
+"""Paper-mode background: a seamless pulp tile and a coffee-ring stain (run by hand; outputs are committed).
 
-Writes public/assets/paper/pulp.webp (512 px tile: fibres, pulp specks, mottling) and ring-1.webp, ring-2.webp
-(irregular rings, darker at the rim as dried coffee is). Everything is low alpha so text contrast stays AA.
+Writes public/assets/paper/pulp.webp (512 px tile: fibres, pulp specks, mottling) and ring.webp
+(a mug base, darker at the rim as dried coffee is). Everything is low alpha so text contrast stays AA.
 """
 import pathlib
 
@@ -57,32 +57,39 @@ def pulp(n=512):
     return Image.fromarray(rgba, "RGBA")
 
 
-def ring(n=560, seed=0, r0=0.36):
+def ring(n=720, seed=4):
+    """A mug base: a true circle, a dark dried rim on both sides of a pale band, broken where the base sat dry,
+    a fainter second print where the mug was put down again, and a few drips."""
     g = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
-    cx, cy = n / 2 + g.normal(0, 6), n / 2 + g.normal(0, 6)
-    th = np.arctan2(yy - cy, xx - cx)
-    rr = np.hypot(xx - cx, yy - cy) / n
-    wobble = sum(g.uniform(0.002, 0.008) * np.sin(k * th + g.uniform(0, 6.28)) for k in range(2, 9))
-    R = r0 + wobble
-    edge = np.exp(-((rr - R) / 0.006) ** 2)                      # the dark dried rim
-    inner = np.clip((R - rr) / 0.05, 0, 1) * 0.18                 # faint tint inside
-    gap = 0.55 + 0.45 * np.clip(np.sin(th * 1.3 + 1) + 0.6, 0, 1)  # the rim fades where the mug lifted unevenly
-    a = (edge * 0.55 * gap + inner * (rr < R)) * 0.32
-    noise = np.asarray(Image.fromarray((g.random((n, n)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), np.float32) / 255
-    a *= 0.75 + 0.5 * noise
-    rgba = np.zeros((n, n, 4), np.uint8)
-    rgba[..., 0], rgba[..., 1], rgba[..., 2] = 122, 78, 38
-    rgba[..., 3] = (np.clip(a, 0, 1) * 255).astype(np.uint8)
+    def noise1(th, ks):                                              # smooth noise around the circle
+        return sum(g.uniform(0.4, 1) / k ** 0.6 * np.sin(k * th + g.uniform(0, 6.28)) for k in ks)
+    grain = np.asarray(Image.fromarray((g.random((n, n)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), np.float32) / 255
+    grain = np.clip((grain - 0.5) * 5 + 0.5, 0, 1)
+    def base(cx, cy, R, k, dry):
+        th, r = np.arctan2(yy - cy, xx - cx), np.hypot(xx - cx, yy - cy)
+        jag = 0.9 * noise1(th, range(9, 40, 5))                       # the rim is a circle; only its edge is ragged
+        w = 15 + 4 * noise1(th, (2, 3, 5))
+        wet = np.clip(0.62 + 0.5 * noise1(th, (1, 2, 3)) - dry, 0, 1)
+        outer = np.exp(-(((r - R - jag) / 2.1) ** 2)) + 0.35 * np.exp(-(((r - R + 3) / 4.5) ** 2))
+        inner = np.exp(-(((r - (R - w) - jag * 0.7) / 1.5) ** 2)) * 0.6
+        band = ((r < R) & (r > R - w)) * 0.24
+        return (outer + inner + band) * wet * k
+    a = base(330, 370, 262, 0.62, 0.0)
+    a = np.maximum(a, base(372, 344, 262, 0.30, 0.35))
+    for x, y, s in ((628, 132, 9), (655, 168, 4), (611, 96, 3), (82, 640, 5)):
+        d = np.hypot(xx - x, yy - y); a = np.maximum(a, (np.exp(-(((d - s) / 1.3) ** 2)) * 0.5 + (d < s) * 0.2) * 0.8)
+    a *= 0.72 + 0.4 * grain
+    rgba = np.zeros((n, n, 4), np.uint8); rgba[..., 0], rgba[..., 1], rgba[..., 2] = 112, 66, 28
+    rgba[..., 3] = (np.clip(a, 0, 0.7) * 255).astype(np.uint8)
     return Image.fromarray(rgba, "RGBA")
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     pulp().save(OUT / "pulp.webp", "WEBP", quality=80, method=6)
-    ring(seed=3).save(OUT / "ring-1.webp", "WEBP", quality=80, method=6)
-    ring(seed=9, r0=0.33).rotate(40).save(OUT / "ring-2.webp", "WEBP", quality=80, method=6)
-    print("paper: pulp tile and two rings")
+    ring().save(OUT / "ring.webp", "WEBP", quality=86, method=6)
+    print("paper: pulp tile and one coffee ring")
 
 
 if __name__ == "__main__":

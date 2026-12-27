@@ -14,7 +14,7 @@ const pubs = cv.publications.filter((p: any) => !p.under_review);
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'ProfilePage', name: 'Curriculum vitae of Brandon S. Byers', url: `${SITE}/cv/`,
   mainEntity: { '@id': `${SITE}/#person` }, encoding: { '@type': 'MediaObject', encodingFormat: 'application/json', contentUrl: `${SITE}/cv.json` } }];
 ---
-<Base title="CV · Brandon S. Byers" description="Curriculum vitae of Brandon S. Byers, D.Sc.: experience, research, education, honors, teaching, advising, talks, service and skills. The same record is at /cv.json." jsonld={jsonld} agentLine="the same record, machine readable, is /cv.json.">
+<Base stain title="CV · Brandon S. Byers" description="Curriculum vitae of Brandon S. Byers, D.Sc.: experience, research, education, honors, teaching, advising, talks, service and skills. The same record is at /cv.json." jsonld={jsonld} agentLine="the same record, machine readable, is /cv.json.">
   <div class="wrap">
     <header class="pagehead">
       <h1>Curriculum vitae</h1>

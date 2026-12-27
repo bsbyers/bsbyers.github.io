@@ -85,6 +85,11 @@ body.underlayer .row .tt{font-size:15px}
 .card small{display:block;margin-top:10px;font:400 11px var(--mono);color:var(--ink-2)}
 body.underlayer .card{background:#171915;box-shadow:0 0 0 1px #2c2e29;font-size:24px;color:var(--cyan)}
 
+/* one coffee ring, on paper only, never behind a picture */
+main.stained{position:relative;isolation:isolate;overflow-x:clip}
+main.stained::after{content:"";position:absolute;z-index:-1;right:-84px;bottom:-30px;width:330px;height:330px;background:url("/assets/paper/ring.webp") center/contain no-repeat;pointer-events:none}
+body.underlayer main.stained::after{display:none}
+
 /* footer */
 footer.foot{margin-top:110px;border-top:1px solid var(--ink);padding:16px 0 60px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
 footer.foot .links{font:400 13px var(--mono);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none}
@@ -162,8 +167,8 @@ pre.code{display:block;padding:12px 14px;overflow:auto;font-size:13px;line-heigh
 .bio{max-width:44rem;font:400 18px/1.6 var(--text);color:var(--ink);margin:22px 0 0}
 .pagehead .bio{margin-top:16px}
 body.underlayer .bio{font:400 15px/1.6 var(--mono)}
-/* Icons (Plate.astro): ink by day, one-colour pixels at night. Night art is 168 px wide, shown at exactly 3x (2x on phones). */
-.plate{margin:18px 0 8px;max-width:504px}
+/* Icons (Plate.astro): ink by day, one-colour pixels at night. Night art is 60 x 40, shown at exactly 8x (5x on phones, 2x in lists). */
+.plate{margin:18px 0 8px;max-width:480px}
 .plate img{display:block;width:100%;height:auto}
 .plate figcaption{font:400 12px/1.4 var(--mono);color:var(--ink-2);margin-top:6px}
 .pthumb{display:block;width:120px;flex:none}
@@ -172,7 +177,7 @@ body.underlayer .bio{font:400 15px/1.6 var(--mono)}
 body.underlayer .plate .pday,body.underlayer .pthumb .pday{display:none}
 body.underlayer .plate .pnight,body.underlayer .pthumb .pnight{display:block;image-rendering:pixelated}
 .title .plate{margin:22px auto 0;text-align:left}
-@media (max-width:600px){.plate{max-width:336px}}
+@media (max-width:600px){.plate{max-width:300px}}
 /* Constellation cluster colours: inks on paper, neon at night */
 .k-entropy{--kc:#8a5a2b}.k-passports{--kc:#24386b}.k-identity{--kc:#2f6b3c}.k-materials{--kc:#7a6a1f}
 .k-agency{--kc:#b23a2a}.k-ai{--kc:#5b3a6b}.k-innovation{--kc:#1f6b6b}

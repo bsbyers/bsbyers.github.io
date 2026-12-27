@@ -26,15 +26,22 @@ const jsonld = [{
       <p class="lede">{item.summary}</p>
       <p><a class="btn" href={item.url}>Read it on {item.venue} ↗</a></p>
     </header>
-    {item.table && (
-      <figure class="tbl indent">
-        <table>
-          <caption>{item.table.caption}</caption>
-          <thead><tr>{item.table.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
-          <tbody>
-            {item.table.rows.map((r: string[]) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c, i) => (i === 0 ? <td class="dim">{c}</td> : <td>{c}</td>))}</tr>)}
-          </tbody>
-        </table>
+    {item.matrices && (
+      <figure class="mx">
+        <div class="pair">
+          {item.matrices.items.map((m: any, k: number) => (
+            <table class={k ? 'fix' : 'threat'}>
+              <caption>{m.title}</caption>
+              <thead><tr><td></td>{Object.keys(m.cells.System).map((c) => <th scope="col">{c}</th>)}</tr></thead>
+              <tbody>
+                {Object.entries(m.cells).map(([row, cells]: any) => (
+                  <tr><th scope="row"><span>{row}</span></th>{Object.values(cells).map((c: any) => <td><ul data-original>{c.map(([a, b]: string[]) => <li><b>{a}</b>{b && <span>{b}</span>}</li>)}</ul></td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+        <figcaption>{item.matrices.caption}</figcaption>
       </figure>
     )}
     <p class="indent fine"><a href="/writing/">All writing</a></p>
@@ -44,13 +51,26 @@ const jsonld = [{
   .kick{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
   .meta{font:400 13px var(--mono);color:var(--ink-2);margin:6px 0 18px}
   .btn{margin-top:6px}
-  .tbl{margin-top:34px;max-width:1040px;overflow-x:auto}
-  table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
-  caption{caption-side:bottom;text-align:left;font-style:italic;color:var(--ink-2);font-size:15px;padding-top:10px}
-  th,td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
-  thead th{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--ink)}
-  tbody th{font:italic 400 18px var(--display);white-space:nowrap}
-  .dim{font:400 13px var(--mono);white-space:nowrap}
+  .mx{margin:44px 0 0}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15.5px;line-height:1.35}
+  caption{text-align:left;font:400 30px/1.1 var(--display);padding:0 0 10px 34px}
+  thead td,tbody th{width:34px}
+  thead th{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:0 14px 8px}
+  tbody th{padding:0;vertical-align:middle}
+  tbody th span{display:block;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+  tbody td{border:1px solid var(--ink);padding:14px;vertical-align:top;background:color-mix(in srgb,var(--tint) 7%,transparent)}
+  .threat{--tint:var(--red)}
+  .fix{--tint:var(--ok)}
+  .mx ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .mx li{padding-left:10px;border-left:2px solid var(--tint)}
+  .mx b{display:block;font-weight:500}
+  .mx li span{display:block;color:var(--ink-2);font-size:14px}
+  .mx figcaption{font:italic 400 16px var(--text);color:var(--ink-2);margin:14px 0 0 34px;max-width:46rem}
+  :global(body.underlayer) table{font-size:13px}
+  :global(body.underlayer) .mx li span{font-size:12px}
+  :global(body.underlayer) .mx figcaption{font:400 13px/1.5 var(--mono)}
+  @media (max-width:980px){.pair{grid-template-columns:1fr;gap:40px}}
+  @media (max-width:560px){caption{padding-left:0}.mx figcaption{margin-left:0}thead td,tbody th{width:22px}tbody td{padding:10px 8px}thead th{padding:0 8px 8px}.mx li{padding-left:7px}table{font-size:14px;hyphens:auto}}
   .fine{font-size:14px;color:var(--ink-2);margin-top:24px}
-  :global(body.underlayer) tbody th{font:400 15px var(--mono)}
 </style>

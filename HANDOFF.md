@@ -123,3 +123,14 @@ Brandon's to-do, not code: in `bsbyers/bsbyers.github.io`, Settings â†’ Pages â†
 1. Icons rebuilt as 3D scenes, simplified to ink by day and one-colour 8-bit at night (`assets-src/icons3d/README.md`).
 2. Privacy review done.
 3. The headshot is no longer the share image or the profile image. Pieces share their own icon, other pages the signature. A drawn portrait waits for Brandon's choice (engraving, cartoon, or none).
+
+## Feedback, 27 Dec 2026 (built the same day)
+
+1. Night icons redrawn as flat 60 x 40 sprites (`assets-src/icons3d/sprites.py`); day icons unchanged.
+2. One coffee ring, drawn as a mug base, only on pages without pictures (home, CV, colophon).
+3. Home opens with Threads; Work with me moved down, without a price tag. GitHub link removed from the footer.
+4. FedTech figure: two 2 x 2 matrices with the wording of Figure 2 in the article.
+5. Papers: Under review at the bottom, plus a filter that is off by default.
+6. Constellation: pull-downs for cluster and piece; the tables became closed lists.
+7. Recommended reading: his four picks up front, the rest folded away. Waiting for his own additions.
+8. Portrait: redrawn by hand, not live, waiting for Brandon's yes.

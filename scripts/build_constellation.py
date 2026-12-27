@@ -92,7 +92,7 @@ def main():
              "sub": v["venue"], "date": ym(v["date"]), "url": f"/writing/{s['slug']}/", "w": v["words"]}, v["title"] + " " + v["summary"] + " " + body)
     for e in writing["external"]:
         if e.get("slug"):
-            extra = " ".join(" ".join(r) for r in (e.get("table") or {}).get("rows", []))
+            extra = " ".join(" ".join(i) for m in (e.get("matrices") or {}).get("items", []) for row in m["cells"].values() for cell in row.values() for i in cell)
             add({"id": f"x:{e['slug']}", "kind": "article", "title": e["title"], "sub": e["venue"], "date": ym(e["date"]),
                  "url": f"/writing/{e['slug']}/", "w": 1600}, e["title"] + " " + e.get("summary", "") + " " + extra)
     for p in papers:

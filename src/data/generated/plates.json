@@ -3,7 +3,6 @@
   "day": "/assets/plates/hourglass-day.webp",
   "thumb": "/assets/plates/hourglass-thumb.webp",
   "night": "/assets/plates/hourglass-night.png",
-  "nightThumb": "/assets/plates/hourglass-night-thumb.png",
   "og": "/assets/og/hourglass.jpg",
   "alt": "An hourglass with its upper bulb still full."
  },
@@ -11,7 +10,6 @@
   "day": "/assets/plates/slop-day.webp",
   "thumb": "/assets/plates/slop-thumb.webp",
   "night": "/assets/plates/slop-night.png",
-  "nightThumb": "/assets/plates/slop-night-thumb.png",
   "og": "/assets/og/slop.jpg",
   "alt": "Houses leaving a machine on a conveyor belt, each more warped than the last."
  },
@@ -19,7 +17,6 @@
   "day": "/assets/plates/entropy-day.webp",
   "thumb": "/assets/plates/entropy-thumb.webp",
   "night": "/assets/plates/entropy-night.png",
-  "nightThumb": "/assets/plates/entropy-night-thumb.png",
   "og": "/assets/og/entropy.jpg",
   "alt": "A neat cube of blocks beside the same blocks scattered on the ground."
  },
@@ -27,7 +24,6 @@
   "day": "/assets/plates/neighborhood-day.webp",
   "thumb": "/assets/plates/neighborhood-thumb.webp",
   "night": "/assets/plates/neighborhood-night.png",
-  "nightThumb": "/assets/plates/neighborhood-night-thumb.png",
   "og": "/assets/og/neighborhood.jpg",
   "alt": "Houses on hexagonal plots, linked directly to one another by arcs."
  },
@@ -35,7 +31,6 @@
   "day": "/assets/plates/chip-day.webp",
   "thumb": "/assets/plates/chip-thumb.webp",
   "night": "/assets/plates/chip-night.png",
-  "nightThumb": "/assets/plates/chip-night-thumb.png",
   "og": "/assets/og/chip.jpg",
   "alt": "A tower block standing in a computer chip socket."
  },
@@ -43,7 +38,6 @@
   "day": "/assets/plates/target-day.webp",
   "thumb": "/assets/plates/target-thumb.webp",
   "night": "/assets/plates/target-night.png",
-  "nightThumb": "/assets/plates/target-night-thumb.png",
   "og": "/assets/og/target.jpg",
   "alt": "A large triangle beside an archery target with an arrow in it."
  },
@@ -51,7 +45,6 @@
   "day": "/assets/plates/dome-day.webp",
   "thumb": "/assets/plates/dome-thumb.webp",
   "night": "/assets/plates/dome-night.png",
-  "nightThumb": "/assets/plates/dome-night-thumb.png",
   "og": "/assets/og/dome.jpg",
   "alt": "A geodesic dome made of mismatched timber struts."
  },
@@ -59,7 +52,6 @@
   "day": "/assets/plates/globe-day.webp",
   "thumb": "/assets/plates/globe-thumb.webp",
   "night": "/assets/plates/globe-night.png",
-  "nightThumb": "/assets/plates/globe-night-thumb.png",
   "og": "/assets/og/globe.jpg",
   "alt": "A geodesic globe on a desk stand."
  },
@@ -67,7 +59,6 @@
   "day": "/assets/plates/phone-day.webp",
   "thumb": "/assets/plates/phone-thumb.webp",
   "night": "/assets/plates/phone-night.png",
-  "nightThumb": "/assets/plates/phone-night-thumb.png",
   "og": "/assets/og/phone.jpg",
   "alt": "A phone scanning the code on a salvaged beam."
  },
@@ -75,7 +66,6 @@
   "day": "/assets/plates/jar-day.webp",
   "thumb": "/assets/plates/jar-thumb.webp",
   "night": "/assets/plates/jar-night.png",
-  "nightThumb": "/assets/plates/jar-night-thumb.png",
   "og": "/assets/og/jar.jpg",
   "alt": "A manuscript in a pickle jar."
  },
@@ -83,7 +73,6 @@
   "day": "/assets/plates/crane-day.webp",
   "thumb": "/assets/plates/crane-thumb.webp",
   "night": "/assets/plates/crane-night.png",
-  "nightThumb": "/assets/plates/crane-night-thumb.png",
   "og": "/assets/og/crane.jpg",
   "alt": "A crane lifting a wall panel out of a building frame."
  },
@@ -91,7 +80,6 @@
   "day": "/assets/plates/ot-day.webp",
   "thumb": "/assets/plates/ot-thumb.webp",
   "night": "/assets/plates/ot-night.png",
-  "nightThumb": "/assets/plates/ot-night-thumb.png",
   "og": "/assets/og/ot.jpg",
   "alt": "A water tower, a pump house and a locked control cabinet, its network cable unplugged."
  },
@@ -99,7 +87,6 @@
   "day": "/assets/plates/dna-day.webp",
   "thumb": "/assets/plates/dna-thumb.webp",
   "night": "/assets/plates/dna-night.png",
-  "nightThumb": "/assets/plates/dna-night-thumb.png",
   "og": "/assets/og/dna.jpg",
   "alt": "A DNA helix rising from a block of concrete."
  },
@@ -107,7 +94,6 @@
   "day": "/assets/plates/dunes-day.webp",
   "thumb": "/assets/plates/dunes-thumb.webp",
   "night": "/assets/plates/dunes-night.png",
-  "nightThumb": "/assets/plates/dunes-night-thumb.png",
   "og": "/assets/og/dunes.jpg",
   "alt": "A concrete test cylinder standing in sand dunes."
  },
@@ -115,7 +101,6 @@
   "day": "/assets/plates/moon-day.webp",
   "thumb": "/assets/plates/moon-thumb.webp",
   "night": "/assets/plates/moon-night.png",
-  "nightThumb": "/assets/plates/moon-night-thumb.png",
   "og": "/assets/og/moon.jpg",
   "alt": "A 3D-printed shelter among craters on the Moon."
  },
@@ -123,7 +108,6 @@
   "day": "/assets/plates/magnet-day.webp",
   "thumb": "/assets/plates/magnet-thumb.webp",
   "night": "/assets/plates/magnet-night.png",
-  "nightThumb": "/assets/plates/magnet-night-thumb.png",
   "og": "/assets/og/magnet.jpg",
   "alt": "A horseshoe magnet pulling pieces of ore from a pile."
  },
@@ -131,7 +115,6 @@
   "day": "/assets/plates/well-day.webp",
   "thumb": "/assets/plates/well-thumb.webp",
   "night": "/assets/plates/well-night.png",
-  "nightThumb": "/assets/plates/well-night-thumb.png",
   "og": "/assets/og/well.jpg",
   "alt": "A derrick over a cased well, shown in section."
  },
@@ -139,7 +122,6 @@
   "day": "/assets/plates/magnet-day.webp",
   "thumb": "/assets/plates/magnet-thumb.webp",
   "night": "/assets/plates/magnet-night.png",
-  "nightThumb": "/assets/plates/magnet-night-thumb.png",
   "og": "/assets/og/magnet.jpg",
   "alt": "A horseshoe magnet pulling pieces of ore from a pile."
  },
@@ -147,7 +129,6 @@
   "day": "/assets/plates/bridge-day.webp",
   "thumb": "/assets/plates/bridge-thumb.webp",
   "night": "/assets/plates/bridge-night.png",
-  "nightThumb": "/assets/plates/bridge-night-thumb.png",
   "og": "/assets/og/bridge.jpg",
   "alt": "A drone inspecting an arch bridge and marking a crack."
  },
@@ -155,7 +136,6 @@
   "day": "/assets/plates/key-day.webp",
   "thumb": "/assets/plates/key-thumb.webp",
   "night": "/assets/plates/key-night.png",
-  "nightThumb": "/assets/plates/key-night-thumb.png",
   "og": "/assets/og/key.jpg",
   "alt": "A key whose bow is a QR code."
  },
@@ -163,7 +143,6 @@
   "day": "/assets/plates/vr-day.webp",
   "thumb": "/assets/plates/vr-thumb.webp",
   "night": "/assets/plates/vr-night.png",
-  "nightThumb": "/assets/plates/vr-night-thumb.png",
   "og": "/assets/og/vr.jpg",
   "alt": "A VR headset above the building frame it shows."
  },
@@ -171,7 +150,6 @@
   "day": "/assets/plates/phygital-day.webp",
   "thumb": "/assets/plates/phygital-thumb.webp",
   "night": "/assets/plates/phygital-night.png",
-  "nightThumb": "/assets/plates/phygital-night-thumb.png",
   "og": "/assets/og/phygital.jpg",
   "alt": "A cube, half solid and half wireframe."
  },
@@ -179,7 +157,6 @@
   "day": "/assets/plates/joint-day.webp",
   "thumb": "/assets/plates/joint-thumb.webp",
   "night": "/assets/plates/joint-night.png",
-  "nightThumb": "/assets/plates/joint-night-thumb.png",
   "og": "/assets/og/joint.jpg",
   "alt": "A timber joint coming apart."
  },
@@ -187,7 +164,6 @@
   "day": "/assets/plates/book-day.webp",
   "thumb": "/assets/plates/book-thumb.webp",
   "night": "/assets/plates/book-night.png",
-  "nightThumb": "/assets/plates/book-night-thumb.png",
   "og": "/assets/og/book.jpg",
   "alt": "An open book with a building standing on its page."
  },
@@ -195,7 +171,6 @@
   "day": "/assets/plates/truck-day.webp",
   "thumb": "/assets/plates/truck-thumb.webp",
   "night": "/assets/plates/truck-night.png",
-  "nightThumb": "/assets/plates/truck-night-thumb.png",
   "og": "/assets/og/truck.jpg",
   "alt": "A flatbed truck carrying salvaged beams."
  },
@@ -203,7 +178,6 @@
   "day": "/assets/plates/mesh-day.webp",
   "thumb": "/assets/plates/mesh-thumb.webp",
   "night": "/assets/plates/mesh-night.png",
-  "nightThumb": "/assets/plates/mesh-night-thumb.png",
   "og": "/assets/og/mesh.jpg",
   "alt": "Blocks linked to each other in a network with no centre."
  },
@@ -211,7 +185,6 @@
   "day": "/assets/plates/broken-day.webp",
   "thumb": "/assets/plates/broken-thumb.webp",
   "night": "/assets/plates/broken-night.png",
-  "nightThumb": "/assets/plates/broken-night-thumb.png",
   "og": "/assets/og/broken.jpg",
   "alt": "A broken bridge, its middle span being lifted back."
  },
@@ -219,7 +192,6 @@
   "day": "/assets/plates/broken-day.webp",
   "thumb": "/assets/plates/broken-thumb.webp",
   "night": "/assets/plates/broken-night.png",
-  "nightThumb": "/assets/plates/broken-night-thumb.png",
   "og": "/assets/og/broken.jpg",
   "alt": "A broken bridge, its middle span being lifted back."
  },
@@ -227,7 +199,6 @@
   "day": "/assets/plates/ibeams-day.webp",
   "thumb": "/assets/plates/ibeams-thumb.webp",
   "night": "/assets/plates/ibeams-night.png",
-  "nightThumb": "/assets/plates/ibeams-night-thumb.png",
   "og": "/assets/og/ibeams.jpg",
   "alt": "A stack of steel I-beams."
  },
@@ -235,7 +206,6 @@
   "day": "/assets/plates/tags-day.webp",
   "thumb": "/assets/plates/tags-thumb.webp",
   "night": "/assets/plates/tags-night.png",
-  "nightThumb": "/assets/plates/tags-night-thumb.png",
   "og": "/assets/og/tags.jpg",
   "alt": "A QR tag, a radio tag and a barcode tag hanging from a beam."
  },
@@ -243,7 +213,6 @@
   "day": "/assets/plates/exploded-day.webp",
   "thumb": "/assets/plates/exploded-thumb.webp",
   "night": "/assets/plates/exploded-night.png",
-  "nightThumb": "/assets/plates/exploded-night-thumb.png",
   "og": "/assets/og/exploded.jpg",
   "alt": "A house taken apart into layers."
  },
@@ -251,7 +220,6 @@
   "day": "/assets/plates/coins-day.webp",
   "thumb": "/assets/plates/coins-thumb.webp",
   "night": "/assets/plates/coins-night.png",
-  "nightThumb": "/assets/plates/coins-night-thumb.png",
   "og": "/assets/og/coins.jpg",
   "alt": "Stacks of tokens, one stamped with a house."
  },
@@ -259,7 +227,6 @@
   "day": "/assets/plates/timberhouse-day.webp",
   "thumb": "/assets/plates/timberhouse-thumb.webp",
   "night": "/assets/plates/timberhouse-night.png",
-  "nightThumb": "/assets/plates/timberhouse-night-thumb.png",
   "og": "/assets/og/timberhouse.jpg",
   "alt": "A multi-storey timber frame."
  },
@@ -267,7 +234,6 @@
   "day": "/assets/plates/tags-day.webp",
   "thumb": "/assets/plates/tags-thumb.webp",
   "night": "/assets/plates/tags-night.png",
-  "nightThumb": "/assets/plates/tags-night-thumb.png",
   "og": "/assets/og/tags.jpg",
   "alt": "A QR tag, a radio tag and a barcode tag hanging from a beam."
  },
@@ -275,7 +241,6 @@
   "day": "/assets/plates/phone-day.webp",
   "thumb": "/assets/plates/phone-thumb.webp",
   "night": "/assets/plates/phone-night.png",
-  "nightThumb": "/assets/plates/phone-night-thumb.png",
   "og": "/assets/og/phone.jpg",
   "alt": "A phone scanning the code on a salvaged beam."
  },
@@ -283,7 +248,6 @@
   "day": "/assets/plates/coins-day.webp",
   "thumb": "/assets/plates/coins-thumb.webp",
   "night": "/assets/plates/coins-night.png",
-  "nightThumb": "/assets/plates/coins-night-thumb.png",
   "og": "/assets/og/coins.jpg",
   "alt": "Stacks of tokens, one stamped with a house."
  },
@@ -291,7 +255,6 @@
   "day": "/assets/plates/chain-day.webp",
   "thumb": "/assets/plates/chain-thumb.webp",
   "night": "/assets/plates/chain-night.png",
-  "nightThumb": "/assets/plates/chain-night-thumb.png",
   "og": "/assets/og/chain.jpg",
   "alt": "A chain with one marked link."
  },
@@ -299,7 +262,6 @@
   "day": "/assets/plates/magnifier-day.webp",
   "thumb": "/assets/plates/magnifier-thumb.webp",
   "night": "/assets/plates/magnifier-night.png",
-  "nightThumb": "/assets/plates/magnifier-night-thumb.png",
   "og": "/assets/og/magnifier.jpg",
   "alt": "A magnifying glass over reclaimed blocks."
  },
@@ -307,7 +269,6 @@
   "day": "/assets/plates/pallet-day.webp",
   "thumb": "/assets/plates/pallet-thumb.webp",
   "night": "/assets/plates/pallet-night.png",
-  "nightThumb": "/assets/plates/pallet-night-thumb.png",
   "og": "/assets/og/pallet.jpg",
   "alt": "Reclaimed bricks stacked on a pallet."
  },
@@ -315,7 +276,6 @@
   "day": "/assets/plates/jar-day.webp",
   "thumb": "/assets/plates/jar-thumb.webp",
   "night": "/assets/plates/jar-night.png",
-  "nightThumb": "/assets/plates/jar-night-thumb.png",
   "og": "/assets/og/jar.jpg",
   "alt": "A manuscript in a pickle jar."
  },
@@ -323,7 +283,6 @@
   "day": "/assets/plates/oracle-day.webp",
   "thumb": "/assets/plates/oracle-thumb.webp",
   "night": "/assets/plates/oracle-night.png",
-  "nightThumb": "/assets/plates/oracle-night-thumb.png",
   "og": "/assets/og/oracle.jpg",
   "alt": "A house inside a crystal ball, wired to a chain of blocks."
  },
@@ -331,7 +290,6 @@
   "day": "/assets/plates/beamqr-day.webp",
   "thumb": "/assets/plates/beamqr-thumb.webp",
   "night": "/assets/plates/beamqr-night.png",
-  "nightThumb": "/assets/plates/beamqr-night-thumb.png",
   "og": "/assets/og/beamqr.jpg",
   "alt": "Stacked timber beams, one with a QR code plate."
  },
@@ -339,7 +297,6 @@
   "day": "/assets/plates/scanner-day.webp",
   "thumb": "/assets/plates/scanner-thumb.webp",
   "night": "/assets/plates/scanner-night.png",
-  "nightThumb": "/assets/plates/scanner-night-thumb.png",
   "og": "/assets/og/scanner.jpg",
   "alt": "A laser scanner on a tripod measuring a steel column."
  },
@@ -347,7 +304,6 @@
   "day": "/assets/plates/balance-day.webp",
   "thumb": "/assets/plates/balance-thumb.webp",
   "night": "/assets/plates/balance-night.png",
-  "nightThumb": "/assets/plates/balance-night-thumb.png",
   "og": "/assets/og/balance.jpg",
   "alt": "A balance weighing a building against a weight."
  },
@@ -355,7 +311,6 @@
   "day": "/assets/plates/scanner-day.webp",
   "thumb": "/assets/plates/scanner-thumb.webp",
   "night": "/assets/plates/scanner-night.png",
-  "nightThumb": "/assets/plates/scanner-night-thumb.png",
   "og": "/assets/og/scanner.jpg",
   "alt": "A laser scanner on a tripod measuring a steel column."
  },
@@ -363,7 +318,6 @@
   "day": "/assets/plates/beamqr-day.webp",
   "thumb": "/assets/plates/beamqr-thumb.webp",
   "night": "/assets/plates/beamqr-night.png",
-  "nightThumb": "/assets/plates/beamqr-night-thumb.png",
   "og": "/assets/og/beamqr.jpg",
   "alt": "Stacked timber beams, one with a QR code plate."
  },
@@ -371,7 +325,6 @@
   "day": "/assets/plates/room-day.webp",
   "thumb": "/assets/plates/room-thumb.webp",
   "night": "/assets/plates/room-night.png",
-  "nightThumb": "/assets/plates/room-night-thumb.png",
   "og": "/assets/og/room.jpg",
   "alt": "A room in section, with a window, a chair, a plant and a lamp."
  }

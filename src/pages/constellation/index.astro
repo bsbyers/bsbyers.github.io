@@ -11,7 +11,7 @@ const by = new Map(G.nodes.map((n: any) => [n.id, n]));
 const adj = new Map<string, any[]>();
 G.edges.forEach((e: any) => { for (const [x, y] of [[e.a, e.b], [e.b, e.a]]) (adj.get(x) ?? adj.set(x, []).get(x)!).push({ other: by.get(y), why: e.why, kind: e.kind }); });
 const KIND: Record<string, string> = { essay: 'essay', article: 'article', paper: 'paper', talk: 'talk', book: 'book', canon: 'public-domain text' };
-const c = G.counts;
+const GROUPS: [string, string[]][] = [['Essays and articles', ['essay', 'article']], ['Papers', ['paper']], ['Talks', ['talk']], ['Books', ['book', 'canon']]];
 const year = (d: string) => (d ? d.slice(0, 4) : '');
 // every public-domain text of the concordance keeps an anchor (#g-<gutenberg id>), drawn or not
 const latestStem = new Map((writing.series as any[]).flatMap((s) => s.versions.map((v: any) => [v.stem, { title: v.title, url: v.url }])));
@@ -33,103 +33,101 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
       <div class="cg-stage" data-cg-stage>
         <Constellation />
       </div>
-      <aside class="cg-side">
-        <div class="cg-time">
-          <label for="cg-range" class="k">grow it from 2021 to now</label>
-          <input type="range" id="cg-range" min="0" max="72" step="1" value="72" data-cg-range>
-          <p class="when" data-cg-when aria-live="polite"></p>
-          <p class="btns"><button type="button" class="btn" data-cg-play>grow it</button> <button type="button" class="btn" data-cg-spin hidden>pause rotation</button></p>
-        </div>
-        <div class="panel" data-cg-panel aria-live="polite"><p class="hint">Hover or tap a node. Drag to turn.</p></div>
-        <ul class="keys">
-          {G.clusters.map((x: any) => <li><button type="button" class={`k-${x.id}`} data-cg-cluster={x.id}><span class="dot" aria-hidden="true"></span>{x.label} <small>{x.works} + {x.books}</small></button></li>)}
-        </ul>
-        <p class="fine">Dots are my work, rings are books.</p>
-      </aside>
+      <div class="cg-bar">
+        <label><span class="k">cluster</span>
+          <select data-cg-pick="cluster"><option value="">all seven</option>{G.clusters.map((x: any) => <option value={x.id}>{x.label}</option>)}</select></label>
+        <label><span class="k">find a piece or book</span>
+          <select data-cg-pick="node"><option value="">choose one</option>
+            {GROUPS.map(([label, kinds]) => <optgroup label={label}>{G.nodes.filter((n: any) => kinds.includes(n.kind)).sort((a: any, b: any) => a.title.localeCompare(b.title)).map((n: any) => <option value={n.id} data-original>{n.title.length > 64 ? n.title.slice(0, 62) + '…' : n.title}</option>)}</optgroup>)}
+          </select></label>
+        <label class="cg-time"><span class="k">up to <span data-cg-when aria-live="polite"></span></span>
+          <input type="range" id="cg-range" min="0" max="72" step="1" value="72" data-cg-range aria-label="Show the constellation up to a date"></label>
+        <p class="btns"><button type="button" class="btn" data-cg-play>grow it</button><button type="button" class="btn" data-cg-spin hidden>pause rotation</button></p>
+      </div>
+      <div class="panel" data-cg-panel aria-live="polite"><p class="hint">Dots are my work, rings are books. Hover or tap one, or drag to turn.</p></div>
       <script type="application/json" data-cg-data set:html={JSON.stringify(payload)} />
     </div>
 
-    <h2 class="sec" id="lists"><span class="n">i.</span><span class="t">As tables</span></h2>
-    <div class="indent lists">
+    <section class="lists" aria-label="The constellation as lists">
       {G.clusters.map((x: any) => (
-        <section id={`cluster-${x.id}`}>
-          <h3><span class={`k-${x.id} sw`}>{x.label}</span> <small>{x.works} works, {x.books} books · terms: {x.terms.join(', ')}</small></h3>
-          <table class="twin">
-            <thead><tr><th scope="col">node</th><th scope="col">kind</th><th scope="col">date</th><th scope="col">connects to, and why</th></tr></thead>
-            <tbody>
-              {G.nodes.filter((n: any) => n.cluster === x.id).sort((a: any, b: any) => (a.date || '').localeCompare(b.date || '')).map((n: any) => (
-                <tr>
-                  <th scope="row"><a href={n.url} data-original>{n.title}</a>{n.sub && <small data-original> · {n.sub}</small>}</th>
-                  <td>{KIND[n.kind]}</td>
-                  <td>{year(n.date)}</td>
-                  <td><ul>{(adj.get(n.id) ?? []).map((e: any) => <li><a href={e.other.url} data-original>{e.other.title.length > 70 ? e.other.title.slice(0, 68) + '…' : e.other.title}</a> <i>{e.why}</i></li>)}</ul></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+        <details id={`cluster-${x.id}`}>
+          <summary><span class={`k-${x.id} dot`} aria-hidden="true"></span>{x.label}<small>{x.works} works{x.books ? `, ${x.books} book${x.books > 1 ? 's' : ''}` : ''}</small></summary>
+          <ul class="nodes">
+            {G.nodes.filter((n: any) => n.cluster === x.id).sort((a: any, b: any) => (b.date || '').localeCompare(a.date || '')).map((n: any) => (
+              <li><span class="y">{year(n.date)}</span><div><a href={n.url} data-original>{n.title}</a> <small>{KIND[n.kind]}</small>
+                {(adj.get(n.id) ?? []).length > 0 && <details class="why"><summary>{(adj.get(n.id) ?? []).length} link{(adj.get(n.id) ?? []).length > 1 ? 's' : ''}</summary><ul>{(adj.get(n.id) ?? []).map((e: any) => <li><a href={e.other.url} data-original>{e.other.title}</a> <i>{e.why}</i></li>)}</ul></details>}</div></li>
+            ))}
+          </ul>
+        </details>
       ))}
-
-      <section id="canon">
-        <h3>Public-domain texts that share words with the essays</h3>
+      <details id="canon">
+        <summary><span class="dot ring" aria-hidden="true"></span>older books that share words with the essays<small>{canon.length} books</small></summary>
         {canon.map((x: any) => (
           <div class="canon" id={`g-${x.gid}`}>
-            <h4>{x.author}, <em>{x.title}</em> <a class="src" href={`https://www.gutenberg.org/ebooks/${x.gid}`}>Gutenberg</a></h4>
+            <h3>{x.author}, <em>{x.title}</em> <a class="src" href={`https://www.gutenberg.org/ebooks/${x.gid}`}>Gutenberg</a></h3>
             <ul>{x.essays.map((e: any) => <li><a href={e.url} data-original>{e.title}</a>: <i>{e.terms.join(' · ')}</i></li>)}</ul>
-            {x.essays[0]?.sentence && <blockquote data-original>“{x.essays[0].sentence}”</blockquote>}
           </div>
         ))}
-      </section>
+      </details>
       <p class="fine"><a href="/colophon/#constellation">How this is computed</a></p>
-    </div>
+    </section>
   </div>
 </Base>
 <script>
   import '../../scripts/constellation.ts';
+  // a link to something inside a closed list opens it
+  const reveal = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (!el) return; for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true; el.scrollIntoView(); };
+  addEventListener('hashchange', reveal); reveal();
 </script>
 <style>
-  /* the figure runs full-bleed; controls sit in a row beneath it */
+  /* the figure runs full-bleed; one row of controls beneath it */
   .cg-root{margin:20px 0 0}
   .cg-stage{position:relative;min-height:420px;width:100vw;margin-left:calc(50% - 50vw);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
   .cg-stage :global(.cg){max-width:1400px;margin:0 auto}
   .cg-stage.live :global(.cg){display:none}
-  .cg-stage :global(canvas){display:block;cursor:grab;touch-action:none}
-  .cg-stage :global(canvas:focus-visible){outline:2px solid var(--pen);outline-offset:4px}
-  .cg-side{font-size:16px;display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:32px;align-items:start;margin-top:18px}
-  .cg-side .panel{margin-top:0;border-top:0;padding-top:0;border-left:1px solid var(--rule);padding-left:20px}
-  .cg-side .keys{margin-top:0}
-  .k{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
-  .cg-time input{width:100%;accent-color:var(--pen)}
-  .when{font:400 13px var(--mono);margin:4px 0}
-  .btns{display:flex;gap:8px;margin:8px 0 0}
-  .panel{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;min-height:9em}
-  .panel :global(h3){font:italic 400 21px/1.2 var(--display);margin:4px 0}
+  .cg-stage :global(canvas){display:block;cursor:grab;touch-action:pan-y}
+  .cg-stage :global(canvas:focus-visible){outline:2px solid var(--pen);outline-offset:-4px}
+  .cg-bar{display:grid;grid-template-columns:240px minmax(0,1fr) 240px auto;gap:24px;align-items:end;margin-top:18px}
+  .cg-bar label{display:grid;gap:5px;min-width:0}
+  .k{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+  select{font:400 16px var(--text);color:var(--ink);background:var(--paper);border:1px solid var(--ink-2);border-radius:2px;padding:6px 8px;width:100%;height:36px}
+  :global(body.underlayer) select{font:400 13px var(--mono)}
+  .cg-time input{width:100%;height:36px;margin:0;accent-color:var(--pen)}
+  .btns{display:flex;gap:8px;margin:0}
+  .btns .btn{height:36px;white-space:nowrap}
+  .panel{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);min-height:5em;max-width:none}
+  .panel :global(h3){font:italic 400 25px/1.2 var(--display);margin:4px 0}
   .panel :global(h3 a){text-decoration:none}
-  .panel :global(.sub){color:var(--ink-2);margin:0 0 6px;font-size:15px}
-  .panel :global(ul){margin:4px 0 0;padding-left:1.1em;font-size:15px;max-height:260px;overflow:auto}
-  .panel :global(li){margin:3px 0}
+  .panel :global(.k){font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+  .panel :global(p){margin:4px 0}
+  .panel :global(.sub){color:var(--ink-2);font-size:15px}
+  .panel :global(ul){margin:4px 0 0;padding-left:1.1em;font-size:16px;columns:2;column-gap:32px}
+  .panel :global(li){margin:0 0 4px;break-inside:avoid}
   .panel :global(i){color:var(--ink-2)}
   :global(.sw){color:var(--kc)}
-  .keys{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}
-  .keys button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:15px;padding:2px 0}
-  .keys button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
-  .keys small{color:var(--ink-2);font:400 11px var(--mono)}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--kc);flex:none}
-  .fine{font-size:14px;color:var(--ink-2);white-space:pre-line}
-  .lists{display:grid;gap:34px}
-  .lists h3{font:400 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
-  .lists h3 small{text-transform:none;letter-spacing:0;color:var(--ink-2)}
-  .twin{width:100%;border-collapse:collapse;font-size:15px}
-  .twin th,.twin td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--rule)}
-  .twin thead th{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
-  .twin tbody th{font-weight:400;width:34%}
-  .twin tbody th small{color:var(--ink-2)}
-  .twin ul{margin:0;padding-left:1em}
-  .twin i{color:var(--ink-2)}
-  .canon{border-top:1px solid var(--rule);padding:12px 0;scroll-margin-top:20px}
-  .canon h4{font:400 20px var(--text);margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .hint,.fine{font-size:15px;color:var(--ink-2)}
+  .lists{margin-top:60px;border-top:1px solid var(--ink)}
+  .lists > details{border-bottom:1px solid var(--rule);scroll-margin-top:20px}
+  .lists > details > summary{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer;font:400 23px/1.2 var(--display);list-style:none}
+  .lists > details > summary::-webkit-details-marker{display:none}
+  .lists > details > summary::after{content:"+";margin-left:14px;font:400 18px var(--mono);color:var(--ink-2)}
+  .lists > details[open] > summary::after{content:"−"}
+  .lists > details > summary small{margin-left:auto;font:400 12px var(--mono);color:var(--ink-2)}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--kc);flex:none}
+  .dot.ring{background:none;border:2px solid var(--ink-2)}
+  .nodes{list-style:none;padding:0 0 16px 23px;margin:0}
+  .nodes > li{display:grid;grid-template-columns:46px 1fr;padding:5px 0;font-size:17px}
+  .nodes .y{font:400 12px var(--mono);color:var(--ink-2);padding-top:5px}
+  .nodes small{font:400 11px var(--mono);color:var(--ink-2)}
+  .why{display:inline-block;margin-left:8px;vertical-align:top}
+  .why summary{font:400 11px var(--mono);color:var(--ink-2);cursor:pointer;padding:5px 0}
+  .why[open]{display:block;margin-left:0}
+  .why ul{margin:0 0 8px;padding-left:1.1em;font-size:15px}
+  .why i{color:var(--ink-2)}
+  .canon{padding:4px 0 12px 23px;scroll-margin-top:20px}
+  .canon h3{font:400 19px var(--text);margin:0 0 2px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   .canon ul{margin:0;padding-left:1.1em;font-size:16px}
-  .canon blockquote{margin:8px 0 0;font:italic 400 17px var(--display);color:var(--ink-2)}
   .canon:target{background:var(--paper-2)}
-  @media (max-width:1000px){.cg-side{grid-template-columns:1fr}.cg-side .panel{border-left:0;padding-left:0}.twin tbody th{width:auto}}
+  @media (max-width:1000px){.cg-bar{grid-template-columns:1fr 1fr}.panel :global(ul){columns:1}}
+  @media (max-width:560px){.cg-bar{grid-template-columns:1fr}.lists > details > summary{font-size:19px}}
 </style>

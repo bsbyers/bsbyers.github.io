@@ -44,7 +44,7 @@ if (root) {
   const applyCut = () => {
     cutoff = addMonths(G.start, +range.value);
     const shown = G.nodes.filter(visible);
-    when.textContent = `${fmt(cutoff)} · ${shown.filter((n) => n.kind !== 'book' && n.kind !== 'canon').length} works, ${shown.filter((n) => n.kind === 'book' || n.kind === 'canon').length} books`;
+    when.textContent = `${fmt(cutoff)} · ${shown.filter((n) => n.kind !== 'book' && n.kind !== 'canon').length} works`;
     range.setAttribute('aria-valuetext', when.textContent);
     svg.querySelectorAll<SVGElement>('[data-id]').forEach((el) => el.classList.toggle('off', !visible(by.get(el.dataset.id!)!)));
     svg.querySelectorAll<SVGPathElement>('path[data-a]').forEach((p) => p.classList.toggle('off', !(visible(by.get(p.dataset.a!)!) && visible(by.get(p.dataset.b!)!))));
@@ -74,6 +74,8 @@ if (root) {
       <h3><a href="${n.url}">${esc(n.title)}</a></h3>${n.sub ? `<p class="sub">${esc(n.sub)}</p>` : ''}
       ${es.length ? `<p class="k">why it connects</p><ul>${es.map((e) => { const o = by.get(e.a === n.id ? e.b : e.a)!; return `<li><a href="${o.url}">${esc(o.title)}</a> <i>${esc(e.why)}</i></li>`; }).join('')}</ul>` : '<p>No edges at this point in time.</p>'}`;
   };
+  // pull-downs: a cluster to single out, or one node to pin
+  let onlyCluster = '', pinned: Node | null = null;
   const describeCluster = (c: Cluster) => `<span class="k">cluster · ${c.works} works, ${c.books} books</span><h3 class="k-${c.id} sw">${esc(c.label)}</h3><p>Weighted terms: <i>${c.terms.map(esc).join(', ')}</i></p>`;
 
   if (!reduce.matches) {
@@ -117,7 +119,8 @@ if (root) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       G.nodes.forEach((n) => proj.set(n.id, project(n.x, n.y, n.z)));
-      const focus = hover ?? (sel >= 0 ? order()[sel] : null);
+      const focus = hover ?? (sel >= 0 ? order()[sel] : null) ?? (pinned && visible(pinned) ? pinned : null);
+      const out = (id: string) => !focus && !!onlyCluster && by.get(id)!.cluster !== onlyCluster;
       const near = new Set<string>(focus ? (adj.get(focus.id) ?? []).flatMap((e) => [e.a, e.b]) : []);
       // edges, back to front
       const es = G.edges.filter((e) => visible(by.get(e.a)!) && visible(by.get(e.b)!))
@@ -129,7 +132,7 @@ if (root) {
         const mx = (a.x + b.x) / 2 - (b.y - a.y) * k, my = (a.y + b.y) / 2 + (b.x - a.x) * k;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y);
         ctx.strokeStyle = on ? C.ink : C.m.get(by.get(e.a)!.cluster)!;
-        ctx.globalAlpha = on ? 0.9 : focus ? 0.08 : Math.max(0.1, 0.42 - z * 0.25);
+        ctx.globalAlpha = on ? 0.9 : focus || (out(e.a) && out(e.b)) ? 0.06 : out(e.a) || out(e.b) ? 0.16 : Math.max(0.1, 0.42 - z * 0.25);
         ctx.lineWidth = on ? 1.6 : 1;
         ctx.setLineDash(e.kind === 'vocab' || e.kind === 'same work' ? [] : [3, 4]);
         ctx.stroke();
@@ -140,8 +143,8 @@ if (root) {
       for (const n of ns) {
         const p = proj.get(n.id)!;
         const r = n.r * p.s * (W < 600 ? 0.7 : 1);
-        const dim = focus && n !== focus && !near.has(n.id);
-        ctx.globalAlpha = dim ? 0.18 : Math.max(0.35, 1 - p.z * 0.45);
+        const dim = (focus && n !== focus && !near.has(n.id)) || out(n.id);
+        ctx.globalAlpha = dim ? 0.18 : Math.min(1, Math.max(0.35, 1 - p.z * 0.45));  // canvas ignores alpha above 1
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         const col = C.m.get(n.cluster)!;
         if (n.kind === 'book' || n.kind === 'canon') { ctx.fillStyle = C.paper; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = n.star ? 2 : 1.3; ctx.stroke(); }
@@ -152,7 +155,7 @@ if (root) {
       ctx.globalAlpha = 1;
       ctx.textAlign = 'center';
       for (const c of G.clusters) {
-        if (!G.nodes.some((n) => n.cluster === c.id && visible(n))) continue;
+        if (!G.nodes.some((n) => n.cluster === c.id && visible(n)) || (onlyCluster && !focus && c.id !== onlyCluster)) continue;
         const p = project(c.x * 1.3, c.y * 1.3, c.z * 1.3);
         ctx.font = `400 ${W < 600 ? 11 : 13}px ${C.mono}`;
         const label = c.label.toUpperCase(), half = ctx.measureText(label).width / 2 + 6;
@@ -239,6 +242,17 @@ if (root) {
       a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
     });
   }
-  root.querySelectorAll<HTMLButtonElement>('[data-cg-cluster]').forEach((b) => b.addEventListener('click', () => { panel.innerHTML = describeCluster(cl.get(b.dataset.cgCluster!)!); }));
+const pickC = root.querySelector<HTMLSelectElement>('[data-cg-pick="cluster"]')!, pickN = root.querySelector<HTMLSelectElement>('[data-cg-pick="node"]')!;
+  const hint = panel.innerHTML;
+  const sync = () => {
+    svg.querySelectorAll<SVGElement>('[data-id]').forEach((el) => { const n = by.get(el.dataset.id!)!; el.style.opacity = (onlyCluster && n.cluster !== onlyCluster) || (pinned && n !== pinned && !(adj.get(pinned.id) ?? []).some((e) => e.a === n.id || e.b === n.id)) ? '.15' : ''; });
+    dirty = true;
+  };
+  pickC.addEventListener('change', () => { onlyCluster = pickC.value; pinned = null; pickN.value = ''; panel.innerHTML = onlyCluster ? describeCluster(cl.get(onlyCluster)!) : hint; sync(); });
+  pickN.addEventListener('change', () => {
+    pinned = by.get(pickN.value) ?? null; onlyCluster = ''; pickC.value = '';
+    if (pinned && !visible(pinned)) { range.value = range.max; applyCut(); }
+    panel.innerHTML = pinned ? describe(pinned) : hint; sync();
+  });
   applyCut();
 }

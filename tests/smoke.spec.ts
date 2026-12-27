@@ -23,3 +23,30 @@ for (const mode of ['paper', 'underlayer'] as const) {
     });
   }
 }
+
+test('constellation pull-downs fill the panel and a deep link opens its list', async ({ page }) => {
+  await page.goto('/constellation/');
+  await page.selectOption('[data-cg-pick="cluster"]', 'materials');
+  await expect(page.locator('[data-cg-panel] h3')).toHaveText(/critical materials/i);
+  const pick = page.locator('[data-cg-pick="node"]');
+  await pick.selectOption({ index: 3 });
+  await expect(page.locator('[data-cg-panel] h3 a')).toBeVisible();
+  await expect(page.locator('[data-cg-pick="cluster"]')).toHaveValue('');
+  await expect(page.locator('.lists > details[open]')).toHaveCount(0);
+  const id = await page.locator('.canon').first().getAttribute('id');
+  await page.goto('/shelf/');
+  await page.goto(`/constellation/#${id}`);
+  await expect(page.locator(`#${id}`)).toBeVisible();
+});
+
+test('papers under review sit last, and the filter shows only them', async ({ page }) => {
+  await page.goto('/papers/');
+  const chip = page.locator('#f-review');
+  await expect(chip).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => !!(document.getElementById('plist')!.compareDocumentPosition(document.getElementById('under-review')!) & 4))).toBe(true);
+  await chip.click();
+  await expect(page.locator('#plist')).toBeHidden();
+  await expect(page.locator('#under-review')).toBeVisible();
+  await chip.click();
+  await expect(page.locator('#plist')).toBeVisible();
+});

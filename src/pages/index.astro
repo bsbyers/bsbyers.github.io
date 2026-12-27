@@ -36,7 +36,7 @@ const jsonld = [{
   author: { '@id': `${SITE}/#person` }, inLanguage: 'en',
 }];
 ---
-<Base title="Brandon S. Byers, D.Sc." jsonld={jsonld} agentLine="Start with /llms.txt for a map, or /cv.json for the whole record.">
+<Base stain title="Brandon S. Byers, D.Sc." jsonld={jsonld} agentLine="Start with /llms.txt for a map, or /cv.json for the whole record.">
   <div class="wrap">
     <section class="hero">
       <div>
@@ -54,15 +54,7 @@ const jsonld = [{
     </section>
     <p class="bio indent" data-original data-x="schema:Person · description">{BIO}</p>
 
-    <h2 class="sec" id="work"><span class="n">i.</span><span class="t">Work with me <small>paid engagements</small></span></h2>
-    <div class="engage indent" data-x="schema:Service × 4">
-      <div><h3>Co-author</h3><p>Papers, reviews, and long-form essays on circular construction, product passports, and decentralized data.</p><a class="cta" href="/work-with-me/#co-author">propose a paper →</a></div>
-      <div><h3>Speaker</h3><p>Keynotes, panels, and guest lectures. Past rooms: an EC3 2022 plenary, MIT, TU Delft, USC, the SIA, the Holcim Foundation Sounding Board, and icRS 2024.</p><a class="cta" href="/work-with-me/#speaker">invite →</a></div>
-      <div><h3>Advisor</h3><p>Technology scouting, diligence and commercialization of deep tech.</p><a class="cta" href="/work-with-me/#advisor">start a conversation →</a></div>
-      <div><h3>Collaborator</h3><p>Workshops, grant consortia, standards bodies and exhibitions.</p><a class="cta" href="/work-with-me/#collaborator">write a letter →</a></div>
-    </div>
-
-    <h2 class="sec" id="threads"><span class="n">ii.</span><span class="t">Threads <small>five lines of work</small></span></h2>
+    <h2 class="sec" id="threads"><span class="n">i.</span><span class="t">Threads <small>five lines of work</small></span></h2>
     <div class="threads">
       {threads.map((t) => (
         <div class="thread" data-x={t.label ?? `${count(t.topic)} works`}>
@@ -79,7 +71,7 @@ const jsonld = [{
       ))}
     </div>
 
-    <h2 class="sec" id="ledger"><span class="n">iii.</span><span class="t">Lately <small>writing &amp; papers</small></span></h2>
+    <h2 class="sec" id="ledger"><span class="n">ii.</span><span class="t">Lately <small>writing &amp; papers</small></span></h2>
     <div class="ledger indent">
       <div data-x="each row → /writing/*.md">
         <h3 class="h4">Writing</h3>
@@ -105,13 +97,21 @@ const jsonld = [{
       </div>
     </div>
 
-    <h2 class="sec" id="constellation"><span class="n">iv.</span><span class="t">Constellation <small>how the work clusters</small></span></h2>
+    <h2 class="sec" id="constellation"><span class="n">iii.</span><span class="t">Constellation <small>how the work clusters</small></span></h2>
     <div class="indent teaser-c">
       <a href="/constellation/" class="tlink"><span class="sr-only">Open the constellation: essays, papers, talks and books in seven clusters</span><Constellation teaser /></a>
       <div class="tside">
         <p>My essays, papers, talks and books, in seven clusters.</p>
         <p><a href="/constellation/">Open the constellation</a></p>
       </div>
+    </div>
+
+    <h2 class="sec" id="work"><span class="n">iv.</span><span class="t">Work with me</span></h2>
+    <div class="engage indent" data-x="schema:Service × 4">
+      <div><h3>Co-author</h3><p>Papers, reviews, and long-form essays on circular construction, product passports, and decentralized data.</p><a class="cta" href="/work-with-me/#co-author">propose a paper →</a></div>
+      <div><h3>Speaker</h3><p>Keynotes, panels, and guest lectures. Past rooms: an EC3 2022 plenary, MIT, TU Delft, USC, the SIA, the Holcim Foundation Sounding Board, and icRS 2024.</p><a class="cta" href="/work-with-me/#speaker">invite →</a></div>
+      <div><h3>Advisor</h3><p>Technology scouting, diligence and commercialization of deep tech.</p><a class="cta" href="/work-with-me/#advisor">start a conversation →</a></div>
+      <div><h3>Collaborator</h3><p>Workshops, grant consortia, standards bodies and exhibitions.</p><a class="cta" href="/work-with-me/#collaborator">write a letter →</a></div>
     </div>
 
     <h2 class="sec" id="margins"><span class="n">v.</span><span class="t">Margins <small>the rest of the person</small></span></h2>

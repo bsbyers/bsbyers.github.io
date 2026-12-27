@@ -23,20 +23,10 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
 
     <div class="filters indent" role="group" aria-label="Filter papers">
       <div><span class="fl">type</span><ul class="chips">{types.map((t) => <li><button class="chip" type="button" aria-pressed="false" data-f="type" data-v={t.t}>{t.label} <small>{t.n}</small></button></li>)}</ul></div>
-      <div><span class="fl">role</span><ul class="chips"><li><button class="chip" type="button" aria-pressed="false" data-f="first" data-v="1">first author <small>{papers.filter((p) => p.first_author).length}</small></button></li></ul></div>
+      <div><span class="fl">show</span><ul class="chips"><li><button class="chip" type="button" aria-pressed="false" data-f="first" data-v="1">first author <small>{papers.filter((p) => p.first_author).length}</small></button></li><li><button class="chip" type="button" aria-pressed="false" id="f-review">under review <small>{under.length}</small></button></li></ul></div>
       <div><span class="fl">topic</span><ul class="chips">{topics.map((t) => <li><button class="chip" type="button" aria-pressed="false" data-f="topic" data-v={t.k}>{t.label} <small>{t.n}</small></button></li>)}</ul></div>
       <p class="count" aria-live="polite" id="count">Showing all {papers.length}.</p>
     </div>
-
-    <section class="review indent" id="under-review" aria-labelledby="ur-h">
-      <h2 class="yh" id="ur-h">Under review</h2>
-      <ul class="ur">
-        {under.map((u: any) => (
-          <li><span class="tt"><span data-original>{u.name}</span><em>{u.publisher}</em></span><span class="au" data-original>{u.authors}</span>{u.url && <a href={u.url}>preprint</a>}</li>
-        ))}
-      </ul>
-      <p class="fine">Submitted, not yet accepted. An asterisk marks co-first authors.</p>
-    </section>
 
     <div class="indent" id="plist">
       {years.map((y: number) => (
@@ -65,6 +55,16 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
         </section>
       ))}
     </div>
+
+    <section class="review indent" id="under-review" aria-labelledby="ur-h">
+      <h2 class="yh" id="ur-h">Under review</h2>
+      <ul class="ur">
+        {under.map((u: any) => (
+          <li><span class="tt"><span data-original>{u.name}</span><em>{u.publisher}</em></span><span class="au" data-original>{u.authors}</span>{u.url && <a href={u.url}>preprint</a>}</li>
+        ))}
+      </ul>
+      <p class="fine">Submitted, not yet accepted. An asterisk marks co-first authors.</p>
+    </section>
   </div>
 </Base>
 <style>
@@ -115,6 +115,13 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
     document.querySelectorAll<HTMLElement>('#plist .year').forEach((y) => y.classList.toggle('hide', !y.querySelector('.paper:not(.hide)')));
     document.getElementById('count')!.textContent = n === papers.length ? `Showing all ${n}.` : `Showing ${n} of ${papers.length}.`;
   };
+  const rv = document.getElementById('f-review')!;
+  rv.addEventListener('click', () => {
+    const on = rv.getAttribute('aria-pressed') !== 'true';
+    rv.setAttribute('aria-pressed', String(on));
+    document.getElementById('plist')!.hidden = on;
+    if (on) document.getElementById('count')!.textContent = `Showing ${rv.querySelector('small')!.textContent} under review.`; else apply();
+  });
   document.querySelectorAll<HTMLButtonElement>('.chip[data-f]').forEach((b) => b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', String(on));

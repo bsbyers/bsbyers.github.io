@@ -478,7 +478,7 @@
    "date": "2026-08-19",
    "url": "https://www.fedtech.io/resource/get-your-operational-technology-off-the-internet",
    "venue": "FedTech blog",
-   "note": "Link out only; the full text stays on FedTech unless Brandon supplies it and FedTech allows reposting. Table wording to be checked by Brandon.",
+   "note": "Link out only; the full text stays on FedTech. Matrices use the wording of Figure 2 in the article.",
    "kind": "",
    "key": "get-your-operational-technology-off-the-internet",
    "slug": "get-your-operational-technology-off-the-internet",
@@ -486,40 +486,172 @@
    "updated": "2026-08-28",
    "minutes": 8,
    "byline": "Brandon Byers",
-   "table": {
-    "columns": [
-     "Level",
-     "Dimension",
-     "Threat",
-     "Technical solution"
+   "matrices": {
+    "items": [
+     {
+      "title": "Threats",
+      "cells": {
+       "System": {
+        "Cyber": [
+         [
+          "Shared integrator configs",
+          "across hundreds of utilities"
+         ],
+         [
+          "Carrier-wide exposure",
+          "many PLCs use the same identifiers per carrier"
+         ],
+         [
+          "Protocols without authorization",
+          "from no standardization"
+         ],
+         [
+          "No mandates",
+          "across thousands of systems"
+         ]
+        ],
+        "Physical": [
+         [
+          "Pressure loss",
+          "could lead to groundwater intrusion service-wide"
+         ],
+         [
+          "Multi-county simultaneity",
+          "within a state, overwhelming a response"
+         ],
+         [
+          "Cascaded impact",
+          "firefighting, cooling for energy generation, hospitals"
+         ],
+         [
+          "Watershed discharge",
+          ""
+         ]
+        ]
+       },
+       "Local": {
+        "Cyber": [
+         [
+          "Exposed PLC",
+          "with default passwords per system"
+         ],
+         [
+          "Compromised cellular gateway",
+          "port 22"
+         ],
+         [
+          "Port forwards",
+          "to the controller directly"
+         ],
+         [
+          "EOL device",
+          "and no logging"
+         ]
+        ],
+        "Physical": [
+         [
+          "Pump station failure",
+          "leading to pressure loss"
+         ],
+         [
+          "Plant shutdowns",
+          "leading to potential lift station overflow"
+         ],
+         [
+          "Operator flying blind",
+          "pure manual operations"
+         ],
+         [
+          "Dosing manipulation",
+          "chemical balance, potential for mass poisoning"
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "title": "Tech solutions",
+      "cells": {
+       "System": {
+        "Cyber": [
+         [
+          "Secure-by-default",
+          "from vendors and manufacturers"
+         ],
+         [
+          "Private APN",
+          "default setting"
+         ],
+         [
+          "Authenticated protocols",
+          "increased cybersecurity"
+         ],
+         [
+          "Mandated MSSP",
+          "regional and standardized cybersecurity provider"
+         ]
+        ],
+        "Physical": [
+         [
+          "Regional mutual aid",
+          "and interconnections"
+         ],
+         [
+          "Hydraulic digital twin",
+          "for cascade prediction"
+         ],
+         [
+          "Cross-sector mapping",
+          "Markov chain dependencies for catastrophes"
+         ],
+         [
+          "Independent water-quality backstop",
+          ""
+         ]
+        ]
+       },
+       "Local": {
+        "Cyber": [
+         [
+          "Private APN and site-level VPN",
+          "no inbound ports"
+         ],
+         [
+          "Unique credentials",
+          "with physical key switch to run"
+         ],
+         [
+          "Bump-in-the-wire cryptography",
+          "for legacy protocols"
+         ],
+         [
+          "Signed logic attestation",
+          "for traceability"
+         ]
+        ],
+        "Physical": [
+         [
+          "Manual operations",
+          "continued training"
+         ],
+         [
+          "Tower storage buffer",
+          "traditional backups"
+         ],
+         [
+          "Mechanical interlocks",
+          "without electronic intervention"
+         ],
+         [
+          "Physics-based anomaly detection",
+          "vs. hydraulic model"
+         ]
+        ]
+       }
+      }
+     }
     ],
-    "rows": [
-     [
-      "System",
-      "Cyber",
-      "Shared integrator configurations, carrier-wide exposure, unauthenticated protocols, no mandates",
-      "Secure-by-default vendor settings, private APN as default, authenticated protocols, mandated regional MSSP"
-     ],
-     [
-      "System",
-      "Physical",
-      "Pressure loss spreading service-wide, simultaneous multi-county impact, cascading failures",
-      "Regional mutual aid, hydraulic digital twin, cross-sector dependency mapping, independent water-quality backstop"
-     ],
-     [
-      "Local",
-      "Cyber",
-      "Exposed PLCs with default passwords, compromised cellular gateways, port forwards, unlogged legacy devices",
-      "Private APN with site VPN and no inbound ports, unique credentials with a physical key switch, bump-in-the-wire cryptography, signed logic attestation"
-     ],
-     [
-      "Local",
-      "Physical",
-      "Pump station failure, plant shutdowns, operators without visibility, chemical dosing manipulation",
-      "Manual-operations training, tower storage buffers, mechanical interlocks, physics-based anomaly detection"
-     ]
-    ],
-    "caption": "Threats and technical solutions for water-sector operational technology, adapted from the figure in the FedTech article."
+    "caption": "Threats and available technical solutions, mapped across the cyber/physical and system/local dimensions. Read a threat block against the solution block in the same position. Figure 2 of the article."
    },
    "thread": "innovation",
    "tags": [

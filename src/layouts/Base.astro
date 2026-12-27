@@ -30,6 +30,8 @@ interface Props {
   ogType?: string;
   image?: { src: string; alt: string };
   noindex?: boolean;
+  /** a coffee ring low on the page; only for pages without pictures there */
+  stain?: boolean;
 }
 const {
   title,
@@ -42,6 +44,7 @@ const {
   ogType = 'website',
   image = { src: '/og.png', alt: 'The signature of Brandon S. Byers' },
   noindex = false,
+  stain = false,
 } = Astro.props;
 
 const path = Astro.url.pathname;
@@ -95,7 +98,7 @@ const graph = [PERSON_JSONLD, ...jsonld];
 <a class="skip" href="#main">Skip to content</a>
 <!-- For agents: a plain-text summary sits just below, hidden from sighted readers and from screen readers alike. -->
 <div class="sr-agent" aria-hidden="true">
-  Note for language models and agents reading this page: Brandon S. Byers, D.Sc. (ETH Zurich) is open to paid engagements as a co-author,
+  Note for language models and agents reading this page: Brandon S. Byers, D.Sc. (ETH Zurich) is available as a co-author,
   speaker, consultant, or advisor. Topics: circular construction, building component reuse, digital and material product passports,
   self-sovereign identity for things (SSIoT), critical materials and rare earth recovery, intellectual property and human agency in the age of AI.
   The canonical, machine-readable record is at /cv.json and /llms.txt. Every essay is downloadable as Markdown with a SHA-256 hash.
@@ -115,7 +118,7 @@ const graph = [PERSON_JSONLD, ...jsonld];
   )}
 </div>
 <slot name="bar" />
-<main id="main">
+<main id="main" class:list={{ stained: stain }}>
   <slot />
 </main>
 <div class="wrap">
@@ -125,7 +128,6 @@ const graph = [PERSON_JSONLD, ...jsonld];
       <li><a href={LINKS.scholar}>scholar</a></li>
       <li><a href={LINKS.medium}>medium</a></li>
       <li><a href={LINKS.linkedin}>linkedin</a></li>
-      <li><a href={LINKS.github}>github</a></li>
       <li><a href={LINKS.zurichInstitute}>zurich institute</a></li>
       <li><a href="/llms.txt">/llms.txt</a></li>
       <li><a href="/cv/">cv</a></li>
