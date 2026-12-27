@@ -14,8 +14,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets-src" / "photos"
 OUT = ROOT / "public" / "assets" / "photos"
 # name: width at 1x in CSS pixels
-PHOTOS = {"headshot-portrait": 320, "icrs-2024-award": 380, "summit-selfie": 240,
+PHOTOS = {"icrs-2024-award": 380, "summit-selfie": 240,
           "ridge-view": 240, "ball-pit": 240, "suit-sunglasses": 220}
+# the drawn portrait on /work-with-me/ (ink on transparent, so the page's paper shows through); by night the headshot, dithered
+INK, INK_W, INK_NIGHT = "portrait-ink", 300, "headshot-portrait"
 DARK, LIGHT = (11, 14, 12), (57, 255, 136)
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
 
@@ -43,7 +45,12 @@ def main():
             ww = min(im.width, w * scale)
             im.resize((ww, round(im.height * ww / im.width)), Image.LANCZOS).save(OUT / f"{name}-{scale}x.webp", "WEBP", quality=74, method=6)
         night(im, w).save(OUT / f"{name}-night.png", optimize=True)
-    print(f"photos: {len(PHOTOS)} published, WebP 1x/2x and a night plate each")
+    ink = Image.open(SRC / f"{INK}.png").convert("RGBA")
+    for scale in (1, 2, 3):
+        ww = INK_W * scale
+        ink.resize((ww, round(ink.height * ww / ink.width)), Image.LANCZOS).save(OUT / f"{INK}-{scale}x.webp", "WEBP", quality=70, alpha_quality=80, method=6)
+    night(clean(Image.open(SRC / f"{INK_NIGHT}.jpg")), 320).save(OUT / f"{INK_NIGHT}-night.png", optimize=True)
+    print(f"photos: {len(PHOTOS)} published, WebP 1x/2x and a night plate each; portrait")
 
 
 if __name__ == "__main__":

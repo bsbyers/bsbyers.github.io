@@ -135,3 +135,4 @@ Brandon's to-do, not code: in `bsbyers/bsbyers.github.io`, Settings â†’ Pages â†
 7. Recommended reading: his four picks up front, the rest folded away. Waiting for his own additions.
 8. Portrait: redrawn by hand, not live, waiting for Brandon's yes.
 9. The menu stays at the top while scrolling, on every page; essays now carry the full menu, with the breadcrumb and .md link above the title.
+10. The day portrait on /work-with-me/ is a drawing (`assets-src/photos/portrait-ink.png`, ink on transparent) traced from the headshot. By night the page still shows the dithered headshot until Brandon approves the 8-bit portrait.
