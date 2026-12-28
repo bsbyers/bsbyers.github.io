@@ -9,6 +9,11 @@
   "timestamp": "complete",
   "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
  },
+ "/writing/from-armory-to-shareholder/v1/essay.md": {
+  "sha256": "98f997e98d62831560e73b81c0d6f1766fcc3f7a9d7c276a9018cb662b0ebc9c",
+  "timestamp": "submitted",
+  "note": "submitted to OpenTimestamps calendars; Bitcoin attestation follows after `ots upgrade`"
+ },
  "/writing/future-of-living-decentralized-sustainability/v1/essay.md": {
   "sha256": "ce748fc75571d608106288b07adc1519b4fb8334b179736da7c47acd38768bee",
   "timestamp": "complete",

@@ -3,9 +3,9 @@
 {
 "id": "entropy",
 "label": "entropy and circularity",
-"x": -0.1196,
-"y": 0.3754,
-"z": -0.1529,
+"x": 0.0056,
+"y": 0.3269,
+"z": -0.2491,
 "works": 15,
 "books": 1,
 "first": "2022-06",
@@ -21,17 +21,17 @@
 {
 "id": "passports",
 "label": "information gap and passports",
-"x": 0.4152,
-"y": -0.142,
-"z": 0.1028,
+"x": 0.5688,
+"y": -0.1541,
+"z": 0.0084,
 "works": 10,
 "books": 0,
 "first": "2022-07",
 "terms": [
 "scanning",
 "documentation",
-"inventory",
 "audits",
+"inventory",
 "trace",
 "traceability"
 ]
@@ -39,16 +39,16 @@
 {
 "id": "identity",
 "label": "decentralized identity",
-"x": -0.0834,
-"y": -0.3515,
-"z": 0.2655,
+"x": 0.115,
+"y": -0.4362,
+"z": 0.2031,
 "works": 8,
 "books": 2,
 "first": "2023-07",
 "terms": [
 "identification",
-"phygital",
 "tokenization",
+"phygital",
 "blockchain",
 "tokenized",
 "self-sovereign"
@@ -57,9 +57,9 @@
 {
 "id": "materials",
 "label": "critical materials",
-"x": -0.7567,
-"y": -0.0545,
-"z": -0.1851,
+"x": -0.849,
+"y": -0.0477,
+"z": -0.2565,
 "works": 6,
 "books": 0,
 "first": "2026-02",
@@ -67,67 +67,81 @@
 "concrete",
 "cement",
 "cement-based",
+"rare",
 "feedstock",
-"earth",
-"critically"
+"earth"
 ]
 },
 {
 "id": "agency",
 "label": "agency and property",
-"x": -0.0609,
-"y": -0.4175,
-"z": -0.2433,
+"x": 0.1868,
+"y": -0.4053,
+"z": -0.3483,
 "works": 4,
 "books": 12,
 "first": "2023-08",
 "terms": [
 "labor",
-"policy",
+"right",
 "scarce",
-"agency",
+"policy",
 "laws",
-"property"
+"review"
 ]
 },
 {
 "id": "ai",
 "label": "AI and design",
-"x": 0.1572,
-"y": 0.2109,
-"z": 0.4551,
+"x": 0.2279,
+"y": 0.1849,
+"z": 0.46,
 "works": 13,
 "books": 4,
 "first": "2022-01",
 "terms": [
 "vision",
 "reality",
-"models",
 "students",
 "virtual",
+"models",
 "aesthetic"
 ]
 },
 {
 "id": "innovation",
 "label": "innovation history",
-"x": -0.313,
-"y": 0.5705,
-"z": 0.1817,
-"works": 2,
-"books": 0,
+"x": -0.1043,
+"y": 0.6029,
+"z": 0.2279,
+"works": 3,
+"books": 4,
 "first": "2025-10",
 "terms": [
 "innovative",
 "operational",
-"secure",
-"transfer",
-"startup",
-"innovations"
+"venture",
+"security",
+"patent",
+"startups"
 ]
 }
 ],
 "nodes": [
+{
+"id": "e:from-armory-to-shareholder",
+"kind": "essay",
+"title": "From Armory to Shareholder",
+"sub": "bsbyers.github.io",
+"date": "2026-12",
+"url": "/writing/from-armory-to-shareholder/",
+"w": 3837,
+"cluster": "innovation",
+"r": 11.2,
+"x": -0.2742,
+"y": 0.3855,
+"z": 0.2635
+},
 {
 "id": "e:when-scarcity-inverts",
 "kind": "essay",
@@ -138,9 +152,9 @@
 "w": 3203,
 "cluster": "agency",
 "r": 10.67,
-"x": 0.1508,
-"y": -0.1865,
-"z": -0.3482
+"x": -0.1436,
+"y": -0.2412,
+"z": -0.2441
 },
 {
 "id": "e:the-rise-of-the-slopitect",
@@ -152,9 +166,9 @@
 "w": 1203,
 "cluster": "ai",
 "r": 7.75,
-"x": 0.2499,
-"y": 0.1879,
-"z": 0.0991
+"x": 0.011,
+"y": 0.1476,
+"z": 0.2908
 },
 {
 "id": "e:circular-economy-is-about-mitigating-entropy",
@@ -165,10 +179,10 @@
 "url": "/writing/circular-economy-is-about-mitigating-entropy/",
 "w": 1551,
 "cluster": "entropy",
-"r": 8.29,
-"x": -0.146,
-"y": 0.1205,
-"z": -0.2963
+"r": 8.54,
+"x": -0.3583,
+"y": 0.263,
+"z": -0.0194
 },
 {
 "id": "e:future-of-living-decentralized-sustainability",
@@ -180,9 +194,9 @@
 "w": 1210,
 "cluster": "entropy",
 "r": 9.01,
-"x": -0.0343,
-"y": 0.0363,
-"z": -0.0541
+"x": -0.0384,
+"y": 0.0311,
+"z": 0.0359
 },
 {
 "id": "e:what-if-we-let-our-buildings-become-ubiquitous-computers",
@@ -194,9 +208,9 @@
 "w": 1092,
 "cluster": "ai",
 "r": 7.66,
-"x": 0.2145,
-"y": -0.0555,
-"z": -0.0073
+"x": -0.2365,
+"y": 0.0953,
+"z": 0.3879
 },
 {
 "id": "e:green-triangle-greenwashing-and-goodharts-law",
@@ -207,10 +221,10 @@
 "url": "/writing/green-triangle-greenwashing-and-goodharts-law/",
 "w": 1382,
 "cluster": "entropy",
-"r": 8.9,
-"x": 0.0197,
-"y": 0.3056,
-"z": -0.0189
+"r": 8.65,
+"x": -0.1183,
+"y": 0.3769,
+"z": 0.0232
 },
 {
 "id": "e:on-the-aesthetics-of-reuse",
@@ -222,9 +236,9 @@
 "w": 661,
 "cluster": "ai",
 "r": 7.3,
-"x": 0.1045,
-"y": 0.1933,
-"z": 0.281
+"x": -0.1375,
+"y": 0.2408,
+"z": 0.4162
 },
 {
 "id": "e:buckminster-fuller-and-the-circular-economy",
@@ -235,10 +249,10 @@
 "url": "/writing/buckminster-fuller-and-the-circular-economy/",
 "w": 1793,
 "cluster": "ai",
-"r": 8.74,
-"x": 0.1913,
-"y": 0.0008,
-"z": 0.1768
+"r": 8.99,
+"x": -0.1636,
+"y": -0.0216,
+"z": 0.2803
 },
 {
 "id": "x:get-your-operational-technology-off-the-internet",
@@ -250,9 +264,9 @@
 "w": 1600,
 "cluster": "innovation",
 "r": 6.25,
-"x": -0.5945,
-"y": 0.423,
-"z": 0.2286
+"x": -0.0191,
+"y": 0.6945,
+"z": 0.4043
 },
 {
 "id": "p:granito-2026-construction-memory-dna-passports",
@@ -265,9 +279,9 @@
 "first": false,
 "cluster": "materials",
 "r": 3.9,
-"x": -0.6659,
-"y": -0.0277,
-"z": -0.3748
+"x": -0.7967,
+"y": 0.0716,
+"z": -0.2065
 },
 {
 "id": "p:melo-2026-desert-sands-cement",
@@ -280,9 +294,9 @@
 "first": false,
 "cluster": "materials",
 "r": 4.6,
-"x": -1.0,
-"y": -0.1012,
-"z": -0.1447
+"x": -0.9755,
+"y": -0.1895,
+"z": -0.4503
 },
 {
 "id": "p:leon-miquel-2026-regolith-cementitious-reactivity",
@@ -294,10 +308,10 @@
 "cites": 3,
 "first": false,
 "cluster": "materials",
-"r": 5.36,
-"x": -0.8903,
-"y": 0.1101,
-"z": -0.0581
+"r": 5.11,
+"x": -1.0,
+"y": -0.2631,
+"z": -0.2515
 },
 {
 "id": "p:byers-2026-rare-earths-secondary-feedstocks",
@@ -309,10 +323,10 @@
 "cites": 1,
 "first": true,
 "cluster": "materials",
-"r": 4.6,
-"x": -0.4022,
-"y": -0.3058,
-"z": -0.1043
+"r": 4.35,
+"x": -0.7434,
+"y": 0.1415,
+"z": 0.0388
 },
 {
 "id": "p:li-2026-ai-aided-carbonated-well-cement",
@@ -325,9 +339,9 @@
 "first": false,
 "cluster": "materials",
 "r": 4.85,
-"x": -0.9083,
-"y": -0.0341,
-"z": -0.2953
+"x": -0.9935,
+"y": -0.0514,
+"z": -0.2892
 },
 {
 "id": "p:li-2026-bridgelvm",
@@ -340,9 +354,9 @@
 "first": false,
 "cluster": "ai",
 "r": 3.9,
-"x": 0.0547,
-"y": 0.5631,
-"z": 0.5104
+"x": 0.3442,
+"y": 0.5934,
+"z": 0.2664
 },
 {
 "id": "p:byers-2025-ssiot-self-sovereign-identity-of-things",
@@ -355,9 +369,9 @@
 "first": true,
 "cluster": "identity",
 "r": 4.65,
-"x": -0.3282,
-"y": -0.034,
-"z": 0.2334
+"x": -0.1825,
+"y": -0.3029,
+"z": 0.0275
 },
 {
 "id": "p:earle-2025-gamified-vr-material-reuse",
@@ -370,9 +384,9 @@
 "first": false,
 "cluster": "ai",
 "r": 3.9,
-"x": 0.1201,
-"y": 0.1478,
-"z": 0.9097
+"x": 0.3712,
+"y": 0.02,
+"z": 0.9155
 },
 {
 "id": "p:byers-2025-decentralized-phygital-identifiers",
@@ -384,10 +398,10 @@
 "cites": 13,
 "first": true,
 "cluster": "identity",
-"r": 7.17,
-"x": -0.1242,
-"y": -0.2894,
-"z": 0.1049
+"r": 6.92,
+"x": 0.0979,
+"y": -0.2951,
+"z": 0.0583
 },
 {
 "id": "p:byers-2025-xr-devices-disassembly-classroom",
@@ -400,9 +414,9 @@
 "first": true,
 "cluster": "ai",
 "r": 5.11,
-"x": -0.0321,
-"y": 0.1567,
-"z": 0.762
+"x": 0.4365,
+"y": 0.0151,
+"z": 0.6985
 },
 {
 "id": "p:byers-2025-crc-circular-economy-decarbonizing-construction",
@@ -415,9 +429,9 @@
 "first": true,
 "cluster": "innovation",
 "r": 5.14,
-"x": -0.0316,
-"y": 0.718,
-"z": 0.1348
+"x": -0.0197,
+"y": 0.7287,
+"z": 0.016
 },
 {
 "id": "p:blum-2025-data-carrier-performance-realistic-experiments",
@@ -430,9 +444,9 @@
 "first": false,
 "cluster": "identity",
 "r": 5.14,
-"x": 0.0452,
-"y": -0.5648,
-"z": 0.1842
+"x": 0.2972,
+"y": -0.6133,
+"z": 0.0773
 },
 {
 "id": "p:bucher-2025-decentralized-data-networks",
@@ -445,9 +459,9 @@
 "first": false,
 "cluster": "identity",
 "r": 7.03,
-"x": -0.2715,
-"y": -0.2153,
-"z": 0.1277
+"x": -0.1034,
+"y": -0.3202,
+"z": 0.2372
 },
 {
 "id": "p:byers-2025-post-hazard-infrastructure-restoration",
@@ -460,9 +474,9 @@
 "first": true,
 "cluster": "entropy",
 "r": 6.42,
-"x": -0.1824,
-"y": 0.685,
-"z": -0.1299
+"x": -0.0569,
+"y": 0.664,
+"z": -0.3046
 },
 {
 "id": "p:schonfelder-2025-steel-element-reuse-ontology",
@@ -475,9 +489,9 @@
 "first": false,
 "cluster": "passports",
 "r": 6.67,
-"x": 0.2555,
-"y": 0.2318,
-"z": -0.2079
+"x": 0.2961,
+"y": 0.1079,
+"z": -0.0807
 },
 {
 "id": "p:byers-2025-data-carriers-circular-construction",
@@ -490,9 +504,9 @@
 "first": true,
 "cluster": "passports",
 "r": 6.95,
-"x": 0.2551,
-"y": -0.4737,
-"z": 0.1326
+"x": 0.4651,
+"y": -0.4449,
+"z": 0.029
 },
 {
 "id": "p:de-wolf-2024-d5-digital-circular-workflow",
@@ -505,9 +519,9 @@
 "first": false,
 "cluster": "ai",
 "r": 9.65,
-"x": -0.0326,
-"y": -0.0145,
-"z": 0.5246
+"x": 0.2297,
+"y": -0.0612,
+"z": 0.4488
 },
 {
 "id": "p:byers-2024-tokenized-product-passports-ec3",
@@ -520,9 +534,9 @@
 "first": true,
 "cluster": "identity",
 "r": 6.79,
-"x": 0.0574,
-"y": -0.427,
-"z": 0.4204
+"x": 0.2299,
+"y": -0.5048,
+"z": 0.362
 },
 {
 "id": "p:rodionova-2024-ril-277-timber-lifecycle-design",
@@ -535,9 +549,9 @@
 "first": false,
 "cluster": "entropy",
 "r": 3.9,
-"x": -0.2287,
-"y": 0.3397,
-"z": 0.0391
+"x": 0.1436,
+"y": -0.0082,
+"z": -0.3187
 },
 {
 "id": "p:byers-2024-the-academic-construction-material-reuse",
@@ -550,9 +564,9 @@
 "first": true,
 "cluster": "passports",
 "r": 3.9,
-"x": 0.2961,
-"y": -0.1234,
-"z": 0.3871
+"x": 0.5068,
+"y": -0.0931,
+"z": 0.2713
 },
 {
 "id": "p:byers-2024-phd-thesis-circular-construction-supply-chains",
@@ -565,9 +579,9 @@
 "first": true,
 "cluster": "passports",
 "r": 7.0,
-"x": 0.181,
-"y": -0.2598,
-"z": 0.1837
+"x": 0.3583,
+"y": -0.2404,
+"z": 0.1095
 },
 {
 "id": "p:byers-2024-spc-review-information-gap-material-reuse",
@@ -580,9 +594,9 @@
 "first": true,
 "cluster": "agency",
 "r": 8.9,
-"x": -0.0305,
-"y": -0.4297,
-"z": 0.0009
+"x": 0.2032,
+"y": -0.4256,
+"z": -0.0974
 },
 {
 "id": "p:mollaei-2023-global-building-material-recovery",
@@ -595,9 +609,9 @@
 "first": false,
 "cluster": "agency",
 "r": 8.4,
-"x": -0.1073,
-"y": -0.6174,
-"z": -0.2582
+"x": 0.3222,
+"y": -0.5976,
+"z": -0.4575
 },
 {
 "id": "p:byers-2023-peer-review-in-a-pickle",
@@ -610,9 +624,9 @@
 "first": true,
 "cluster": "agency",
 "r": 4.39,
-"x": -0.2565,
-"y": -0.4363,
-"z": -0.3679
+"x": 0.3653,
+"y": -0.3568,
+"z": -0.5942
 },
 {
 "id": "p:dounas-2023-blockchain-oracles-aec",
@@ -625,9 +639,9 @@
 "first": false,
 "cluster": "identity",
 "r": 5.61,
-"x": -0.1358,
-"y": -0.3026,
-"z": 0.3682
+"x": 0.1036,
+"y": -0.3528,
+"z": 0.3115
 },
 {
 "id": "p:byers-2023-qr-code-material-passports",
@@ -640,9 +654,9 @@
 "first": true,
 "cluster": "passports",
 "r": 8.9,
-"x": 0.4809,
-"y": -0.3138,
-"z": 0.0753
+"x": 0.6849,
+"y": -0.237,
+"z": -0.0211
 },
 {
 "id": "p:byers-2023-embodied-carbon-laser-scanning-ialcce",
@@ -655,9 +669,9 @@
 "first": true,
 "cluster": "passports",
 "r": 6.0,
-"x": 0.631,
-"y": 0.0631,
-"z": 0.2294
+"x": 0.7816,
+"y": 0.017,
+"z": 0.1115
 },
 {
 "id": "p:de-wolf-2023-whole-life-cycle-eu-levels",
@@ -670,9 +684,9 @@
 "first": false,
 "cluster": "entropy",
 "r": 9.15,
-"x": 0.0181,
-"y": 0.297,
-"z": -0.2928
+"x": 0.0311,
+"y": 0.2778,
+"z": -0.214
 },
 {
 "id": "p:xiong-2022-reality-capture-site-scanning-iass",
@@ -685,9 +699,9 @@
 "first": false,
 "cluster": "ai",
 "r": 6.11,
-"x": 0.1113,
-"y": -0.025,
-"z": 0.7862
+"x": 0.2078,
+"y": -0.0391,
+"z": 0.776
 },
 {
 "id": "p:byers-2022-engraved-qr-codes-ec3",
@@ -699,10 +713,10 @@
 "cites": 28,
 "first": true,
 "cluster": "passports",
-"r": 8.1,
-"x": 0.2523,
-"y": -0.335,
-"z": -0.0228
+"r": 7.85,
+"x": 0.5968,
+"y": -0.3731,
+"z": -0.1468
 },
 {
 "id": "p:altaf-2022-crowdsourced-surveys-wellbeing",
@@ -715,9 +729,9 @@
 "first": false,
 "cluster": "ai",
 "r": 6.2,
-"x": 0.3708,
-"y": 0.2749,
-"z": 0.8441
+"x": 0.365,
+"y": 0.3295,
+"z": 0.8768
 },
 {
 "id": "t:talk-msu-ce406-genai-2026",
@@ -728,9 +742,9 @@
 "url": "/talks/#talks",
 "cluster": "materials",
 "r": 3.7,
-"x": -0.6736,
-"y": 0.0316,
-"z": -0.1332
+"x": -0.5851,
+"y": 0.0046,
+"z": -0.3803
 },
 {
 "id": "t:talk-msu-cced-2025-webinar",
@@ -740,10 +754,10 @@
 "date": "2025-07",
 "url": "/talks/#video",
 "cluster": "ai",
-"r": 3.95,
-"x": 0.3023,
-"y": 0.4983,
-"z": 0.4424
+"r": 4.2,
+"x": 0.5067,
+"y": 0.4622,
+"z": 0.1327
 },
 {
 "id": "t:exhibition-venice-biennale-2025-insieme",
@@ -754,9 +768,9 @@
 "url": "/talks/#exhibition",
 "cluster": "passports",
 "r": 3.7,
-"x": 0.6349,
-"y": 0.1201,
-"z": 0.0137
+"x": 0.7204,
+"y": 0.0628,
+"z": -0.154
 },
 {
 "id": "t:talk-usc-2025",
@@ -767,9 +781,9 @@
 "url": "/talks/#talks",
 "cluster": "entropy",
 "r": 3.7,
-"x": -0.3676,
-"y": 0.3539,
-"z": -0.2392
+"x": -0.1433,
+"y": 0.2466,
+"z": -0.4753
 },
 {
 "id": "t:talk-icrs-2024-post-hazard",
@@ -780,9 +794,9 @@
 "url": "/talks/#talks",
 "cluster": "entropy",
 "r": 3.95,
-"x": -0.1811,
-"y": 0.6153,
-"z": 0.0986
+"x": 0.122,
+"y": 0.6498,
+"z": -0.15
 },
 {
 "id": "t:video-ec3-2024-tokenized-passports",
@@ -793,9 +807,9 @@
 "url": "/talks/#video",
 "cluster": "identity",
 "r": 3.95,
-"x": 0.2643,
-"y": -0.3772,
-"z": 0.3872
+"x": 0.4172,
+"y": -0.3986,
+"z": 0.3235
 },
 {
 "id": "t:talk-tu-delft-2024",
@@ -806,9 +820,9 @@
 "url": "/talks/#talks",
 "cluster": "entropy",
 "r": 3.95,
-"x": -0.4735,
-"y": 0.2074,
-"z": -0.2115
+"x": -0.3377,
+"y": 0.1881,
+"z": -0.4315
 },
 {
 "id": "t:talk-bic-delft-2024",
@@ -819,9 +833,9 @@
 "url": "/talks/#talks",
 "cluster": "identity",
 "r": 3.45,
-"x": -0.1741,
-"y": -0.6017,
-"z": 0.2979
+"x": 0.0601,
+"y": -0.702,
+"z": 0.2274
 },
 {
 "id": "t:talk-sia-2024",
@@ -832,9 +846,9 @@
 "url": "/talks/#talks",
 "cluster": "ai",
 "r": 4.45,
-"x": 0.4585,
-"y": 0.3676,
-"z": 0.2157
+"x": 0.6133,
+"y": 0.2834,
+"z": 0.047
 },
 {
 "id": "t:talk-mit-2024",
@@ -845,9 +859,9 @@
 "url": "/talks/#talks",
 "cluster": "entropy",
 "r": 4.7,
-"x": -0.343,
-"y": 0.0881,
-"z": 0.0112
+"x": -0.1574,
+"y": 0.0176,
+"z": -0.188
 },
 {
 "id": "t:talk-implenia-2023",
@@ -857,10 +871,10 @@
 "date": "2023-09",
 "url": "/talks/#talks",
 "cluster": "entropy",
-"r": 4.2,
-"x": 0.1545,
-"y": 0.5047,
-"z": 0.0725
+"r": 3.7,
+"x": 0.4259,
+"y": 0.3689,
+"z": -0.2462
 },
 {
 "id": "t:exhibition-wrf-2023",
@@ -871,9 +885,9 @@
 "url": "/talks/#exhibition",
 "cluster": "entropy",
 "r": 3.45,
-"x": -0.063,
-"y": 0.5106,
-"z": -0.5445
+"x": -0.1415,
+"y": 0.506,
+"z": -0.6352
 },
 {
 "id": "t:talk-ialcce-2023",
@@ -884,9 +898,9 @@
 "url": "/talks/#talks",
 "cluster": "passports",
 "r": 3.7,
-"x": 0.5785,
-"y": -0.197,
-"z": 0.2868
+"x": 0.7289,
+"y": -0.2368,
+"z": 0.2256
 },
 {
 "id": "t:video-holcim-2023-beyond-recycling",
@@ -897,9 +911,9 @@
 "url": "/talks/#video",
 "cluster": "entropy",
 "r": 3.7,
-"x": -0.0018,
-"y": 0.4894,
-"z": -0.1279
+"x": 0.2434,
+"y": 0.3589,
+"z": 0.0001
 },
 {
 "id": "t:talk-holcim-sounding-board-zurich-2023",
@@ -910,9 +924,9 @@
 "url": "/talks/#talks",
 "cluster": "ai",
 "r": 3.45,
-"x": -0.0691,
-"y": 0.4465,
-"z": 0.371
+"x": 0.4143,
+"y": 0.3377,
+"z": 0.4434
 },
 {
 "id": "t:exhibition-ssf-2022",
@@ -923,9 +937,9 @@
 "url": "/talks/#exhibition",
 "cluster": "entropy",
 "r": 3.45,
-"x": -0.2488,
-"y": 0.5453,
-"z": -0.4818
+"x": 0.0581,
+"y": 0.4356,
+"z": -0.6567
 },
 {
 "id": "t:video-ec3-2022-engraved-qr-codes",
@@ -935,10 +949,10 @@
 "date": "2022-07",
 "url": "/talks/#video",
 "cluster": "passports",
-"r": 3.7,
-"x": 0.5869,
-"y": -0.1327,
-"z": -0.0504
+"r": 3.95,
+"x": 0.5488,
+"y": -0.1038,
+"z": -0.2606
 },
 {
 "id": "t:talk-future-of-construction-2022",
@@ -949,9 +963,9 @@
 "url": "/talks/#talks",
 "cluster": "entropy",
 "r": 3.7,
-"x": 0.2837,
-"y": 0.5324,
-"z": -0.1182
+"x": 0.4121,
+"y": 0.5267,
+"z": -0.1558
 },
 {
 "id": "b:448836",
@@ -965,10 +979,44 @@
 "cluster": "agency",
 "date": "2022-01",
 "canonical_id": "7370",
-"r": 3.6,
-"x": 0.0987,
-"y": -0.1586,
-"z": -0.1539
+"r": 3.85,
+"x": -0.2928,
+"y": -0.0528,
+"z": 0.0729
+},
+{
+"id": "b:55271749",
+"kind": "book",
+"title": "Science, the Endless Frontier",
+"sub": "Vannevar Bush",
+"star": false,
+"reading": false,
+"url": "https://www.goodreads.com/book/show/55271749",
+"gutenberg": null,
+"cluster": "innovation",
+"date": "2026-12",
+"canonical_id": null,
+"r": 2.85,
+"x": -0.4603,
+"y": 0.56,
+"z": 0.5667
+},
+{
+"id": "b:51497",
+"kind": "book",
+"title": "The Strange Case of Dr. Jekyll and Mr. Hyde and Other Tales of Terror",
+"sub": "Robert Louis Stevenson",
+"star": false,
+"reading": false,
+"url": "https://www.goodreads.com/book/show/51497",
+"gutenberg": null,
+"cluster": "innovation",
+"date": "2026-12",
+"canonical_id": null,
+"r": 2.85,
+"x": -0.476,
+"y": 0.7173,
+"z": 0.3129
 },
 {
 "id": "b:6088007",
@@ -983,9 +1031,9 @@
 "date": "2025-12",
 "canonical_id": null,
 "r": 4.05,
-"x": -0.5266,
-"y": -0.3094,
-"z": 0.3586
+"x": -0.2923,
+"y": -0.6699,
+"z": 0.1937
 },
 {
 "id": "b:61240297",
@@ -1000,9 +1048,9 @@
 "date": "2025-12",
 "canonical_id": null,
 "r": 4.05,
-"x": -0.47,
-"y": -0.1245,
-"z": 0.513
+"x": -0.4299,
+"y": -0.4864,
+"z": 0.2957
 },
 {
 "id": "b:10483171",
@@ -1017,9 +1065,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.2846,
-"y": -0.03,
-"z": -0.6109
+"x": -0.3482,
+"y": -0.564,
+"z": -0.2135
 },
 {
 "id": "b:27037",
@@ -1034,9 +1082,9 @@
 "date": "2022-07",
 "canonical_id": "3296",
 "r": 4.55,
-"x": 0.2119,
-"y": 0.3697,
-"z": 0.3021
+"x": 0.0361,
+"y": 0.3907,
+"z": 0.4587
 },
 {
 "id": "b:2122",
@@ -1051,9 +1099,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.196,
-"y": -0.5846,
-"z": -0.3382
+"x": 0.0305,
+"y": -0.4486,
+"z": -0.679
 },
 {
 "id": "b:16902",
@@ -1068,9 +1116,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": -0.1461,
-"y": -0.2453,
-"z": -0.543
+"x": 0.0027,
+"y": -0.6733,
+"z": -0.4817
 },
 {
 "id": "b:662",
@@ -1085,9 +1133,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.0211,
-"y": -0.0886,
-"z": -0.657
+"x": -0.2594,
+"y": -0.6366,
+"z": -0.4458
 },
 {
 "id": "b:629",
@@ -1102,9 +1150,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.4604,
-"y": -0.1651,
-"z": -0.468
+"x": -0.0768,
+"y": -0.6766,
+"z": -0.2318
 },
 {
 "id": "b:44767458",
@@ -1119,9 +1167,26 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.3843,
-"y": -0.3545,
-"z": -0.5858
+"x": -0.4154,
+"y": -0.4062,
+"z": -0.4184
+},
+{
+"id": "b:295",
+"kind": "book",
+"title": "Treasure Island",
+"sub": "Robert Louis Stevenson",
+"star": false,
+"reading": false,
+"url": "https://www.goodreads.com/book/show/295",
+"gutenberg": null,
+"cluster": "innovation",
+"date": "2026-12",
+"canonical_id": null,
+"r": 2.85,
+"x": -0.2479,
+"y": 0.8449,
+"z": 0.3571
 },
 {
 "id": "b:286957",
@@ -1136,9 +1201,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 2.85,
-"x": 0.2052,
-"y": -0.5188,
-"z": -0.5763
+"x": -0.224,
+"y": -0.4666,
+"z": -0.6409
 },
 {
 "id": "b:92303",
@@ -1153,9 +1218,26 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": -0.0139,
-"y": -0.506,
-"z": -0.4855
+"x": 0.0498,
+"y": -0.4396,
+"z": -0.4147
+},
+{
+"id": "b:51496",
+"kind": "book",
+"title": "Dr. Jekyll and Mr. Hyde",
+"sub": "Robert Louis Stevenson",
+"star": false,
+"reading": false,
+"url": "https://www.goodreads.com/book/show/51496",
+"gutenberg": null,
+"cluster": "innovation",
+"date": "2026-12",
+"canonical_id": null,
+"r": 2.85,
+"x": -0.2161,
+"y": 0.6705,
+"z": 0.6296
 },
 {
 "id": "b:40961427",
@@ -1170,9 +1252,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.2039,
-"y": -0.2516,
-"z": -0.7093
+"x": -0.0878,
+"y": -0.1812,
+"z": -0.6998
 },
 {
 "id": "b:5297",
@@ -1187,9 +1269,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.4087,
-"y": -0.4513,
-"z": -0.3629
+"x": 0.1216,
+"y": -0.2013,
+"z": -0.5854
 },
 {
 "id": "b:170448",
@@ -1204,9 +1286,9 @@
 "date": "2026-10",
 "canonical_id": null,
 "r": 4.05,
-"x": -0.0094,
-"y": -0.3751,
-"z": -0.6843
+"x": -0.3002,
+"y": -0.2273,
+"z": -0.5844
 },
 {
 "id": "b:30289",
@@ -1220,10 +1302,10 @@
 "cluster": "ai",
 "date": "2022-01",
 "canonical_id": "1497",
-"r": 4.6,
-"x": 0.056,
-"y": 0.0914,
-"z": 0.0509
+"r": 4.85,
+"x": -0.1309,
+"y": 0.1808,
+"z": 0.1529
 },
 {
 "id": "b:11468377",
@@ -1238,9 +1320,9 @@
 "date": "2022-01",
 "canonical_id": null,
 "r": 4.05,
-"x": 0.445,
-"y": 0.0554,
-"z": 0.5813
+"x": -0.2075,
+"y": -0.0802,
+"z": 0.7449
 },
 {
 "id": "g:205",
@@ -1254,10 +1336,10 @@
 "cluster": "ai",
 "date": "2022-01",
 "canonical_id": "205",
-"r": 5.0,
-"x": 0.1495,
-"y": 0.1095,
-"z": -0.0739
+"r": 5.25,
+"x": -0.2646,
+"y": 0.1378,
+"z": 0.1764
 },
 {
 "id": "g:1232",
@@ -1272,9 +1354,9 @@
 "date": "2024-05",
 "canonical_id": "1232",
 "r": 3.25,
-"x": -0.2842,
-"y": 0.2524,
-"z": -0.6098
+"x": -0.5048,
+"y": 0.5325,
+"z": -0.2705
 }
 ],
 "edges": [
@@ -1335,172 +1417,179 @@
 "w": 1.0
 },
 {
+"a": "e:from-armory-to-shareholder",
+"b": "e:when-scarcity-inverts",
+"kind": "vocab",
+"why": "shared terms: right, producer, capital",
+"w": 0.397
+},
+{
+"a": "e:from-armory-to-shareholder",
+"b": "e:green-triangle-greenwashing-and-goodharts-law",
+"kind": "vocab",
+"why": "shared terms: claims, government, companies",
+"w": 0.258
+},
+{
 "a": "e:when-scarcity-inverts",
 "b": "e:buckminster-fuller-and-the-circular-economy",
 "kind": "vocab",
 "why": "shared terms: human, ideas, world",
-"w": 0.278
-},
-{
-"a": "e:when-scarcity-inverts",
-"b": "e:the-rise-of-the-slopitect",
-"kind": "vocab",
-"why": "shared terms: output, shift, scarce",
-"w": 0.275
+"w": 0.241
 },
 {
 "a": "e:the-rise-of-the-slopitect",
-"b": "e:green-triangle-greenwashing-and-goodharts-law",
-"kind": "vocab",
-"why": "shared terms: triangle, meets, company",
-"w": 0.225
-},
-{
-"a": "e:circular-economy-is-about-mitigating-entropy",
-"b": "e:green-triangle-greenwashing-and-goodharts-law",
-"kind": "vocab",
-"why": "shared terms: measure, order, energy",
-"w": 0.274
-},
-{
-"a": "e:circular-economy-is-about-mitigating-entropy",
 "b": "e:when-scarcity-inverts",
 "kind": "vocab",
-"why": "shared terms: human, ideas, property",
-"w": 0.269
+"why": "shared terms: output, scarce, shift",
+"w": 0.233
+},
+{
+"a": "e:the-rise-of-the-slopitect",
+"b": "e:from-armory-to-shareholder",
+"kind": "vocab",
+"why": "shared terms: companies, created, commercial",
+"w": 0.212
+},
+{
+"a": "e:circular-economy-is-about-mitigating-entropy",
+"b": "e:green-triangle-greenwashing-and-goodharts-law",
+"kind": "vocab",
+"why": "shared terms: measure, order, mitigation",
+"w": 0.262
+},
+{
+"a": "e:circular-economy-is-about-mitigating-entropy",
+"b": "e:buckminster-fuller-and-the-circular-economy",
+"kind": "vocab",
+"why": "shared terms: human, complicated, communication",
+"w": 0.246
 },
 {
 "a": "e:future-of-living-decentralized-sustainability",
 "b": "p:byers-2025-ssiot-self-sovereign-identity-of-things",
 "kind": "vocab",
 "why": "shared terms: identity, self-sovereign, ssiot",
-"w": 0.318
+"w": 0.315
 },
 {
 "a": "e:future-of-living-decentralized-sustainability",
 "b": "e:green-triangle-greenwashing-and-goodharts-law",
 "kind": "vocab",
-"why": "shared terms: carbon, accounting, sustainable",
-"w": 0.312
-},
-{
-"a": "e:what-if-we-let-our-buildings-become-ubiquitous-computers",
-"b": "e:when-scarcity-inverts",
-"kind": "vocab",
-"why": "shared terms: useful, bring, truth",
-"w": 0.265
+"why": "shared terms: carbon, sustainable, accounting",
+"w": 0.295
 },
 {
 "a": "e:what-if-we-let-our-buildings-become-ubiquitous-computers",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "vocab",
-"why": "shared terms: individual, smart, company",
-"w": 0.258
+"why": "shared terms: smart, individual, companies",
+"w": 0.242
+},
+{
+"a": "e:what-if-we-let-our-buildings-become-ubiquitous-computers",
+"b": "e:from-armory-to-shareholder",
+"kind": "vocab",
+"why": "shared terms: companies, finance, updated",
+"w": 0.226
 },
 {
 "a": "e:on-the-aesthetics-of-reuse",
 "b": "e:buckminster-fuller-and-the-circular-economy",
 "kind": "vocab",
 "why": "shared terms: aesthetic, dome, resources",
-"w": 0.209
+"w": 0.201
 },
 {
 "a": "e:on-the-aesthetics-of-reuse",
-"b": "e:green-triangle-greenwashing-and-goodharts-law",
+"b": "e:circular-economy-is-about-mitigating-entropy",
 "kind": "vocab",
-"why": "shared terms: green, movement, iron",
-"w": 0.179
+"why": "shared terms: form, become, language",
+"w": 0.174
 },
 {
 "a": "e:buckminster-fuller-and-the-circular-economy",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "vocab",
-"why": "shared terms: living, responsible, allows",
-"w": 0.263
+"why": "shared terms: living, responsible, human",
+"w": 0.251
 },
 {
 "a": "x:get-your-operational-technology-off-the-internet",
-"b": "p:leon-miquel-2026-regolith-cementitious-reactivity",
+"b": "e:from-armory-to-shareholder",
 "kind": "vocab",
-"why": "shared terms: hydraulic, utilities, water",
-"w": 0.126
+"why": "shared terms: private, plant, signed",
+"w": 0.157
 },
 {
 "a": "p:granito-2026-construction-memory-dna-passports",
 "b": "p:li-2026-ai-aided-carbonated-well-cement",
 "kind": "vocab",
 "why": "shared terms: silica, curing, days",
-"w": 0.2
+"w": 0.205
 },
 {
 "a": "p:granito-2026-construction-memory-dna-passports",
 "b": "e:circular-economy-is-about-mitigating-entropy",
 "kind": "vocab",
 "why": "shared terms: concrete, property, high",
-"w": 0.169
+"w": 0.167
 },
 {
 "a": "p:melo-2026-desert-sands-cement",
 "b": "p:leon-miquel-2026-regolith-cementitious-reactivity",
 "kind": "vocab",
 "why": "shared terms: mixtures, hydration, compressive",
-"w": 0.31
+"w": 0.304
 },
 {
 "a": "p:melo-2026-desert-sands-cement",
 "b": "p:li-2026-ai-aided-carbonated-well-cement",
 "kind": "vocab",
 "why": "shared terms: hydration, hardened, cement",
-"w": 0.234
+"w": 0.237
 },
 {
 "a": "p:leon-miquel-2026-regolith-cementitious-reactivity",
 "b": "p:li-2026-ai-aided-carbonated-well-cement",
 "kind": "vocab",
 "why": "shared terms: hydration, behavior, blended",
-"w": 0.193
+"w": 0.189
 },
 {
 "a": "p:byers-2026-rare-earths-secondary-feedstocks",
-"b": "p:byers-2025-decentralized-phygital-identifiers",
+"b": "e:from-armory-to-shareholder",
 "kind": "vocab",
-"why": "shared terms: efficiency, systematically, accessibility",
-"w": 0.126
-},
-{
-"a": "p:byers-2026-rare-earths-secondary-feedstocks",
-"b": "p:byers-2022-engraved-qr-codes-ec3",
-"kind": "vocab",
-"why": "shared terms: permanent, accessibility, applied",
-"w": 0.122
+"why": "shared terms: rare, earth, magnets",
+"w": 0.176
 },
 {
 "a": "p:li-2026-bridgelvm",
 "b": "t:talk-icrs-2024-post-hazard",
 "kind": "vocab",
 "why": "shared terms: infrastructure",
-"w": 0.151
+"w": 0.158
 },
 {
 "a": "p:li-2026-bridgelvm",
 "b": "t:talk-msu-cced-2025-webinar",
 "kind": "vocab",
 "why": "shared terms: models",
-"w": 0.146
+"w": 0.14
 },
 {
 "a": "p:byers-2025-ssiot-self-sovereign-identity-of-things",
 "b": "p:rodionova-2024-ril-277-timber-lifecycle-design",
 "kind": "vocab",
 "why": "shared terms: sustainability, management, information",
-"w": 0.176
+"w": 0.172
 },
 {
 "a": "p:earle-2025-gamified-vr-material-reuse",
 "b": "p:xiong-2022-reality-capture-site-scanning-iass",
 "kind": "vocab",
 "why": "shared terms: planning, reality, capture",
-"w": 0.222
+"w": 0.224
 },
 {
 "a": "p:earle-2025-gamified-vr-material-reuse",
@@ -1514,298 +1603,298 @@
 "b": "p:byers-2024-phd-thesis-circular-construction-supply-chains",
 "kind": "vocab",
 "why": "shared terms: decentralized, stakeholders, product",
-"w": 0.269
+"w": 0.261
 },
 {
 "a": "p:byers-2025-decentralized-phygital-identifiers",
 "b": "p:byers-2025-data-carriers-circular-construction",
 "kind": "vocab",
-"why": "shared terms: chips, exploratory, codes",
-"w": 0.227
+"why": "shared terms: exploratory, chips, codes",
+"w": 0.219
 },
 {
 "a": "p:byers-2025-xr-devices-disassembly-classroom",
 "b": "p:de-wolf-2024-d5-digital-circular-workflow",
 "kind": "vocab",
 "why": "shared terms: reality, extended, disassembly",
-"w": 0.172
+"w": 0.173
 },
 {
 "a": "p:byers-2025-crc-circular-economy-decarbonizing-construction",
 "b": "p:byers-2025-post-hazard-infrastructure-restoration",
 "kind": "vocab",
-"why": "shared terms: disasters, restoration, post-hazard",
-"w": 0.226
+"why": "shared terms: disasters, post-hazard, restoration",
+"w": 0.227
 },
 {
 "a": "p:byers-2025-crc-circular-economy-decarbonizing-construction",
 "b": "e:green-triangle-greenwashing-and-goodharts-law",
 "kind": "vocab",
-"why": "shared terms: emissions, carbon, lower",
-"w": 0.212
+"why": "shared terms: emissions, carbon, greenhouse",
+"w": 0.203
 },
 {
 "a": "p:blum-2025-data-carrier-performance-realistic-experiments",
 "b": "p:byers-2025-data-carriers-circular-construction",
 "kind": "vocab",
-"why": "shared terms: rates, error, communication",
-"w": 0.54
+"why": "shared terms: rates, error, experience",
+"w": 0.535
 },
 {
 "a": "p:blum-2025-data-carrier-performance-realistic-experiments",
 "b": "p:byers-2022-engraved-qr-codes-ec3",
 "kind": "vocab",
 "why": "shared terms: rfid, codes, tracking",
-"w": 0.165
+"w": 0.167
 },
 {
 "a": "p:bucher-2025-decentralized-data-networks",
 "b": "p:byers-2025-decentralized-phygital-identifiers",
 "kind": "vocab",
 "why": "shared terms: decentralized, interoperability, blockchain",
-"w": 0.201
+"w": 0.198
 },
 {
 "a": "p:bucher-2025-decentralized-data-networks",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "vocab",
 "why": "shared terms: decentralized, management, blockchain",
-"w": 0.171
+"w": 0.165
 },
 {
 "a": "p:schonfelder-2025-steel-element-reuse-ontology",
 "b": "p:de-wolf-2023-whole-life-cycle-eu-levels",
 "kind": "vocab",
-"why": "shared terms: european, members, framework",
-"w": 0.149
+"why": "shared terms: european, assessment, tools",
+"w": 0.147
 },
 {
 "a": "p:schonfelder-2025-steel-element-reuse-ontology",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "vocab",
-"why": "shared terms: assess, audits, accounting",
-"w": 0.143
+"why": "shared terms: audits, assess, accounting",
+"w": 0.136
 },
 {
 "a": "p:de-wolf-2024-d5-digital-circular-workflow",
 "b": "p:xiong-2022-reality-capture-site-scanning-iass",
 "kind": "vocab",
 "why": "shared terms: reality, capture, techniques",
-"w": 0.17
+"w": 0.173
 },
 {
 "a": "p:byers-2024-tokenized-product-passports-ec3",
 "b": "p:byers-2024-phd-thesis-circular-construction-supply-chains",
 "kind": "vocab",
-"why": "shared terms: product, tracking, supply",
-"w": 0.192
+"why": "shared terms: tracking, product, supply",
+"w": 0.194
 },
 {
 "a": "p:rodionova-2024-ril-277-timber-lifecycle-design",
-"b": "t:talk-implenia-2023",
+"b": "t:video-ec3-2022-engraved-qr-codes",
 "kind": "vocab",
-"why": "shared terms: sustainability",
-"w": 0.158
+"why": "shared terms: timber",
+"w": 0.152
 },
 {
 "a": "p:byers-2024-the-academic-construction-material-reuse",
 "b": "p:de-wolf-2024-d5-digital-circular-workflow",
 "kind": "vocab",
 "why": "shared terms: digital, transformation, reuse",
-"w": 0.152
+"w": 0.144
 },
 {
 "a": "p:byers-2024-the-academic-construction-material-reuse",
 "b": "p:byers-2024-phd-thesis-circular-construction-supply-chains",
 "kind": "vocab",
 "why": "shared terms: reused, digital, reuse",
-"w": 0.148
+"w": 0.136
 },
 {
 "a": "p:byers-2024-phd-thesis-circular-construction-supply-chains",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "vocab",
 "why": "shared terms: decentralized, waste, transparency",
-"w": 0.229
+"w": 0.223
 },
 {
 "a": "p:byers-2024-spc-review-information-gap-material-reuse",
 "b": "p:dounas-2023-blockchain-oracles-aec",
 "kind": "vocab",
 "why": "shared terms: state-of-the-art, literature, illuminate",
-"w": 0.203
+"w": 0.202
 },
 {
 "a": "p:byers-2024-spc-review-information-gap-material-reuse",
 "b": "p:byers-2024-phd-thesis-circular-construction-supply-chains",
 "kind": "vocab",
 "why": "shared terms: addressing, waste, insights",
-"w": 0.171
+"w": 0.168
 },
 {
 "a": "p:dounas-2023-blockchain-oracles-aec",
 "b": "p:de-wolf-2024-d5-digital-circular-workflow",
 "kind": "vocab",
 "why": "shared terms: blockchain, reality, design",
-"w": 0.132
+"w": 0.133
 },
 {
 "a": "p:byers-2023-qr-code-material-passports",
 "b": "p:byers-2022-engraved-qr-codes-ec3",
 "kind": "vocab",
 "why": "shared terms: codes, cycle, tracking",
-"w": 0.181
+"w": 0.185
 },
 {
 "a": "p:byers-2023-qr-code-material-passports",
 "b": "p:byers-2024-phd-thesis-circular-construction-supply-chains",
 "kind": "vocab",
-"why": "shared terms: trace, passports, reused",
-"w": 0.17
+"why": "shared terms: passports, trace, reused",
+"w": 0.169
 },
 {
 "a": "p:byers-2023-embodied-carbon-laser-scanning-ialcce",
 "b": "t:talk-sia-2024",
 "kind": "vocab",
-"why": "shared terms: swiss, society, engineering",
-"w": 0.152
+"why": "shared terms: swiss, society, architects",
+"w": 0.143
 },
 {
 "a": "p:de-wolf-2023-whole-life-cycle-eu-levels",
 "b": "e:green-triangle-greenwashing-and-goodharts-law",
 "kind": "vocab",
 "why": "shared terms: criteria, list, emissions",
-"w": 0.199
+"w": 0.195
 },
 {
 "a": "p:de-wolf-2023-whole-life-cycle-eu-levels",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "vocab",
-"why": "shared terms: including, initiatives, environmental",
-"w": 0.198
+"why": "shared terms: initiatives, including, sustainability",
+"w": 0.194
 },
 {
 "a": "t:talk-msu-ce406-genai-2026",
 "b": "t:talk-mit-2024",
 "kind": "vocab",
 "why": "shared terms: lecture, course",
-"w": 0.242
+"w": 0.231
 },
 {
 "a": "t:talk-msu-ce406-genai-2026",
 "b": "t:talk-tu-delft-2024",
 "kind": "vocab",
 "why": "shared terms: lecture",
-"w": 0.193
-},
-{
-"a": "t:talk-msu-cced-2025-webinar",
-"b": "t:talk-implenia-2023",
-"kind": "vocab",
-"why": "shared terms: invited, talk",
-"w": 0.233
+"w": 0.195
 },
 {
 "a": "t:talk-msu-cced-2025-webinar",
 "b": "t:talk-sia-2024",
 "kind": "vocab",
 "why": "shared terms: invited, talk",
-"w": 0.231
+"w": 0.248
+},
+{
+"a": "t:talk-msu-cced-2025-webinar",
+"b": "t:talk-implenia-2023",
+"kind": "vocab",
+"why": "shared terms: invited, talk",
+"w": 0.224
 },
 {
 "a": "t:exhibition-venice-biennale-2025-insieme",
 "b": "t:video-ec3-2022-engraved-qr-codes",
 "kind": "vocab",
 "why": "shared terms: reclaimed, engraved, codes",
-"w": 0.27
+"w": 0.256
 },
 {
 "a": "t:exhibition-venice-biennale-2025-insieme",
 "b": "t:talk-sia-2024",
 "kind": "vocab",
 "why": "shared terms: swiss, engineering, architecture",
-"w": 0.205
+"w": 0.2
 },
 {
 "a": "t:talk-usc-2025",
 "b": "t:talk-mit-2024",
 "kind": "vocab",
 "why": "shared terms: hybrid, guest, lecture",
-"w": 0.629
+"w": 0.636
 },
 {
 "a": "t:talk-usc-2025",
 "b": "t:talk-tu-delft-2024",
 "kind": "vocab",
 "why": "shared terms: guest, lecture",
-"w": 0.516
+"w": 0.517
 },
 {
 "a": "t:talk-icrs-2024-post-hazard",
 "b": "p:byers-2025-crc-circular-economy-decarbonizing-construction",
 "kind": "vocab",
 "why": "shared terms: restoration, damaging, post-hazard",
-"w": 0.186
+"w": 0.189
 },
 {
 "a": "t:video-ec3-2024-tokenized-passports",
 "b": "t:talk-ialcce-2023",
 "kind": "vocab",
 "why": "shared terms: conference, presentation",
-"w": 0.252
+"w": 0.256
 },
 {
 "a": "t:talk-tu-delft-2024",
 "b": "t:talk-mit-2024",
 "kind": "vocab",
 "why": "shared terms: guest, lecture",
-"w": 0.501
+"w": 0.507
 },
 {
 "a": "t:talk-bic-delft-2024",
 "b": "p:blum-2025-data-carrier-performance-realistic-experiments",
 "kind": "vocab",
 "why": "shared terms: identification",
-"w": 0.159
+"w": 0.163
 },
 {
 "a": "t:talk-sia-2024",
 "b": "t:talk-implenia-2023",
 "kind": "vocab",
 "why": "shared terms: invited, talk",
-"w": 0.258
+"w": 0.239
 },
 {
 "a": "t:exhibition-wrf-2023",
 "b": "t:exhibition-ssf-2022",
 "kind": "vocab",
 "why": "shared terms: exhibition, contribution",
-"w": 0.569
+"w": 0.584
 },
 {
 "a": "t:video-holcim-2023-beyond-recycling",
 "b": "t:talk-holcim-sounding-board-zurich-2023",
 "kind": "vocab",
-"why": "shared terms: sounding, holcim, crowd-sourced",
-"w": 0.412
+"why": "shared terms: holcim, crowd-sourced, sounding",
+"w": 0.377
 },
 {
 "a": "t:video-holcim-2023-beyond-recycling",
 "b": "p:schonfelder-2025-steel-element-reuse-ontology",
 "kind": "vocab",
-"why": "shared terms: inventory, reuse, elements",
-"w": 0.137
-},
-{
-"a": "t:talk-future-of-construction-2022",
-"b": "t:talk-implenia-2023",
-"kind": "vocab",
-"why": "shared terms: talk",
-"w": 0.216
+"why": "shared terms: inventory, reuse, practical",
+"w": 0.133
 },
 {
 "a": "t:talk-future-of-construction-2022",
 "b": "t:talk-sia-2024",
+"kind": "vocab",
+"why": "shared terms: talk",
+"w": 0.229
+},
+{
+"a": "t:talk-future-of-construction-2022",
+"b": "t:talk-msu-cced-2025-webinar",
 "kind": "vocab",
 "why": "shared terms: talk",
 "w": 0.214
@@ -1821,21 +1910,42 @@
 "a": "b:448836",
 "b": "e:buckminster-fuller-and-the-circular-economy",
 "kind": "concordance",
-"why": "shared words: society, thinking, human, interested",
+"why": "shared words: society, thinking, world, human",
 "w": 0.5
 },
 {
 "a": "b:448836",
 "b": "e:what-if-we-let-our-buildings-become-ubiquitous-computers",
 "kind": "concordance",
-"why": "shared words: industry, conditioning, bring, object",
+"why": "shared words: conditioning, industry, bring, object",
 "w": 0.5
 },
 {
 "a": "b:448836",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "concordance",
-"why": "shared words: waste, allows, individual, accounting",
+"why": "shared words: waste, allows, living, individual",
+"w": 0.5
+},
+{
+"a": "b:448836",
+"b": "e:from-armory-to-shareholder",
+"kind": "concordance",
+"why": "shared words: government, private, state, rights",
+"w": 0.5
+},
+{
+"a": "b:55271749",
+"b": "e:from-armory-to-shareholder",
+"kind": "cited",
+"why": "Vannevar Bush appears in the essay",
+"w": 0.5
+},
+{
+"a": "b:51497",
+"b": "e:from-armory-to-shareholder",
+"kind": "cited",
+"why": "Robert Louis Stevenson appears in the essay",
 "w": 0.5
 },
 {
@@ -1877,7 +1987,7 @@
 "a": "b:27037",
 "b": "e:the-rise-of-the-slopitect",
 "kind": "concordance",
-"why": "shared words: creating, placed, work, knowledge",
+"why": "shared words: placed, creating, knowledge, work",
 "w": 0.5
 },
 {
@@ -1916,6 +2026,13 @@
 "w": 0.5
 },
 {
+"a": "b:295",
+"b": "e:from-armory-to-shareholder",
+"kind": "cited",
+"why": "Robert Louis Stevenson appears in the essay",
+"w": 0.5
+},
+{
 "a": "b:286957",
 "b": "e:when-scarcity-inverts",
 "kind": "cited",
@@ -1927,6 +2044,13 @@
 "b": "e:when-scarcity-inverts",
 "kind": "cited",
 "why": "Oscar Wilde appears in the essay",
+"w": 0.5
+},
+{
+"a": "b:51496",
+"b": "e:from-armory-to-shareholder",
+"kind": "cited",
+"why": "Robert Louis Stevenson appears in the essay",
 "w": 0.5
 },
 {
@@ -1954,7 +2078,7 @@
 "a": "b:30289",
 "b": "e:buckminster-fuller-and-the-circular-economy",
 "kind": "concordance",
-"why": "shared words: view, human, ideas, learn",
+"why": "shared words: view, human, thinking, science",
 "w": 0.5
 },
 {
@@ -1968,42 +2092,49 @@
 "a": "b:30289",
 "b": "e:green-triangle-greenwashing-and-goodharts-law",
 "kind": "concordance",
-"why": "shared words: lower, measure, order, accounting",
+"why": "shared words: measure, order, lower, accounting",
 "w": 0.5
 },
 {
 "a": "b:30289",
 "b": "e:what-if-we-let-our-buildings-become-ubiquitous-computers",
 "kind": "concordance",
-"why": "shared words: object, element, bring, conditioning",
+"why": "shared words: object, element, conditioning, bring",
 "w": 0.5
 },
 {
 "a": "b:30289",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "concordance",
-"why": "shared words: individual, allows, accounting, identity",
+"why": "shared words: individual, allows, identity, accounting",
 "w": 0.5
 },
 {
 "a": "b:30289",
 "b": "e:circular-economy-is-about-mitigating-entropy",
 "kind": "concordance",
-"why": "shared words: time, necessary, order, idea",
+"why": "shared words: order, necessary, time, human",
 "w": 0.5
 },
 {
 "a": "b:30289",
 "b": "e:the-rise-of-the-slopitect",
 "kind": "concordance",
-"why": "shared words: knowledge, thinking, quality, work",
+"why": "shared words: knowledge, thinking, quality, placed",
 "w": 0.5
 },
 {
 "a": "b:30289",
 "b": "e:when-scarcity-inverts",
 "kind": "concordance",
-"why": "shared words: right, property, ideas, intellectual",
+"why": "shared words: right, property, human, intellectual",
+"w": 0.5
+},
+{
+"a": "b:30289",
+"b": "e:from-armory-to-shareholder",
+"kind": "concordance",
+"why": "shared words: government, private, military, earth",
 "w": 0.5
 },
 {
@@ -2017,7 +2148,7 @@
 "a": "g:205",
 "b": "e:buckminster-fuller-and-the-circular-economy",
 "kind": "concordance",
-"why": "shared words: learn, view, thinking, society",
+"why": "shared words: thinking, view, learn, studies",
 "w": 0.5
 },
 {
@@ -2031,35 +2162,35 @@
 "a": "g:205",
 "b": "e:green-triangle-greenwashing-and-goodharts-law",
 "kind": "concordance",
-"why": "shared words: accounting, lower, important, measure",
+"why": "shared words: accounting, lower, measure, important",
 "w": 0.5
 },
 {
 "a": "g:205",
 "b": "e:what-if-we-let-our-buildings-become-ubiquitous-computers",
 "kind": "concordance",
-"why": "shared words: object, element, work, conditioning",
+"why": "shared words: object, element, conditioning, work",
 "w": 0.5
 },
 {
 "a": "g:205",
 "b": "e:future-of-living-decentralized-sustainability",
 "kind": "concordance",
-"why": "shared words: accounting, waste, living, tracking",
+"why": "shared words: living, accounting, waste, tracking",
 "w": 0.5
 },
 {
 "a": "g:205",
 "b": "e:circular-economy-is-about-mitigating-entropy",
 "kind": "concordance",
-"why": "shared words: time, necessary, high, amount",
+"why": "shared words: necessary, time, amount, high",
 "w": 0.5
 },
 {
 "a": "g:205",
 "b": "e:the-rise-of-the-slopitect",
 "kind": "concordance",
-"why": "shared words: thinking, work, slop, placed",
+"why": "shared words: thinking, slop, placed, work",
 "w": 0.5
 },
 {
@@ -2067,6 +2198,13 @@
 "b": "e:when-scarcity-inverts",
 "kind": "concordance",
 "why": "shared words: labor, right, property, intellectual",
+"w": 0.5
+},
+{
+"a": "g:205",
+"b": "e:from-armory-to-shareholder",
+"kind": "concordance",
+"why": "shared words: government, earth, dollars, plant",
 "w": 0.5
 },
 {
@@ -2080,12 +2218,12 @@
 "start": "2021-01",
 "end": "2026-12",
 "counts": {
-"works": 58,
-"books": 17,
+"works": 59,
+"books": 21,
 "canon": 2,
 "books_total": 97,
-"books_unlinked": 80,
-"edges": 114
+"books_unlinked": 76,
+"edges": 122
 },
 "method": "Nodes: essays (latest version), the FedTech article, papers (datasets left out), talks, recordings and exhibitions,\nbooks from the Goodreads export, and the public-domain canon of the concordance. No co-authors, no other researchers.\n\nClusters are computed, not assigned: every work becomes a TF-IDF vector over its own text (essay body; paper title,\nabstract and keywords; talk title and description). Seven centroids start from a handful of Brandon's own terms and\nare refined by spherical k-means, so the names are his concepts and the membership comes from the texts.\n\nEdges, each with a reason that the page shows:\n  vocab        two works whose vectors are close; the reason is the terms that carry the most weight in both\n  same work    a talk and the paper it presented (near-identical titles)\n  cited        a book whose author or title appears in an essay\n  concordance  a public-domain text that shares distinctive vocabulary with an essay (scripts/concordance.py)\n  subjects     a book whose Open Library subjects share terms with a work (data/book_subjects.json)\nBooks are drawn only where the link is strong: cited in an essay, sharing words with one (concordance),\nor a five-star book whose subjects match a cluster twice. The rest stay on the shelf page.\n\nLayout: a seeded 3D force simulation (numpy) with uneven cluster anchors, so the result is organic and asymmetric.\nWrites src/data/generated/constellation.json."
 }

@@ -18,7 +18,7 @@ SITE = "https://bsbyers.github.io"
 ORCID = "0000-0002-8622-8529"
 REQUIRED = ["title", "date", "author", "source", "original_url", "tags", "summary", "license"]
 INTERNAL = {"notes", "change_log", "changelog", "change log", "visibility", "site_status", "word_count", "canonical", "status"}
-VENUE = {"linkedin": "LinkedIn", "medium": "Medium", "zurich-institute": "Zurich Institute"}
+VENUE = {"linkedin": "LinkedIn", "medium": "Medium", "zurich-institute": "Zurich Institute", "personal": "bsbyers.github.io"}
 LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
 LICENSE_NOTE = "© Brandon S. Byers. You may share and adapt it for noncommercial purposes with attribution."
 # Known date error in the sandbox: "On the Aesthetics of Reuse" is the LinkedIn original of 1 July 2022.
@@ -85,6 +85,11 @@ def fetch_images(slug, body):
     out = {}
     dest = PUBLIC / "assets" / "writing" / slug
     for url in re.findall(r"!\[[^\]]*\]\((https?://[^)\s]+)\)", body):
+        if url.startswith(SITE + "/"):               # already hosted here
+            if not (PUBLIC / url[len(SITE) + 1:]).exists():
+                sys.exit(f"missing image: {url}")
+            out[url] = url[len(SITE):]
+            continue
         h = hashlib.sha1(url.encode()).hexdigest()[:12]
         existing = list(dest.glob(h + ".*")) if dest.exists() else []
         if existing:
@@ -192,7 +197,7 @@ def main():
             }
             (d / "essay.jsonld").write_text(json.dumps(jsonld, ensure_ascii=False, indent=1) + "\n")
             hashes[f"/writing/{slug}/v{v}/essay.md"] = file_sha
-            w = words(body)
+            w = words(body.split("\n## Works cited\n")[0])
             vlist.append({
                 "v": v, "stem": x["stem"], "date": x["date"], "updated": str(fm.get("updated") or x["date"]),
                 "title": fm["title"], "subtitle": fm.get("subtitle") or "", "summary": fm["summary"],
@@ -200,6 +205,7 @@ def main():
                 "source": fm["source"], "venue": VENUE.get(fm["source"], fm["source"]), "original_url": fm["original_url"],
                 "cross_posts": fm.get("cross_posts") or [], "license": fm["license"],
                 "superseded_by": fm.get("superseded_by"), "margin_notes": fm.get("margin_notes") or [],
+                **{k: fm[k] for k in ("figures", "citations", "share_image") if fm.get(k)},
                 "words": w, "minutes": max(1, round(w / 230)), "sha256": file_sha, "sha256_body": body_sha,
                 "url": f"/writing/{slug}/v{v}/", "permalink": perm, "citekey": key,
             })

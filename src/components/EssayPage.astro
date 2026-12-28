@@ -34,6 +34,16 @@ html = html.replace(/<img([^>]*?)src="([^"]+)"([^>]*?)>/g, (_m: string, a: strin
   if (/alt=""/.test(attrs) || !/alt=/.test(attrs)) attrs = attrs.replace(/alt="[^"]*"/, '') + ' alt="Illustration from the original article"';
   return local ? `<img${attrs} src="${local}" loading="lazy" decoding="async">` : `<a href="${src}">Image in the original article</a>`;
 });
+// figures: an image followed by its "Figure N." paragraph becomes one figure, which a script can make interactive
+if (v.figures) html = html.replace(/<p>(<img[^>]*?src="[^"]*\/figure-(\d+)\.webp"[^>]*>)<\/p>\s*<p>(<strong>Figure \d+\.<\/strong>[\s\S]*?)<\/p>/g,
+  (_m: string, img: string, n: string, cap: string) => `<figure class="fig" data-fig="${n}" id="figure-${n}"><div class="plot">${img}</div><figcaption>${cap}</figcaption></figure>`);
+// numbered references: [12] in the text links to entry 12 of the list
+if (v.citations === 'numeric') {
+  const at = html.indexOf('<h2 id="works-cited">');
+  let n = 0;
+  html = html.slice(0, at).replace(/\[(\d+)\]/g, '<a class="cite" href="#ref-$1">[$1]</a>').replace(/\(Figure (\d+)\)/g, '(<a href="#figure-$1">Figure $1</a>)')
+    + html.slice(at).replace(/<li>/g, () => `<li id="ref-${++n}">`);
+}
 html = html.replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" rel="noopener"');
 // margin notes (none by default): [{ after: paragraph index, html, hand?: boolean, r?: '-2deg' }]
 if (v.margin_notes?.length) {
@@ -56,8 +66,9 @@ const idx = latest.findIndex((x) => x.slug === slug);
 const newer = idx > 0 ? latest[idx - 1] : null;
 const older = idx < latest.length - 1 ? latest[idx + 1] : null;
 const titleFull = v.title + (v.subtitle ? `: ${v.subtitle}` : '');
-const copies = [{ venue: v.venue, url: v.original_url, first: true }, ...(v.cross_posts || []).map((c: any) => ({ venue: c.source === 'medium' ? 'Medium' : c.source === 'linkedin' ? 'LinkedIn' : c.source, url: c.url }))];
-const kicker = v.source === 'zurich-institute' ? 'An essay · Zurich Institute' : `An essay · first published on ${v.venue}`;
+const copies = [...(v.source === 'personal' ? [] : [{ venue: v.venue, url: v.original_url, first: true }]), ...(v.cross_posts || []).map((c: any) => ({ venue: c.source === 'medium' ? 'Medium' : c.source === 'linkedin' ? 'LinkedIn' : c.source, url: c.url }))];
+const own = v.source === 'personal';
+const kicker = own ? 'An essay' : v.source === 'zurich-institute' ? 'An essay · Zurich Institute' : `An essay · first published on ${v.venue}`;
 const year = v.date.slice(0, 4);
 const citation = `Byers, B. S. (${year}). ${titleFull} (Version ${v.v}). ${v.source === 'zurich-institute' ? 'Zurich Institute. ' : ''}${permalink}`;
 const proofExists = stamp.timestamp === 'submitted' || stamp.timestamp === 'complete';
@@ -79,7 +90,7 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
   jsonld={jsonld}
   canonical={permalink}
   ogType="article"
-  image={{ src: icon.og, alt: icon.alt }}
+  image={{ src: v.share_image || icon.og, alt: v.share_image ? `${v.title}, share image` : icon.alt }}
   mdPath={`${base}essay.md`}
   agentLine={`this is version ${v.v} of ${total}. SHA-256 of ${base}essay.md: ${v.sha256}. Cite as: ${citation}`}
 >
@@ -148,7 +159,7 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
         {stamp.timestamp === 'complete' && <dd class="ok">OpenTimestamps proof, anchored to Bitcoin</dd>}
         {stamp.timestamp === 'submitted' && <dd class="ok">OpenTimestamps proof, awaiting Bitcoin</dd>}
         {stamp.timestamp === 'pending' && <dd class="pend">pending</dd>}
-        <dt>canonical</dt><dd>this page. Copies: {copies.map((c, i) => <>{i > 0 && ', '}<a href={c.url} rel="noopener">{c.venue}</a>{c.first && ' (first published)'}</>)}.</dd>
+        <dt>canonical</dt><dd>this page.{copies.length > 0 && ' Copies: '}{copies.map((c, i) => <>{i > 0 && ', '}<a href={c.url} rel="noopener">{c.venue}</a>{c.first && ' (first published)'}</>)}{copies.length > 0 && '.'}</dd>
         <dt>verify</dt><dd><a href="/colophon/#verify">how to check this file</a></dd>
         <dt>license</dt><dd>© Brandon S. Byers · <a href={LICENSE.url} rel="license">{LICENSE.name}</a>. {LICENSE.note}</dd>
       </dl>
@@ -213,6 +224,19 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
   article :global(h2 + p::first-letter){font-family:var(--display);float:left;font-size:4.3em;line-height:.8;padding:.06em .08em 0 0;color:var(--pen)}
   /* figures may break out of the measure, up to the frame */
   article :global(img){display:block;margin:28px 0 8px;max-width:min(52rem, calc(100vw - 48px));width:auto;height:auto;position:relative;left:50%;transform:translateX(-50%);filter:sepia(.12) contrast(.97)}
+  article :global(figure.fig){margin:34px 0 36px;width:min(56.25rem, calc(100vw - 80px));position:relative;left:50%;transform:translateX(-50%)}
+  /* on wide screens the figure uses the empty right margin, so it never runs under the contents rail */
+  @media (min-width:1181px){article :global(figure.fig){left:-24px;transform:none} article :global(figure.fig figcaption){margin-left:24px}}
+  article :global(figure.fig .plot){overflow-x:auto;overflow-y:hidden;mix-blend-mode:multiply}
+  article :global(figure.fig img){margin:0;max-width:none;width:100%;left:auto;transform:none;filter:none}
+  article :global(figure.fig figcaption){font-size:16px;line-height:1.45;color:var(--ink-2);max-width:41rem;margin:14px auto 0}
+  article :global(figure.fig figcaption strong){color:var(--ink)}
+  :global(body.underlayer) article :global(figure.fig .plot){filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+  :global(body.underlayer) article :global(figure.fig img){filter:none}
+  article :global(a.cite){text-decoration:none;color:var(--pen);white-space:nowrap}
+  article :global(li[id^="ref-"]){font-size:16px;line-height:1.4;overflow-wrap:anywhere;scroll-margin-top:80px}
+  article :global(li[id^="ref-"]:target){background:var(--paper-2)}
+  article :global(#works-cited ~ p){font-size:16px;line-height:1.5;text-align:left}
   article :global(blockquote){margin:24px 0;padding:4px 0 4px 18px;border-left:2px solid var(--rule);color:var(--ink-2);font-size:.95em}
   article :global(ul),article :global(ol){padding-left:1.3em;margin:0 0 1em}
   article :global(li){margin:.2em 0}
@@ -261,6 +285,8 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
     dl.dialectic{grid-template-columns:1fr}
     dl.dialectic div{border-right:none;border-bottom:1px solid var(--rule)}
     article :global(p){text-align:left}
+    article :global(figure.fig){width:calc(100vw - 32px)}
+    article :global(figure.fig img),article :global(figure.fig svg){width:720px;max-width:none}
     .prov{grid-template-columns:80px 1fr}
     .pn{flex-direction:column}
   }
@@ -274,4 +300,6 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
     const a = art.getBoundingClientRect();
     prog.style.width = Math.min(100, Math.max(0, (-a.top / (a.height - innerHeight)) * 100)) + '%';
   }, { passive: true });
+  // interactive figures load only on essays that have them
+  if (document.querySelector('figure[data-fig]')) import('../scripts/figures/armory.js').then((m) => m.mount());
 </script>

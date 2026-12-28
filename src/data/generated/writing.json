@@ -1,6 +1,58 @@
 {
  "series": [
   {
+   "slug": "from-armory-to-shareholder",
+   "title": "From Armory to Shareholder",
+   "latest": 1,
+   "date": "2026-12-27",
+   "first_date": "2026-12-27",
+   "versions": [
+    {
+     "v": 1,
+     "stem": "2026-12-27-from-armory-to-shareholder",
+     "date": "2026-12-27",
+     "updated": "2026-12-27",
+     "title": "From Armory to Shareholder",
+     "subtitle": "",
+     "summary": "An essay on how the U.S. government's role in defense technology moved from producer to patron, licensee, customer and shareholder, and on what the public gets in return for the stakes it has taken since 2025.",
+     "dek": "",
+     "dialectic": [],
+     "tags": [
+      "policy",
+      "defense-technology",
+      "industrial-policy",
+      "innovation-history",
+      "technology-transfer"
+     ],
+     "source": "personal",
+     "venue": "bsbyers.github.io",
+     "original_url": "https://bsbyers.github.io/writing/from-armory-to-shareholder/v1/",
+     "cross_posts": [],
+     "license": "CC BY-NC 4.0",
+     "superseded_by": null,
+     "margin_notes": [],
+     "figures": "armory",
+     "citations": "numeric",
+     "share_image": "/assets/og/from-armory-to-shareholder.jpg",
+     "words": 3837,
+     "minutes": 17,
+     "sha256": "98f997e98d62831560e73b81c0d6f1766fcc3f7a9d7c276a9018cb662b0ebc9c",
+     "sha256_body": "5baea085ccc845849a05493c74136d12a09176103feeb330db6d977659557210",
+     "url": "/writing/from-armory-to-shareholder/v1/",
+     "permalink": "https://bsbyers.github.io/writing/from-armory-to-shareholder/v1/",
+     "citekey": "byers2026fromv1"
+    }
+   ],
+   "images": {
+    "https://bsbyers.github.io/assets/writing/from-armory-to-shareholder/figure-1.webp": "/assets/writing/from-armory-to-shareholder/figure-1.webp",
+    "https://bsbyers.github.io/assets/writing/from-armory-to-shareholder/figure-2.webp": "/assets/writing/from-armory-to-shareholder/figure-2.webp",
+    "https://bsbyers.github.io/assets/writing/from-armory-to-shareholder/figure-3.webp": "/assets/writing/from-armory-to-shareholder/figure-3.webp",
+    "https://bsbyers.github.io/assets/writing/from-armory-to-shareholder/figure-4.webp": "/assets/writing/from-armory-to-shareholder/figure-4.webp",
+    "https://bsbyers.github.io/assets/writing/from-armory-to-shareholder/figure-5.webp": "/assets/writing/from-armory-to-shareholder/figure-5.webp",
+    "https://bsbyers.github.io/assets/writing/from-armory-to-shareholder/figure-6.webp": "/assets/writing/from-armory-to-shareholder/figure-6.webp"
+   }
+  },
+  {
    "slug": "when-scarcity-inverts",
    "title": "When Scarcity Inverts",
    "latest": 5,

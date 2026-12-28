@@ -1,4 +1,11 @@
 {
+ "from-armory-to-shareholder": {
+  "day": "/assets/plates/armory-day.webp",
+  "thumb": "/assets/plates/armory-thumb.webp",
+  "night": "/assets/plates/armory-night.png",
+  "og": "/assets/og/armory.jpg",
+  "alt": "An armory with a sawtooth roof, and a share certificate standing in front of it."
+ },
  "when-scarcity-inverts": {
   "day": "/assets/plates/hourglass-day.webp",
   "thumb": "/assets/plates/hourglass-thumb.webp",

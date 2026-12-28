@@ -11,6 +11,7 @@ DIR = ROOT / "public" / "assets" / "plates"
 ALT = {
     "hourglass": "An hourglass with its upper bulb still full",
     "slop": "Houses leaving a machine on a conveyor belt, each more warped than the last",
+    "armory": "An armory with a sawtooth roof, and a share certificate standing in front of it",
     "entropy": "A neat cube of blocks beside the same blocks scattered on the ground",
     "neighborhood": "Houses on hexagonal plots, linked directly to one another by arcs",
     "chip": "A tower block standing in a computer chip socket",
@@ -50,6 +51,7 @@ ALT = {
     "room": "A room in section, with a window, a chair, a plant and a lamp",
 }
 WRITING = {
+    "from-armory-to-shareholder": "armory",
     "when-scarcity-inverts": "hourglass", "the-rise-of-the-slopitect": "slop", "circular-economy-is-about-mitigating-entropy": "entropy",
     "future-of-living-decentralized-sustainability": "neighborhood", "what-if-we-let-our-buildings-become-ubiquitous-computers": "chip",
     "green-triangle-greenwashing-and-goodharts-law": "target", "on-the-aesthetics-of-reuse": "dome",

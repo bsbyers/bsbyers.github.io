@@ -1,0 +1,21 @@
+@import '@fontsource/archivo/latin-400.css';
+@import '@fontsource/archivo/latin-700.css';
+@import '@fontsource/archivo/latin-800.css';
+@import '@fontsource/archivo-narrow/latin-400.css';
+@import '@fontsource/archivo-narrow/latin-700.css';
+/* The figures keep their own Swiss style. White is multiplied into the paper; the underlayer inverts and screens it. */
+figure.fig svg{display:block;width:100%;height:auto;overflow:visible}
+figure.fig svg text{font-family:Archivo,Arial,sans-serif;font-size:15px;font-variant-numeric:normal}
+figure.fig svg .h{font-weight:800;font-size:17px;letter-spacing:-.01em}
+figure.fig svg .b,figure.fig svg .k{font-weight:700}
+figure.fig svg .n{font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif}
+figure.fig svg .nb{font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-size:15.5px;font-weight:700}
+figure.fig .hot{cursor:pointer;outline:none}
+figure.fig .hot:hover,figure.fig .hot:focus{opacity:.72}
+figure.fig .hot:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.figtip{position:fixed;display:none;max-width:min(300px,calc(100vw - 40px));padding:9px 12px;background:#111;color:#fff;font:400 14px/1.4 Archivo,Arial,sans-serif;font-variant-numeric:normal;pointer-events:none;z-index:60}
+.figtip b{display:block}
+/* The underlayer inverts the plot (EssayPage.astro). Red marks are inverted back, so dark red and light red mean the same in both modes. */
+body.underlayer figure.fig svg :is(rect,path,polygon,circle):is([fill="#d9261c"],[fill="#ec8d87"]),
+body.underlayer figure.fig svg.k-f2 text:is([fill="#fff"],.on-red){filter:invert(1) hue-rotate(180deg)}
+@media (max-width:700px){figure.fig .plot::before{content:"Swipe sideways to see the whole figure";display:block;position:sticky;left:0;width:calc(100vw - 32px);margin-bottom:10px;font:400 13px Archivo,Arial,sans-serif;color:#5a5a5a}}

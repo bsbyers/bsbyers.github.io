@@ -1469,6 +1469,18 @@
  ],
  "writing": [
   {
+   "name": "From Armory to Shareholder",
+   "date": "2026-12-27",
+   "version": 1,
+   "url": "https://bsbyers.github.io/writing/from-armory-to-shareholder/v1/",
+   "source": "https://bsbyers.github.io/writing/from-armory-to-shareholder/v1/essay.md",
+   "sha256": "98f997e98d62831560e73b81c0d6f1766fcc3f7a9d7c276a9018cb662b0ebc9c",
+   "originallyPublished": "bsbyers.github.io",
+   "originalUrl": "https://bsbyers.github.io/writing/from-armory-to-shareholder/v1/",
+   "summary": "An essay on how the U.S. government's role in defense technology moved from producer to patron, licensee, customer and shareholder, and on what the public gets in return for the stakes it has taken since 2025.",
+   "license": "CC BY-NC 4.0"
+  },
+  {
    "name": "When Scarcity Inverts: Intellectual Property, Agency, and the Post-Abundance Economy",
    "date": "2026-10-21",
    "version": 5,
