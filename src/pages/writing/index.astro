@@ -11,7 +11,7 @@ const VENUE: Record<string, string> = {
 const items = [
   ...(writing.series as any[]).map((s) => {
     const v = s.versions[s.versions.length - 1];
-    return { date: v.date, title: v.title, subtitle: v.subtitle, href: `/writing/${s.slug}/`, md: `${v.url}essay.md`, venue: v.venue,
+    return { date: v.date, title: v.title, subtitle: v.subtitle || v.display_subtitle, href: `/writing/${s.slug}/`, md: `${v.url}essay.md`, venue: v.venue,
       summary: v.summary, versions: s.versions, slug: s.slug, cross: v.cross_posts, external: false };
   }),
   ...(writing.external as any[]).map((e) => {

@@ -205,7 +205,7 @@ def main():
                 "source": fm["source"], "venue": VENUE.get(fm["source"], fm["source"]), "original_url": fm["original_url"],
                 "cross_posts": fm.get("cross_posts") or [], "license": fm["license"],
                 "superseded_by": fm.get("superseded_by"), "margin_notes": fm.get("margin_notes") or [],
-                **{k: fm[k] for k in ("figures", "citations", "share_image") if fm.get(k)},
+                **{k: fm[k] for k in ("figures", "citations", "share_image", "outline", "display_subtitle") if fm.get(k)},
                 "words": w, "minutes": max(1, round(w / 230)), "sha256": file_sha, "sha256_body": body_sha,
                 "url": f"/writing/{slug}/v{v}/", "permalink": perm, "citekey": key,
             })

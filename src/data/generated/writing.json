@@ -34,6 +34,38 @@
      "figures": "armory",
      "citations": "numeric",
      "share_image": "/assets/og/from-armory-to-shareholder.jpg",
+     "outline": [
+      {
+       "id": "producer",
+       "label": "Producer",
+       "group": "Five roles"
+      },
+      {
+       "id": "patron",
+       "label": "Patron",
+       "group": "Five roles"
+      },
+      {
+       "id": "licensee",
+       "label": "Licensee",
+       "group": "Five roles"
+      },
+      {
+       "id": "customer",
+       "label": "Customer",
+       "group": "Five roles"
+      },
+      {
+       "id": "shareholder",
+       "label": "Shareholder",
+       "group": "Five roles"
+      },
+      {
+       "id": "conclusion",
+       "label": "Conclusion"
+      }
+     ],
+     "display_subtitle": "Five Roles of the U.S. Government in Defense Technology",
      "words": 3837,
      "minutes": 17,
      "sha256": "98f997e98d62831560e73b81c0d6f1766fcc3f7a9d7c276a9018cb662b0ebc9c",
@@ -84,6 +116,28 @@
      "license": "CC BY-NC 4.0",
      "superseded_by": 5,
      "margin_notes": [],
+     "outline": [
+      {
+       "id": "the-historical-construction-of-intellectual-property-as-a-technology-of-scarcity",
+       "label": "Intellectual property"
+      },
+      {
+       "id": "the-inversion-of-scarcity",
+       "label": "The inversion of scarcity"
+      },
+      {
+       "id": "the-philosophical-stakes",
+       "label": "The philosophical stakes"
+      },
+      {
+       "id": "redefining-property-as-agentic-capacity",
+       "label": "Agentic capacity"
+      },
+      {
+       "id": "what-this-is-for",
+       "label": "What this is for"
+      }
+     ],
      "words": 6687,
      "minutes": 29,
      "sha256": "43c6afd7252eda14c9acc7f494fdb49c129733a2464af45c7e8de1e81f2543bd",
@@ -134,6 +188,24 @@
      "license": "CC BY-NC 4.0",
      "superseded_by": null,
      "margin_notes": [],
+     "outline": [
+      {
+       "id": "the-historical-construction-of-intellectual-property-as-a-technology-of-scarcity",
+       "label": "Intellectual property"
+      },
+      {
+       "id": "the-inversion-of-scarcity",
+       "label": "The inversion of scarcity"
+      },
+      {
+       "id": "the-philosophical-stakes",
+       "label": "The philosophical stakes"
+      },
+      {
+       "id": "redefining-property-as-agentic-capacity",
+       "label": "Agentic capacity"
+      }
+     ],
      "words": 3203,
      "minutes": 14,
      "sha256": "2df998f14f9ee0ef51a19aa3265b1a7d3e5c44d63072b45e045c8d6a56f725be",

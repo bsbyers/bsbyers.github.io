@@ -23,6 +23,12 @@ site_status: working draft
 visibility: hidden on zurichinstitute.org
 superseded_by: 5
 word_count: 6650
+outline:
+- { id: the-historical-construction-of-intellectual-property-as-a-technology-of-scarcity, label: Intellectual property }
+- { id: the-inversion-of-scarcity, label: The inversion of scarcity }
+- { id: the-philosophical-stakes, label: The philosophical stakes }
+- { id: redefining-property-as-agentic-capacity, label: Agentic capacity }
+- { id: what-this-is-for, label: What this is for }
 ---
 
 *Intellectual property was a machine for manufacturing scarcity. As AI and robotics collapse the cost of production, the scarce thing becomes the human power to choose, and it needs a new kind of protection.*

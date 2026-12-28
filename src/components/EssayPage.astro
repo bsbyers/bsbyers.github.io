@@ -58,8 +58,12 @@ const allH = (entry.rendered?.metadata?.headings || []) as any[];
 const topDepth = allH.some((h) => h.depth === 2) ? 2 : 3;
 const headings = allH.filter((h: any) => h.depth === topDepth && h.slug !== 'summary');
 const numbered = (v.dialectic?.length ?? 0) > 0;
-const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-const tocLabel = (h: any, i: number) => (numbered && !/^(so what|about this essay|references)/i.test(h.text) ? `${roman[i]}. ${h.text}` : h.text);
+// the rail lists the sections that matter: those named in `outline`, or every section except the minor ones, which go on one small line
+const isMinor = (h: any) => /^(opening|introduction|so what|about this essay|references|works cited)$/i.test(h.text.trim());
+const outline: any[] = v.outline ?? headings.filter((h) => !isMinor(h)).map((h) => ({ id: h.slug, label: h.text }));
+for (const o of outline) if (!headings.some((h) => h.slug === o.id)) throw new Error(`${slug}: no section "${o.id}" for the outline`);
+const groups = outline.reduce((g: any[], o) => { const last = g.at(-1); if (last && last.name === o.group) last.items.push(o); else g.push({ name: o.group, items: [o] }); return g; }, []);
+const minor = headings.filter((h) => /^(about this essay|references|works cited)$/i.test(h.text.trim())).map((h) => ({ id: h.slug, label: h.text.replace(/ this essay$/i, '') }));
 
 const latest = (writing.series as any[]).map((s) => ({ ...s.versions[s.versions.length - 1], slug: s.slug }));
 const idx = latest.findIndex((x) => x.slug === slug);
@@ -101,7 +105,7 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
     <header class="title">
       <div class="kicker">{kicker}{!isCurrent && ' · superseded'}</div>
       <h1 data-original>{v.title}</h1>
-      {v.subtitle && <p class="subt" data-original>{v.subtitle}</p>}
+      {(v.subtitle || v.display_subtitle) && <p class="subt" data-original>{v.subtitle || v.display_subtitle}</p>}
       <div class="by">Brandon S. Byers, D.Sc.</div>
       <div class="meta" data-x="sha256 of essay.md">{longDate(v.date)} · version {v.v} of {total} · {v.words.toLocaleString('en-US')} words · {v.minutes} min · sha256 {v.sha256.slice(0, 8)}…{v.sha256.slice(-6)}</div>
       <Plate k={slug} />
@@ -129,7 +133,10 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
       {headings.length > 0 && (
         <>
           <h2 class="h5">Contents</h2>
-          <nav class="toc" aria-label="Contents">{headings.map((h: any, i: number) => <a href={`#${h.slug}`}>{tocLabel(h, i)}</a>)}</nav>
+          <nav class="toc" aria-label="Contents">
+            {groups.map((g: any) => <>{g.name && <p class="grp">{g.name}</p>}<ul>{g.items.map((o: any) => <li><a href={`#${o.id}`}>{o.label}</a></li>)}</ul></>)}
+            {minor.length > 0 && <p class="minor">{minor.map((o) => <a href={`#${o.id}`}>{o.label}</a>)}</p>}
+          </nav>
         </>
       )}
     </aside>
@@ -214,7 +221,12 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
   .versions li::before{content:"";position:absolute;left:-19px;top:12px;width:8px;height:8px;border-radius:50%;border:1px solid var(--ink);background:var(--paper)}
   .versions li.cur{color:var(--ink)} .versions li.cur::before{background:var(--ink)}
   .versions small{font:400 11px var(--mono)}
-  .toc a{display:block;text-decoration:none;color:var(--ink-2);padding:3px 0;line-height:1.3} .toc a:hover{color:var(--ink)}
+  .toc ul{list-style:none;margin:0 0 14px;padding:0}
+  .toc a{text-decoration:none;color:var(--ink-2);line-height:1.3} .toc a:hover{color:var(--ink)}
+  .toc li a{display:block;padding:4px 0 4px 14px;border-left:1px solid var(--rule)}
+  .toc .grp{font:400 16px var(--text);font-variant-caps:all-small-caps;letter-spacing:.1em;color:var(--ink);margin:0 0 6px}
+  .toc .minor{display:flex;gap:14px;margin:0;font-size:13px}
+  .toc a[aria-current]{color:var(--ink)} .toc li a[aria-current]{border-left:3px solid var(--pen);padding-left:12px;font-weight:500}
 
   article{grid-column:2;padding-top:40px;hyphens:auto;position:relative;counter-reset:sec}
   article :global(h2){font:400 31px/1.2 var(--display);margin:46px 0 18px}
@@ -300,6 +312,20 @@ const status = (x: any) => (x.v === series.latest ? 'current' : 'superseded');
     const a = art.getBoundingClientRect();
     prog.style.width = Math.min(100, Math.max(0, (-a.top / (a.height - innerHeight)) * 100)) + '%';
   }, { passive: true });
+  // mark the section being read in the contents rail
+  const toc = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.hash.slice(1), a]));
+  const marks = [...document.querySelectorAll('#art h2[id], #art h3[id]')].filter((h) => h.tagName === (document.querySelector('#art h2[id]') ? 'H2' : 'H3'));
+  let current: HTMLAnchorElement | undefined;
+  const track = () => {
+    const past = marks.filter((h) => h.getBoundingClientRect().top <= innerHeight * 0.35).at(-1);
+    const next = past ? toc.get(past.id) : undefined;
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'true');
+    current = next;
+  };
+  addEventListener('scroll', track, { passive: true });
+  track();
   // interactive figures load only on essays that have them
   if (document.querySelector('figure[data-fig]')) import('../scripts/figures/armory.js').then((m) => m.mount());
 </script>

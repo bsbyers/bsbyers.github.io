@@ -15,6 +15,14 @@ tags:
 version: 1
 citations: numeric
 figures: armory
+outline:
+- { id: producer, label: Producer, group: Five roles }
+- { id: patron, label: Patron, group: Five roles }
+- { id: licensee, label: Licensee, group: Five roles }
+- { id: customer, label: Customer, group: Five roles }
+- { id: shareholder, label: Shareholder, group: Five roles }
+- { id: conclusion, label: Conclusion }
+display_subtitle: Five Roles of the U.S. Government in Defense Technology
 share_image: /assets/og/from-armory-to-shareholder.jpg
 summary: An essay on how the U.S. government's role in defense technology moved from producer to patron, licensee, customer and shareholder, and on what the public gets in return for the stakes it has taken since 2025.
 license: CC BY-NC 4.0

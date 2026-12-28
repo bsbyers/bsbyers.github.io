@@ -78,7 +78,7 @@ const jsonld = [{
         {essays.map((e: any) => (
           <div class="row">
             <span class="y">{dotDate(e.date)}</span>
-            <span class="tt"><a href={`/writing/${e.slug}/`} data-original>{e.title}</a><em>{e.subtitle ? <span data-original>{e.subtitle}</span> : e.venue}{e.versions.length > 1 ? ` · v${e.v}` : ''}</em></span>
+            <span class="tt"><a href={`/writing/${e.slug}/`} data-original>{e.title}</a><em>{e.subtitle || e.display_subtitle ? <span data-original>{e.subtitle || e.display_subtitle}</span> : e.venue}{e.versions.length > 1 ? ` · v${e.v}` : ''}</em></span>
             <a class="src md" href={`${e.url}essay.md`} aria-label={`.md: Markdown source of ${e.title}`}>.md</a>
           </div>
         ))}

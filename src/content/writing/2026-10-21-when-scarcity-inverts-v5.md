@@ -37,6 +37,11 @@ version_note: First public version. Earlier drafts circulated within the Institu
 site_status: working draft
 visibility: public on zurichinstitute.org
 word_count: 3090
+outline:
+- { id: the-historical-construction-of-intellectual-property-as-a-technology-of-scarcity, label: Intellectual property }
+- { id: the-inversion-of-scarcity, label: The inversion of scarcity }
+- { id: the-philosophical-stakes, label: The philosophical stakes }
+- { id: redefining-property-as-agentic-capacity, label: Agentic capacity }
 ---
 
 *Intellectual property was a response to incentivize useful ideas. What happens to intellectual property and to human agency when the scarcity of useful ideas is removed?*
